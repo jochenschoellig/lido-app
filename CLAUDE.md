@@ -25,7 +25,7 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 
 ## Projektstruktur (geplant, analog zur Asket-App)
 - `Ospa.xcodeproj`: App-Projekt mit *File System Synchronized Groups*
-- `Ospa/`: SwiftUI-App
+- `Ospa/`: SwiftUI-App (Target `Ospa`, Anzeigename „Ospa“, Bundle-ID `local.ospa.app`, analog zu Asket)
 - `OspaKit/`: lokales Swift Package ohne UI-Abhängigkeiten mit API-Client, Modellen und Parsern, testbar per `swift test` auf dem Mac
 - `tools/`: Hilfsskripte für das Reverse Engineering (z. B. Mitschnitte, Abfragen per `curl`)
 
