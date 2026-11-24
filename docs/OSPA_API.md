@@ -85,6 +85,6 @@ Die Befehle für Sollwerte (Temperatur, pH usw.) aus `Settings`, `SettingsDialog
 
 ## Offene Punkte
 - Delta-Updates bei laufender Anlage mitschneiden (Takt, Rundung)
-- Bedeutung von `AppAbdeckung[0..6]`, `FilterBetriebsart`, `FilterLaufzeiten` klären
+- Bedeutung von `AppAbdeckung[0..6]` (aus `CoverControl` bekannt: `[2]` = Öffnen aktiv/läuft, `[3]` = Auf-Taste hervorgehoben, `[4]` = Schließen aktiv/läuft, `[5]` = Zu-Taste hervorgehoben. Am 2026-11-24 war der Wert `[1,0,0,0,0,1,0]`, die Abdeckung also vermutlich zu. Die Web-App löst Auf/Zu/Stopp mit einem einfachen Tipp aus, ohne Bestätigung und ohne Gedrückthalten.), `FilterBetriebsart`, `FilterLaufzeiten` klären
 - Restliche Chunks auswerten (Sollwerte, Filtermodus, Zeitprogramme)
 - Was passiert bei mehreren gleichzeitigen Clients (Web-App und iOS-App)?
