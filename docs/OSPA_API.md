@@ -76,7 +76,16 @@ Nur nach Rücksprache mit dem Nutzer senden. Alle Befehle stammen aus dem Code d
 | Rinnenreinigung | `{"m_RinneEin": value}` |
 | Lichtszene: abrufen / wählen / setzen / speichern / abbrechen | `{"m_AppLichtSzene":[szene, op, …6 Werte]}` mit op 0 = abrufen, 1 = wählen, 2 = setzen, 3 = speichern, 4 = abbrechen |
 
-Die Befehle für Sollwerte (Temperatur, pH usw.) aus `Settings`, `SettingsDialog`, `FilterMode` und `WaterValues` sind noch auszuwerten.
+| Solltemperatur setzen | `{"m_TempSoll_1": 28.0}`. Schrittweite 0,2 °C, Bereich 3–38 °C (Einstellungen) bzw. 8–38 °C (Wasserwerte-Kachel). „Abbrechen“ sendet den alten Wert noch einmal. |
+| Filterpumpe vorübergehend EIN / AUS | `{"m_FilterpumpeVoruebergehendSchalten": 1}` bzw. `2`, zurück auf Automatik mit `0`. Nur aktiv, wenn `FilterBetriebsart == 2`, sonst zeigt die Web-App „Uhr nötig“. |
+| Rinnenreinigung starten | `{"m_RinneEin": 1}` (nur wenn `MitWasserspeicher`) |
+| Alarme quittieren | `{"m_AlarmLeckageErkannt":0}`, `{"m_ErrTestAquaStop1":0}`, `{"m_ErrTestAquaStop2":0}`, `{"m_AlarmMaxFrischwasserNachspeisung":0}`, `{"m_AbschaltenWegenDurchflussmangel":0}` (Dialog „NewMessage“) |
+
+### Generisches Schreibprinzip
+`SettingsDialog` baut die Nachricht allgemein als `{"m_" + datapoint: wert}`. Lesen und Schreiben nutzen also dieselben Datenpunktnamen. Die Web-App schreibt aber nur die oben genannten. **Ob die Steuerung Schreibzugriffe auf andere Datenpunkte annimmt** (z. B. `pHSoll`, `RedoxSoll`, `ChlorSoll`, `FilterBetriebsart`, `FilterLaufzeiten`, `HeizungEin`, `SbEin`), ist unbekannt und lässt sich nur durch Ausprobieren klären. Das ist ohne ausdrückliche Freigabe des Nutzers verboten. Mögliche Folgen: Der Wert wird ignoriert, zurückgesetzt oder tatsächlich übernommen, was die Wasserchemie bzw. den Filterbetrieb beeinflussen kann.
+
+### Gerätevarianten im Web-App-Code
+Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines festgelegt: `CCS` (CompactControl S, **unser Gerät**, aktiv in diesem Build), `CPR` und `BC` (vermutlich BlueControl, eine größere Anlage mit Attraktionen, PowerSwim-Trainingsprogrammen, Klima/Raumfeuchte, Bodensauger, zweitem Scheinwerfer, Wärmepumpe). Die Felder der anderen Varianten liefert unsere Steuerung **nicht**: Der Komplettzustand enthält genau die 77 Felder des CCS-Modells. Versteckte Zusatzfunktionen dieser Varianten sind bei uns also nicht zu erwarten.
 
 ## Werkzeuge
 - `tools/ws_listen.py`: passiver WebSocket-Mitschnitt ohne Login, sendet keine Anwendungsdaten
