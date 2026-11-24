@@ -87,6 +87,11 @@ Nur nach Rücksprache mit dem Nutzer senden. Alle Befehle stammen aus dem Code d
 ### Gerätevarianten im Web-App-Code
 Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines festgelegt: `CCS` (CompactControl S, **unser Gerät**, aktiv in diesem Build), `CPR` und `BC` (vermutlich BlueControl, eine größere Anlage mit Attraktionen, PowerSwim-Trainingsprogrammen, Klima/Raumfeuchte, Bodensauger, zweitem Scheinwerfer, Wärmepumpe). Die Felder der anderen Varianten liefert unsere Steuerung **nicht**: Der Komplettzustand enthält genau die 77 Felder des CCS-Modells. Versteckte Zusatzfunktionen dieser Varianten sind bei uns also nicht zu erwarten.
 
+## Andere Zugänge (Recherche 2026-11-24)
+- Offene Ports der Steuerung (nur Verbindungstest): 80 (Web-App) und 56525 (WebSocket). Geschlossen sind 443, 502 (Modbus TCP) und 1883 (MQTT).
+- Im Home-Assistant-Forum gibt es den Thread „OSPA Pool Water Condition Monitor“ (https://community.home-assistant.io/t/ospa-pool-water-condition-monitor/884000). Ein Nutzer liest dort den WebSocket per Skript aus und schickt die Werte an MQTT. Ein anderer nutzt Modbus TCP über ein separates **OSPA-Gateway**, das wir nicht haben (Port 502 geschlossen).
+- Eine offizielle Home-Assistant-Integration für Ospa gibt es nicht.
+
 ## Werkzeuge
 - `tools/ws_listen.py`: passiver WebSocket-Mitschnitt ohne Login, sendet keine Anwendungsdaten
 - `tools/ws_login_listen.py`: Login wie die Web-App (Passwort optional über `OSPA_PW`), dazu Heartbeat und Mitschnitt. Das Skript verweigert das Senden von `m_…`-Befehlen.
