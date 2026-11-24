@@ -13,7 +13,14 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 5. **Einstellungen** wie Sollwerte (Temperatur, pH, Chlor/Redox usw.)
 
 ## Design (Wunsch des Nutzers, 2026-11-24)
-- Die App soll sich **absolut nativ** anfühlen. Das Designsystem orientiert sich an **Apple Home** (und „Apple HomeView“, Begriff noch mit dem Nutzer zu klären).
+- Die App soll sich **absolut nativ** anfühlen. Das Designsystem orientiert sich an **Apple Home** und **Apple HomeView**.
+- **Apple HomeView** (https://www.apple.com/apple-homeview/): Apples neues Smart-Home-Display, recherchiert am 2026-11-24. 7-Zoll-Display, A18, als Standgerät oder für die Wand, Software „HomeView 27.2“. Statt eines Kachelrasters gibt es „Faces“: Photos, Snoopy, Calendar, Weather, Flow und „Home Modular“. Manche Faces zeigen mehr Details, je näher man kommt. Die Helligkeit reicht von 0,3 bis 500 nits. Bedienung per Tippen oder Siri, Gesichts- und Stimmerkennung für bis zu sechs Personen. Laut Produktseite laufen von Drittanbietern nur Audio- und Video-Apps vom iPhone, **eine eigene HomeView-App ist also nicht vorgesehen**.
+- **Entwicklerressourcen** (HIG „Widgets“, Abschnitt „Apple HomeView“, ergänzt am 2026-10-13):
+  - Widgets lassen sich auf dem **Modular Face** (bis zu 4 Widgets, eines pro Haushalt, auch von iPhones verschiedener Haushaltsmitglieder) und auf dem **Home Screen** (pro Haushaltsmitglied personalisiert) platzieren.
+  - Es gibt nur die Familie **`systemSmall`**. Die Widgets sehen aus wie auf dem iPhone und kommen vom verbundenen iPhone oder iPad.
+  - Darstellungsvarianten: light, dark, clear (entsättigt, mit Liquid Glass) und tinted. Auf dem Modular Face erscheinen Widgets vergrößert und ohne Hintergrund, bei wenig Umgebungslicht monochrom rot (wie StandBy).
+  - **Folge für uns:** Ein kleines Poolstatus-Widget der iPhone-App kann auch auf HomeView erscheinen. Laut Sekundärquellen (MacObserver, Entwicklervereinbarung 6.4) ist dafür eventuell ein CarPlay-Entitlement in einer von Apple festgelegten Kategorie nötig. Das ist **nicht verifiziert**, ebenso wie die Frage, ob das mit dem kostenlosen Personal Team funktioniert.
+  - Markenfarben sparsam einsetzen (HIG): Wiedererkennung ja, aber nicht auf Kosten der Information.
 - **Ospa-Farben** als Akzent für den Wiedererkennungswert. Aus dem CSS der Web-App: Primärfarbe `#17274F` (dunkles Marineblau, Ospa-spezifisch). Die übrigen Farben dort (`#26A69A`, `#9C27B0` usw.) sind Quasar-Defaults und keine Markenfarben.
 - **Widget-artige Kacheln** (z. B. Wasserwerte, Filterpumpe, Nachspeisung, Meldungen, Licht, Abdeckung, Temperatur), die der Nutzer wie Apps und Widgets auf dem iOS-Homescreen **frei anordnen** kann (Bearbeitungsmodus, Drag & Drop, ggf. verschiedene Kachelgrößen). Die Anordnung bleibt lokal gespeichert.
 
