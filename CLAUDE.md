@@ -11,7 +11,7 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Projektstart (2026-11-24). Anforderungen werden gerade in einer Fragerunde geklärt. Noch kein App-Code.
+Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. Noch kein App-Code, als Nächstes kommt **M1**.
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack (geplant, noch zu bestätigen)
@@ -36,6 +36,16 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - **Keine Steuer- oder Testbefehle an die Steuerung senden** (Abdeckung, Licht, Pumpe, Rinne, Sollwerte usw.). Erlaubt sind nur Verbinden, Login-Handshake, Heartbeat und Mitlesen. Die **Poolabdeckung ist besonders kritisch** und wird nie live getestet. Licht darf eventuell später getestet werden, aber nur nach ausdrücklicher Freigabe durch den Nutzer für genau diesen Befehl. Schreibende Funktionen werden gegen einen Mock bzw. mit Fixtures getestet.
 - Alle Erkenntnisse sofort in `docs/OSPA_API.md` festhalten, echte Antworten als Fixtures speichern.
 - Zugangsdaten der Steuerung nie ins Repo committen.
+
+## Roadmap
+- [ ] **M1** Grundgerüst und Poolzustand (nur lesen): `OspaKit` mit WebSocket-Client, Login, Zustandsmodell und Fixture-Tests. Kacheln für Wasserwerte (ungültig/veraltet, wenn die Pumpe aus ist), Filterpumpe und Nachspeisung auf iPhone, iPad und Mac.
+- [ ] **M2** Meldungen deutlich anzeigen, Verbindungsstatus, Einstellungen (Adresse, optionales Passwort in der Keychain)
+- [ ] **M3** Frei anordenbare Kacheln (Bearbeitungsmodus wie auf dem Homescreen), Stil wie Apple Home bzw. HomeView, Ospa-Farbe `#17274F`
+- [ ] **M4** Solltemperatur ändern (erster Schreibbefehl, Live-Test nur nach Freigabe)
+- [ ] **M5** Licht: an/aus, Dimmer, ggf. Szenen (Live-Test nur nach Freigabe)
+- [ ] **M6** Abdeckung mit dem Sicherheitskonzept aus `docs/SPEC.md`, getestet nur gegen einen Mock
+- [ ] **M7** Widgets für Home- und Sperrbildschirm, danach Kontrollzentrum, App Intents und Action-Button (nie für die Abdeckung)
+- Später, als separates Projekt: Home-Assistant-Integration
 
 ## Arbeitsweise
 - Dem Nutzer immer nur **eine Frage pro Nachricht** stellen, auch keine zusammengesetzten Fragen. Die nächste Frage erst nach der Antwort.
