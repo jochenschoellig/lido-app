@@ -11,7 +11,7 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Projektstart (2026-11-24). Anforderungen werden gerade in einer Fragerunde geklärt. Noch kein Code, noch kein Git-Repo.
+Projektstart (2026-11-24). Anforderungen werden gerade in einer Fragerunde geklärt. Noch kein App-Code.
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack (geplant, noch zu bestätigen)
@@ -47,6 +47,8 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - Gerät des Nutzers: iPhone Duo, UDID `00008160-0001758A36C00036`. Signing über das Personal Team, das kostenlose Signing läuft nach 7 Tagen ab.
 
 ## Git-Branches
+- Git-Repo mit Remote `origin` = `git@github.com:jochenschoellig/ospa-app.git` (privat), Branch `main`. Die Git-Identität ist nur lokal im Repo gesetzt. Mitschnitte der Steuerung (`captures/`) dürfen nur ins Repo, solange es privat ist.
+- Pull Requests legt Claude mit `gh pr create` an (`gh` ist als `jochenschoellig` angemeldet).
 - Ein Branch **pro Feature bzw. Aufgabe**, nicht pro Session. Name: `<typ>/<kurze-beschreibung>` (`feature/`, `fix/`, `refactor/`, `docs/`, `chore/`), kleingeschrieben, ohne Meilenstein-Nummern.
 - `main` bleibt immer lauffähig. Neue Arbeit kommt per Pull Request zurück (Squash-Merge), danach wird der Branch gelöscht.
 - Laufen zwei Sessions gleichzeitig, bekommt jede ihren eigenen Branch und Git-Worktree.
