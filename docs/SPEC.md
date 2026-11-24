@@ -34,6 +34,8 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 - Vorerst kein Zugriff aus dem Internet und keine Push-Benachrichtigungen über einen Server
 
 ## Entscheidungen
+- **Benachrichtigungen** (2026-11-24): Meldungen werden **beim Öffnen der App sehr deutlich** angezeigt. Darüber hinaus fragen nur die **Widgets** (Home- und Sperrbildschirm) im Rahmen ihres Timeline-Budgets im Hintergrund ab: verbinden, Komplettzustand lesen, trennen. Kein Background-App-Refresh, keine lokalen Push-Mitteilungen, keine Menüleisten-App. Verlässliche Benachrichtigungen kommen später über die **Home-Assistant-Integration** (HA läuft beim Nutzer bereits).
+- **Mac-App**: eine normale Fenster-App, keine Menüleisten- oder Hintergrund-App.
 - **App-Name: „Ospa“** (Anzeigename unter dem Icon).
 - **Nur lokales Netz** (2026-11-24): Die App verbindet sich direkt mit der Steuerung im WLAN. Für unterwegs plant der Nutzer später ein VPN. Die App braucht dafür keinen eigenen Cloud-Dienst, die Adresse der Steuerung muss aber einstellbar sein (Default `192.168.1.76`).
 - **Plattformen** (2026-11-24): so universell wie möglich, aber nativ. Ein SwiftUI-Multiplatform-Target für iPhone, iPad und **Mac (natives macOS, kein Catalyst)**. Adaptive Layouts für alle Bildschirmgrößen, ausdrücklich auch das iPhone Duo (Außendisplay und aufgeklappt). Apple Watch kommt später infrage.
