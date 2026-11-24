@@ -1,0 +1,90 @@
+# Ospa – Schnittstelle der Poolsteuerung
+
+Hier steht alles, was wir über die Schnittstelle der Ospa-Steuerung herausgefunden haben. Eine offizielle API-Doku ist nicht bekannt. Die Angaben stammen aus dem Reverse Engineering der Web-App (Stand 2026-11-24).
+
+## Gerät
+- Modell: **Ospa-CompactControl® Web S** (Angabe des Nutzers)
+- Adresse im LAN: `192.168.1.76` (MAC `9c:95:6e:8e:f8:8f`). Mac und Steuerung liegen im selben Netz 192.168.1.0/24.
+- HTTP-Server meldet sich als `Server: CPU482` und liefert die Dateien gzip-komprimiert aus (`Content-Encoding: gzip`, auch ohne `Accept-Encoding`, deshalb `curl --compressed`)
+- Web-App „Ospa Webapp“ v2.0.0 („CCS“), Build vom 2023-03-08. Gebaut mit Quasar/Vue 3, Pinia und `vue-native-websocket-vue3`. Die Rechtsangaben in „Über“ nennen die Ospa Schwimmbadtechnik aus Mutlangen (Registergericht Ulm).
+
+## Transport
+- Der HTTP-Server liefert **nur die statische Web-App** aus (`/`, `/assets/*.js|css`, `/manifest.json`, `/icons/*`). Es gibt keine REST-API.
+- Alle Daten und Befehle laufen über **einen WebSocket**: `ws://192.168.1.76:56525/user` (Klartext, ohne TLS)
+- Nachrichten sind JSON-Objekte in Textframes.
+- Die Web-App sendet alle 10 s einen Heartbeat: `{"code":200,"msg":"heartbeat"}`
+- Bei einem Verbindungsabbruch verbindet sich die Web-App alle 3 s neu, ohne Versuchslimit.
+
+## Authentifizierung (Challenge-Response)
+1. Nach dem Verbindungsaufbau schickt die Steuerung sofort `{"accessKey":"848873933"}`. Der Wert ist eine Zufallszahl als String, die sich pro Verbindung ändert.
+2. Der Client antwortet mit `{"accessKeyBack": hex(SHA1(accessKey + passwort))}`. accessKey und Passwort werden dabei als Strings direkt aneinandergehängt (CryptoJS `SHA1(...).toString()`, also Hex in Kleinbuchstaben).
+3. Die Steuerung antwortet mit `{"accessAllowed": true|false}`.
+4. Danach kommen Zustandsdaten (siehe unten). Die Web-App speichert das Passwort auf Wunsch im Klartext unter `localStorage["ospawapppw"]`.
+
+**Bei dieser Anlage ist kein Passwort gesetzt.** `SHA1(accessKey + "")` wird akzeptiert (`accessAllowed: true`, verifiziert am 2026-11-24). Ohne gespeichertes Passwort macht die Web-App beim Laden genau das, deshalb muss sich der Nutzer nie anmelden. Die App sollte trotzdem ein optionales Passwort unterstützen.
+
+## Zustandsnachrichten (Steuerung → Client)
+- Direkt nach `accessAllowed` schickt die Steuerung einen **Komplettzustand** in zwei Nachrichten (42 + 35 Felder, innerhalb von ca. 40 ms). Mitschnitt: `captures/2026-11-24_login_snapshot.json`. In den folgenden 30 s kam bei ruhender Anlage keine weitere Nachricht, danach kommen also offenbar nur Änderungen.
+- JSON-Objekte, deren Schlüssel mit `m_` beginnen, z. B. `{"m_TempIst_1_2": 31.7}`. Die Web-App entfernt das Präfix (`key.substring(2)`) und schreibt den Wert in ihren Store. Vermutlich kommen nur Änderungen (Delta-Updates), das ist noch zu prüfen.
+- `m_SysSprache` legt die Sprache fest: 0 de-DE, 1 en-US, 2 fr, 3 it, 4 es, 5 ru, 6 nl-NL, 7 tr, 8 nl-BE
+
+### Felder im Komplettzustand, die im Default-State der Web-App fehlen
+| Feld | Wert am 2026-11-24 | Vermutung |
+|---|---|---|
+| `SbEin` | false | Schwimmbad bzw. Badebetrieb an |
+| `FilteranlageBetrieb` | false | Filteranlage läuft |
+| `FilterBetriebsart` | 2 | Filtermodus (Enum, noch zu klären) |
+| `FilterLaufzeiten` | `[43200,57600,254,46800,86400,0,0,0,0,2]` | Zeitfenster in Sekunden seit Mitternacht (43200 = 12:00, 57600 = 16:00, 46800 = 13:00, 86400 = 24:00). 254 ist vermutlich eine Wochentags-Bitmaske. |
+| `HeizungEin` | false | Heizung aktiv |
+
+Zustand am 2026-11-24 (Winterbetrieb?): Wasser 20,2 °C, Soll **5,0 °C**, `WasserwerteGueltig=false`, Filter aus, Licht aus (Dimmer 100), Abdeckung `[1,0,0,0,0,1,0]`, Anlagenname „Schwimmbad“.
+
+### Bekannte Felder (aus dem Default-State der Web-App)
+| Feld | Bedeutung (vermutet) | Beispiel |
+|---|---|---|
+| `TempIst_1_2` | Wassertemperatur Ist in °C | 31.7 |
+| `TempSoll_1`, `TempSoll_2` | Solltemperaturen | 32, 35 |
+| `RaumTempIst` | Raumtemperatur | 28.8 |
+| `pHIst`, `pHSoll` | pH-Wert | 7.17 |
+| `RedoxIst`, `RedoxSoll` | Redox in mV | 704 |
+| `ChlorIst`, `ChlorSoll` | Chlor in mg/l | 0.3 |
+| `WasserwerteGueltig` | Messwerte gültig. Bei `false` zeigt die Web-App „-----“ | |
+| `Redoxregelung` | Redoxregelung aktiv | |
+| `Halblast`, `MvFrischwasser` | Halblastbetrieb, Frischwasserventil offen | |
+| `FilterpumpeVoruebergehendSchalten` | Filterpumpe vorübergehend schalten (Modus) | |
+| `LichtVorhanden`, `LichtDimmbar`, `Uws1SchwimmbeckenEin`, `Uws1SchwimmbeckenDimmer` | Unterwasserscheinwerfer: vorhanden, dimmbar, an/aus, Dimmwert 0–100 | |
+| `DmxLichtsteuerungVorhanden`, `AppLichtSzene`, `AppLichtBtnFarben`, `LichtSzene` | DMX-Lichtszenen | |
+| `AbdeckungVorhanden`, `WebAbdeckungSichtbar`, `AppAbdeckung` | Abdeckung (Rollladen). `AppAbdeckung[2]` = aktiv, `[3]` = gedrückt | |
+| `MitWasserspeicher`, `RinneEin` | Wasserspeicher bzw. Rinnenreinigung | |
+| `Anlagenname` | Name der Anlage im Header | |
+| `Sammelstoerung`, `SammelWarnung` | Sammelmeldung für Störung bzw. Warnung | |
+
+Meldungen (boolesche Felder, `true` = aktiv):
+- **Warnungen**: `ChlorozonAnlageSalzmangel1–4`, `DosiermittelReservePhHeben/PhSenken/Chlor/Flockung`, `DosiermittelLeerPhHeben/PhSenken/Chlor`
+- **Störungen**: `AbschaltenWegenDurchflussmangel`, `AlarmMaxFrischwasserNachspeisung`, `AlarmLeckageErkannt`, `ErrTestAquaStop1/2`, `pHMin/MaxAlarmEin`, `RedoxMin/MaxAlarmEin`, `ChlorMin/MaxAlarmEin`, `DurchflussmangelMesswertgeber`, `ChlorozonAnlageStoerung1–4`, `KomFehler…` (Chlorozon 1–4, Analogmodul, Filtersteuerung, AquaStop, Rolloansteuerung, CompactLichtModul), `AbdeckungZeitueberschreitung`, `Trockenlaufschutz`, `SpuelstopExtern`, `DurchflussWaechter`, `FilterPpeStoerung`, `TemperaturSicherungChlozAlarm`
+
+## Befehle (Client → Steuerung) ⚠️ schalten echte Geräte
+Nur nach Rücksprache mit dem Nutzer senden. Alle Befehle stammen aus dem Code der Web-App und sind noch **ungetestet**.
+| Aktion | Nachricht |
+|---|---|
+| Licht an/aus | `{"m_Uws1SchwimmbeckenEin": true/false}` |
+| Licht dimmen | `{"m_Uws1SchwimmbeckenDimmer": 0–100}` |
+| Abdeckung öffnen | `{"m_AppAbdeckung":[1,2,1,0,0,0,15684]}` |
+| Abdeckung schließen | `{"m_AppAbdeckung":[1,2,0,0,1,0,23547861]}` |
+| Abdeckung stoppen | `{"m_AppAbdeckung":[1,1,0,0,0,0,0]}` |
+| Filterpumpe vorübergehend schalten | `{"m_FilterpumpeVoruebergehendSchalten": n}`. Sendet man den aktuell aktiven Wert noch einmal, schickt die Web-App 0 (Umschalter). |
+| Rinnenreinigung | `{"m_RinneEin": value}` |
+| Lichtszene: abrufen / wählen / setzen / speichern / abbrechen | `{"m_AppLichtSzene":[szene, op, …6 Werte]}` mit op 0 = abrufen, 1 = wählen, 2 = setzen, 3 = speichern, 4 = abbrechen |
+
+Die Befehle für Sollwerte (Temperatur, pH usw.) aus `Settings`, `SettingsDialog`, `FilterMode` und `WaterValues` sind noch auszuwerten.
+
+## Werkzeuge
+- `tools/ws_listen.py`: passiver WebSocket-Mitschnitt ohne Login, sendet keine Anwendungsdaten
+- `tools/ws_login_listen.py`: Login wie die Web-App (Passwort optional über `OSPA_PW`), dazu Heartbeat und Mitschnitt. Das Skript verweigert das Senden von `m_…`-Befehlen.
+  Aufruf: `python3 -I tools/ws_login_listen.py 192.168.1.76 56525 /user <sekunden> <ausgabe.json>`
+
+## Offene Punkte
+- Delta-Updates bei laufender Anlage mitschneiden (Takt, Rundung)
+- Bedeutung von `AppAbdeckung[0..6]`, `FilterBetriebsart`, `FilterLaufzeiten` klären
+- Restliche Chunks auswerten (Sollwerte, Filtermodus, Zeitprogramme)
+- Was passiert bei mehreren gleichzeitigen Clients (Web-App und iOS-App)?

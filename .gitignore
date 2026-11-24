@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Local secrets (e.g. controller password)
+.env
+*.local.json
