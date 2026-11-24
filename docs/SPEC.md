@@ -23,6 +23,7 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 
 ## Entscheidungen
 - **Nur lokales Netz** (2026-11-24): Die App verbindet sich direkt mit der Steuerung im WLAN. Für unterwegs plant der Nutzer später ein VPN. Die App braucht dafür keinen eigenen Cloud-Dienst, die Adresse der Steuerung muss aber einstellbar sein (Default `192.168.1.76`).
+- **Plattformen** (2026-11-24): so universell wie möglich, aber nativ. Ein SwiftUI-Multiplatform-Target für iPhone, iPad und **Mac (natives macOS, kein Catalyst)**. Adaptive Layouts für alle Bildschirmgrößen, ausdrücklich auch das iPhone Duo (Außendisplay und aufgeklappt). Apple Watch kommt später infrage.
 - Kein Passwort nötig (die Steuerung akzeptiert ein leeres Passwort). Ein optionales Passwort wird trotzdem unterstützt und in der Keychain gespeichert.
 - Steuerbefehle werden nicht live getestet. Die Abdeckung ist sicherheitskritisch, Licht nur nach Freigabe (siehe `CLAUDE.md`).
 

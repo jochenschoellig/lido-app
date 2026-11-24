@@ -16,9 +16,10 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 
 ## Tech-Stack (geplant, noch zu bestätigen)
 - Swift 6, **SwiftUI**, Strict Concurrency
-- Deployment Target iOS 27, nur private Nutzung
+- **Multiplatform**: iOS/iPadOS 27 und natives macOS 27 (SwiftUI, kein Catalyst), ein gemeinsames App-Target. Adaptive Layouts für alle Größen inklusive iPhone Duo (Außendisplay und aufgeklappt), iPad und Mac. Nur private Nutzung.
 - Kein eigenes Backend: Die App spricht direkt im lokalen Netz mit der Ospa-Steuerung, per WebSocket über `URLSessionWebSocketTask`
 - Passwort der Steuerung in der Keychain speichern
+- Auf dem Mac braucht die App-Sandbox `com.apple.security.network.client`
 - Klartext-WebSocket bzw. -HTTP zu einer lokalen IP braucht eine App-Transport-Security-Ausnahme (`NSAllowsLocalNetworking`) und den Hinweis für die Berechtigung „Lokales Netzwerk“ (`NSLocalNetworkUsageDescription`)
 - Tests: Swift Testing. Client- und Parser-Tests gegen gespeicherte Antworten der Steuerung (Fixtures)
 
