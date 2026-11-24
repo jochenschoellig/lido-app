@@ -12,6 +12,11 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 4. **Licht steuern** (an/aus, Dimmer, ggf. DMX-Szenen)
 5. **Einstellungen** wie Sollwerte (Temperatur, pH, Chlor/Redox usw.)
 
+## Später (vom Nutzer gewünscht, nicht im ersten Schritt)
+- iOS-Systemintegration: Widgets (Home- und Sperrbildschirm), Steuerelemente im Kontrollzentrum, Action-Button, App Intents/Kurzbefehle/Siri, ggf. Live Activity
+  - Abgeleitet aus dem Abdeckungs-Konzept: Die **Abdeckung wird nie über Widget, Kurzbefehl, Siri oder Action-Button ausgelöst**, weil dort weder Warnung noch Hold-to-Confirm möglich ist. Erlaubt ist dort höchstens das Öffnen der Abdeckungsansicht in der App.
+- **Home-Assistant-Integration** als separates Projekt. Deshalb `docs/OSPA_API.md` so vollständig und sprachunabhängig halten, dass sie als Grundlage dafür dient.
+
 ## Nicht-Ziele
 - Keine App für andere Ospa-Kunden oder den App Store
 - Vorerst kein Zugriff aus dem Internet und keine Push-Benachrichtigungen über einen Server
