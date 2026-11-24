@@ -12,6 +12,11 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 4. **Licht steuern** (an/aus, Dimmer, ggf. DMX-Szenen)
 5. **Einstellungen** wie Sollwerte (Temperatur, pH, Chlor/Redox usw.)
 
+## Design (Wunsch des Nutzers, 2026-11-24)
+- Die App soll sich **absolut nativ** anfühlen. Das Designsystem orientiert sich an **Apple Home** (und „Apple HomeView“, Begriff noch mit dem Nutzer zu klären).
+- **Ospa-Farben** als Akzent für den Wiedererkennungswert. Aus dem CSS der Web-App: Primärfarbe `#17274F` (dunkles Marineblau, Ospa-spezifisch). Die übrigen Farben dort (`#26A69A`, `#9C27B0` usw.) sind Quasar-Defaults und keine Markenfarben.
+- **Widget-artige Kacheln** (z. B. Wasserwerte, Filterpumpe, Nachspeisung, Meldungen, Licht, Abdeckung, Temperatur), die der Nutzer wie Apps und Widgets auf dem iOS-Homescreen **frei anordnen** kann (Bearbeitungsmodus, Drag & Drop, ggf. verschiedene Kachelgrößen). Die Anordnung bleibt lokal gespeichert.
+
 ## Später (vom Nutzer gewünscht, nicht im ersten Schritt)
 - iOS-Systemintegration: Widgets (Home- und Sperrbildschirm), Steuerelemente im Kontrollzentrum, Action-Button, App Intents/Kurzbefehle/Siri, ggf. Live Activity
   - Abgeleitet aus dem Abdeckungs-Konzept: Die **Abdeckung wird nie über Widget, Kurzbefehl, Siri oder Action-Button ausgelöst**, weil dort weder Warnung noch Hold-to-Confirm möglich ist. Erlaubt ist dort höchstens das Öffnen der Abdeckungsansicht in der App.
