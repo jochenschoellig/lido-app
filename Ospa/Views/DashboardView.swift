@@ -19,7 +19,13 @@ struct DashboardView: View {
                         MessagesBanner(messages: state.activeMessages)
                     }
 
-                    section("Wasser") { waterTiles }
+                    if !state.waterValuesValid {
+                        section("Wasser", grid: false) {
+                            WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+                        }
+                    } else {
+                        section("Wasser") { waterTiles }
+                    }
                     section("Steuerung") { controlTiles }
 
                     DemoFooter(lastUpdate: store.lastUpdate)
@@ -53,14 +59,18 @@ struct DashboardView: View {
         }
     }
 
-    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+    private func section(_ title: String, grid: Bool = true, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(.white)
                 .accessibilityAddTraits(.isHeader)
             GlassEffectContainer(spacing: OspaStyle.spacing) {
-                LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
+                if grid {
+                    LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
+                        content()
+                    }
+                } else {
                     content()
                 }
             }
@@ -68,19 +78,18 @@ struct DashboardView: View {
     }
 
     @ViewBuilder private var waterTiles: some View {
-        let valid = state.waterValuesValid
         MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
                         target: state.targetTemperature.map { $0.formatted(digits: 1) },
-                        systemImage: "thermometer.and.liquid.waves", isValid: valid)
+                        systemImage: "thermometer.and.liquid.waves")
         MeasurementTile(title: "pH", value: format(state.pH, 2), unit: "",
                         target: state.pHTarget.map { $0.formatted(digits: 2) },
-                        systemImage: "testtube.2", isValid: valid)
+                        systemImage: "testtube.2")
         MeasurementTile(title: "Chlor", value: format(state.chlorine, 2), unit: "mg/l",
                         target: state.chlorineTarget.map { $0.formatted(digits: 2) },
-                        systemImage: "bubbles.and.sparkles.fill", isValid: valid)
+                        systemImage: "bubbles.and.sparkles.fill")
         MeasurementTile(title: "Redox", value: format(state.redox, 0), unit: "mV",
                         target: state.redoxControlActive ? state.redoxTarget.map { $0.formatted(digits: 0) } : nil,
-                        systemImage: "bolt.fill", isValid: valid)
+                        systemImage: "bolt.fill")
     }
 
     /// Order requested by the user: filter pump, cover, light.

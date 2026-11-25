@@ -44,14 +44,13 @@ struct AccessoryTile: View {
 }
 
 /// Large measurement tile, inspired by the glanceable numbers of HomeView and StandBy.
+/// Only shown while the water values are valid. Otherwise the dashboard shows `WaterValuesPausedCard`.
 struct MeasurementTile: View {
     let title: String
     let value: String
     let unit: String
     let target: String?
     let systemImage: String
-    /// False when the controller reports the water values as invalid (pump off).
-    let isValid: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -70,24 +69,13 @@ struct MeasurementTile: View {
                     .font(.title3.weight(.medium))
                     .foregroundStyle(.white.opacity(0.7))
             }
-            .foregroundStyle(.white.opacity(isValid ? 1 : 0.45))
+            .foregroundStyle(.white)
             .minimumScaleFactor(0.6)
             .lineLimit(1)
 
-            Group {
-                if isValid {
-                    if let target {
-                        Text("Soll \(target) \(unit)")
-                    } else {
-                        Text(" ")
-                    }
-                } else {
-                    Label("Pumpe aus", systemImage: "fanblades.slash.fill")
-                        .foregroundStyle(.yellow)
-                }
-            }
-            .font(.footnote.weight(.medium))
-            .foregroundStyle(.white.opacity(0.7))
+            Text(target.map { "Soll \($0) \(unit)" } ?? " ")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.white.opacity(0.7))
         }
         .frame(maxWidth: .infinity, minHeight: 140, alignment: .leading)
         .padding(14)
@@ -98,8 +86,45 @@ struct MeasurementTile: View {
 
     private var accessibilityText: String {
         var text = "\(title) \(value) \(unit)"
-        if !isValid { text += ", ungültig, weil die Pumpe aus ist" } else if let target { text += ", Sollwert \(target)" }
+        if let target { text += ", Sollwert \(target)" }
         return text
+    }
+}
+
+/// Replaces the four measurement tiles while the controller reports the water values as invalid
+/// (filter pump off, e.g. all winter). Chosen by the user from three proposals on 2026-11-25.
+struct WaterValuesPausedCard: View {
+    let targetTemperature: String?
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 16) {
+            // Same style as the inactive accessory tiles.
+            Image(systemName: "fanblades.slash.fill")
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 56, height: 56)
+                .background(.white.opacity(0.18), in: Circle())
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Keine Messung")
+                    .font(.headline)
+                Text("Temperatur, pH, Chlor und Redox werden nur gemessen, wenn die Filterpumpe läuft.")
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.7))
+                    .fixedSize(horizontal: false, vertical: true)
+                if let targetTemperature {
+                    Text("Solltemperatur \(targetTemperature) °C")
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.6))
+                        .padding(.top, 2)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.white)
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .tileBackground(isActive: false)
+        .accessibilityElement(children: .combine)
     }
 }
 
