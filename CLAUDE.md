@@ -11,20 +11,21 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Projektstart (2026-11-24). Anforderungen werden gerade in einer Fragerunde geklärt. Noch kein Code, noch kein Git-Repo.
+Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. Noch kein App-Code, als Nächstes kommt **M1**.
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack (geplant, noch zu bestätigen)
 - Swift 6, **SwiftUI**, Strict Concurrency
-- Deployment Target iOS 27, nur private Nutzung
+- **Multiplatform**: iOS/iPadOS 27 und natives macOS 27 (SwiftUI, kein Catalyst), ein gemeinsames App-Target. Adaptive Layouts für alle Größen inklusive iPhone Duo (Außendisplay und aufgeklappt), iPad und Mac. Nur private Nutzung.
 - Kein eigenes Backend: Die App spricht direkt im lokalen Netz mit der Ospa-Steuerung, per WebSocket über `URLSessionWebSocketTask`
 - Passwort der Steuerung in der Keychain speichern
+- Auf dem Mac braucht die App-Sandbox `com.apple.security.network.client`
 - Klartext-WebSocket bzw. -HTTP zu einer lokalen IP braucht eine App-Transport-Security-Ausnahme (`NSAllowsLocalNetworking`) und den Hinweis für die Berechtigung „Lokales Netzwerk“ (`NSLocalNetworkUsageDescription`)
 - Tests: Swift Testing. Client- und Parser-Tests gegen gespeicherte Antworten der Steuerung (Fixtures)
 
 ## Projektstruktur (geplant, analog zur Asket-App)
 - `Ospa.xcodeproj`: App-Projekt mit *File System Synchronized Groups*
-- `Ospa/`: SwiftUI-App
+- `Ospa/`: SwiftUI-App (Target `Ospa`, Anzeigename „Ospa“, Bundle-ID `local.ospa.app`, analog zu Asket)
 - `OspaKit/`: lokales Swift Package ohne UI-Abhängigkeiten mit API-Client, Modellen und Parsern, testbar per `swift test` auf dem Mac
 - `tools/`: Hilfsskripte für das Reverse Engineering (z. B. Mitschnitte, Abfragen per `curl`)
 
@@ -35,6 +36,16 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - **Keine Steuer- oder Testbefehle an die Steuerung senden** (Abdeckung, Licht, Pumpe, Rinne, Sollwerte usw.). Erlaubt sind nur Verbinden, Login-Handshake, Heartbeat und Mitlesen. Die **Poolabdeckung ist besonders kritisch** und wird nie live getestet. Licht darf eventuell später getestet werden, aber nur nach ausdrücklicher Freigabe durch den Nutzer für genau diesen Befehl. Schreibende Funktionen werden gegen einen Mock bzw. mit Fixtures getestet.
 - Alle Erkenntnisse sofort in `docs/OSPA_API.md` festhalten, echte Antworten als Fixtures speichern.
 - Zugangsdaten der Steuerung nie ins Repo committen.
+
+## Roadmap
+- [ ] **M1** Grundgerüst und Poolzustand (nur lesen): `OspaKit` mit WebSocket-Client, Login, Zustandsmodell und Fixture-Tests. Kacheln für Wasserwerte (ungültig/veraltet, wenn die Pumpe aus ist), Filterpumpe und Nachspeisung auf iPhone, iPad und Mac.
+- [ ] **M2** Meldungen deutlich anzeigen, Verbindungsstatus, Einstellungen (Adresse, optionales Passwort in der Keychain)
+- [ ] **M3** Frei anordenbare Kacheln (Bearbeitungsmodus wie auf dem Homescreen), Stil wie Apple Home bzw. HomeView, Ospa-Farbe `#17274F`
+- [ ] **M4** Solltemperatur ändern (erster Schreibbefehl, Live-Test nur nach Freigabe)
+- [ ] **M5** Licht: an/aus, Dimmer, ggf. Szenen (Live-Test nur nach Freigabe)
+- [ ] **M6** Abdeckung mit dem Sicherheitskonzept aus `docs/SPEC.md`, getestet nur gegen einen Mock
+- [ ] **M7** Widgets für Home- und Sperrbildschirm, danach Kontrollzentrum, App Intents und Action-Button (nie für die Abdeckung)
+- Später, als separates Projekt: Home-Assistant-Integration
 
 ## Arbeitsweise
 - Dem Nutzer immer nur **eine Frage pro Nachricht** stellen, auch keine zusammengesetzten Fragen. Die nächste Frage erst nach der Antwort.
@@ -47,6 +58,8 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - Gerät des Nutzers: iPhone Duo, UDID `00008160-0001758A36C00036`. Signing über das Personal Team, das kostenlose Signing läuft nach 7 Tagen ab.
 
 ## Git-Branches
+- Git-Repo mit Remote `origin` = `git@github.com:jochenschoellig/ospa-app.git` (privat), Branch `main`. Die Git-Identität ist nur lokal im Repo gesetzt. Mitschnitte der Steuerung (`captures/`) dürfen nur ins Repo, solange es privat ist.
+- Pull Requests legt Claude mit `gh pr create` an (`gh` ist als `jochenschoellig` angemeldet).
 - Ein Branch **pro Feature bzw. Aufgabe**, nicht pro Session. Name: `<typ>/<kurze-beschreibung>` (`feature/`, `fix/`, `refactor/`, `docs/`, `chore/`), kleingeschrieben, ohne Meilenstein-Nummern.
 - `main` bleibt immer lauffähig. Neue Arbeit kommt per Pull Request zurück (Squash-Merge), danach wird der Branch gelöscht.
 - Laufen zwei Sessions gleichzeitig, bekommt jede ihren eigenen Branch und Git-Worktree.
