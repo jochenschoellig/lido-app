@@ -25,6 +25,9 @@ struct DashboardView: View {
                     DemoFooter(lastUpdate: store.lastUpdate)
                 }
                 .padding(.horizontal, 20)
+                #if os(macOS)
+                .padding(.top, 20)
+                #endif
                 .padding(.bottom, 32)
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
@@ -32,8 +35,9 @@ struct DashboardView: View {
             }
             .background { PoolBackground() }
             .environment(\.colorScheme, .dark)
-            .navigationTitle(state.plantName ?? "Pool")
+            .navigationTitle("Pool")
             #if os(iOS)
+            .toolbarTitleDisplayMode(.inlineLarge)
             .toolbarColorScheme(.dark, for: .navigationBar)
             #endif
             .toolbar {
@@ -65,30 +69,30 @@ struct DashboardView: View {
         let valid = state.waterValuesValid
         MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
                         target: state.targetTemperature.map { $0.formatted(digits: 1) },
-                        systemImage: "thermometer.medium", isValid: valid)
+                        systemImage: "thermometer.and.liquid.waves", isValid: valid)
         MeasurementTile(title: "pH", value: format(state.pH, 2), unit: "",
                         target: state.pHTarget.map { $0.formatted(digits: 2) },
                         systemImage: "testtube.2", isValid: valid)
         MeasurementTile(title: "Chlor", value: format(state.chlorine, 2), unit: "mg/l",
                         target: state.chlorineTarget.map { $0.formatted(digits: 2) },
-                        systemImage: "aqi.medium", isValid: valid)
+                        systemImage: "bubbles.and.sparkles.fill", isValid: valid)
         MeasurementTile(title: "Redox", value: format(state.redox, 0), unit: "mV",
                         target: state.redoxControlActive ? state.redoxTarget.map { $0.formatted(digits: 0) } : nil,
-                        systemImage: "bolt.horizontal", isValid: valid)
+                        systemImage: "bolt.fill", isValid: valid)
     }
 
     /// Order requested by the user: filter pump, cover, light.
     @ViewBuilder private var controlTiles: some View {
-        AccessoryTile(title: "Filterpumpe", status: filterStatus, systemImage: "fan.fill",
+        AccessoryTile(title: "Filterpumpe", status: filterStatus, systemImage: "fanblades.fill",
                       isActive: state.filterRunning, activeTint: OspaStyle.water,
                       symbolAnimates: state.filterRunning)
         if state.hasCover {
             AccessoryTile(title: "Abdeckung", status: coverStatus,
-                          systemImage: state.cover.isOpen ? "blinds.horizontal.open" : "blinds.horizontal.closed",
+                          systemImage: state.cover.isOpen ? "roller.shade.open" : "roller.shade.closed",
                           isActive: state.cover.isMoving, activeTint: .orange)
         }
         if state.hasLight {
-            AccessoryTile(title: "Licht", status: lightStatus, systemImage: "lightbulb.fill",
+            AccessoryTile(title: "Licht", status: lightStatus, systemImage: state.lightOn ? "lightbulb.max.fill" : "lightbulb.fill",
                           isActive: state.lightOn, activeTint: .yellow)
         }
     }
@@ -125,21 +129,15 @@ private struct StatusSummary: View {
     let state: PoolState
 
     var body: some View {
-        ScrollView(.horizontal) {
-            GlassEffectContainer(spacing: 8) {
-                HStack(spacing: 8) {
-                    chip(state.filterRunning ? "Filter läuft" : "Filter aus", "fan.fill")
-                    if state.freshWaterRefilling { chip("Nachspeisung", "drop.fill") }
-                    if state.heatingOn { chip("Heizt", "heater.vertical.fill") }
-                    if state.activeMessages.isEmpty { chip("Keine Meldungen", "checkmark.circle.fill") }
-                }
-                .padding(.vertical, 2)
-                .padding(.horizontal, 20)
+        GlassEffectContainer(spacing: 8) {
+            FlowLayout(spacing: 8, lineSpacing: 8) {
+                chip(state.filterRunning ? "Filter läuft" : "Filter aus",
+                     state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill")
+                if state.freshWaterRefilling { chip("Nachspeisung", "spigot.fill") }
+                if state.heatingOn { chip("Heizt", "flame.fill") }
+                if state.activeMessages.isEmpty { chip("Keine Meldungen", "checkmark.circle.fill") }
             }
         }
-        .scrollIndicators(.hidden)
-        // Let the chips scroll edge to edge instead of being cut off at the content margin.
-        .padding(.horizontal, -20)
     }
 
     private func chip(_ text: String, _ systemImage: String) -> some View {

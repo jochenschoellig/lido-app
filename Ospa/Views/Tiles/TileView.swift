@@ -82,7 +82,7 @@ struct MeasurementTile: View {
                         Text(" ")
                     }
                 } else {
-                    Label("Pumpe aus", systemImage: "exclamationmark.triangle.fill")
+                    Label("Pumpe aus", systemImage: "fanblades.slash.fill")
                         .foregroundStyle(.yellow)
                 }
             }
