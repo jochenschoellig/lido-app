@@ -1,7 +1,7 @@
 import SwiftUI
 import OspaKit
 
-/// Main screen: status summary, messages and tiles, grouped like rooms in the Home app.
+/// Main screen: status summary (filter, refill, heating, messages), messages banner and tiles for water and controls.
 struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
@@ -20,10 +20,7 @@ struct DashboardView: View {
                     }
 
                     section("Wasser") { waterTiles }
-                    section("Anlage") { plantTiles }
-                    if state.hasLight || state.hasCover {
-                        section("Steuerung") { controlTiles }
-                    }
+                    section("Steuerung") { controlTiles }
 
                     DemoFooter(lastUpdate: store.lastUpdate)
                 }
@@ -80,25 +77,19 @@ struct DashboardView: View {
                         systemImage: "bolt.horizontal", isValid: valid)
     }
 
-    @ViewBuilder private var plantTiles: some View {
+    /// Order requested by the user: filter pump, cover, light.
+    @ViewBuilder private var controlTiles: some View {
         AccessoryTile(title: "Filterpumpe", status: filterStatus, systemImage: "fan.fill",
                       isActive: state.filterRunning, activeTint: OspaStyle.water,
                       symbolAnimates: state.filterRunning)
-        AccessoryTile(title: "Nachspeisung", status: state.freshWaterRefilling ? "Füllt Wasser nach" : "Geschlossen",
-                      systemImage: "drop.fill", isActive: state.freshWaterRefilling, activeTint: .cyan)
-        AccessoryTile(title: "Heizung", status: heatingStatus, systemImage: "heater.vertical.fill",
-                      isActive: state.heatingOn, activeTint: .orange)
-    }
-
-    @ViewBuilder private var controlTiles: some View {
-        if state.hasLight {
-            AccessoryTile(title: "Licht", status: lightStatus, systemImage: "lightbulb.fill",
-                          isActive: state.lightOn, activeTint: .yellow)
-        }
         if state.hasCover {
             AccessoryTile(title: "Abdeckung", status: coverStatus,
                           systemImage: state.cover.isOpen ? "blinds.horizontal.open" : "blinds.horizontal.closed",
                           isActive: state.cover.isMoving, activeTint: .orange)
+        }
+        if state.hasLight {
+            AccessoryTile(title: "Licht", status: lightStatus, systemImage: "lightbulb.fill",
+                          isActive: state.lightOn, activeTint: .yellow)
         }
     }
 
@@ -112,11 +103,6 @@ struct DashboardView: View {
         case .temporarilyOff: "Vorübergehend aus"
         case .none: state.filterRunning ? (state.halfLoad ? "Läuft, Halblast" : "Läuft") : "Aus"
         }
-    }
-
-    private var heatingStatus: String {
-        let target = state.targetTemperature.map { "Soll \($0.formatted(digits: 1)) °C" }
-        return [state.heatingOn ? "Heizt" : "Aus", target].compactMap { $0 }.joined(separator: " · ")
     }
 
     private var lightStatus: String {
@@ -143,17 +129,17 @@ private struct StatusSummary: View {
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
                     chip(state.filterRunning ? "Filter läuft" : "Filter aus", "fan.fill")
-                    if let temperature = state.waterTemperature, state.waterValuesValid {
-                        chip("\(temperature.formatted(digits: 1)) °C", "thermometer.medium")
-                    }
                     if state.freshWaterRefilling { chip("Nachspeisung", "drop.fill") }
                     if state.heatingOn { chip("Heizt", "heater.vertical.fill") }
                     if state.activeMessages.isEmpty { chip("Keine Meldungen", "checkmark.circle.fill") }
                 }
                 .padding(.vertical, 2)
+                .padding(.horizontal, 20)
             }
         }
         .scrollIndicators(.hidden)
+        // Let the chips scroll edge to edge instead of being cut off at the content margin.
+        .padding(.horizontal, -20)
     }
 
     private func chip(_ text: String, _ systemImage: String) -> some View {
