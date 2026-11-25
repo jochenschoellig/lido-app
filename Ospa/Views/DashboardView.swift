@@ -85,12 +85,13 @@ struct DashboardView: View {
 
     /// Order requested by the user: filter pump, cover, light.
     @ViewBuilder private var controlTiles: some View {
-        AccessoryTile(title: "Filterpumpe", status: filterStatus, systemImage: "fanblades.fill",
+        AccessoryTile(title: "Filterpumpe", status: filterStatus,
+                      systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
                       isActive: state.filterRunning, activeTint: OspaStyle.water,
                       symbolAnimates: state.filterRunning)
         if state.hasCover {
             AccessoryTile(title: "Abdeckung", status: coverStatus,
-                          systemImage: state.cover.isOpen ? "blinds.horizontal.open" : "blinds.horizontal.closed",
+                          systemImage: state.cover.isOpen ? "window.shade.open" : "window.shade.closed",
                           isActive: state.cover.isMoving, activeTint: .orange)
         }
         if state.hasLight {
