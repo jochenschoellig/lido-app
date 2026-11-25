@@ -50,7 +50,9 @@ struct DashboardView: View {
     }
 
     @ViewBuilder private var content: some View {
-        StatusSummary(state: state)
+        if StatusSummary.hasChips(state) {
+            StatusSummary(state: state)
+        }
 
         if !state.activeMessages.isEmpty {
             MessagesBanner(messages: state.activeMessages)
@@ -167,14 +169,17 @@ struct DashboardView: View {
 private struct StatusSummary: View {
     let state: PoolState
 
+    static func hasChips(_ state: PoolState) -> Bool {
+        state.filterRunning || state.freshWaterRefilling || state.heatingOn
+    }
+
     var body: some View {
         GlassEffectContainer(spacing: 8) {
             FlowLayout(spacing: 8, lineSpacing: 8) {
-                chip(state.filterRunning ? "Filter läuft" : "Filter aus",
-                     state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill")
+                // Only active states, per user request: no "Filter aus" or "Keine Meldungen".
+                if state.filterRunning { chip("Filter läuft", "fanblades.fill") }
                 if state.freshWaterRefilling { chip("Nachspeisung", "spigot.fill") }
                 if state.heatingOn { chip("Heizt", "flame.fill") }
-                if state.activeMessages.isEmpty { chip("Keine Meldungen", "checkmark.circle.fill") }
             }
         }
     }
