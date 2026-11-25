@@ -11,10 +11,10 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. Noch kein App-Code, als Nächstes kommt **M1**.
+Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1** läuft: Das Grundgerüst steht (Dashboard mit Demodaten auf iPhone, iPad und Mac, `OspaKit` mit Zustandsmodell). Als Nächstes kommt der WebSocket-Client.
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
-## Tech-Stack (geplant, noch zu bestätigen)
+## Tech-Stack
 - Swift 6, **SwiftUI**, Strict Concurrency
 - **Multiplatform**: iOS/iPadOS 27 und natives macOS 27 (SwiftUI, kein Catalyst), ein gemeinsames App-Target. Adaptive Layouts für alle Größen inklusive iPhone Duo (Außendisplay und aufgeklappt), iPad und Mac. Nur private Nutzung.
 - Kein eigenes Backend: Die App spricht direkt im lokalen Netz mit der Ospa-Steuerung, per WebSocket über `URLSessionWebSocketTask`
@@ -23,11 +23,27 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - Klartext-WebSocket bzw. -HTTP zu einer lokalen IP braucht eine App-Transport-Security-Ausnahme (`NSAllowsLocalNetworking`) und den Hinweis für die Berechtigung „Lokales Netzwerk“ (`NSLocalNetworkUsageDescription`)
 - Tests: Swift Testing. Client- und Parser-Tests gegen gespeicherte Antworten der Steuerung (Fixtures)
 
-## Projektstruktur (geplant, analog zur Asket-App)
-- `Ospa.xcodeproj`: App-Projekt mit *File System Synchronized Groups*
-- `Ospa/`: SwiftUI-App (Target `Ospa`, Anzeigename „Ospa“, Bundle-ID `local.ospa.app`, analog zu Asket)
-- `OspaKit/`: lokales Swift Package ohne UI-Abhängigkeiten mit API-Client, Modellen und Parsern, testbar per `swift test` auf dem Mac
+## Projektstruktur
+- `Ospa.xcodeproj`: von Hand angelegt, nutzt *File System Synchronized Groups*. Neue Dateien in `Ospa/` werden automatisch übernommen. Ein Multiplatform-Target `Ospa` (`SUPPORTED_PLATFORMS = iphoneos iphonesimulator macosx`, `SDKROOT = auto`, kein Catalyst), Default-Isolation `MainActor`. Auf dem Mac sind App-Sandbox und ausgehende Verbindungen per Build-Setting aktiviert.
+- `Ospa/`: SwiftUI-App (Anzeigename „Ospa“, Bundle-ID `local.ospa.app`)
+  - `Models/PoolStore.swift`: `@Observable`-Store für die UI. Zeigt bis zum WebSocket-Client Demodaten (Szenarien Winter = echter Mitschnitt, Sommer, mit Meldungen). Umschalten in den Einstellungen oder per Launch-Argument `-demoScenario summer|messages|winter`.
+  - `Views/DashboardView.swift`: Hauptansicht im Stil von Apple Home mit Statuschips, Meldungsbanner und den Abschnitten Wasser, Anlage und Steuerung als adaptives Kachelraster (`LazyVGrid`, min. 160 pt)
+  - `Views/Tiles/TileView.swift`: `AccessoryTile` (aktiv = hell, inaktiv = Liquid Glass) und `MeasurementTile` (große Zahl, Sollwert bzw. Hinweis „Pumpe aus“, wenn `WasserwerteGueltig` false ist)
+  - `Views/OspaStyle.swift`: Farben (`OspaNavy` `#17274F` aus dem Asset-Katalog), Hintergrundverlauf, Formatierung
+  - App-Icon ist ein Platzhalter, erzeugt mit `swift tools/make_app_icon.swift <ziel.png>`
+- `OspaKit/`: lokales Swift Package ohne UI-Abhängigkeiten, testbar per `swift test` auf dem Mac
+  - `PoolState`: speichert alle Datenpunkte (ohne `m_`-Präfix) als `DatapointValue` und übernimmt Nachrichten per `apply`, sowohl den Komplettzustand als auch Deltas. Typisierte Accessoren für Temperatur, pH, Redox, Chlor, Filter, Nachspeisung, Licht und Abdeckung (`CoverStatus`).
+  - `PoolMessage.catalog`: alle Warnungen und Störungen mit deutschem Titel und Hinweis
+  - `PoolState+Samples`: Demozustände für UI und Previews
+  - `Tests/OspaKitTests/Fixtures/login_snapshot.json`: echter Mitschnitt vom 2026-11-24
 - `tools/`: Hilfsskripte für das Reverse Engineering (z. B. Mitschnitte, Abfragen per `curl`)
+
+## Befehle
+- Package-Tests: `cd OspaKit && swift test`
+- iPhone-Simulator: `xcodebuild -project Ospa.xcodeproj -scheme Ospa -destination "id=E21B0FB2-D293-43C1-9DFB-DD20B91DEE96" -derivedDataPath build/dd build`, danach `xcrun simctl install <UDID> build/dd/Build/Products/Debug-iphonesimulator/Ospa.app` und `xcrun simctl launch <UDID> local.ospa.app -demoScenario summer`
+- Mac: `xcodebuild -project Ospa.xcodeproj -scheme Ospa -destination "platform=macOS" -derivedDataPath build/dd build`, danach `open build/dd/Build/Products/Debug/Ospa.app`
+- Screenshot eines Mac-Fensters: Fenster-ID per `CGWindowListCopyWindowInfo` ermitteln, dann `screencapture -x -o -l <ID> datei.png`
+- Duo-Simulator zugeklappt: Screenshot mit `--display=1` (Außendisplay). Auf `--display=3` (Innendisplay) ist er dann schwarz.
 
 ## Reverse Engineering
 - Der Mac erreicht die Steuerung direkt (`curl`, Python). Schlägt ein Aufruf mit „No route to host“ fehl, einfach noch einmal versuchen: Beim ersten Versuch kam dieser Fehler, kurz danach ging es.

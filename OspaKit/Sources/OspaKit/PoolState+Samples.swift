@@ -1,0 +1,49 @@
+import Foundation
+
+extension PoolState {
+    /// The real snapshot captured on 2026-11-24 (winter mode, pump off).
+    public static let sampleWinter: PoolState = {
+        var state = PoolState()
+        state.apply([
+            "m_Anlagenname": .string("Schwimmbad"),
+            "m_TempIst_1_2": .number(20.2), "m_TempSoll_1": .number(5.0),
+            "m_pHIst": .number(6.91), "m_pHSoll": .number(7.1),
+            "m_RedoxIst": .number(722), "m_RedoxSoll": .number(750),
+            "m_ChlorIst": .number(0.04), "m_ChlorSoll": .number(0.5),
+            "m_WasserwerteGueltig": .bool(false), "m_Redoxregelung": .bool(false),
+            "m_FilteranlageBetrieb": .bool(false), "m_FilterBetriebsart": .number(2),
+            "m_FilterpumpeVoruebergehendSchalten": .number(0),
+            "m_HeizungEin": .bool(false), "m_MvFrischwasser": .bool(false), "m_Halblast": .bool(false),
+            "m_LichtVorhanden": .bool(true), "m_LichtDimmbar": .bool(true),
+            "m_Uws1SchwimmbeckenEin": .bool(false), "m_Uws1SchwimmbeckenDimmer": .number(100),
+            "m_AbdeckungVorhanden": .bool(true), "m_WebAbdeckungSichtbar": .bool(true),
+            "m_AppAbdeckung": .array([1, 0, 0, 0, 0, 1, 0]),
+            "m_Sammelstoerung": .bool(false), "m_SammelWarnung": .bool(false),
+        ])
+        return state
+    }()
+
+    /// Fictional summer state with the pump running and valid water values.
+    public static let sampleSummer: PoolState = {
+        var state = sampleWinter
+        state.apply([
+            "m_TempIst_1_2": .number(28.4), "m_TempSoll_1": .number(29.0),
+            "m_pHIst": .number(7.12), "m_RedoxIst": .number(745), "m_ChlorIst": .number(0.48),
+            "m_WasserwerteGueltig": .bool(true), "m_FilteranlageBetrieb": .bool(true),
+            "m_HeizungEin": .bool(true), "m_MvFrischwasser": .bool(true),
+            "m_Uws1SchwimmbeckenEin": .bool(true), "m_Uws1SchwimmbeckenDimmer": .number(70),
+            "m_AppAbdeckung": .array([1, 0, 0, 1, 0, 0, 0]),
+        ])
+        return state
+    }()
+
+    /// Fictional state with one fault and one warning.
+    public static let sampleWithMessages: PoolState = {
+        var state = sampleSummer
+        state.apply([
+            "m_Sammelstoerung": .bool(true), "m_SammelWarnung": .bool(true),
+            "m_pHMaxAlarmEin": .bool(true), "m_DosiermittelReserveChlor": .bool(true),
+        ])
+        return state
+    }()
+}
