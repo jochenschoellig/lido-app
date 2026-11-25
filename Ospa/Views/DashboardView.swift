@@ -170,14 +170,13 @@ private struct StatusSummary: View {
     let state: PoolState
 
     static func hasChips(_ state: PoolState) -> Bool {
-        state.filterRunning || state.freshWaterRefilling || state.heatingOn
+        state.freshWaterRefilling || state.heatingOn
     }
 
     var body: some View {
         GlassEffectContainer(spacing: 8) {
             FlowLayout(spacing: 8, lineSpacing: 8) {
-                // Only active states, per user request: no "Filter aus" or "Keine Meldungen".
-                if state.filterRunning { chip("Filter läuft", "fanblades.fill") }
+                // Only refill and heating, per user request (the filter pump has its own tile).
                 if state.freshWaterRefilling { chip("Nachspeisung", "spigot.fill") }
                 if state.heatingOn { chip("Heizt", "flame.fill") }
             }
