@@ -7,6 +7,7 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 
 ## Features (nach Priorität des Nutzers)
 1. **Poolzustand**: Läuft die Filterpumpe (`FilteranlageBetrieb`)? Messwerte Temperatur, Chlor, pH, Redox (`TempIst_1_2`, `ChlorIst`, `pHIst`, `RedoxIst`). Die Werte stimmen **nur bei laufender Pumpe**, das entspricht `WasserwerteGueltig`. Sonst zeigt die App sie als ungültig bzw. veraltet an. Wird Frischwasser nachgefüllt (`MvFrischwasser`)?
+   - **Zeitprogramm der Filterpumpe** anzeigen (aus `FilterLaufzeiten`, Idee des Nutzers vom 2026-11-25): welches Programm gerade läuft bzw. wann die Pumpe als Nächstes startet. **Anzeige im Status der Filterpumpen-Kachel**, z. B. „Läuft bis 16:00“ bzw. „Aus · Start 12:00“. Eine Detailansicht ist nicht nötig (Entscheidung des Nutzers).
 2. **Warn- und Störmeldungen** (`Sammelstoerung`, `SammelWarnung` und die einzelnen Meldungsfelder)
 3. **Abdeckung steuern** (öffnen/schließen/stoppen). ⚠️ Sicherheitskritisch, wird nie live getestet.
 4. **Licht steuern** (an/aus, Dimmer, ggf. DMX-Szenen)
@@ -34,6 +35,8 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 - Vorerst kein Zugriff aus dem Internet und keine Push-Benachrichtigungen über einen Server
 
 ## Entscheidungen
+- **Schnittstellen-Doku auf Englisch** (2026-11-25): Die API-Dokumentation wird vollständig auf Englisch geschrieben, damit sie für das spätere Home-Assistant-Projekt und für andere Entwickler nutzbar ist. Die übrige Projektdoku bleibt Deutsch.
+- **Veröffentlichung**: Die API-Doku wird später in einem **eigenen öffentlichen Projekt** veröffentlicht. Deshalb ist sie eigenständig geschrieben (ohne Bezug auf diese App) und enthält **keine persönlichen Daten**: keine echte IP- oder MAC-Adresse, keine Mitschnitte des Nutzers, nur neutrale Beispielwerte.
 - **Benachrichtigungen** (2026-11-24): Meldungen werden **beim Öffnen der App sehr deutlich** angezeigt. Darüber hinaus fragen nur die **Widgets** (Home- und Sperrbildschirm) im Rahmen ihres Timeline-Budgets im Hintergrund ab: verbinden, Komplettzustand lesen, trennen. Kein Background-App-Refresh, keine lokalen Push-Mitteilungen, keine Menüleisten-App. Verlässliche Benachrichtigungen kommen später über die **Home-Assistant-Integration** (HA läuft beim Nutzer bereits).
 - **Mac-App**: eine normale Fenster-App, keine Menüleisten- oder Hintergrund-App.
 - **App-Name: „Ospa“** (Anzeigename unter dem Icon).

@@ -6,12 +6,13 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 
 ## Dokumentation
 - `docs/SPEC.md`: Produktvision, Features, Nicht-Ziele, getroffene Entscheidungen
-- `docs/OSPA_API.md`: Schnittstelle der Ospa-Steuerung (offizielle Doku, falls vorhanden, sonst Ergebnisse des Reverse Engineerings: Endpunkte, Datenformate, Authentifizierung)
+- `docs/api/ospa-compactcontrol-websocket-api.md`: **öffentliche, englische API-Referenz** der Steuerung (wird später in einem eigenen Projekt veröffentlicht, auch für die Home-Assistant-Integration). Sie enthält keine persönlichen Daten: keine echte IP- oder MAC-Adresse, keine Mitschnitte, Beispiel-IP `192.0.2.10`. Neue Erkenntnisse zur Schnittstelle zuerst hier eintragen.
+- `docs/OSPA_API.md`: interne deutsche Notizen zu dieser Anlage (Adresse, Mitschnitte, Werkzeuge, Verlauf)
 
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1** läuft: Das Grundgerüst steht (Dashboard mit Demodaten auf iPhone, iPad und Mac, `OspaKit` mit Zustandsmodell). Als Nächstes kommt der WebSocket-Client.
+Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1** läuft: Das Grundgerüst steht, der WebSocket-Client liest den echten Zustand (nur lesend). Die Filterpumpen-Kachel zeigt das Zeitprogramm.
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack
@@ -26,7 +27,9 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 ## Projektstruktur
 - `Ospa.xcodeproj`: von Hand angelegt, nutzt *File System Synchronized Groups*. Neue Dateien in `Ospa/` werden automatisch übernommen. Ein Multiplatform-Target `Ospa` (`SUPPORTED_PLATFORMS = iphoneos iphonesimulator macosx`, `SDKROOT = auto`, kein Catalyst), Default-Isolation `MainActor`. Auf dem Mac sind App-Sandbox und ausgehende Verbindungen per Build-Setting aktiviert.
 - `Ospa/`: SwiftUI-App (Anzeigename „Ospa“, Bundle-ID `local.ospa.app`)
-  - `Models/PoolStore.swift`: `@Observable`-Store für die UI. Zeigt bis zum WebSocket-Client Demodaten (Szenarien Winter = echter Mitschnitt, Sommer, mit Meldungen). Umschalten in den Einstellungen oder per Launch-Argument `-demoScenario summer|messages|winter`.
+  - `Models/PoolStore.swift`: `@Observable`-Store für die UI mit den Modi `live(host:)` (liest über `OspaClient`) und `demo(scenario)` (Winter = echter Mitschnitt, Sommer, mit Meldungen). Die Verbindung läuft nur, solange die App aktiv ist (`scenePhase`). Demo per Einstellungen oder Launch-Argument `-demoScenario summer|messages|winter`.
+  - `OspaApp.swift`: `AppSettings` (Host in `UserDefaults` unter `controllerHost`, Default `192.168.1.76`)
+  - `Config/Ospa-Info.plist` (außerhalb von `Ospa/`, sonst kopiert die synchronisierte Gruppe sie als Ressource): `NSAllowsLocalNetworking` für `ws://`. Wird mit der generierten Info.plist zusammengeführt.
   - `Views/DashboardView.swift`: Hauptansicht im Stil von Apple Home. Titel fest „Pool“ (nicht der Anlagenname der Steuerung), auf iOS per `.toolbarTitleDisplayMode(.inlineLarge)` auf Höhe des Einstellungs-Buttons. Oben Statuschips, die per `FlowLayout` linksbündig umbrechen statt horizontal zu scrollen (Filter, Nachspeisung und Heizen nur, wenn aktiv, „Keine Meldungen“), darunter das Meldungsbanner und die Abschnitte **Wasser** (Temperatur, pH, Chlor, Redox) und **Steuerung** (Reihenfolge laut Nutzer: Filterpumpe, Abdeckung, Licht) als adaptives Kachelraster (`LazyVGrid`, min. 160 pt). Nachspeisung und Heizung haben bewusst keine eigene Kachel, die Wassertemperatur erscheint bewusst nicht oben.
   - `Views/Tiles/TileView.swift`: `AccessoryTile` (aktiv = hell, inaktiv = Liquid Glass) und `MeasurementTile` (große Zahl und Sollwert). Ist `WasserwerteGueltig` false (Pumpe aus, z. B. den ganzen Winter), ersetzt **eine** Karte `WaterValuesPausedCard` die vier Kacheln („Keine Messung …“ und Solltemperatur). Das war Variante C von drei Entwürfen. Verworfen wurden Striche statt Zahlen (A) und ein Pausiert-Symbol in jeder Kachel (B).
   - SF Symbols (aus `CoreGlyphs.bundle/.../name_availability.plist` geprüft): Temperatur `thermometer.and.liquid.waves`, pH `testtube.2`, Chlor `bubbles.and.sparkles.fill`, Redox `bolt.fill`, Filterpumpe `fanblades.fill`, aus `fanblades.slash.fill` (im Status und in der Kachel), Nachspeisung `spigot.fill`, Heizen `flame.fill`, Abdeckung `window.shade.open/closed` (Wahl des Nutzers), Licht `lightbulb.fill` bzw. `lightbulb.max.fill`
@@ -35,10 +38,13 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
   - App-Icon ist ein Platzhalter, erzeugt mit `swift tools/make_app_icon.swift <ziel.png>`
 - `OspaKit/`: lokales Swift Package ohne UI-Abhängigkeiten, testbar per `swift test` auf dem Mac
   - `PoolState`: speichert alle Datenpunkte (ohne `m_`-Präfix) als `DatapointValue` und übernimmt Nachrichten per `apply`, sowohl den Komplettzustand als auch Deltas. Typisierte Accessoren für Temperatur, pH, Redox, Chlor, Filter, Nachspeisung, Licht und Abdeckung (`CoverStatus`).
+  - `OspaProtocol`: Protokolllogik ohne Netzwerk (Challenge-Antwort `SHA1(accessKey + Passwort)`, Zustand zusammenführen, Heartbeat-Text). Hat absichtlich keine Funktion zum Senden von `m_`-Befehlen.
+  - `OspaClient`: liefert einen `AsyncStream` mit Events (verbinden, verbunden, Zustand, Zugriff verweigert, getrennt). Heartbeat alle 10 s, Neuverbindung nach 3 s, nicht nach „Zugriff verweigert“. Transport über das Protokoll `WebSocketConnector` (Standard `URLSessionWebSocketTask`, in Tests ein Skript-Mock).
+  - `FilterSchedule`: deutet `FilterLaufzeiten` (3 Fenster aus Start, Ende und Wochentagsmaske) und liefert „läuft bis“ bzw. „nächster Start“
   - `PoolMessage.catalog`: alle Warnungen und Störungen mit deutschem Titel und Hinweis
   - `PoolState+Samples`: Demozustände für UI und Previews
   - `Tests/OspaKitTests/Fixtures/login_snapshot.json`: echter Mitschnitt vom 2026-11-24
-- `tools/`: Hilfsskripte für das Reverse Engineering (z. B. Mitschnitte, Abfragen per `curl`)
+- `tools/`: Hilfsskripte. `ws_record.py` schneidet lange passiv mit (JSON Lines, verbindet neu), `ws_login_listen.py` und `ws_listen.py` für kurze Mitschnitte. Alle Skripte verweigern das Senden von `m_`-Befehlen.
 
 ## Befehle
 - Package-Tests: `cd OspaKit && swift test`
@@ -56,7 +62,7 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - Zugangsdaten der Steuerung nie ins Repo committen.
 
 ## Roadmap
-- [ ] **M1** Grundgerüst und Poolzustand (nur lesen): `OspaKit` mit WebSocket-Client, Login, Zustandsmodell und Fixture-Tests. Kacheln für Wasserwerte (ungültig/veraltet, wenn die Pumpe aus ist), Filterpumpe und Nachspeisung auf iPhone, iPad und Mac.
+- [ ] **M1** Grundgerüst und Poolzustand (nur lesen, Client fertig, offen: Merge): `OspaKit` mit WebSocket-Client, Login, Zustandsmodell und Fixture-Tests. Kacheln für Wasserwerte (ungültig/veraltet, wenn die Pumpe aus ist), Filterpumpe und Nachspeisung auf iPhone, iPad und Mac.
 - [ ] **M2** Meldungen deutlich anzeigen, Verbindungsstatus, Einstellungen (Adresse, optionales Passwort in der Keychain)
 - [ ] **M3** Frei anordenbare Kacheln (Bearbeitungsmodus wie auf dem Homescreen), Stil wie Apple Home bzw. HomeView, Ospa-Farbe `#17274F`
 - [ ] **M4** Solltemperatur ändern (erster Schreibbefehl, Live-Test nur nach Freigabe)

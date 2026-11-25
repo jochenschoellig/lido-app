@@ -13,22 +13,12 @@ struct DashboardView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    StatusSummary(state: state)
-
-                    if !state.activeMessages.isEmpty {
-                        MessagesBanner(messages: state.activeMessages)
-                    }
-
-                    if !state.waterValuesValid {
-                        section("Wasser", grid: false) {
-                            WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
-                        }
+                    if store.hasState {
+                        content
                     } else {
-                        section("Wasser") { waterTiles }
+                        ConnectionPlaceholder(connection: store.connection)
                     }
-                    section("Steuerung") { controlTiles }
-
-                    DemoFooter(lastUpdate: store.lastUpdate)
+                    ConnectionFooter(connection: store.connection, lastUpdate: store.lastUpdate)
                 }
                 .padding(.horizontal, 20)
                 #if os(macOS)
@@ -57,6 +47,23 @@ struct DashboardView: View {
                 SettingsView()
             }
         }
+    }
+
+    @ViewBuilder private var content: some View {
+        StatusSummary(state: state)
+
+        if !state.activeMessages.isEmpty {
+            MessagesBanner(messages: state.activeMessages)
+        }
+
+        if !state.waterValuesValid {
+            section("Wasser", grid: false) {
+                WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+            }
+        } else {
+            section("Wasser") { waterTiles }
+        }
+        section("Steuerung") { controlTiles }
     }
 
     private func section(_ title: String, grid: Bool = true, @ViewBuilder content: () -> some View) -> some View {
@@ -94,10 +101,12 @@ struct DashboardView: View {
 
     /// Order requested by the user: filter pump, cover, light.
     @ViewBuilder private var controlTiles: some View {
-        AccessoryTile(title: "Filterpumpe", status: filterStatus,
-                      systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
-                      isActive: state.filterRunning, activeTint: OspaStyle.water,
-                      symbolAnimates: state.filterRunning)
+        TimelineView(.everyMinute) { context in
+            AccessoryTile(title: "Filterpumpe", status: filterStatus(at: context.date),
+                          systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
+                          isActive: state.filterRunning, activeTint: OspaStyle.water,
+                          symbolAnimates: state.filterRunning)
+        }
         if state.hasCover {
             AccessoryTile(title: "Abdeckung", status: coverStatus,
                           systemImage: state.cover.isOpen ? "window.shade.open" : "window.shade.closed",
@@ -113,12 +122,30 @@ struct DashboardView: View {
         value.map { $0.formatted(digits: digits) } ?? "–"
     }
 
-    private var filterStatus: String {
+    /// Status including the timer program, e.g. "Läuft bis 16:00" or "Aus · Start 12:00".
+    private func filterStatus(at date: Date) -> String {
         switch state.filterOverride {
-        case .temporarilyOn: "Vorübergehend an"
-        case .temporarilyOff: "Vorübergehend aus"
-        case .none: state.filterRunning ? (state.halfLoad ? "Läuft, Halblast" : "Läuft") : "Aus"
+        case .temporarilyOn: return "Vorübergehend an"
+        case .temporarilyOff: return "Vorübergehend aus"
+        case .none: break
         }
+        let schedule = state.filterSchedule?.status(at: date)
+        if state.filterRunning {
+            if case .runningUntil(let end)? = schedule { return "Läuft bis \(end.formatted(date: .omitted, time: .shortened))" }
+            return "Läuft"
+        }
+        if case .nextStart(let start)? = schedule { return "Aus · Start \(Self.relativeStart(start, now: date))" }
+        return "Aus"
+    }
+
+    /// "12:00", "morgen 12:00" or "Mo 12:00".
+    static func relativeStart(_ start: Date, now: Date, calendar: Calendar = .current) -> String {
+        let time = start.formatted(date: .omitted, time: .shortened)
+        if calendar.isDate(start, inSameDayAs: now) { return time }
+        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(start, inSameDayAs: tomorrow) {
+            return "morgen \(time)"
+        }
+        return start.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "de_DE"))) + " " + time
     }
 
     private var lightStatus: String {
@@ -162,26 +189,73 @@ private struct StatusSummary: View {
     }
 }
 
-private struct DemoFooter: View {
-    let lastUpdate: Date
+/// Shown instead of the dashboard until the first state arrives.
+private struct ConnectionPlaceholder: View {
+    let connection: PoolStore.Connection
 
     var body: some View {
-        Label("Demodaten, noch keine Verbindung zur Steuerung", systemImage: "info.circle")
+        VStack(spacing: 14) {
+            switch connection {
+            case .accessDenied:
+                Image(systemName: "lock.fill").font(.largeTitle)
+                Text("Zugriff verweigert").font(.headline)
+                Text("Die Steuerung hat das Passwort abgelehnt.").font(.subheadline).opacity(0.7)
+            case .disconnected(let reason):
+                Image(systemName: "wifi.exclamationmark").font(.largeTitle)
+                Text("Steuerung nicht erreichbar").font(.headline)
+                Text(reason).font(.subheadline).opacity(0.7).multilineTextAlignment(.center)
+            default:
+                ProgressView().controlSize(.large)
+                Text("Verbinde mit der Steuerung …").font(.headline)
+            }
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, minHeight: 300)
+    }
+}
+
+/// Small connection line at the bottom of the dashboard.
+private struct ConnectionFooter: View {
+    let connection: PoolStore.Connection
+    let lastUpdate: Date?
+
+    var body: some View {
+        Label(text, systemImage: symbol)
             .font(.footnote)
             .foregroundStyle(.white.opacity(0.6))
             .frame(maxWidth: .infinity)
             .padding(.top, 8)
     }
+
+    private var symbol: String {
+        switch connection {
+        case .connected: "checkmark.circle"
+        case .demo: "info.circle"
+        case .connecting: "arrow.triangle.2.circlepath"
+        case .accessDenied, .disconnected: "wifi.exclamationmark"
+        }
+    }
+
+    private var text: String {
+        let updated = lastUpdate.map { " · aktualisiert \($0.formatted(date: .omitted, time: .shortened))" } ?? ""
+        switch connection {
+        case .connected: return "Verbunden" + updated
+        case .demo: return "Demodaten"
+        case .connecting: return "Verbinde …" + updated
+        case .accessDenied: return "Zugriff verweigert"
+        case .disconnected: return "Keine Verbindung, neuer Versuch …" + updated
+        }
+    }
 }
 
 #Preview("Winter") {
-    DashboardView().environment(PoolStore(demoScenario: .winter))
+    DashboardView().environment(PoolStore(mode: .demo(.winter)))
 }
 
 #Preview("Sommer") {
-    DashboardView().environment(PoolStore(demoScenario: .summer))
+    DashboardView().environment(PoolStore(mode: .demo(.summer)))
 }
 
 #Preview("Meldungen") {
-    DashboardView().environment(PoolStore(demoScenario: .messages))
+    DashboardView().environment(PoolStore(mode: .demo(.messages)))
 }
