@@ -27,6 +27,8 @@ struct DashboardView: View {
                 .padding(.horizontal, 20)
                 #if os(macOS)
                 .padding(.top, 20)
+                #else
+                .padding(.top, 12)
                 #endif
                 .padding(.bottom, 32)
                 .frame(maxWidth: 1100)
@@ -88,7 +90,7 @@ struct DashboardView: View {
                       symbolAnimates: state.filterRunning)
         if state.hasCover {
             AccessoryTile(title: "Abdeckung", status: coverStatus,
-                          systemImage: state.cover.isOpen ? "roller.shade.open" : "roller.shade.closed",
+                          systemImage: state.cover.isOpen ? "blinds.horizontal.open" : "blinds.horizontal.closed",
                           isActive: state.cover.isMoving, activeTint: .orange)
         }
         if state.hasLight {
