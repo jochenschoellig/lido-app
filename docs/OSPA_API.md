@@ -1,4 +1,7 @@
-# Ospa – Schnittstelle der Poolsteuerung
+# Ospa – Schnittstelle der Poolsteuerung (interne Notizen)
+
+> **Die vollständige, öffentliche Referenz steht auf Englisch in [`docs/api/ospa-compactcontrol-websocket-api.md`](api/ospa-compactcontrol-websocket-api.md).** Sie ist ohne persönliche Daten geschrieben und für die Veröffentlichung in einem eigenen Projekt gedacht. Neue Erkenntnisse kommen zuerst dorthin. Diese Datei sammelt nur, was diese Anlage betrifft: Adresse, Mitschnitte, Werkzeuge und den Verlauf der Untersuchung.
+
 
 Hier steht alles, was wir über die Schnittstelle der Ospa-Steuerung herausgefunden haben. Eine offizielle API-Doku ist nicht bekannt. Die Angaben stammen aus dem Reverse Engineering der Web-App (Stand 2026-11-24).
 
@@ -34,7 +37,7 @@ Hier steht alles, was wir über die Schnittstelle der Ospa-Steuerung herausgefun
 | `SbEin` | false | Schwimmbad bzw. Badebetrieb an |
 | `FilteranlageBetrieb` | false | Filteranlage läuft |
 | `FilterBetriebsart` | 2 | Filtermodus (Enum, noch zu klären) |
-| `FilterLaufzeiten` | `[43200,57600,254,46800,86400,0,0,0,0,2]` | Zeitfenster in Sekunden seit Mitternacht (43200 = 12:00, 57600 = 16:00, 46800 = 13:00, 86400 = 24:00). 254 ist vermutlich eine Wochentags-Bitmaske. |
+| `FilterLaufzeiten` | `[43200,57600,254,46800,86400,0,0,0,0,2]` | **Filter-Zeitprogramm**: drei Fenster aus je `[Start, Ende, Wochentags-Bitmaske]` in Sekunden seit Mitternacht, dazu ein letzter Wert (Bedeutung offen, immer 2). Hier Fenster 1 von 12:00 bis 16:00 mit Maske 254 (Bits 1–7, alle Tage). Fenster 2 (13:00–24:00) hat Maske 0 und ist damit inaktiv. **Vom Nutzer am Display bestätigt** (2026-11-25): Die Pumpe läuft täglich von 12:00 bis 16:00. Welches Bit welcher Wochentag ist, ist noch offen. Die Web-App zeigt das Zeitprogramm nicht an. |
 | `HeizungEin` | false | Heizung aktiv |
 
 Zustand am 2026-11-24 (Winterbetrieb?): Wasser 20,2 °C, Soll **5,0 °C**, `WasserwerteGueltig=false`, Filter aus, Licht aus (Dimmer 100), Abdeckung `[1,0,0,0,0,1,0]`, Anlagenname „Schwimmbad“.
@@ -96,6 +99,12 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - `tools/ws_listen.py`: passiver WebSocket-Mitschnitt ohne Login, sendet keine Anwendungsdaten
 - `tools/ws_login_listen.py`: Login wie die Web-App (Passwort optional über `OSPA_PW`), dazu Heartbeat und Mitschnitt. Das Skript verweigert das Senden von `m_…`-Befehlen.
   Aufruf: `python3 -I tools/ws_login_listen.py 192.168.1.76 56525 /user <sekunden> <ausgabe.json>`
+
+## Beobachtungen vom 2026-11-25
+- **Mehrere Clients gleichzeitig** funktionieren: Ein zweiter Client konnte sich parallel anmelden, der erste blieb verbunden.
+- **Komplettzustand an alle**: Meldet sich ein weiterer Client an, bekommen **alle** verbundenen Clients den Komplettzustand (beide Nachrichten) erneut. Clients müssen also jederzeit mit vollständigen Zuständen rechnen, nicht nur mit Deltas.
+- **`accessKey` ist nicht zufällig**, sondern steigt monoton: 848873933 (24.11.), 848874177 (24.11., ca. 4 min später), 848958386 (25.11. 21:46). Die Differenz von 84453 in etwa 23,5 h passt zu einem Sekundenzähler (Laufzeit oder Uhrzeit). Für die Sicherheit heißt das: Die Challenge ist vorhersagbar. Bei dieser Anlage ohne Passwort spielt das keine Rolle.
+- Langzeit-Mitschnitt läuft ab 2026-11-25 21:46 für 20 h: `captures/2026-11-25_long_recording.jsonl` (Werkzeug `tools/ws_record.py`, JSON Lines, verbindet bei Abbruch neu).
 
 ## Offene Punkte
 - Delta-Updates bei laufender Anlage mitschneiden (Takt, Rundung)

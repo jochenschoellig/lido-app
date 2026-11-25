@@ -2,19 +2,36 @@ import SwiftUI
 
 @main
 struct OspaApp: App {
-    /// The demo scenario can be preselected with the launch argument `-demoScenario summer|messages|winter`.
-    @State private var store = PoolStore(
-        demoScenario: PoolStore.DemoScenario(rawValue: UserDefaults.standard.string(forKey: "demoScenario") ?? "") ?? .winter
-    )
+    @State private var store = PoolStore(mode: AppSettings.initialMode)
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             DashboardView()
                 .environment(store)
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    // Only keep the connection open while the app is visible.
+                    if phase == .active { store.start() } else if phase == .background { store.stop() }
+                }
         }
         #if os(macOS)
         .defaultSize(width: 900, height: 720)
         .windowToolbarStyle(.unified)
         #endif
+    }
+}
+
+/// Persisted settings and launch arguments.
+enum AppSettings {
+    static let hostKey = "controllerHost"
+    static let defaultHost = "192.168.1.76"
+
+    /// `-demoScenario summer|messages|winter` starts in demo mode, otherwise the app reads the controller.
+    static var initialMode: PoolStore.Mode {
+        if let raw = UserDefaults.standard.string(forKey: "demoScenario"),
+           let scenario = PoolStore.DemoScenario(rawValue: raw) {
+            return .demo(scenario)
+        }
+        return .live(host: UserDefaults.standard.string(forKey: hostKey) ?? defaultHost)
     }
 }

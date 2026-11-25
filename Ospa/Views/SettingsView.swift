@@ -3,10 +3,11 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(PoolStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("controllerHost") private var host = "192.168.1.76"
+    @AppStorage(AppSettings.hostKey) private var host = AppSettings.defaultHost
+    @State private var useDemo = false
+    @State private var scenario = PoolStore.DemoScenario.winter
 
     var body: some View {
-        @Bindable var store = store
         NavigationStack {
             Form {
                 Section {
@@ -16,22 +17,26 @@ struct SettingsView: View {
                         .keyboardType(.numbersAndPunctuation)
                         .textInputAutocapitalization(.never)
                         #endif
+                        .onSubmit(applyMode)
                 } header: {
                     Text("Steuerung")
                 } footer: {
-                    Text("Die Verbindung zur Ospa-Steuerung folgt im nächsten Schritt.")
+                    Text("Die App liest die Werte nur mit und sendet keine Steuerbefehle.")
                 }
 
                 Section("Demodaten") {
-                    Picker("Szenario", selection: $store.demoScenario) {
-                        ForEach(PoolStore.DemoScenario.allCases) { scenario in
-                            Text(scenario.title).tag(scenario)
+                    Toggle("Demodaten anzeigen", isOn: $useDemo)
+                    if useDemo {
+                        Picker("Szenario", selection: $scenario) {
+                            ForEach(PoolStore.DemoScenario.allCases) { scenario in
+                                Text(scenario.title).tag(scenario)
+                            }
                         }
+                        #if os(iOS)
+                        .pickerStyle(.inline)
+                        .labelsHidden()
+                        #endif
                     }
-                    #if os(iOS)
-                    .pickerStyle(.inline)
-                    .labelsHidden()
-                    #endif
                 }
 
                 Section("Über") {
@@ -43,12 +48,29 @@ struct SettingsView: View {
             .navigationTitle("Einstellungen")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fertig") { dismiss() }
+                    Button("Fertig") {
+                        applyMode()
+                        dismiss()
+                    }
                 }
             }
+            .onAppear {
+                if case .demo(let current) = store.mode {
+                    useDemo = true
+                    scenario = current
+                }
+            }
+            .onChange(of: useDemo) { applyMode() }
+            .onChange(of: scenario) { applyMode() }
         }
         #if os(macOS)
         .frame(minWidth: 460, minHeight: 420)
         #endif
+    }
+
+    private func applyMode() {
+        let trimmed = host.trimmingCharacters(in: .whitespaces)
+        store.setMode(useDemo ? .demo(scenario) : .live(host: trimmed.isEmpty ? AppSettings.defaultHost : trimmed))
+        store.start()
     }
 }

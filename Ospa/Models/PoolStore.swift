@@ -4,13 +4,21 @@ import OspaKit
 
 /// Holds the current pool state for the UI.
 ///
-/// Until the WebSocket client exists, the store shows demo data. The demo scenario can be
-/// switched in the settings so the design can be checked in different situations.
+/// In live mode it reads the controller through `OspaClient` (read-only). Demo mode shows
+/// sample data, e.g. for previews or to check the design in other situations.
 @Observable
 final class PoolStore {
+    enum Mode: Equatable {
+        case live(host: String)
+        case demo(DemoScenario)
+    }
+
     enum Connection: Equatable {
-        /// Static sample data, no connection to the controller.
         case demo
+        case connecting
+        case connected
+        case accessDenied
+        case disconnected(reason: String)
     }
 
     enum DemoScenario: String, CaseIterable, Identifiable {
@@ -36,21 +44,79 @@ final class PoolStore {
     }
 
     private(set) var state: PoolState
-    private(set) var connection: Connection = .demo
-    private(set) var lastUpdate: Date
+    private(set) var connection: Connection
+    /// Time of the last message that changed the state.
+    private(set) var lastUpdate: Date?
+    private(set) var mode: Mode
 
-    var demoScenario: DemoScenario {
-        didSet { load(demoScenario) }
+    @ObservationIgnored private var clientTask: Task<Void, Never>?
+
+    init(mode: Mode) {
+        self.mode = mode
+        switch mode {
+        case .live:
+            state = PoolState()
+            connection = .connecting
+        case .demo(let scenario):
+            state = scenario.state
+            connection = .demo
+            lastUpdate = .now
+        }
     }
 
-    init(demoScenario: DemoScenario = .winter) {
-        self.demoScenario = demoScenario
-        self.state = demoScenario.state
-        self.lastUpdate = .now
+    var hasState: Bool { !state.datapoints.isEmpty }
+
+    func setMode(_ newMode: Mode) {
+        guard newMode != mode else { return }
+        let wasRunning = clientTask != nil
+        stop()
+        mode = newMode
+        switch newMode {
+        case .live:
+            state = PoolState()
+            lastUpdate = nil
+            connection = .connecting
+            if wasRunning { start() }
+        case .demo(let scenario):
+            state = scenario.state
+            lastUpdate = .now
+            connection = .demo
+        }
     }
 
-    private func load(_ scenario: DemoScenario) {
-        state = scenario.state
-        lastUpdate = .now
+    /// Starts reading the controller. Call when the app becomes active.
+    func start() {
+        guard case .live(let host) = mode, clientTask == nil,
+              let url = OspaProtocol.url(host: host) else { return }
+        let client = OspaClient(url: url)
+        clientTask = Task { [weak self] in
+            for await event in client.events() {
+                self?.handle(event)
+            }
+        }
+    }
+
+    /// Stops reading. Call when the app goes to the background.
+    func stop() {
+        clientTask?.cancel()
+        clientTask = nil
+    }
+
+    private func handle(_ event: OspaClient.Event) {
+        switch event {
+        case .connecting:
+            // Keep the last known state visible while reconnecting.
+            if connection != .connected { connection = .connecting }
+        case .connected:
+            connection = .connected
+        case .state(let newState):
+            state = newState
+            lastUpdate = .now
+            connection = .connected
+        case .accessDenied:
+            connection = .accessDenied
+        case .disconnected(let reason):
+            connection = .disconnected(reason: reason)
+        }
     }
 }
