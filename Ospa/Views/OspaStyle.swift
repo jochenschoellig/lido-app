@@ -6,7 +6,7 @@ enum OspaStyle {
     static let water = Color(red: 0x1F / 255, green: 0x7A / 255, blue: 0xB8 / 255)
     static let tileCornerRadius: CGFloat = 24
     static let tileMinWidth: CGFloat = 160
-    /// All tiles share this content height (plus padding), so they can later be rearranged freely.
+    /// All tiles share this content height (plus padding).
     static let tileContentHeight: CGFloat = 120
     static let spacing: CGFloat = 12
     /// Tile titles (user decision on 2026-11-26): 16 pt on iPhone and iPad. On the Mac they must not be

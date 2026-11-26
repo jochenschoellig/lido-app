@@ -109,7 +109,7 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 ## Licht-Test vom 2026-11-26 (Nutzer bedient die Web-App, wir lesen mit)
 - 07:50:19 Komplettzustand (Login der Web-App), 07:50:22 Licht an, 07:50:33 aus, danach Szenen 2 (Gelb), 5 (Farbwechsel), 0, 4 (Grün), 0, 07:51:06 an, Szenen 2, 4, 0, 07:51:22 aus
 - Der Nutzer hat die Farben bestätigt. Ergebnis in der englischen Doku, Abschnitt 7.4.1: `AppLichtSzene` = `[Szene, Operation, R, G, B, W, Geschwindigkeit, Modus]`.
-- Das Licht ist RGBW-fähig und hat einen Farbwechselmodus. Das Menü der Web-App dafür findet der Nutzer kompliziert (wichtig für M5).
+- Das Licht ist RGBW-fähig und hat einen Farbwechselmodus. Das Menü der Web-App dafür findet der Nutzer kompliziert (wichtig für M4).
 
 ## Pumpentest vom 2026-11-26 (Nutzer schaltet in der Web-App „Vorübergehend einschalten“)
 - 08:52:02 `FilterpumpeVoruebergehendSchalten: 1`, 08:52:04 `SbEin` und `FilteranlageBetrieb` true, 08:52:05 `WasserwerteGueltig` true und alle Werte
