@@ -98,10 +98,10 @@ struct WaterValuesPausedCard: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
-            // Same style as the inactive accessory tiles.
+            // Same circle as the inactive accessory tiles, symbol in yellow as a gentle notice (user request).
             Image(systemName: "fanblades.slash.fill")
                 .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.yellow)
                 .frame(width: 56, height: 56)
                 .background(.white.opacity(0.18), in: Circle())
             VStack(alignment: .leading, spacing: 4) {

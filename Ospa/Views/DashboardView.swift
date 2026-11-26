@@ -114,12 +114,18 @@ struct DashboardView: View {
 
     /// Status including the timer program, e.g. "Läuft bis 16:00" or "Aus · Start 12:00".
     private func filterStatus(at date: Date) -> String {
+        let schedule = state.filterSchedule?.status(at: date)
         switch state.filterOverride {
         case .temporarilyOn: return "Vorübergehend an"
-        case .temporarilyOff: return "Vorübergehend aus"
+        case .temporarilyOff:
+            // The user wants to know when the pump starts again. Assumption to verify at the next
+            // program start: the timer program still starts the pump despite "temporarily off".
+            if case .nextStart(let start)? = schedule {
+                return "Vorübergehend aus · Start \(Self.relativeStart(start, now: date))"
+            }
+            return "Vorübergehend aus"
         case .none: break
         }
-        let schedule = state.filterSchedule?.status(at: date)
         if state.filterRunning {
             if case .runningUntil(let end)? = schedule { return "Läuft bis \(end.formatted(date: .omitted, time: .shortened))" }
             return "Läuft"
