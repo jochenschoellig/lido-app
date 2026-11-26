@@ -27,9 +27,10 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 
 ## Kacheln verschieben (M3, Entscheidungen vom 2026-11-26)
 - **Nur verschieben**, wie auf dem iOS-Homescreen: Kacheln lassen sich weder löschen noch hinzufügen.
-- **iPhone/iPad wie der Homescreen des iPhone Duo** (überarbeitet am 2026-11-26): Kachel gedrückt halten startet den Verschiebemodus. Die Kachel hebt sich an (haptisches Feedback), alle anderen wackeln **dezent**. Gezogen werden muss dafür noch nicht. Die angehobene Kachel ist **deckend**, an ihrem alten Platz bleibt eine Lücke, die die anderen Kacheln beim Verschieben auffüllen. Im Modus lassen sich beliebig viele Kacheln nacheinander sofort greifen und ziehen. Am oberen oder unteren Rand scrollt die Ansicht automatisch, damit jede Position erreichbar ist. **Beendet wird der Modus nur mit dem Haken-Button** oben rechts (ersetzt im Modus das Zahnrad), wie auf dem iPhone Duo.
-- **Mac wie Desktop-Widgets** (Mac-Handbuch „Widgets auf dem Mac hinzufügen und anpassen“): Kachel anklicken und direkt ziehen, ohne Modus und ohne Wackeln. Die angehobene Kachel folgt dem Mauszeiger, die anderen weichen aus.
-- Kein Bearbeiten-Button zum Starten, kein Löschen.
+- **Wie die angehefteten Tabs im Crest-Browser** (Entscheidung vom 2026-11-26, Vorlage: github.com/pauljoda/Crest, `PinnedTabGrid`): Kachel gedrückt halten (iPhone) bzw. anklicken (Mac), ziehen, loslassen. **Kein Modus, kein Wackeln, kein Haken-Button.**
+- Während des Ziehens öffnet sich nur eine **Lücke** an der Einfügestelle, die anderen Kacheln rücken animiert zur Seite. Die gezogene Kachel ist deckend, ihr alter Platz bleibt leer. Die Reihenfolge wird erst beim Loslassen übernommen.
+- iPhone: natives Drag-and-Drop von iOS (Anheben, Haptik). Am oberen und unteren Rand scrollt die Ansicht automatisch. Mac: eigene Ziehen-Geste wie bei Crest.
+- Kein Bearbeiten-Button, kein Löschen.
 - Die Karte „Keine Messung“ (Pumpe aus) steht **immer ganz oben**, unabhängig von der Reihenfolge der Wasserkacheln.
 - Die Reihenfolge wird **pro Gerät** gespeichert. Eine Synchronisierung über iCloud ist mit dem kostenlosen Entwickleraccount nicht möglich.
 - **Keine neuen Buttons**, auch kein „Reihenfolge zurücksetzen“ in den Einstellungen.

@@ -9,13 +9,10 @@ struct DashboardView: View {
     /// False until the first state has been shown. The switch from the "Verbinde …" placeholder to the
     /// tiles must not be animated, otherwise the footer slides down after launch (seen on the Mac).
     @State private var showedFirstState = false
-    /// Moving mode for the tiles (iOS): started by touch and hold, ended with the checkmark button.
-    @State private var isRearranging = false
     @State private var scrollPosition = ScrollPosition()
     @State private var scrollGeometry: ScrollGeometry?
 
     private var state: PoolState { store.state }
-    private let columns = [GridItem(.adaptive(minimum: OspaStyle.tileMinWidth), spacing: OspaStyle.spacing)]
 
     var body: some View {
         NavigationStack {
@@ -54,7 +51,7 @@ struct DashboardView: View {
             }
             .scrollPosition($scrollPosition)
             .onScrollGeometryChange(for: ScrollGeometry.self) { $0 } action: { _, geometry in scrollGeometry = geometry }
-            // While a tile is held, the gesture blocks scrolling; the dashboard scrolls automatically at the edges.
+
             .background { PoolBackground() }
             .navigationTitle("Pool")
             #if os(iOS)
@@ -63,16 +60,7 @@ struct DashboardView: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    if isRearranging {
-                        // Like the checkmark on the Home Screen of the iPhone Duo: ends moving mode.
-                        Button("Fertig", systemImage: "checkmark") {
-                            withAnimation(.smooth(duration: 0.2)) { isRearranging = false }
-                        }
-                        .buttonStyle(.glassProminent)
-                        .accessibilityIdentifier("doneRearranging")
-                    } else {
-                        Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
-                    }
+                    Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
                 }
             }
             .sheet(isPresented: $showsSettings) {
@@ -99,9 +87,8 @@ struct DashboardView: View {
                 if !state.waterValuesValid {
                     WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
                 }
-                // Moving tiles works like on the Home Screen (iOS) and like desktop widgets (Mac), see `TileGrid`.
-                TileGrid(tiles: visibleTiles, order: orderBinding, columns: columns,
-                         isRearranging: $isRearranging, scroll: $scrollGeometry, scrollBy: scrollBy) { tile in
+                // Moving tiles works like the pinned tabs in the Crest browser, see `TileGrid`.
+                TileGrid(tiles: visibleTiles, order: orderBinding, scroll: $scrollGeometry, scrollBy: scrollBy) { tile in
                     self.tile(tile)
                 }
             }

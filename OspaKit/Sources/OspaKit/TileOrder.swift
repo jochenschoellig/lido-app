@@ -44,4 +44,15 @@ public enum TileOrder {
         result.insert(tile, at: to)
         return result
     }
+
+    /// Applies a new order of the visible tiles to the full order: the slots the visible tiles occupy
+    /// are refilled in the new order, hidden tiles keep their positions.
+    public static func reordering(_ order: [TileID], visible newVisible: [TileID]) -> [TileID] {
+        let visibleSet = Set(newVisible)
+        var remaining = newVisible[...]
+        return order.map { tile in
+            guard visibleSet.contains(tile), let next = remaining.popFirst() else { return tile }
+            return next
+        }
+    }
 }
