@@ -28,9 +28,9 @@ final class PoolStore {
 
         var title: String {
             switch self {
-            case .winter: "Winter (echter Mitschnitt)"
-            case .summer: "Sommer, Pumpe läuft"
-            case .messages: "Mit Meldungen"
+            case .winter: "Filterpumpe aus"
+            case .summer: "Filterpumpe läuft"
+            case .messages: "Filterpumpe läuft mit Meldungen"
             }
         }
 
