@@ -15,7 +15,10 @@ struct OspaApp: App {
                 }
         }
         #if os(macOS)
-        .defaultSize(width: 900, height: 720)
+        // Size chosen by the user on 2026-11-26 (window frame 449 × 780 pt). Window restoration is
+        // disabled so the app always opens in exactly this size instead of the last used one.
+        .defaultSize(width: 449, height: 780)
+        .restorationBehavior(.disabled)
         .windowToolbarStyle(.unified)
         #endif
     }
