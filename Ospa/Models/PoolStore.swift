@@ -4,8 +4,8 @@ import OspaKit
 
 /// Holds the current pool state for the UI.
 ///
-/// In live mode it reads the controller through `OspaClient` (read-only). Demo mode shows
-/// sample data, e.g. for previews or to check the design in other situations.
+/// In live mode it reads the controller through `OspaClient` and sends the few commands the UI offers
+/// (`OspaCommand`). Demo mode shows sample data and applies changes only locally.
 @Observable
 final class PoolStore {
     enum Mode: Equatable {
@@ -43,6 +43,14 @@ final class PoolStore {
         }
     }
 
+    /// Progress of a target temperature change.
+    enum WriteStatus: Equatable {
+        case idle
+        /// Sent, waiting until the controller reports the new value.
+        case sending(Double)
+        case failed(String)
+    }
+
     private(set) var state: PoolState
     private(set) var connection: Connection
     /// Time of the last message that changed the state.
@@ -52,10 +60,16 @@ final class PoolStore {
     private(set) var valuesSettling = false
     /// True when a state is shown but the connection has been lost for longer than `staleDelay`.
     private(set) var isStale = false
+    private(set) var targetTemperatureWrite = WriteStatus.idle
+
+    /// The controller confirms a write by broadcasting the new value; without that, the change failed.
+    static let writeConfirmationTimeout: Duration = .seconds(5)
 
     /// Short reconnects (e.g. returning to the app) should not flash the "no connection" hint.
     static let staleDelay: Duration = .seconds(5)
 
+    @ObservationIgnored private var client: OspaClient?
+    @ObservationIgnored private var writeTask: Task<Void, Never>?
     @ObservationIgnored private var clientTask: Task<Void, Never>?
     @ObservationIgnored private var settlingTracker = SettlingTracker()
     @ObservationIgnored private var settlingTask: Task<Void, Never>?
@@ -75,6 +89,9 @@ final class PoolStore {
     }
 
     var hasState: Bool { !state.datapoints.isEmpty }
+
+    /// Changes can only be sent while connected (or in demo mode).
+    var canWrite: Bool { connection == .connected || connection == .demo }
 
     func setMode(_ newMode: Mode) {
         guard newMode != mode else { return }
@@ -99,6 +116,7 @@ final class PoolStore {
         guard case .live(let host) = mode, clientTask == nil,
               let url = OspaProtocol.url(host: host) else { return }
         let client = OspaClient(url: url, password: Keychain.controllerPassword)
+        self.client = client
         // A new connection starts unconnected, even if a state from before is still shown.
         connection = .connecting
         updateStale()
@@ -120,6 +138,10 @@ final class PoolStore {
     func stop() {
         clientTask?.cancel()
         clientTask = nil
+        client = nil
+        writeTask?.cancel()
+        writeTask = nil
+        targetTemperatureWrite = .idle
         settlingTask?.cancel()
         settlingTask = nil
         settlingTracker = SettlingTracker()
@@ -138,6 +160,7 @@ final class PoolStore {
             state = newState
             lastUpdate = .now
             connection = .connected
+            confirmWriteIfReported(newState)
             settlingTracker.observe(newState, at: .now)
             updateSettling()
         case .accessDenied:
@@ -145,6 +168,59 @@ final class PoolStore {
         case .disconnected(let reason):
             connection = .disconnected(reason: reason)
         }
+    }
+
+    // MARK: - Target temperature
+
+    /// Sends a new target temperature (rounded to the controller's 0.2 °C grid). Does nothing if it is unchanged.
+    func setTargetTemperature(_ value: Double) {
+        let value = OspaCommand.normalizedTargetTemperature(value)
+        if let current = state.targetTemperature, abs(current - value) < 0.05 {
+            targetTemperatureWrite = .idle
+            return
+        }
+        writeTask?.cancel()
+        targetTemperatureWrite = .sending(value)
+        switch mode {
+        case .demo:
+            // Shows the same flow as live mode, but only changes the local state.
+            writeTask = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(1500))
+                guard let self, !Task.isCancelled else { return }
+                self.state.apply(["m_TempSoll_1": .number(value)])
+                self.targetTemperatureWrite = .idle
+            }
+        case .live:
+            guard let client, connection == .connected else {
+                targetTemperatureWrite = .failed("Keine Verbindung zur Steuerung.")
+                return
+            }
+            writeTask = Task { [weak self] in
+                do {
+                    try await client.send(.setTargetTemperature(value))
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    self?.targetTemperatureWrite = .failed("Der Wert konnte nicht gesendet werden.")
+                    return
+                }
+                try? await Task.sleep(for: PoolStore.writeConfirmationTimeout)
+                guard let self, !Task.isCancelled, self.targetTemperatureWrite == .sending(value) else { return }
+                self.targetTemperatureWrite = .failed("Die Steuerung hat den neuen Wert nicht bestätigt.")
+            }
+        }
+    }
+
+    /// Clears an old error, e.g. when the temperature view opens again.
+    func clearTargetTemperatureError() {
+        if case .failed = targetTemperatureWrite { targetTemperatureWrite = .idle }
+    }
+
+    private func confirmWriteIfReported(_ newState: PoolState) {
+        guard case .sending(let value) = targetTemperatureWrite,
+              let reported = newState.targetTemperature, abs(reported - value) < 0.05 else { return }
+        writeTask?.cancel()
+        writeTask = nil
+        targetTemperatureWrite = .idle
     }
 
     /// Shows the stale hint only after the connection has been gone for `staleDelay`.

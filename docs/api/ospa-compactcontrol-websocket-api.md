@@ -282,7 +282,7 @@ Writing uses the same format as reading: send the datapoint with the `m_` prefix
 
 | Action | Message | Notes |
 |---|---|---|
-| Set target temperature | `{"m_TempSoll_1": 28.0}` | Step 0.2 °C, range 3–38 °C in the web app's settings (8–38 °C in another dialog) |
+| Set target temperature | `{"m_TempSoll_1": 28.0}` | Step 0.2 °C, range 3–38 °C in the web app's settings (8–38 °C in another dialog). The web app sends the value with `JSON.stringify` when the user confirms (`28`, `28.2`); cancelling sends the previous value again. It adds the steps as floating point numbers, so values like `28.200000000000003` can occur; rounding to one decimal is recommended. |
 | Light on / off | `{"m_Uws1SchwimmbeckenEin": true}` / `false` | |
 | Dim light | `{"m_Uws1SchwimmbeckenDimmer": 70}` | 0–100 |
 | Filter pump temporarily on | `{"m_FilterpumpeVoruebergehendSchalten": 1}` | Only in `FilterBetriebsart == 2` |

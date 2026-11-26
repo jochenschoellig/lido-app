@@ -4,8 +4,8 @@ import Foundation
 /// Protocol logic of the controller WebSocket, independent of the transport.
 ///
 /// It turns incoming frames into state updates and outgoing frames, so it can be tested
-/// without a network connection. It deliberately has **no** way to send `m_` commands:
-/// the client is read-only for now (see `CLAUDE.md`).
+/// without a network connection. It never answers with `m_` commands on its own: writes only happen
+/// when the app explicitly sends an `OspaCommand` through `OspaClient.send(_:)`.
 public struct OspaProtocol: Sendable {
     public static let defaultPort = 56525
     public static let path = "/user"

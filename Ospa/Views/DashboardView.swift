@@ -5,6 +5,7 @@ import OspaKit
 struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
+    @State private var showsTargetTemperature = false
 
     private var state: PoolState { store.state }
     private let columns = [GridItem(.adaptive(minimum: OspaStyle.tileMinWidth), spacing: OspaStyle.spacing)]
@@ -72,7 +73,10 @@ struct DashboardView: View {
         GlassEffectContainer(spacing: OspaStyle.spacing) {
             VStack(spacing: OspaStyle.spacing) {
                 if !state.waterValuesValid {
-                    WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+                    // In winter, this card is the way to the target temperature.
+                    temperatureButton(id: "card.waterValuesPaused") {
+                        WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+                    }
                 }
                 LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
                     if state.waterValuesValid { waterTiles }
@@ -83,9 +87,11 @@ struct DashboardView: View {
     }
 
     @ViewBuilder private var waterTiles: some View {
-        MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
-                        target: state.targetTemperature.map { $0.formatted(digits: 1) },
-                        systemImage: "thermometer.and.liquid.waves")
+        temperatureButton(id: "tile.temperature") {
+            MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
+                            target: state.targetTemperature.map { $0.formatted(digits: 1) },
+                            systemImage: "thermometer.and.liquid.waves")
+        }
         MeasurementTile(title: "pH", value: format(state.pH, 2), unit: "",
                         target: state.pHTarget.map { $0.formatted(digits: 2) },
                         systemImage: "testtube.2")
@@ -114,6 +120,15 @@ struct DashboardView: View {
             AccessoryTile(title: "Licht", status: lightStatus, systemImage: state.lightOn ? "lightbulb.max.fill" : "lightbulb.fill",
                           isActive: state.lightOn, activeTint: .yellow)
         }
+    }
+
+    /// Tapping opens `TargetTemperatureView` (sheet on iOS, popover on the Mac).
+    private func temperatureButton(id: String, @ViewBuilder label: () -> some View) -> some View {
+        Button { showsTargetTemperature = true } label: { label() }
+            .buttonStyle(.plain)
+            .accessibilityHint("Solltemperatur ändern")
+            .accessibilityIdentifier(id)
+            .targetTemperatureEditor(isPresented: $showsTargetTemperature)
     }
 
     private func format(_ value: Double?, _ digits: Int) -> String {

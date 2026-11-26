@@ -79,7 +79,7 @@ Nur nach Rücksprache mit dem Nutzer senden. Alle Befehle stammen aus dem Code d
 | Rinnenreinigung | `{"m_RinneEin": value}` |
 | Lichtszene: abrufen / wählen / setzen / speichern / abbrechen | `{"m_AppLichtSzene":[szene, op, …6 Werte]}` mit op 0 = abrufen, 1 = wählen, 2 = setzen, 3 = speichern, 4 = abbrechen |
 
-| Solltemperatur setzen | `{"m_TempSoll_1": 28.0}`. Schrittweite 0,2 °C, Bereich 3–38 °C (Einstellungen) bzw. 8–38 °C (Wasserwerte-Kachel). „Abbrechen“ sendet den alten Wert noch einmal. |
+| Solltemperatur setzen | `{"m_TempSoll_1": 28.0}`. Schrittweite 0,2 °C, Bereich 3–38 °C (Einstellungen) bzw. 8–38 °C (Wasserwerte-Kachel). Der Dialog (`SettingsDialog`) sendet erst bei „OK“ per `JSON.stringify`, also `28` statt `28.0`; „Abbrechen“ sendet den alten Wert noch einmal. Die Web-App addiert die Schritte als Gleitkommazahl und kann daher Werte wie `28.200000000000003` senden. Die App rundet auf eine Nachkommastelle. Ob die Steuerung die Änderung als Delta an alle Clients meldet, ist noch nicht live geprüft (Annahme der App, getestet mit `tools/fake_controller.py`). |
 | Filterpumpe vorübergehend EIN / AUS | `{"m_FilterpumpeVoruebergehendSchalten": 1}` bzw. `2`, zurück auf Automatik mit `0`. Nur aktiv, wenn `FilterBetriebsart == 2`, sonst zeigt die Web-App „Uhr nötig“. |
 | Rinnenreinigung starten | `{"m_RinneEin": 1}` (nur wenn `MitWasserspeicher`) |
 | Alarme quittieren | `{"m_AlarmLeckageErkannt":0}`, `{"m_ErrTestAquaStop1":0}`, `{"m_ErrTestAquaStop2":0}`, `{"m_AlarmMaxFrischwasserNachspeisung":0}`, `{"m_AbschaltenWegenDurchflussmangel":0}` (Dialog „NewMessage“) |

@@ -1,0 +1,86 @@
+import XCTest
+
+/// Changing the target temperature (M3) with demo data, so nothing is sent to a real controller.
+/// Run on the iPhone 18 Pro simulator.
+final class TargetTemperatureUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+    }
+
+    private func launch(_ scenario: String) {
+        app.launchArguments = ["-demoScenario", scenario]
+        app.launch()
+    }
+
+    private var valueText: XCUIElement { app.staticTexts["targetTemperature.value"] }
+
+    private func element(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    private func waitUntil(_ timeout: TimeInterval, _ condition: () -> Bool) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        while Date() < end {
+            if condition() { return true }
+            usleep(200_000)
+        }
+        return condition()
+    }
+
+    func testTappingTheTileOpensTheEditorAndPlusChangesTheTarget() {
+        launch("summer")
+        XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 5))
+        element("tile.temperature").tap()
+        XCTAssertTrue(valueText.waitForExistence(timeout: 3))
+        XCTAssertEqual(valueText.label, "29,0 °C")
+
+        app.buttons["Wärmer"].tap()
+        app.buttons["Wärmer"].tap()
+        XCTAssertEqual(valueText.label, "29,4 °C")
+
+        // Sent after a short pause, then confirmed (demo mode applies it locally).
+        XCTAssertTrue(element("targetTemperature.sending").waitForExistence(timeout: 3))
+        XCTAssertTrue(element("targetTemperature.sending").waitForNonExistence(timeout: 5))
+
+        app.buttons["Schließen"].firstMatch.tap()
+        XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 3))
+        XCTAssertTrue(element("tile.temperature").label.contains("Sollwert 29,4"), element("tile.temperature").label)
+    }
+
+    func testClosingRightAfterAChangeStillSendsIt() {
+        launch("summer")
+        XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 5))
+        element("tile.temperature").tap()
+        XCTAssertTrue(valueText.waitForExistence(timeout: 3))
+        app.buttons["Kälter"].tap()
+        app.buttons["Schließen"].firstMatch.tap()
+
+        XCTAssertTrue(waitUntil(5) { self.element("tile.temperature").label.contains("Sollwert 28,8") },
+                      element("tile.temperature").label)
+    }
+
+    func testDraggingTheSliderChangesTheTarget() {
+        launch("summer")
+        XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 5))
+        element("tile.temperature").tap()
+        let slider = app.otherElements["Solltemperatur"].firstMatch
+        XCTAssertTrue(slider.waitForExistence(timeout: 3))
+        let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let value = Double(valueText.label.replacingOccurrences(of: " °C", with: "").replacingOccurrences(of: ",", with: ".")) ?? 0
+        XCTAssertGreaterThan(value, 29.0, valueText.label)
+    }
+
+    func testInWinterThePausedCardOpensTheEditor() {
+        launch("winter")
+        XCTAssertTrue(element("card.waterValuesPaused").waitForExistence(timeout: 5))
+        element("card.waterValuesPaused").tap()
+        XCTAssertTrue(valueText.waitForExistence(timeout: 3))
+        XCTAssertEqual(valueText.label, "5,0 °C")
+        XCTAssertTrue(app.staticTexts["Wasser: keine Messung"].exists)
+    }
+}
