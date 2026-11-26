@@ -106,6 +106,11 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - **`accessKey` ist nicht zufällig**, sondern steigt monoton: 848873933 (24.11.), 848874177 (24.11., ca. 4 min später), 848958386 (25.11. 21:46). Die Differenz von 84453 in etwa 23,5 h passt zu einem Sekundenzähler (Laufzeit oder Uhrzeit). Für die Sicherheit heißt das: Die Challenge ist vorhersagbar. Bei dieser Anlage ohne Passwort spielt das keine Rolle.
 - Langzeit-Mitschnitt läuft ab 2026-11-25 21:46 für 20 h: `captures/2026-11-25_long_recording.jsonl` (Werkzeug `tools/ws_record.py`, JSON Lines, verbindet bei Abbruch neu).
 
+## Licht-Test vom 2026-11-26 (Nutzer bedient die Web-App, wir lesen mit)
+- 07:50:19 Komplettzustand (Login der Web-App), 07:50:22 Licht an, 07:50:33 aus, danach Szenen 2 (Gelb), 5 (Farbwechsel), 0, 4 (Grün), 0, 07:51:06 an, Szenen 2, 4, 0, 07:51:22 aus
+- Der Nutzer hat die Farben bestätigt. Ergebnis in der englischen Doku, Abschnitt 7.4.1: `AppLichtSzene` = `[Szene, Operation, R, G, B, W, Geschwindigkeit, Modus]`.
+- Das Licht ist RGBW-fähig und hat einen Farbwechselmodus. Das Menü der Web-App dafür findet der Nutzer kompliziert (wichtig für M5).
+
 ## Offene Punkte
 - Delta-Updates bei laufender Anlage mitschneiden (Takt, Rundung)
 - Bedeutung von `AppAbdeckung[0..6]` (aus `CoverControl` bekannt: `[2]` = Öffnen aktiv/läuft, `[3]` = Auf-Taste hervorgehoben, `[4]` = Schließen aktiv/läuft, `[5]` = Zu-Taste hervorgehoben. Am 2026-11-24 war der Wert `[1,0,0,0,0,1,0]`, die Abdeckung also vermutlich zu. Die Web-App löst Auf/Zu/Stopp mit einem einfachen Tipp aus, ohne Bestätigung und ohne Gedrückthalten.), `FilterBetriebsart`, `FilterLaufzeiten` klären

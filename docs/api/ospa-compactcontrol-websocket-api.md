@@ -165,12 +165,42 @@ Example confirmed against the controller display: `[43200, 57600, 254, 46800, 86
 |---|---|---|
 | `LichtVorhanden` | bool | Underwater light installed |
 | `LichtDimmbar` | bool | Light is dimmable |
-| `Uws1SchwimmbeckenEin` | bool | Underwater light ("Unterwasserscheinwerfer 1") in the pool on |
-| `Uws1SchwimmbeckenDimmer` | int | Dimmer level, 0–100 % |
-| `DmxLichtsteuerungVorhanden` | bool | DMX light control installed (color scenes) |
-| `LichtSzene` | int | Active light scene *(inferred)* |
-| `AppLichtSzene` | int[8] | Light scene exchange array: `[scene, operation, …6 values]`, see [§8](#8-writing-datapoints-commands) |
-| `AppLichtBtnFarben` | int[] | Button colors of the light scenes in the web app (38 values observed) *(inferred)* |
+| `Uws1SchwimmbeckenEin` | bool | Underwater light ("Unterwasserscheinwerfer 1") in the pool on. Independent of the selected scene |
+| `Uws1SchwimmbeckenDimmer` | int | Dimmer level, 0–100 %. Observed `100` with scene 0 and `0` with any other scene, so it seems to apply only to scene 0 |
+| `DmxLichtsteuerungVorhanden` | bool | DMX light control installed (RGBW color scenes) |
+| `LichtSzene` | int | Active light scene number. `0` is the default scene |
+| `AppLichtSzene` | int[8] | Current scene: `[scene, operation, red, green, blue, white, speed, mode]`, see [§7.4.1](#741-light-scenes) |
+| `AppLichtBtnFarben` | int[38] | Display colors for the scene buttons of the web app, see [§7.4.1](#741-light-scenes) |
+
+#### 7.4.1 Light scenes
+
+Installations with DMX control have RGBW color scenes, including a color change mode. The scene can be changed while the light is off; switching on and off (`Uws1SchwimmbeckenEin`) is independent of it.
+
+`AppLichtSzene` layout, confirmed by selecting scenes in the web app and comparing the colors at the pool:
+
+| Index | Meaning |
+|---|---|
+| 0 | Scene number |
+| 1 | Operation. Always `0` in state messages; in commands see [§8](#8-writing-datapoints-commands) |
+| 2 | Red, 0–255 |
+| 3 | Green, 0–255 |
+| 4 | Blue, 0–255 |
+| 5 | White, 0–255 |
+| 6 | Color change speed *(inferred)* |
+| 7 | Mode: `0` static color, `1` color change *(inferred)* |
+
+Observed scenes on one installation:
+
+| Scene | `AppLichtSzene` | Color at the pool |
+|---|---|---|
+| 0 | `[0, 0, 0, 51, 255, 255, 0, 0]` | Blue with white (default scene, dimmer 100) |
+| 2 | `[2, 0, 255, 255, 0, 0, 0, 0]` | Yellow |
+| 4 | `[4, 0, 36, 255, 80, 0, 0, 0]` | Green |
+| 5 | `[5, 0, 238, 0, 255, 255, 177, 1]` | Color change |
+
+When a scene is selected, the controller sends `LichtSzene`, `AppLichtSzene` and `Uws1SchwimmbeckenDimmer` together in one message. While a user browses scenes in the web app, `AppLichtSzene` is repeated about once per second (answers to the web app's "get scene" requests).
+
+`AppLichtBtnFarben` starts with two values (`255, 1`, meaning unknown) followed by six values per scene. They resemble the scene colors but are not identical (e.g. scene 5: `238, 223, 255, 223, 177, 1` vs. `238, 0, 255, 255, 177, 1`), so they are probably display colors for the buttons rather than the DMX values. The web app also reads scene names from configuration variables `s_NameLichtszene1` … `s_NameLichtszene9`, which suggests up to nine scenes; where the controller provides them is unknown.
 
 ### 7.5 Cover
 
@@ -265,8 +295,8 @@ Writing uses the same format as reading: send the datapoint with the `m_` prefix
 | Stop cover | `{"m_AppAbdeckung": [1, 1, 0, 0, 0, 0, 0]}` | |
 | Light scene: get | `{"m_AppLichtSzene": [scene, 0, 0, 0, 0, 0, 0, 0]}` | |
 | Light scene: select | `{"m_AppLichtSzene": [scene, 1, 0, 0, 0, 0, 0, 0]}` | |
-| Light scene: set (preview) | `{"m_AppLichtSzene": [scene, 2, v1, v2, v3, v4, v5, v6]}` | Meaning of `v1…v6` (color channels) not analyzed |
-| Light scene: save | `{"m_AppLichtSzene": [scene, 3, v1, v2, v3, v4, v5, v6]}` | |
+| Light scene: set (preview) | `{"m_AppLichtSzene": [scene, 2, r, g, b, w, speed, mode]}` | Value layout as in [§7.4.1](#741-light-scenes) |
+| Light scene: save | `{"m_AppLichtSzene": [scene, 3, r, g, b, w, speed, mode]}` | |
 | Light scene: cancel | `{"m_AppLichtSzene": [scene, 4, 0, 0, 0, 0, 0, 0]}` | |
 
 The first element of `AppAbdeckung` is the cover number; installations with several covers use `1…n`.
@@ -278,7 +308,8 @@ The first element of `AppAbdeckung` is the cover number; installations with seve
 Observed on one installation:
 
 - **Several clients can be connected at the same time.** A second client logged in while the first stayed connected.
-- **Every login triggers a full state for all clients.** When any client logs in, *all* connected clients receive the complete state (both messages) again. Clients must handle full states at any time.
+- **Every login triggers a full state for all clients.** When any client logs in, *all* connected clients receive the complete state (both messages) again. Clients must handle full states at any time. Confirmed again when a user opened the web app while another client was connected.
+- **Changes made elsewhere are pushed to all clients.** Switching the light or selecting scenes in the web app produced state messages on a second, passive client within the same second.
 - **Deltas** contain only changed datapoints. With the pump off, the water temperature changed by 0.1 °C roughly every 15 minutes and pH by 0.01 occasionally, even though `WasserwerteGueltig` was `false`.
 - The web app reconnects every 3 seconds after a connection loss, without limit.
 - The controller does not reply to the heartbeat.
@@ -345,7 +376,7 @@ websocat ws://192.0.2.10:56525/user
 - Weekday bit order in `FilterLaufzeiten` and the meaning of its last element.
 - Values of `FilterBetriebsart` other than `2`.
 - Exact semantics of `AppAbdeckung` (indices 1 and 6 in state messages, the large numbers in open/close commands).
-- Meaning of the light scene values and `AppLichtBtnFarben`.
+- Confirmation of the light scene speed/mode values, the first two values of `AppLichtBtnFarben`, and the number and names of the scenes.
 - Whether the controller accepts writes to datapoints the web app never writes.
 - Whether idle connections without heartbeat are closed, and after how long.
 - Differences between firmware versions and the related `CPR` and `BC` controller models, whose web app variants expose more datapoints (attractions, counter-current systems, climate control, pool robots).
