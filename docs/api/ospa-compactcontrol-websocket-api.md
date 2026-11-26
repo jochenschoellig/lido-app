@@ -320,6 +320,16 @@ Observed on one installation:
   | +3 s | `{"m_TempIst_1_2": 21.0, "m_RedoxIst": 711, "m_pHIst": 6.84, "m_ChlorIst": 0.04, "m_WasserwerteGueltig": true}` |
   | then | Water values about once per second |
 
+- **Pump stop sequence** (filter pump switched off temporarily from the web app):
+
+  | Time | Message |
+  |---|---|
+  | +0 s | `{"m_FilterpumpeVoruebergehendSchalten": 2}` |
+  | +2 s | `{"m_ChlorIst": 0.71, "m_SbEin": false, "m_FilteranlageBetrieb": false}` |
+  | +3 s | `{"m_TempIst_1_2": 5.5, …, "m_WasserwerteGueltig": false}` |
+  | then | The values keep changing (e.g. chlorine falling quickly), although they are no longer valid |
+
+- **Temporary overrides persist.** After "temporarily on" (`1`) the value stayed `1` for about 30 minutes until the user chose "temporarily off" (`2`). Switching from on to off goes directly from `1` to `2`, not via `0`.
 - **Values settle slowly after the pump starts.** `WasserwerteGueltig` became `true` three seconds after the pump started, but the probes still showed the water standing in the pipes and the equipment room. The temperature fell from 21.0 °C to about 6 °C over roughly three minutes (the actual pool temperature in winter), pH rose from 6.80 to over 7.2, and chlorine peaked at 0.49 mg/l before falling. Clients should treat values in the first minutes after a pump start as provisional.
 - **While the pump runs, values update often:** roughly every 1–3 seconds per value during settling, each message carrying only the values that changed.
 - The web app reconnects every 3 seconds after a connection loss, without limit.
