@@ -9,13 +9,18 @@ struct OspaApp: App {
         WindowGroup {
             DashboardView()
                 .environment(store)
+                #if os(macOS)
+                .background(LaunchWindowSize())
+                #endif
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     // Only keep the connection open while the app is visible.
                     if phase == .active { store.start() } else if phase == .background { store.stop() }
                 }
         }
         #if os(macOS)
-        .defaultSize(width: 900, height: 720)
+        // Size chosen by the user on 2026-11-26 (window frame 449 × 780 pt). Window restoration stays on;
+        // only the first window after a fresh app launch is reset to this size (see `LaunchWindowSize`).
+        .defaultSize(width: LaunchWindowSize.size.width, height: LaunchWindowSize.size.height)
         .windowToolbarStyle(.unified)
         #endif
     }
@@ -35,3 +40,32 @@ enum AppSettings {
         return .live(host: UserDefaults.standard.string(forKey: hostKey) ?? defaultHost)
     }
 }
+
+#if os(macOS)
+import AppKit
+
+/// After the app was quit completely, the first window opens in the user's chosen size, even if
+/// macOS restores a different size. Windows reopened while the app keeps running are left alone.
+struct LaunchWindowSize: NSViewRepresentable {
+    static let size = CGSize(width: 449, height: 780)
+    @MainActor private static var applied = false
+
+    func makeNSView(context: Context) -> NSView { WindowObserver() }
+    func updateNSView(_ nsView: NSView, context: Context) {}
+
+    private final class WindowObserver: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            guard let window, !LaunchWindowSize.applied else { return }
+            LaunchWindowSize.applied = true
+            // Run after SwiftUI and state restoration have set their frame. Keep the top left corner.
+            DispatchQueue.main.async {
+                var frame = window.frame
+                frame.origin.y += frame.height - LaunchWindowSize.size.height
+                frame.size = LaunchWindowSize.size
+                window.setFrame(frame, display: true)
+            }
+        }
+    }
+}
+#endif
