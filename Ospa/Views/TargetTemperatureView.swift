@@ -277,12 +277,13 @@ extension View {
         }
     }
     #else
-    /// On iPhone and iPad, `TargetTemperatureView` opens like the accessory controls in Apple Home (see
-    /// `TileZoomOverlay`). Apply it to the whole screen; `sourceFrame` is the tapped tile in global coordinates.
-    func targetTemperatureOverlay(isPresented: Binding<Bool>, isExpanded: Binding<Bool>, initial: Double,
-                                  sourceFrame: CGRect) -> some View {
+    /// On iPhone and iPad, `TargetTemperatureView` grows out of the tapped tile like the accessory controls in
+    /// Apple Home (see `TileZoomOverlay`). Apply it to the whole screen. `sourceFrame` is the tile in global
+    /// coordinates, `source` draws the tile, so a copy of it can grow into the card.
+    func targetTemperatureOverlay(isPresented: Binding<Bool>, isVisible: Binding<Bool>, initial: Double,
+                                  sourceFrame: CGRect, @ViewBuilder source: @escaping () -> some View) -> some View {
         overlay {
-            TileZoomOverlay(isPresented: isPresented, expanded: isExpanded, sourceFrame: sourceFrame) {
+            TileZoomOverlay(isPresented: isPresented, isVisible: isVisible, sourceFrame: sourceFrame, source: source) {
                 TargetTemperatureView(initial: initial) { isPresented.wrappedValue = false }
             }
         }
@@ -291,60 +292,74 @@ extension View {
 }
 
 #if os(iOS)
-/// Opens a compact card like the accessory controls in Apple Home: the screen behind blurs, and the card's glass
-/// grows out of the tapped tile while its content scales up and fades in. Closing runs the same way backwards.
+/// Grows a compact card out of a tile, like the accessory controls in Apple Home.
 ///
-/// Only the background shape's frame, the content's scale/offset and opacities are animated; the card's layout
-/// never changes, so nothing flickers. `expanded` is shared with the dashboard, which fades the source tile out
-/// and in with the same animation, so the tile and the card cross-fade like in Apple Home.
-private struct TileZoomOverlay<Card: View>: View {
+/// Three layers share one spring: the card's glass morphs from the tile's frame to the card's frame; a copy of
+/// the tile starts exactly on top of the real one and grows with it, fading out early; the card's content grows
+/// from the tile's size and fades in. Closing runs backwards and the copy lands exactly on the tile, so hiding
+/// the overlay and showing the real tile again is invisible. Only frames, transforms and opacity animate, never
+/// the card's layout. The screen behind is only dimmed slightly (user request).
+private struct TileZoomOverlay<Source: View, Card: View>: View {
     @Binding var isPresented: Bool
-    /// false = shrunk into the tile, true = open. Animated.
-    @Binding var expanded: Bool
+    /// True from opening until the closing animation has finished; the dashboard hides the real tile meanwhile.
+    @Binding var isVisible: Bool
     let sourceFrame: CGRect
+    let source: () -> Source
     @ViewBuilder let card: () -> Card
 
-    /// True from opening until the closing animation has finished.
-    @State private var isVisible = false
+    @State private var expanded = false
     @State private var cardSize = CGSize.zero
 
-    static var cardCornerRadius: CGFloat { 36 }
+    private static var cardCornerRadius: CGFloat { 36 }
+    private static var openAnimation: Animation { .spring(duration: 0.5, bounce: 0.18) }
+    private static var closeAnimation: Animation { .spring(duration: 0.42, bounce: 0.04) }
 
     var body: some View {
         GeometryReader { proxy in
             let container = proxy.frame(in: .global)
-            let source = sourceFrame.offsetBy(dx: -container.minX, dy: -container.minY)
+            let tile = sourceFrame.offsetBy(dx: -container.minX, dy: -container.minY)
             let target = CGRect(x: (container.width - cardSize.width) / 2, y: (container.height - cardSize.height) / 2,
                                 width: cardSize.width, height: cardSize.height)
-            let shape = expanded ? target : source
-            let scale = cardSize.width > 0 ? source.width / cardSize.width : 1
+            let shape = expanded && cardSize != .zero ? target : tile
+            let tileScale = tile.width > 0 ? shape.width / tile.width : 1
+            let cardScale = cardSize.width > 0 ? shape.width / cardSize.width : 1
 
             if isVisible {
                 ZStack {
-                    Rectangle()
-                        .fill(.ultraThinMaterial)
-                        .overlay(Color.black.opacity(0.15))
-                        .opacity(expanded ? 1 : 0)
+                    Color.black.opacity(expanded ? 0.18 : 0)
                         .contentShape(.rect)
                         .onTapGesture { isPresented = false }
                         .accessibilityHidden(true)
 
-                    // The card's glass, morphing from the tile's frame to the card's frame.
+                    // The card's glass, morphing from the tile's frame to the card's frame. Slightly navy, so bright
+                    // tiles behind do not shine through. Fades out while landing, so it never doubles the tile's glass.
                     Color.clear
-                        .glassEffect(.regular, in: RoundedRectangle(
+                        .glassEffect(.regular.tint(OspaStyle.navy.opacity(0.45)), in: RoundedRectangle(
                             cornerRadius: expanded ? Self.cardCornerRadius : OspaStyle.tileCornerRadius, style: .continuous))
+                        .opacity(expanded ? 1 : 0)
+                        .animation(expanded ? nil : .easeIn(duration: 0.16).delay(0.14), value: expanded)
                         .frame(width: shape.width, height: shape.height)
                         .position(x: shape.midX, y: shape.midY)
-                        // Fades while it lands on the tile, so the tile shows through instead of popping in at the end.
-                        .opacity(expanded ? 1 : 0)
 
+                    // The tile itself growing: fades out quickly when opening, back in shortly before landing.
+                    source()
+                        .frame(width: tile.width, height: tile.height)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                        .opacity(expanded ? 0 : 1)
+                        .animation(expanded ? .easeOut(duration: 0.14) : .easeOut(duration: 0.14).delay(0.04), value: expanded)
+                        .scaleEffect(tileScale)
+                        .position(x: shape.midX, y: shape.midY)
+
+                    // The card's content, growing from the tile's size. Its layout is always the final one.
                     card()
                         .frame(maxWidth: 360)
                         .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
-                        .scaleEffect(expanded ? 1 : scale)
-                        .offset(x: expanded ? 0 : source.midX - target.midX, y: expanded ? 0 : source.midY - target.midY)
+                        .padding(.horizontal, 20)
                         .opacity(expanded ? 1 : 0)
-                        .padding(20)
+                        .animation(expanded ? .easeOut(duration: 0.22).delay(0.06) : .easeOut(duration: 0.12), value: expanded)
+                        .scaleEffect(expanded ? 1 : cardScale)
+                        .offset(x: expanded ? 0 : tile.midX - target.midX, y: expanded ? 0 : tile.midY - target.midY)
                         .accessibilityAddTraits(.isModal)
                 }
                 .frame(width: container.width, height: container.height)
@@ -355,12 +370,12 @@ private struct TileZoomOverlay<Card: View>: View {
         .onChange(of: isPresented) { _, presented in
             if presented {
                 isVisible = true
-                // Let the card lay out at its final size first, then grow it out of the tile.
+                // Lay the card out at its final size first, then grow it out of the tile.
                 DispatchQueue.main.async {
-                    withAnimation(.spring(duration: 0.45, bounce: 0.12)) { expanded = true }
+                    withAnimation(Self.openAnimation) { expanded = true }
                 }
             } else {
-                withAnimation(.spring(duration: 0.38, bounce: 0)) {
+                withAnimation(Self.closeAnimation) {
                     expanded = false
                 } completion: {
                     if !isPresented { isVisible = false }

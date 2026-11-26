@@ -55,11 +55,13 @@ final class TargetTemperatureUITests: XCTestCase {
         XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 5))
         element("tile.temperature").tap()
         XCTAssertTrue(valueText.waitForExistence(timeout: 3))
+        sleep(1)  // let the opening animation settle
+        // Remember where the close button is: right after a change, XCUITest cannot re-resolve the element,
+        // so it is tapped by position like a finger.
+        let closeFrame = app.buttons["Schließen"].firstMatch.frame
         app.buttons["Kälter"].tap()
-        let close = app.buttons["Schließen"].firstMatch
-        XCTAssertTrue(close.waitForExistence(timeout: 2))
-        // Tap the position like a finger: right after a change, XCUITest cannot re-resolve the element itself.
-        close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: closeFrame.midX, dy: closeFrame.midY)).tap()
 
         XCTAssertTrue(waitUntil(5) {
             let tile = self.element("tile.temperature")
