@@ -49,8 +49,9 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 
 ## Befehle
 - Package-Tests: `cd OspaKit && swift test`
-- iPhone-Simulator: `xcodebuild -project Ospa.xcodeproj -scheme Ospa -destination "id=E21B0FB2-D293-43C1-9DFB-DD20B91DEE96" -derivedDataPath build/dd build`, danach `xcrun simctl install <UDID> build/dd/Build/Products/Debug-iphonesimulator/Ospa.app` und `xcrun simctl launch <UDID> local.ospa.app -demoScenario summer`
-- Mac: `xcodebuild -project Ospa.xcodeproj -scheme Ospa -destination "platform=macOS" -derivedDataPath build/dd build`, danach `open build/dd/Build/Products/Debug/Ospa.app`
+- iPhone-Simulator: `xcodebuild -project Ospa.xcodeproj -scheme Ospa -destination "id=E21B0FB2-D293-43C1-9DFB-DD20B91DEE96" -derivedDataPath build/DerivedData.noindex build`, danach `xcrun simctl install <UDID> build/DerivedData.noindex/Build/Products/Debug-iphonesimulator/Ospa.app` und `xcrun simctl launch <UDID> local.ospa.app -demoScenario summer`
+- Mac: **`sh tools/install_mac_app.sh`** baut die App und installiert sie nach `/Applications/Ospa.app` (über Spotlight auffindbar). Läuft sie gerade, wird sie beendet und neu gestartet. Nach jeder Änderung an der App so installieren, damit dort immer die aktuelle Version liegt.
+- Build-Ordner ist `build/DerivedData.noindex`: Die Endung `.noindex` hält Spotlight davon ab, die Build-Kopien zusätzlich als „Ospa“ anzuzeigen.
 - Screenshot eines Mac-Fensters: Fenster-ID per `CGWindowListCopyWindowInfo` ermitteln, dann `screencapture -x -o -l <ID> datei.png`
 - Duo-Simulator zugeklappt: Screenshot mit `--display=1` (Außendisplay). Auf `--display=3` (Innendisplay) ist er dann schwarz.
 
