@@ -5,6 +5,8 @@ import OspaKit
 struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
+    @AppStorage(TileOrder.key) private var storedOrder = ""
+    @State private var draggedTile: TileID?
 
     private var state: PoolState { store.state }
     private let columns = [GridItem(.adaptive(minimum: OspaStyle.tileMinWidth), spacing: OspaStyle.spacing)]
@@ -74,43 +76,71 @@ struct DashboardView: View {
                 if !state.waterValuesValid {
                     WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
                 }
+                // Long-press (iOS) or click (Mac) and drag a tile to move it. No edit mode, no buttons.
                 LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
-                    if state.waterValuesValid { waterTiles }
-                    controlTiles
+                    ForEach(visibleTiles) { tile in
+                        self.tile(tile)
+                            .contentShape(.dragPreview, RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous))
+                            .onDrag {
+                                draggedTile = tile
+                                return NSItemProvider(object: tile.rawValue as NSString)
+                            }
+                            .onDrop(of: [.text], delegate: TileDropDelegate(target: tile, dragged: $draggedTile, order: orderBinding))
+                    }
                 }
             }
         }
     }
 
-    @ViewBuilder private var waterTiles: some View {
-        MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
-                        target: state.targetTemperature.map { $0.formatted(digits: 1) },
-                        systemImage: "thermometer.and.liquid.waves")
-        MeasurementTile(title: "pH", value: format(state.pH, 2), unit: "",
-                        target: state.pHTarget.map { $0.formatted(digits: 2) },
-                        systemImage: "testtube.2")
-        MeasurementTile(title: "Chlor", value: format(state.chlorine, 2), unit: "mg/l",
-                        target: state.chlorineTarget.map { $0.formatted(digits: 2) },
-                        systemImage: "bubbles.and.sparkles.fill")
-        MeasurementTile(title: "Redox", value: format(state.redox, 0), unit: "mV",
-                        target: state.redoxControlActive ? state.redoxTarget.map { $0.formatted(digits: 0) } : nil,
-                        systemImage: "bolt.fill")
+    private var order: [TileID] { TileOrder.decode(storedOrder) }
+
+    private var orderBinding: Binding<[TileID]> {
+        Binding(get: { order }, set: { storedOrder = TileOrder.encode($0) })
     }
 
-    /// Order requested by the user: filter pump, cover, light.
-    @ViewBuilder private var controlTiles: some View {
-        TimelineView(.everyMinute) { context in
-            AccessoryTile(title: "Filterpumpe", status: filterStatus(at: context.date),
-                          systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
-                          isActive: state.filterRunning, activeTint: OspaStyle.water,
-                          symbolAnimates: state.filterRunning)
+    /// Tiles shown in the user's order. Water tiles are hidden while the values are invalid
+    /// (the "Keine Messung" card is shown above the grid instead), cover and light only if installed.
+    private var visibleTiles: [TileID] {
+        order.filter { tile in
+            switch tile {
+            case .temperature, .pH, .chlorine, .redox: state.waterValuesValid
+            case .filterPump: true
+            case .cover: state.hasCover
+            case .light: state.hasLight
+            }
         }
-        if state.hasCover {
+    }
+
+    @ViewBuilder private func tile(_ tile: TileID) -> some View {
+        switch tile {
+        case .temperature:
+            MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
+                            target: state.targetTemperature.map { $0.formatted(digits: 1) },
+                            systemImage: "thermometer.and.liquid.waves")
+        case .pH:
+            MeasurementTile(title: "pH", value: format(state.pH, 2), unit: "",
+                            target: state.pHTarget.map { $0.formatted(digits: 2) },
+                            systemImage: "testtube.2")
+        case .chlorine:
+            MeasurementTile(title: "Chlor", value: format(state.chlorine, 2), unit: "mg/l",
+                            target: state.chlorineTarget.map { $0.formatted(digits: 2) },
+                            systemImage: "bubbles.and.sparkles.fill")
+        case .redox:
+            MeasurementTile(title: "Redox", value: format(state.redox, 0), unit: "mV",
+                            target: state.redoxControlActive ? state.redoxTarget.map { $0.formatted(digits: 0) } : nil,
+                            systemImage: "bolt.fill")
+        case .filterPump:
+            TimelineView(.everyMinute) { context in
+                AccessoryTile(title: "Filterpumpe", status: filterStatus(at: context.date),
+                              systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
+                              isActive: state.filterRunning, activeTint: OspaStyle.water,
+                              symbolAnimates: state.filterRunning)
+            }
+        case .cover:
             AccessoryTile(title: "Abdeckung", status: coverStatus,
                           systemImage: state.cover.isOpen ? "window.shade.open" : "window.shade.closed",
                           isActive: state.cover.isMoving, activeTint: .orange)
-        }
-        if state.hasLight {
+        case .light:
             AccessoryTile(title: "Licht", status: lightStatus, systemImage: state.lightOn ? "lightbulb.max.fill" : "lightbulb.fill",
                           isActive: state.lightOn, activeTint: .yellow)
         }
@@ -194,6 +224,27 @@ private struct StatusSummary: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .glassEffect(.regular, in: .capsule)
+    }
+}
+
+/// Moves the dragged tile live while it hovers over other tiles, like on the Home Screen.
+private struct TileDropDelegate: DropDelegate {
+    let target: TileID
+    @Binding var dragged: TileID?
+    @Binding var order: [TileID]
+
+    func dropEntered(info: DropInfo) {
+        guard let dragged, dragged != target else { return }
+        withAnimation(.smooth(duration: 0.25)) {
+            order = TileOrder.move(dragged, onto: target, in: order)
+        }
+    }
+
+    func dropUpdated(info: DropInfo) -> DropProposal? { DropProposal(operation: .move) }
+
+    func performDrop(info: DropInfo) -> Bool {
+        dragged = nil
+        return true
     }
 }
 
