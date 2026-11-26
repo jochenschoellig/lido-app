@@ -32,7 +32,6 @@ struct DashboardView: View {
                 .animation(.smooth, value: state)
             }
             .background { PoolBackground() }
-            .environment(\.colorScheme, .dark)
             .navigationTitle("Pool")
             #if os(iOS)
             .toolbarTitleDisplayMode(.inlineLarge)
@@ -47,40 +46,29 @@ struct DashboardView: View {
                 SettingsView()
             }
         }
+        // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
+        // light; overriding only the environment let it switch colors while scrolling (iPhone Duo outer display).
+        .preferredColorScheme(.dark)
     }
 
+    /// No section headings (user request): water values and controls share one grid of equally sized tiles.
     @ViewBuilder private var content: some View {
-        if StatusSummary.hasChips(state) {
-            StatusSummary(state: state)
+        if StatusSummary.hasChips(state, settling: store.valuesSettling) {
+            StatusSummary(state: state, settling: store.valuesSettling)
         }
 
         if !state.activeMessages.isEmpty {
             MessagesBanner(messages: state.activeMessages)
         }
 
-        if !state.waterValuesValid {
-            section("Wasser", grid: false) {
-                WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
-            }
-        } else {
-            section("Wasser") { waterTiles }
-        }
-        section("Steuerung") { controlTiles }
-    }
-
-    private func section(_ title: String, grid: Bool = true, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(.white)
-                .accessibilityAddTraits(.isHeader)
-            GlassEffectContainer(spacing: OspaStyle.spacing) {
-                if grid {
-                    LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
-                        content()
-                    }
-                } else {
-                    content()
+        GlassEffectContainer(spacing: OspaStyle.spacing) {
+            VStack(spacing: OspaStyle.spacing) {
+                if !state.waterValuesValid {
+                    WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+                }
+                LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
+                    if state.waterValuesValid { waterTiles }
+                    controlTiles
                 }
             }
         }
@@ -126,12 +114,18 @@ struct DashboardView: View {
 
     /// Status including the timer program, e.g. "Läuft bis 16:00" or "Aus · Start 12:00".
     private func filterStatus(at date: Date) -> String {
+        let schedule = state.filterSchedule?.status(at: date)
         switch state.filterOverride {
         case .temporarilyOn: return "Vorübergehend an"
-        case .temporarilyOff: return "Vorübergehend aus"
+        case .temporarilyOff:
+            // The user wants to know when the pump starts again. Assumption to verify at the next
+            // program start: the timer program still starts the pump despite "temporarily off".
+            if case .nextStart(let start)? = schedule {
+                return "Vorübergehend aus · Start \(Self.relativeStart(start, now: date))"
+            }
+            return "Vorübergehend aus"
         case .none: break
         }
-        let schedule = state.filterSchedule?.status(at: date)
         if state.filterRunning {
             if case .runningUntil(let end)? = schedule { return "Läuft bis \(end.formatted(date: .omitted, time: .shortened))" }
             return "Läuft"
@@ -168,15 +162,17 @@ struct DashboardView: View {
 /// Short summary chips under the title, like the category buttons in the Home app.
 private struct StatusSummary: View {
     let state: PoolState
+    let settling: Bool
 
-    static func hasChips(_ state: PoolState) -> Bool {
-        state.freshWaterRefilling || state.heatingOn
+    static func hasChips(_ state: PoolState, settling: Bool) -> Bool {
+        settling || state.freshWaterRefilling || state.heatingOn
     }
 
     var body: some View {
         GlassEffectContainer(spacing: 8) {
             FlowLayout(spacing: 8, lineSpacing: 8) {
-                // Only refill and heating, per user request (the filter pump has its own tile).
+                // Only active states, per user request (the filter pump has its own tile).
+                if settling { chip("Werte stabilisieren sich …", "hourglass") }
                 if state.freshWaterRefilling { chip("Nachspeisung", "spigot.fill") }
                 if state.heatingOn { chip("Heizt", "flame.fill") }
             }

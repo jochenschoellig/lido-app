@@ -35,7 +35,7 @@ struct AccessoryTile: View {
             }
         }
         .foregroundStyle(isActive ? Color.black.opacity(0.85) : .white)
-        .frame(maxWidth: .infinity, minHeight: 120, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
         .padding(14)
         .tileBackground(isActive: isActive)
         .accessibilityElement(children: .combine)
@@ -77,7 +77,7 @@ struct MeasurementTile: View {
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.white.opacity(0.7))
         }
-        .frame(maxWidth: .infinity, minHeight: 140, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
         .padding(14)
         .tileBackground(isActive: false)
         .accessibilityElement(children: .ignore)
@@ -98,10 +98,10 @@ struct WaterValuesPausedCard: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
-            // Same style as the inactive accessory tiles.
+            // Same circle as the inactive accessory tiles, symbol in yellow as a gentle notice (user request).
             Image(systemName: "fanblades.slash.fill")
                 .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.yellow)
                 .frame(width: 56, height: 56)
                 .background(.white.opacity(0.18), in: Circle())
             VStack(alignment: .leading, spacing: 4) {

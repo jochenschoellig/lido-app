@@ -48,8 +48,12 @@ final class PoolStore {
     /// Time of the last message that changed the state.
     private(set) var lastUpdate: Date?
     private(set) var mode: Mode
+    /// True while the water values are still settling after a pump start (see `SettlingTracker`).
+    private(set) var valuesSettling = false
 
     @ObservationIgnored private var clientTask: Task<Void, Never>?
+    @ObservationIgnored private var settlingTracker = SettlingTracker()
+    @ObservationIgnored private var settlingTask: Task<Void, Never>?
 
     init(mode: Mode) {
         self.mode = mode
@@ -100,6 +104,10 @@ final class PoolStore {
     func stop() {
         clientTask?.cancel()
         clientTask = nil
+        settlingTask?.cancel()
+        settlingTask = nil
+        settlingTracker = SettlingTracker()
+        valuesSettling = false
     }
 
     private func handle(_ event: OspaClient.Event) {
@@ -113,10 +121,27 @@ final class PoolStore {
             state = newState
             lastUpdate = .now
             connection = .connected
+            settlingTracker.observe(newState, at: .now)
+            updateSettling()
         case .accessDenied:
             connection = .accessDenied
         case .disconnected(let reason):
             connection = .disconnected(reason: reason)
+        }
+    }
+
+    /// Re-evaluates once per second while settling, because "settled" is reached when nothing changes.
+    private func updateSettling() {
+        valuesSettling = settlingTracker.evaluate(at: .now)
+        guard valuesSettling, settlingTask == nil else { return }
+        settlingTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                guard let self else { return }
+                self.valuesSettling = self.settlingTracker.evaluate(at: .now)
+                if !self.valuesSettling { break }
+            }
+            self?.settlingTask = nil
         }
     }
 }
