@@ -1,8 +1,16 @@
 import SwiftUI
+import OspaKit
 
 @main
 struct OspaApp: App {
     @State private var store = PoolStore(mode: AppSettings.initialMode)
+
+    init() {
+        // UI tests start with the default tile order.
+        if ProcessInfo.processInfo.environment["OSPA_RESET_TILE_ORDER"] == "1" {
+            UserDefaults.standard.removeObject(forKey: TileOrder.key)
+        }
+    }
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {

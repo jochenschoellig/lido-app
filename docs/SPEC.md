@@ -27,9 +27,9 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 
 ## Kacheln verschieben (M3, Entscheidungen vom 2026-11-26)
 - **Nur verschieben**, wie auf dem iOS-Homescreen: Kacheln lassen sich weder löschen noch hinzufügen.
-- **iPhone/iPad wie der iOS-Homescreen** (überarbeitet am 2026-11-26 nach Recherche im iPhone-Handbuch „Apps und Widgets auf dem Home-Bildschirm bewegen“): Kachel gedrückt halten, bis sie sich anhebt (haptisches Feedback). Damit startet der Verschiebemodus, alle anderen Kacheln wackeln. Gezogen werden muss dafür noch nicht. Beim Ziehen weichen die anderen Kacheln live aus. **Loslassen beendet den Modus**, auch wenn nicht gezogen wurde. Abweichend vom Homescreen gibt es keinen „Fertig“-Button und kein Tippen auf den Hintergrund zum Beenden.
+- **iPhone/iPad wie der Homescreen des iPhone Duo** (überarbeitet am 2026-11-26): Kachel gedrückt halten startet den Verschiebemodus. Die Kachel hebt sich an (haptisches Feedback), alle anderen wackeln **dezent**. Gezogen werden muss dafür noch nicht. Die angehobene Kachel ist **deckend**, an ihrem alten Platz bleibt eine Lücke, die die anderen Kacheln beim Verschieben auffüllen. Im Modus lassen sich beliebig viele Kacheln nacheinander sofort greifen und ziehen. Am oberen oder unteren Rand scrollt die Ansicht automatisch, damit jede Position erreichbar ist. **Beendet wird der Modus nur mit dem Haken-Button** oben rechts (ersetzt im Modus das Zahnrad), wie auf dem iPhone Duo.
 - **Mac wie Desktop-Widgets** (Mac-Handbuch „Widgets auf dem Mac hinzufügen und anpassen“): Kachel anklicken und direkt ziehen, ohne Modus und ohne Wackeln. Die angehobene Kachel folgt dem Mauszeiger, die anderen weichen aus.
-- Kein Bearbeiten-Button, kein Löschen.
+- Kein Bearbeiten-Button zum Starten, kein Löschen.
 - Die Karte „Keine Messung“ (Pumpe aus) steht **immer ganz oben**, unabhängig von der Reihenfolge der Wasserkacheln.
 - Die Reihenfolge wird **pro Gerät** gespeichert. Eine Synchronisierung über iCloud ist mit dem kostenlosen Entwickleraccount nicht möglich.
 - **Keine neuen Buttons**, auch kein „Reihenfolge zurücksetzen“ in den Einstellungen.
