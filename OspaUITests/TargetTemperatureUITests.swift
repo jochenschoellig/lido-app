@@ -56,17 +56,22 @@ final class TargetTemperatureUITests: XCTestCase {
         element("tile.temperature").tap()
         XCTAssertTrue(valueText.waitForExistence(timeout: 3))
         app.buttons["Kälter"].tap()
-        app.buttons["Schließen"].firstMatch.tap()
+        let close = app.buttons["Schließen"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 2))
+        // Tap the position like a finger: right after a change, XCUITest cannot re-resolve the element itself.
+        close.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
 
-        XCTAssertTrue(waitUntil(5) { self.element("tile.temperature").label.contains("Sollwert 28,8") },
-                      element("tile.temperature").label)
+        XCTAssertTrue(waitUntil(5) {
+            let tile = self.element("tile.temperature")
+            return tile.exists && tile.label.contains("Sollwert 28,8")
+        })
     }
 
     func testDraggingTheSliderChangesTheTarget() {
         launch("summer")
         XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 5))
         element("tile.temperature").tap()
-        let slider = app.otherElements["Solltemperatur"].firstMatch
+        let slider = element("targetTemperature.slider")
         XCTAssertTrue(slider.waitForExistence(timeout: 3))
         let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))

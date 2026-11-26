@@ -8,9 +8,9 @@ import OspaKit
 /// or when the view closes. The store then waits for the controller to report the new value.
 struct TargetTemperatureView: View {
     @Environment(PoolStore.self) private var store
-    @Environment(\.dismiss) private var dismiss
 
-    @State private var draft = 28.0
+    /// Starts with the current target, so nothing animates when the view opens.
+    @State private var draft: Double
     /// The draft was changed and not sent yet.
     @State private var hasEdit = false
     @State private var isDragging = false
@@ -20,42 +20,54 @@ struct TargetTemperatureView: View {
     private let range = OspaCommand.targetTemperatureRange
     private let step = OspaCommand.targetTemperatureStep
 
+    private let close: () -> Void
+
     private var state: PoolState { store.state }
 
+    init(initial: Double, close: @escaping () -> Void) {
+        _draft = State(initialValue: OspaCommand.normalizedTargetTemperature(initial))
+        self.close = close
+    }
+
     var body: some View {
-        #if os(macOS)
-        VStack(spacing: 16) {
-            Text("Temperatur").font(.headline)
+        VStack(spacing: 14) {
+            header
             content
         }
         .padding(20)
-        .frame(width: 300, height: 500)
-        #else
-        NavigationStack {
-            content
-                .padding(.horizontal, 24)
-                .padding(.vertical, 16)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background { PoolBackground() }
-                .navigationTitle("Temperatur")
-                .toolbarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(role: .close) { dismiss() }
-                    }
-                }
-        }
+        #if os(macOS)
+        .frame(width: 300, height: 470)
         #endif
     }
 
+    /// Title with a round close button on the right, like the compact overlays in Things.
+    private var header: some View {
+        ZStack {
+            Text("Temperatur").font(.headline)
+            #if os(iOS)
+            HStack {
+                Spacer()
+                Button(action: close) {
+                    Label("Schließen", systemImage: "xmark")
+                        .labelStyle(.iconOnly)
+                        .font(.body.weight(.semibold))
+                        .frame(width: 32, height: 32)
+                }
+                .buttonStyle(.glass)
+                .buttonBorderShape(.circle)
+            }
+            #endif
+        }
+    }
+
     private var content: some View {
-        VStack(spacing: 20) {
-            VStack(spacing: 2) {
+        VStack(spacing: 16) {
+            VStack(spacing: 0) {
                 Text("Solltemperatur")
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
                 Text("\(draft.formatted(digits: 1)) °C")
-                    .font(.system(size: 52, weight: .semibold, design: .rounded))
+                    .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .contentTransition(.numericText(value: draft))
                     .animation(.snappy, value: draft)
@@ -68,9 +80,10 @@ struct TargetTemperatureView: View {
                 isDragging = dragging
                 if !dragging { scheduleSend() }
             }
-            .frame(maxWidth: 120, minHeight: 160, maxHeight: 340)
+            .frame(width: 104)
+            .frame(minHeight: 130, maxHeight: 230)
 
-            HStack(spacing: 48) {
+            HStack(spacing: 40) {
                 stepButton(-step, systemImage: "minus", label: "Kälter")
                 stepButton(step, systemImage: "plus", label: "Wärmer")
             }
@@ -84,10 +97,7 @@ struct TargetTemperatureView: View {
             .frame(minHeight: 44, alignment: .top)
         }
         .disabled(!store.canWrite)
-        .onAppear {
-            draft = state.targetTemperature ?? draft
-            store.clearTargetTemperatureError()
-        }
+        .onAppear { store.clearTargetTemperatureError() }
         .onDisappear { sendNow() }
         .onChange(of: state.targetTemperature) { _, reported in
             // Follow changes from the controller (or another client) unless the user is editing.
@@ -152,7 +162,7 @@ struct TargetTemperatureView: View {
         } label: {
             Image(systemName: systemImage)
                 .font(.title2.weight(.semibold))
-                .frame(width: 60, height: 60)
+                .frame(width: 52, height: 52)
         }
         .buttonStyle(.glass)
         .buttonBorderShape(.circle)
@@ -200,8 +210,13 @@ private struct TemperatureSlider: View {
 
     @State private var dragStart: Double?
 
+    /// The lowest value still shows a visible fill (user request), so it is clear the slider can be grabbed.
+    private static let minimumFill = 0.11
+
     private var span: Double { range.upperBound - range.lowerBound }
-    private var fraction: Double { (value - range.lowerBound) / span }
+    private var fraction: Double {
+        Self.minimumFill + (1 - Self.minimumFill) * (value - range.lowerBound) / span
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -215,8 +230,7 @@ private struct TemperatureSlider: View {
                         Capsule()
                             .fill(.white)
                             .frame(width: 44, height: 5)
-                            .padding(.top, 10)
-                            .opacity(fraction > 0.06 ? 1 : 0)
+                            .padding(.top, 8)
                     }
             }
             .clipShape(.capsule)
@@ -230,7 +244,7 @@ private struct TemperatureSlider: View {
                             dragStart = value
                             onDragging(true)
                         }
-                        let delta = -drag.translation.height / max(height, 1) * span
+                        let delta = -drag.translation.height / max(height * (1 - Self.minimumFill), 1) * span
                         onChange((dragStart ?? value) + delta)
                     }
                     .onEnded { _ in
@@ -242,6 +256,7 @@ private struct TemperatureSlider: View {
         }
         .accessibilityElement()
         .accessibilityLabel("Solltemperatur")
+        .accessibilityIdentifier("targetTemperature.slider")
         .accessibilityValue("\(value.formatted(digits: 1)) Grad")
         .accessibilityAdjustableAction { direction in
             switch direction {
@@ -254,12 +269,51 @@ private struct TemperatureSlider: View {
 }
 
 extension View {
-    /// Opens `TargetTemperatureView`: a sheet on iPhone and iPad, a popover at the tile on the Mac.
-    func targetTemperatureEditor(isPresented: Binding<Bool>) -> some View {
-        #if os(macOS)
-        popover(isPresented: isPresented, arrowEdge: .bottom) { TargetTemperatureView() }
-        #else
-        sheet(isPresented: isPresented) { TargetTemperatureView() }
-        #endif
+    #if os(macOS)
+    /// On the Mac, `TargetTemperatureView` opens as a popover at the tile.
+    func targetTemperaturePopover(isPresented: Binding<Bool>, initial: Double) -> some View {
+        popover(isPresented: isPresented, arrowEdge: .bottom) {
+            TargetTemperatureView(initial: initial) { isPresented.wrappedValue = false }
+        }
+    }
+    #else
+    /// On iPhone and iPad, `TargetTemperatureView` opens as a compact card in the middle of the screen
+    /// (user request, modeled on the settings overlay in Things). Apply it to the whole screen.
+    func targetTemperatureOverlay(isPresented: Binding<Bool>, initial: Double) -> some View {
+        modifier(CenteredCardOverlay(isPresented: isPresented) {
+            TargetTemperatureView(initial: initial) { isPresented.wrappedValue = false }
+        })
+    }
+    #endif
+}
+
+#if os(iOS)
+/// Dims the screen and shows a compact card in the middle. Tapping outside closes it.
+private struct CenteredCardOverlay<Card: View>: ViewModifier {
+    @Binding var isPresented: Bool
+    @ViewBuilder let card: () -> Card
+
+    func body(content: Content) -> some View {
+        content.overlay {
+            ZStack {
+                if isPresented {
+                    Color.black.opacity(0.45)
+                        .ignoresSafeArea()
+                        .onTapGesture { isPresented = false }
+                        .accessibilityHidden(true)
+                        .transition(.opacity)
+                    card()
+                        .frame(maxWidth: 360)
+                        .background(Color(red: 0.15, green: 0.18, blue: 0.25),
+                                    in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+                        .shadow(color: .black.opacity(0.35), radius: 30, y: 10)
+                        .padding(20)
+                        .accessibilityAddTraits(.isModal)
+                        .transition(.scale(scale: 0.92).combined(with: .opacity))
+                }
+            }
+            .animation(.smooth(duration: 0.25), value: isPresented)
+        }
     }
 }
+#endif

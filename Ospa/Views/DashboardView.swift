@@ -55,6 +55,9 @@ struct DashboardView: View {
                 SettingsView()
             }
         }
+        #if os(iOS)
+        .targetTemperatureOverlay(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)
+        #endif
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
         // light; overriding only the environment let it switch colors while scrolling (iPhone Duo outer display).
         .preferredColorScheme(.dark)
@@ -122,13 +125,15 @@ struct DashboardView: View {
         }
     }
 
-    /// Tapping opens `TargetTemperatureView` (sheet on iOS, popover on the Mac).
+    /// Tapping opens `TargetTemperatureView` (centered card on iOS, popover on the Mac).
     private func temperatureButton(id: String, @ViewBuilder label: () -> some View) -> some View {
         Button { showsTargetTemperature = true } label: { label() }
             .buttonStyle(.plain)
             .accessibilityHint("Solltemperatur ändern")
             .accessibilityIdentifier(id)
-            .targetTemperatureEditor(isPresented: $showsTargetTemperature)
+            #if os(macOS)
+            .targetTemperaturePopover(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)
+            #endif
     }
 
     private func format(_ value: Double?, _ digits: Int) -> String {
