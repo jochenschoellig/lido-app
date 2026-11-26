@@ -104,7 +104,7 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - **Mehrere Clients gleichzeitig** funktionieren: Ein zweiter Client konnte sich parallel anmelden, der erste blieb verbunden.
 - **Komplettzustand an alle**: Meldet sich ein weiterer Client an, bekommen **alle** verbundenen Clients den Komplettzustand (beide Nachrichten) erneut. Clients müssen also jederzeit mit vollständigen Zuständen rechnen, nicht nur mit Deltas.
 - **`accessKey` ist nicht zufällig**, sondern steigt monoton: 848873933 (24.11.), 848874177 (24.11., ca. 4 min später), 848958386 (25.11. 21:46). Die Differenz von 84453 in etwa 23,5 h passt zu einem Sekundenzähler (Laufzeit oder Uhrzeit). Für die Sicherheit heißt das: Die Challenge ist vorhersagbar. Bei dieser Anlage ohne Passwort spielt das keine Rolle.
-- Langzeit-Mitschnitt läuft ab 2026-11-25 21:46 für 20 h: `captures/2026-11-25_long_recording.jsonl` (Werkzeug `tools/ws_record.py`, JSON Lines, verbindet bei Abbruch neu).
+- Langzeit-Mitschnitt vom 2026-11-25 21:46 bis 2026-11-26 14:04: `captures/2026-11-25_long_recording.jsonl` (Werkzeug `tools/ws_record.py`, JSON Lines, verbindet bei Abbruch neu).
 
 ## Licht-Test vom 2026-11-26 (Nutzer bedient die Web-App, wir lesen mit)
 - 07:50:19 Komplettzustand (Login der Web-App), 07:50:22 Licht an, 07:50:33 aus, danach Szenen 2 (Gelb), 5 (Farbwechsel), 0, 4 (Grün), 0, 07:51:06 an, Szenen 2, 4, 0, 07:51:22 aus
@@ -118,7 +118,9 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 
 ## Pumpe wieder aus, 2026-11-26 09:21 (Web-App „Vorübergehend ausschalten“)
 - 09:21:02 `FilterpumpeVoruebergehendSchalten: 2`, 09:21:04 `SbEin` und `FilteranlageBetrieb` false, 09:21:05 `WasserwerteGueltig` false
-- Der Override bleibt auf 2 stehen. Offen: Startet die Pumpe trotzdem um 12:00 nach Zeitprogramm, und wird der Override dann auf 0 zurückgesetzt? Der Mitschnitt läuft bis 17:46.
+- Der Override bleibt auf 2 stehen, **bis das Zeitprogramm startet**: Um 12:00:20 setzt die Steuerung ihn auf 0, um 12:00:22 läuft die Pumpe (vom Nutzer bestätigt). Die Anzeige „Vorübergehend aus · Start 12:00“ in der App stimmt also.
+- 12:34:42 bis 12:35:05 Nachspeisung (`MvFrischwasser`) für 23 s
+- Mitschnitt am 2026-11-26 um 14:04 auf Wunsch des Nutzers beendet (776 Zeilen): `captures/2026-11-25_long_recording.jsonl`
 
 ## Offene Punkte
 - Delta-Updates bei laufender Anlage mitschneiden (Takt, Rundung)

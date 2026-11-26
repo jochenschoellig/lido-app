@@ -135,7 +135,7 @@ The probes only measure correctly while water circulates. When the filter pump i
 | `FilteranlageBetrieb` | bool | Filter pump running |
 | `FilterBetriebsart` | int | Filter operating mode. `2` = timer program (observed). Temporary on/off ([§8](#8-writing-datapoints-commands)) is only allowed in mode `2`; otherwise the web app shows "Betrieb über Uhr erforderlich" (timer operation required). Other values unknown |
 | `FilterLaufzeiten` | int[10] | Filter timer program, see [§7.3](#73-filter-timer-program-filterlaufzeiten) |
-| `FilterpumpeVoruebergehendSchalten` | int | Temporary manual override: `0` none (follow program), `1` temporarily on, `2` temporarily off |
+| `FilterpumpeVoruebergehendSchalten` | int | Temporary manual override: `0` none (follow program), `1` temporarily on, `2` temporarily off. The controller resets it to `0` at the next program start (see [§9](#9-behavior-and-timing)) |
 | `Halblast` | bool | Half-load operation (reduced pump speed) *(inferred)* |
 | `HeizungEin` | bool | Heating active |
 | `MvFrischwasser` | bool | Fresh water solenoid valve open, i.e. the pool is being refilled |
@@ -329,7 +329,16 @@ Observed on one installation:
   | +3 s | `{"m_TempIst_1_2": 5.5, …, "m_WasserwerteGueltig": false}` |
   | then | The values keep changing (e.g. chlorine falling quickly), although they are no longer valid |
 
-- **Temporary overrides persist.** After "temporarily on" (`1`) the value stayed `1` for about 30 minutes until the user chose "temporarily off" (`2`). Switching from on to off goes directly from `1` to `2`, not via `0`.
+- **Temporary overrides last until the next program start.** After "temporarily on" (`1`) the value stayed `1` for about 30 minutes until the user chose "temporarily off" (`2`); switching from on to off goes directly from `1` to `2`, not via `0`. At the next start of the timer program the controller reset the override and started the pump:
+
+  | Time | Message |
+  |---|---|
+  | 12:00:20 | `{"m_FilterpumpeVoruebergehendSchalten": 0}` |
+  | 12:00:22 | `{"m_SbEin": true, "m_FilteranlageBetrieb": true}` |
+  | 12:00:23 | `{"m_TempIst_1_2": 17.0, …, "m_WasserwerteGueltig": true}` |
+
+  So "temporarily off" means "off until the next program window starts". Clients can show the next program start while the override is active.
+- **Fresh water refill** was observed as `{"m_MvFrischwasser": true}` followed 23 seconds later by `{"m_MvFrischwasser": false}`, about 35 minutes after the pump started.
 - **Values settle slowly after the pump starts.** `WasserwerteGueltig` became `true` three seconds after the pump started, but the probes still showed the water standing in the pipes and the equipment room. The temperature fell from 21.0 °C to about 6 °C over roughly three minutes (the actual pool temperature in winter), pH rose from 6.80 to over 7.2, and chlorine peaked at 0.49 mg/l before falling. Clients should treat values in the first minutes after a pump start as provisional.
 - **While the pump runs, values update often:** roughly every 1–3 seconds per value during settling, each message carrying only the values that changed.
 - The web app reconnects every 3 seconds after a connection loss, without limit.
