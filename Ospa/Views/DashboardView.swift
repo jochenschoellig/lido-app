@@ -7,6 +7,9 @@ struct DashboardView: View {
     @State private var showsSettings = false
     @AppStorage(TileOrder.key) private var storedOrder = ""
     @State private var draggedTile: TileID?
+    /// False until the first state has been shown. The switch from the "Verbinde …" placeholder to the
+    /// tiles must not be animated, otherwise the footer slides down after launch (seen on the Mac).
+    @State private var showedFirstState = false
 
     private var state: PoolState { store.state }
     private let columns = [GridItem(.adaptive(minimum: OspaStyle.tileMinWidth), spacing: OspaStyle.spacing)]
@@ -39,7 +42,11 @@ struct DashboardView: View {
                 .padding(.bottom, 32)
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
-                .animation(.smooth, value: state)
+                .animation(showedFirstState ? .smooth : nil, value: state)
+                .onChange(of: store.hasState, initial: true) { _, hasState in
+                    // Enable animations only after the first state was rendered without one.
+                    if hasState { DispatchQueue.main.async { showedFirstState = true } } else { showedFirstState = false }
+                }
             }
             .background { PoolBackground() }
             .navigationTitle("Pool")
