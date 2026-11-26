@@ -12,7 +12,7 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1** läuft: Das Grundgerüst steht, der WebSocket-Client liest den echten Zustand (nur lesend). Die Filterpumpen-Kachel zeigt das Zeitprogramm.
+Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1** ist fertig, **M2** läuft: Meldungen (nur anzeigen, nicht quittieren), deutlicher Hinweis bei Verbindungsabbruch, optionales Passwort in der Keychain.
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack
@@ -28,6 +28,9 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - `Ospa.xcodeproj`: von Hand angelegt, nutzt *File System Synchronized Groups*. Neue Dateien in `Ospa/` werden automatisch übernommen. Ein Multiplatform-Target `Ospa` (`SUPPORTED_PLATFORMS = iphoneos iphonesimulator macosx`, `SDKROOT = auto`, kein Catalyst), Default-Isolation `MainActor`. Auf dem Mac sind App-Sandbox und ausgehende Verbindungen per Build-Setting aktiviert.
 - `Ospa/`: SwiftUI-App (Anzeigename „Ospa“, Bundle-ID `local.ospa.app`)
   - `Models/PoolStore.swift`: `@Observable`-Store für die UI mit den Modi `live(host:)` (liest über `OspaClient`) und `demo(scenario)` (Winter = echter Mitschnitt, Sommer, mit Meldungen). Die Verbindung läuft nur, solange die App aktiv ist (`scenePhase`). Demo per Einstellungen oder Launch-Argument `-demoScenario summer|messages|winter`.
+  - `Models/Keychain.swift`: optionales Passwort der Steuerung in der Keychain (Service `local.ospa.app`). Ein leeres Passwort löscht den Eintrag. Ändert es sich in den Einstellungen, verbindet `PoolStore.restart()` neu.
+  - Verbindungsabbruch: `PoolStore.isStale` wird nach 5 s ohne Verbindung (oder sofort bei „Zugriff verweigert“) true. Dann graut das Dashboard alles aus und zeigt oben `StaleBanner` („Keine Verbindung zur Steuerung · Stand …“).
+  - Testen ohne echte Steuerung: Mit dem Launch-Argument `-controllerHost 127.0.0.1` verbindet sich die App mit einer lokalen Fake-Steuerung auf Port 56525 (z. B. ein kleines Python-Skript, das den Mitschnitt abspielt und dann stoppt).
   - `OspaApp.swift`: `AppSettings` (Host in `UserDefaults` unter `controllerHost`, Default `192.168.1.76`). Auf dem Mac öffnet das erste Fenster nach einem kompletten Neustart der App (⌘Q) immer in 449 × 780 pt (vom Nutzer gewählt, `LaunchWindowSize`). Die Fensterwiederherstellung von macOS bleibt aktiv. Fenster, die bei laufender App neu geöffnet werden, behalten ihre Größe.
   - `Config/Ospa-Info.plist` (außerhalb von `Ospa/`, sonst kopiert die synchronisierte Gruppe sie als Ressource): `NSAllowsLocalNetworking` für `ws://`. Wird mit der generierten Info.plist zusammengeführt.
   - `Views/DashboardView.swift`: Hauptansicht im Stil von Apple Home. Titel fest „Pool“ (nicht der Anlagenname der Steuerung), auf iOS per `.toolbarTitleDisplayMode(.inlineLarge)` auf Höhe des Einstellungs-Buttons. Oben Statuschips, die per `FlowLayout` linksbündig umbrechen statt horizontal zu scrollen (nur „Werte stabilisieren sich …“, „Nachspeisung“ und „Heizt“, wenn aktiv. „Filter läuft/aus“ und „Keine Meldungen“ hat der Nutzer bewusst entfernt, die Filterpumpe hat ihre eigene Kachel. Ohne aktiven Zustand entfällt die Zeile.), darunter das Meldungsbanner und **ein** gemeinsames Kachelraster (`LazyVGrid`, min. 160 pt) ohne Abschnittsüberschriften (Nutzerwunsch): erst Temperatur, pH, Chlor, Redox, dann Filterpumpe, Abdeckung, Licht (Reihenfolge laut Nutzer). **Alle Kacheln sind gleich hoch** (`OspaStyle.tileContentHeight`, Höhe der Steuerungskacheln), damit sie später frei verschiebbar sind. Nach einem Pumpenstart erscheint oben der Chip „Werte stabilisieren sich …“ (`SettlingTracker`). Das Dashboard setzt `.preferredColorScheme(.dark)`. Eine bloße `colorScheme`-Umgebung ließ die Statusleiste beim Scrollen die Farbe wechseln (Außendisplay des iPhone Duo). Nachspeisung und Heizung haben bewusst keine eigene Kachel, die Wassertemperatur erscheint bewusst nicht oben.
@@ -64,7 +67,7 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - Zugangsdaten der Steuerung nie ins Repo committen.
 
 ## Roadmap
-- [ ] **M1** Grundgerüst und Poolzustand (nur lesen, Client fertig, offen: Merge): `OspaKit` mit WebSocket-Client, Login, Zustandsmodell und Fixture-Tests. Kacheln für Wasserwerte (ungültig/veraltet, wenn die Pumpe aus ist), Filterpumpe und Nachspeisung auf iPhone, iPad und Mac.
+- [x] **M1** Grundgerüst und Poolzustand (nur lesen): `OspaKit` mit WebSocket-Client, Login, Zustandsmodell und Fixture-Tests. Kacheln für Wasserwerte (ungültig/veraltet, wenn die Pumpe aus ist), Filterpumpe und Nachspeisung auf iPhone, iPad und Mac.
 - [ ] **M2** Meldungen deutlich anzeigen, Verbindungsstatus, Einstellungen (Adresse, optionales Passwort in der Keychain)
 - [ ] **M3** Frei anordenbare Kacheln (Bearbeitungsmodus wie auf dem Homescreen), Stil wie Apple Home bzw. HomeView, Ospa-Farbe `#17274F`
 - [ ] **M4** Solltemperatur ändern (erster Schreibbefehl, Live-Test nur nach Freigabe)
