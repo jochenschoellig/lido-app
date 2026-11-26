@@ -10,7 +10,7 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
    - **Zeitprogramm der Filterpumpe** anzeigen (aus `FilterLaufzeiten`, Idee des Nutzers vom 2026-11-25): welches Programm gerade läuft bzw. wann die Pumpe als Nächstes startet. **Anzeige im Status der Filterpumpen-Kachel**, z. B. „Läuft bis 16:00“ bzw. „Aus · Start 12:00“. Eine Detailansicht ist nicht nötig (Entscheidung des Nutzers).
 2. **Warn- und Störmeldungen** (`Sammelstoerung`, `SammelWarnung` und die einzelnen Meldungsfelder)
 3. **Abdeckung steuern** (öffnen/schließen/stoppen). ⚠️ Sicherheitskritisch, wird nie live getestet.
-4. **Licht steuern** (an/aus, Dimmer, ggf. DMX-Szenen)
+4. **Licht steuern** (an/aus, Dimmer, DMX-Szenen). Das Licht kann RGBW-Farben und einen Farbwechselmodus. Das Menü der Web-App dafür findet der Nutzer kompliziert, die App soll das einfacher lösen (Hinweis vom 2026-11-26).
 5. **Einstellungen** wie Sollwerte (Temperatur, pH, Chlor/Redox usw.)
 
 ## Design (Wunsch des Nutzers, 2026-11-24)

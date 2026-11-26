@@ -113,7 +113,7 @@ Types: `bool`, `int`, `float`, `string`, `int[]` (JSON array). "Observed" values
 
 ### 7.1 Water values
 
-The probes only measure correctly while water circulates. When the filter pump is off, `WasserwerteGueltig` is `false` and the values are stale or meaningless (the web app then shows `-----`). The controller may still send changes of these values.
+The probes only measure correctly while water circulates. When the filter pump is off, `WasserwerteGueltig` is `false` and the values are meaningless (the web app then shows `-----`): they reflect the water standing at the probes in the equipment room. On one installation the temperature read about 20 °C with the pump off, while the pool was at about 6 °C. The controller still sends changes of these values. Right after a pump start the values need a few minutes to settle (see [§9](#9-behavior-and-timing)).
 
 | Datapoint | Type | Unit | Meaning |
 |---|---|---|---|
@@ -135,11 +135,11 @@ The probes only measure correctly while water circulates. When the filter pump i
 | `FilteranlageBetrieb` | bool | Filter pump running |
 | `FilterBetriebsart` | int | Filter operating mode. `2` = timer program (observed). Temporary on/off ([§8](#8-writing-datapoints-commands)) is only allowed in mode `2`; otherwise the web app shows "Betrieb über Uhr erforderlich" (timer operation required). Other values unknown |
 | `FilterLaufzeiten` | int[10] | Filter timer program, see [§7.3](#73-filter-timer-program-filterlaufzeiten) |
-| `FilterpumpeVoruebergehendSchalten` | int | Temporary manual override: `0` none (follow program), `1` temporarily on, `2` temporarily off |
+| `FilterpumpeVoruebergehendSchalten` | int | Temporary manual override: `0` none (follow program), `1` temporarily on, `2` temporarily off. The controller resets it to `0` at the next program start (see [§9](#9-behavior-and-timing)) |
 | `Halblast` | bool | Half-load operation (reduced pump speed) *(inferred)* |
 | `HeizungEin` | bool | Heating active |
 | `MvFrischwasser` | bool | Fresh water solenoid valve open, i.e. the pool is being refilled |
-| `SbEin` | bool | Pool ("Schwimmbad") operation on *(inferred)* |
+| `SbEin` | bool | Pool ("Schwimmbad") operation on. Switched to `true` together with `FilteranlageBetrieb` when the pump started *(inferred)* |
 | `MitWasserspeicher` | bool | Installation has a surge tank; enables the gutter cleaning feature |
 | `RinneEin` | bool | Gutter cleaning running |
 
@@ -165,12 +165,42 @@ Example confirmed against the controller display: `[43200, 57600, 254, 46800, 86
 |---|---|---|
 | `LichtVorhanden` | bool | Underwater light installed |
 | `LichtDimmbar` | bool | Light is dimmable |
-| `Uws1SchwimmbeckenEin` | bool | Underwater light ("Unterwasserscheinwerfer 1") in the pool on |
-| `Uws1SchwimmbeckenDimmer` | int | Dimmer level, 0–100 % |
-| `DmxLichtsteuerungVorhanden` | bool | DMX light control installed (color scenes) |
-| `LichtSzene` | int | Active light scene *(inferred)* |
-| `AppLichtSzene` | int[8] | Light scene exchange array: `[scene, operation, …6 values]`, see [§8](#8-writing-datapoints-commands) |
-| `AppLichtBtnFarben` | int[] | Button colors of the light scenes in the web app (38 values observed) *(inferred)* |
+| `Uws1SchwimmbeckenEin` | bool | Underwater light ("Unterwasserscheinwerfer 1") in the pool on. Independent of the selected scene |
+| `Uws1SchwimmbeckenDimmer` | int | Dimmer level, 0–100 %. Observed `100` with scene 0 and `0` with any other scene, so it seems to apply only to scene 0 |
+| `DmxLichtsteuerungVorhanden` | bool | DMX light control installed (RGBW color scenes) |
+| `LichtSzene` | int | Active light scene number. `0` is the default scene |
+| `AppLichtSzene` | int[8] | Current scene: `[scene, operation, red, green, blue, white, speed, mode]`, see [§7.4.1](#741-light-scenes) |
+| `AppLichtBtnFarben` | int[38] | Display colors for the scene buttons of the web app, see [§7.4.1](#741-light-scenes) |
+
+#### 7.4.1 Light scenes
+
+Installations with DMX control have RGBW color scenes, including a color change mode. The scene can be changed while the light is off; switching on and off (`Uws1SchwimmbeckenEin`) is independent of it.
+
+`AppLichtSzene` layout, confirmed by selecting scenes in the web app and comparing the colors at the pool:
+
+| Index | Meaning |
+|---|---|
+| 0 | Scene number |
+| 1 | Operation. Always `0` in state messages; in commands see [§8](#8-writing-datapoints-commands) |
+| 2 | Red, 0–255 |
+| 3 | Green, 0–255 |
+| 4 | Blue, 0–255 |
+| 5 | White, 0–255 |
+| 6 | Color change speed *(inferred)* |
+| 7 | Mode: `0` static color, `1` color change *(inferred)* |
+
+Observed scenes on one installation:
+
+| Scene | `AppLichtSzene` | Color at the pool |
+|---|---|---|
+| 0 | `[0, 0, 0, 51, 255, 255, 0, 0]` | Blue with white (default scene, dimmer 100) |
+| 2 | `[2, 0, 255, 255, 0, 0, 0, 0]` | Yellow |
+| 4 | `[4, 0, 36, 255, 80, 0, 0, 0]` | Green |
+| 5 | `[5, 0, 238, 0, 255, 255, 177, 1]` | Color change |
+
+When a scene is selected, the controller sends `LichtSzene`, `AppLichtSzene` and `Uws1SchwimmbeckenDimmer` together in one message. While a user browses scenes in the web app, `AppLichtSzene` is repeated about once per second (answers to the web app's "get scene" requests).
+
+`AppLichtBtnFarben` starts with two values (`255, 1`, meaning unknown) followed by six values per scene. They resemble the scene colors but are not identical (e.g. scene 5: `238, 223, 255, 223, 177, 1` vs. `238, 0, 255, 255, 177, 1`), so they are probably display colors for the buttons rather than the DMX values. The web app also reads scene names from configuration variables `s_NameLichtszene1` … `s_NameLichtszene9`, which suggests up to nine scenes; where the controller provides them is unknown.
 
 ### 7.5 Cover
 
@@ -265,8 +295,8 @@ Writing uses the same format as reading: send the datapoint with the `m_` prefix
 | Stop cover | `{"m_AppAbdeckung": [1, 1, 0, 0, 0, 0, 0]}` | |
 | Light scene: get | `{"m_AppLichtSzene": [scene, 0, 0, 0, 0, 0, 0, 0]}` | |
 | Light scene: select | `{"m_AppLichtSzene": [scene, 1, 0, 0, 0, 0, 0, 0]}` | |
-| Light scene: set (preview) | `{"m_AppLichtSzene": [scene, 2, v1, v2, v3, v4, v5, v6]}` | Meaning of `v1…v6` (color channels) not analyzed |
-| Light scene: save | `{"m_AppLichtSzene": [scene, 3, v1, v2, v3, v4, v5, v6]}` | |
+| Light scene: set (preview) | `{"m_AppLichtSzene": [scene, 2, r, g, b, w, speed, mode]}` | Value layout as in [§7.4.1](#741-light-scenes) |
+| Light scene: save | `{"m_AppLichtSzene": [scene, 3, r, g, b, w, speed, mode]}` | |
 | Light scene: cancel | `{"m_AppLichtSzene": [scene, 4, 0, 0, 0, 0, 0, 0]}` | |
 
 The first element of `AppAbdeckung` is the cover number; installations with several covers use `1…n`.
@@ -278,8 +308,39 @@ The first element of `AppAbdeckung` is the cover number; installations with seve
 Observed on one installation:
 
 - **Several clients can be connected at the same time.** A second client logged in while the first stayed connected.
-- **Every login triggers a full state for all clients.** When any client logs in, *all* connected clients receive the complete state (both messages) again. Clients must handle full states at any time.
+- **Every login triggers a full state for all clients.** When any client logs in, *all* connected clients receive the complete state (both messages) again. Clients must handle full states at any time. Confirmed again when a user opened the web app while another client was connected.
+- **Changes made elsewhere are pushed to all clients.** Switching the light or selecting scenes in the web app produced state messages on a second, passive client within the same second.
 - **Deltas** contain only changed datapoints. With the pump off, the water temperature changed by 0.1 °C roughly every 15 minutes and pH by 0.01 occasionally, even though `WasserwerteGueltig` was `false`.
+- **Pump start sequence** (filter pump switched on temporarily from the web app, winter, cold pool):
+
+  | Time | Message |
+  |---|---|
+  | +0 s | `{"m_FilterpumpeVoruebergehendSchalten": 1}` |
+  | +2 s | `{"m_SbEin": true, "m_FilteranlageBetrieb": true}` |
+  | +3 s | `{"m_TempIst_1_2": 21.0, "m_RedoxIst": 711, "m_pHIst": 6.84, "m_ChlorIst": 0.04, "m_WasserwerteGueltig": true}` |
+  | then | Water values about once per second |
+
+- **Pump stop sequence** (filter pump switched off temporarily from the web app):
+
+  | Time | Message |
+  |---|---|
+  | +0 s | `{"m_FilterpumpeVoruebergehendSchalten": 2}` |
+  | +2 s | `{"m_ChlorIst": 0.71, "m_SbEin": false, "m_FilteranlageBetrieb": false}` |
+  | +3 s | `{"m_TempIst_1_2": 5.5, …, "m_WasserwerteGueltig": false}` |
+  | then | The values keep changing (e.g. chlorine falling quickly), although they are no longer valid |
+
+- **Temporary overrides last until the next program start.** After "temporarily on" (`1`) the value stayed `1` for about 30 minutes until the user chose "temporarily off" (`2`); switching from on to off goes directly from `1` to `2`, not via `0`. At the next start of the timer program the controller reset the override and started the pump:
+
+  | Time | Message |
+  |---|---|
+  | 12:00:20 | `{"m_FilterpumpeVoruebergehendSchalten": 0}` |
+  | 12:00:22 | `{"m_SbEin": true, "m_FilteranlageBetrieb": true}` |
+  | 12:00:23 | `{"m_TempIst_1_2": 17.0, …, "m_WasserwerteGueltig": true}` |
+
+  So "temporarily off" means "off until the next program window starts". Clients can show the next program start while the override is active.
+- **Fresh water refill** was observed as `{"m_MvFrischwasser": true}` followed 23 seconds later by `{"m_MvFrischwasser": false}`, about 35 minutes after the pump started.
+- **Values settle slowly after the pump starts.** `WasserwerteGueltig` became `true` three seconds after the pump started, but the probes still showed the water standing in the pipes and the equipment room. The temperature fell from 21.0 °C to about 6 °C over roughly three minutes (the actual pool temperature in winter), pH rose from 6.80 to over 7.2, and chlorine peaked at 0.49 mg/l before falling. Clients should treat values in the first minutes after a pump start as provisional.
+- **While the pump runs, values update often:** roughly every 1–3 seconds per value during settling, each message carrying only the values that changed.
 - The web app reconnects every 3 seconds after a connection loss, without limit.
 - The controller does not reply to the heartbeat.
 
@@ -345,7 +406,7 @@ websocat ws://192.0.2.10:56525/user
 - Weekday bit order in `FilterLaufzeiten` and the meaning of its last element.
 - Values of `FilterBetriebsart` other than `2`.
 - Exact semantics of `AppAbdeckung` (indices 1 and 6 in state messages, the large numbers in open/close commands).
-- Meaning of the light scene values and `AppLichtBtnFarben`.
+- Confirmation of the light scene speed/mode values, the first two values of `AppLichtBtnFarben`, and the number and names of the scenes.
 - Whether the controller accepts writes to datapoints the web app never writes.
 - Whether idle connections without heartbeat are closed, and after how long.
 - Differences between firmware versions and the related `CPR` and `BC` controller models, whose web app variants expose more datapoints (attractions, counter-current systems, climate control, pool robots).

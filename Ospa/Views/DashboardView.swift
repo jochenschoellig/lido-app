@@ -118,8 +118,8 @@ struct DashboardView: View {
         switch state.filterOverride {
         case .temporarilyOn: return "Vorübergehend an"
         case .temporarilyOff:
-            // The user wants to know when the pump starts again. Assumption to verify at the next
-            // program start: the timer program still starts the pump despite "temporarily off".
+            // The user wants to know when the pump starts again. Confirmed on 2026-11-26: the controller
+            // resets the override at the next program start and starts the pump.
             if case .nextStart(let start)? = schedule {
                 return "Vorübergehend aus · Start \(Self.relativeStart(start, now: date))"
             }
