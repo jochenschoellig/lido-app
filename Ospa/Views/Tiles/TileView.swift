@@ -35,7 +35,7 @@ struct AccessoryTile: View {
             }
         }
         .foregroundStyle(isActive ? Color.black.opacity(0.85) : .white)
-        .frame(maxWidth: .infinity, minHeight: 120, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
         .padding(14)
         .tileBackground(isActive: isActive)
         .accessibilityElement(children: .combine)
@@ -77,7 +77,7 @@ struct MeasurementTile: View {
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.white.opacity(0.7))
         }
-        .frame(maxWidth: .infinity, minHeight: 140, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
         .padding(14)
         .tileBackground(isActive: false)
         .accessibilityElement(children: .ignore)

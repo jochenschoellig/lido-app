@@ -6,7 +6,7 @@ Status: in Klärung (Fragerunde läuft, Stand 2026-11-24).
 Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für die Ospa-Web-App im Browser (HTTP über lokale IP, Zertifikatswarnungen).
 
 ## Features (nach Priorität des Nutzers)
-1. **Poolzustand**: Läuft die Filterpumpe (`FilteranlageBetrieb`)? Messwerte Temperatur, Chlor, pH, Redox (`TempIst_1_2`, `ChlorIst`, `pHIst`, `RedoxIst`). Die Werte stimmen **nur bei laufender Pumpe**, das entspricht `WasserwerteGueltig`. Sonst zeigt die App sie als ungültig bzw. veraltet an. Wird Frischwasser nachgefüllt (`MvFrischwasser`)?
+1. **Poolzustand**: Läuft die Filterpumpe (`FilteranlageBetrieb`)? Messwerte Temperatur, Chlor, pH, Redox (`TempIst_1_2`, `ChlorIst`, `pHIst`, `RedoxIst`). Die Werte stimmen **nur bei laufender Pumpe**, das entspricht `WasserwerteGueltig`. Nach einem Pumpenstart brauchen sie einige Minuten, bis sie stimmen. Die App zeigt sie dann trotzdem an, aber mit dem Hinweis „Werte stabilisieren sich …“, bis sich alle Werte nur noch in einem kleinen Korridor bewegen (Wunsch des Nutzers vom 2026-11-26). Sonst zeigt die App sie als ungültig bzw. veraltet an. Wird Frischwasser nachgefüllt (`MvFrischwasser`)?
    - **Zeitprogramm der Filterpumpe** anzeigen (aus `FilterLaufzeiten`, Idee des Nutzers vom 2026-11-25): welches Programm gerade läuft bzw. wann die Pumpe als Nächstes startet. **Anzeige im Status der Filterpumpen-Kachel**, z. B. „Läuft bis 16:00“ bzw. „Aus · Start 12:00“. Eine Detailansicht ist nicht nötig (Entscheidung des Nutzers).
 2. **Warn- und Störmeldungen** (`Sammelstoerung`, `SammelWarnung` und die einzelnen Meldungsfelder)
 3. **Abdeckung steuern** (öffnen/schließen/stoppen). ⚠️ Sicherheitskritisch, wird nie live getestet.
