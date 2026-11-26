@@ -80,6 +80,16 @@ final class TargetTemperatureUITests: XCTestCase {
         XCTAssertGreaterThan(value, 29.0, valueText.label)
     }
 
+    func testTappingOutsideTheCardClosesIt() {
+        launch("summer")
+        XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 5))
+        element("tile.temperature").tap()
+        XCTAssertTrue(valueText.waitForExistence(timeout: 3))
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)).tap()
+        XCTAssertTrue(valueText.waitForNonExistence(timeout: 3))
+        XCTAssertTrue(element("tile.temperature").isHittable)
+    }
+
     func testInWinterThePausedCardOpensTheEditor() {
         launch("winter")
         XCTAssertTrue(element("card.waterValuesPaused").waitForExistence(timeout: 5))

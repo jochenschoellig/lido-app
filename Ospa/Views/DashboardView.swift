@@ -6,6 +6,13 @@ struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
     @State private var showsTargetTemperature = false
+    /// True while the temperature card is open (animated, shared with `TileZoomOverlay`).
+    @State private var temperatureCardExpanded = false
+    /// The tapped temperature tile (or winter card) in global coordinates; the card grows out of it.
+    @State private var temperatureSourceFrame = CGRect.zero
+    /// False until the first state has been shown. The switch from the "Verbinde …" placeholder to the
+    /// tiles must not be animated, otherwise the footer slides in after launch.
+    @State private var showedFirstState = false
 
     private var state: PoolState { store.state }
     private let columns = [GridItem(.adaptive(minimum: OspaStyle.tileMinWidth), spacing: OspaStyle.spacing)]
@@ -38,7 +45,11 @@ struct DashboardView: View {
                 .padding(.bottom, 32)
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
-                .animation(.smooth, value: state)
+                .animation(showedFirstState ? .smooth : nil, value: state)
+                .onChange(of: store.hasState, initial: true) { _, hasState in
+                    // Enable animations only after the first state was rendered without one.
+                    if hasState { DispatchQueue.main.async { showedFirstState = true } } else { showedFirstState = false }
+                }
             }
             .background { PoolBackground() }
             .navigationTitle("Pool")
@@ -56,7 +67,8 @@ struct DashboardView: View {
             }
         }
         #if os(iOS)
-        .targetTemperatureOverlay(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)
+        .targetTemperatureOverlay(isPresented: $showsTargetTemperature, isExpanded: $temperatureCardExpanded,
+                                  initial: state.targetTemperature ?? 28, sourceFrame: temperatureSourceFrame)
         #endif
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
         // light; overriding only the environment let it switch colors while scrolling (iPhone Duo outer display).
@@ -125,12 +137,17 @@ struct DashboardView: View {
         }
     }
 
-    /// Tapping opens `TargetTemperatureView` (centered card on iOS, popover on the Mac).
+    /// Tapping opens `TargetTemperatureView` (growing out of the tile on iOS, popover on the Mac).
     private func temperatureButton(id: String, @ViewBuilder label: () -> some View) -> some View {
         Button { showsTargetTemperature = true } label: { label() }
             .buttonStyle(.plain)
             .accessibilityHint("Solltemperatur ändern")
             .accessibilityIdentifier(id)
+            #if os(iOS)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { temperatureSourceFrame = $0 }
+            // Cross-fades with the card growing out of it, like the tiles in Apple Home.
+            .opacity(temperatureCardExpanded ? 0 : 1)
+            #endif
             #if os(macOS)
             .targetTemperaturePopover(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)
             #endif

@@ -277,42 +277,95 @@ extension View {
         }
     }
     #else
-    /// On iPhone and iPad, `TargetTemperatureView` opens as a compact card in the middle of the screen
-    /// (user request, modeled on the settings overlay in Things). Apply it to the whole screen.
-    func targetTemperatureOverlay(isPresented: Binding<Bool>, initial: Double) -> some View {
-        modifier(CenteredCardOverlay(isPresented: isPresented) {
-            TargetTemperatureView(initial: initial) { isPresented.wrappedValue = false }
-        })
+    /// On iPhone and iPad, `TargetTemperatureView` opens like the accessory controls in Apple Home (see
+    /// `TileZoomOverlay`). Apply it to the whole screen; `sourceFrame` is the tapped tile in global coordinates.
+    func targetTemperatureOverlay(isPresented: Binding<Bool>, isExpanded: Binding<Bool>, initial: Double,
+                                  sourceFrame: CGRect) -> some View {
+        overlay {
+            TileZoomOverlay(isPresented: isPresented, expanded: isExpanded, sourceFrame: sourceFrame) {
+                TargetTemperatureView(initial: initial) { isPresented.wrappedValue = false }
+            }
+        }
     }
     #endif
 }
 
 #if os(iOS)
-/// Dims the screen and shows a compact card in the middle. Tapping outside closes it.
-private struct CenteredCardOverlay<Card: View>: ViewModifier {
+/// Opens a compact card like the accessory controls in Apple Home: the screen behind blurs, and the card's glass
+/// grows out of the tapped tile while its content scales up and fades in. Closing runs the same way backwards.
+///
+/// Only the background shape's frame, the content's scale/offset and opacities are animated; the card's layout
+/// never changes, so nothing flickers. `expanded` is shared with the dashboard, which fades the source tile out
+/// and in with the same animation, so the tile and the card cross-fade like in Apple Home.
+private struct TileZoomOverlay<Card: View>: View {
     @Binding var isPresented: Bool
+    /// false = shrunk into the tile, true = open. Animated.
+    @Binding var expanded: Bool
+    let sourceFrame: CGRect
     @ViewBuilder let card: () -> Card
 
-    func body(content: Content) -> some View {
-        content.overlay {
-            ZStack {
-                if isPresented {
-                    Color.black.opacity(0.45)
-                        .ignoresSafeArea()
+    /// True from opening until the closing animation has finished.
+    @State private var isVisible = false
+    @State private var cardSize = CGSize.zero
+
+    static var cardCornerRadius: CGFloat { 36 }
+
+    var body: some View {
+        GeometryReader { proxy in
+            let container = proxy.frame(in: .global)
+            let source = sourceFrame.offsetBy(dx: -container.minX, dy: -container.minY)
+            let target = CGRect(x: (container.width - cardSize.width) / 2, y: (container.height - cardSize.height) / 2,
+                                width: cardSize.width, height: cardSize.height)
+            let shape = expanded ? target : source
+            let scale = cardSize.width > 0 ? source.width / cardSize.width : 1
+
+            if isVisible {
+                ZStack {
+                    Rectangle()
+                        .fill(.ultraThinMaterial)
+                        .overlay(Color.black.opacity(0.15))
+                        .opacity(expanded ? 1 : 0)
+                        .contentShape(.rect)
                         .onTapGesture { isPresented = false }
                         .accessibilityHidden(true)
-                        .transition(.opacity)
+
+                    // The card's glass, morphing from the tile's frame to the card's frame.
+                    Color.clear
+                        .glassEffect(.regular, in: RoundedRectangle(
+                            cornerRadius: expanded ? Self.cardCornerRadius : OspaStyle.tileCornerRadius, style: .continuous))
+                        .frame(width: shape.width, height: shape.height)
+                        .position(x: shape.midX, y: shape.midY)
+                        // Fades while it lands on the tile, so the tile shows through instead of popping in at the end.
+                        .opacity(expanded ? 1 : 0)
+
                     card()
                         .frame(maxWidth: 360)
-                        .background(Color(red: 0.15, green: 0.18, blue: 0.25),
-                                    in: RoundedRectangle(cornerRadius: 36, style: .continuous))
-                        .shadow(color: .black.opacity(0.35), radius: 30, y: 10)
+                        .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
+                        .scaleEffect(expanded ? 1 : scale)
+                        .offset(x: expanded ? 0 : source.midX - target.midX, y: expanded ? 0 : source.midY - target.midY)
+                        .opacity(expanded ? 1 : 0)
                         .padding(20)
                         .accessibilityAddTraits(.isModal)
-                        .transition(.scale(scale: 0.92).combined(with: .opacity))
+                }
+                .frame(width: container.width, height: container.height)
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(isVisible)
+        .onChange(of: isPresented) { _, presented in
+            if presented {
+                isVisible = true
+                // Let the card lay out at its final size first, then grow it out of the tile.
+                DispatchQueue.main.async {
+                    withAnimation(.spring(duration: 0.45, bounce: 0.12)) { expanded = true }
+                }
+            } else {
+                withAnimation(.spring(duration: 0.38, bounce: 0)) {
+                    expanded = false
+                } completion: {
+                    if !isPresented { isVisible = false }
                 }
             }
-            .animation(.smooth(duration: 0.25), value: isPresented)
         }
     }
 }
