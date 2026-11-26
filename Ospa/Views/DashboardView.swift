@@ -14,7 +14,15 @@ struct DashboardView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     if store.hasState {
-                        content
+                        if store.isStale {
+                            StaleBanner(connection: store.connection, lastUpdate: store.lastUpdate)
+                        }
+                        // Grey out everything when the values may be outdated (user request).
+                        VStack(alignment: .leading, spacing: 24) { content }
+                            .saturation(store.isStale ? 0 : 1)
+                            .opacity(store.isStale ? 0.45 : 1)
+                            .allowsHitTesting(!store.isStale)
+                            .animation(.smooth, value: store.isStale)
                     } else {
                         ConnectionPlaceholder(connection: store.connection)
                     }
@@ -186,6 +194,42 @@ private struct StatusSummary: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .glassEffect(.regular, in: .capsule)
+    }
+}
+
+/// Prominent hint when the shown values may be outdated because the connection is gone.
+private struct StaleBanner: View {
+    let connection: PoolStore.Connection
+    let lastUpdate: Date?
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: connection == .accessDenied ? "lock.fill" : "wifi.exclamationmark")
+                .font(.title2)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(subtitle).font(.subheadline).opacity(0.8)
+            }
+            Spacer(minLength: 0)
+            if connection != .accessDenied {
+                ProgressView().controlSize(.small).tint(.white)
+            }
+        }
+        .foregroundStyle(.white)
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassEffect(.regular.tint(.gray.opacity(0.6)), in: RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var title: String {
+        connection == .accessDenied ? "Zugriff verweigert" : "Keine Verbindung zur Steuerung"
+    }
+
+    private var subtitle: String {
+        let stand = lastUpdate.map { "Stand \($0.formatted(date: .omitted, time: .shortened))" } ?? "Stand unbekannt"
+        if connection == .accessDenied { return "Passwort in den Einstellungen prüfen · " + stand }
+        return stand + " · neuer Versuch läuft"
     }
 }
 

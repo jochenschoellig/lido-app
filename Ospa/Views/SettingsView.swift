@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(PoolStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AppSettings.hostKey) private var host = AppSettings.defaultHost
+    @State private var password = Keychain.controllerPassword
     @State private var useDemo = false
     @State private var scenario = PoolStore.DemoScenario.winter
 
@@ -18,10 +19,13 @@ struct SettingsView: View {
                         .textInputAutocapitalization(.never)
                         #endif
                         .onSubmit(applyMode)
+                    SecureField("Passwort (optional)", text: $password)
+                        .textContentType(.password)
+                        .onSubmit(savePassword)
                 } header: {
                     Text("Steuerung")
                 } footer: {
-                    Text("Die App liest die Werte nur mit und sendet keine Steuerbefehle.")
+                    Text("Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert. Die App liest die Werte nur mit und sendet keine Steuerbefehle.")
                 }
 
                 Section("Demodaten") {
@@ -49,6 +53,7 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fertig") {
+                        savePassword()
                         applyMode()
                         dismiss()
                     }
@@ -66,6 +71,12 @@ struct SettingsView: View {
         #if os(macOS)
         .frame(minWidth: 460, minHeight: 420)
         #endif
+    }
+
+    private func savePassword() {
+        guard password != Keychain.controllerPassword else { return }
+        Keychain.setControllerPassword(password)
+        store.restart()
     }
 
     private func applyMode() {

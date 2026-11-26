@@ -50,10 +50,16 @@ final class PoolStore {
     private(set) var mode: Mode
     /// True while the water values are still settling after a pump start (see `SettlingTracker`).
     private(set) var valuesSettling = false
+    /// True when a state is shown but the connection has been lost for longer than `staleDelay`.
+    private(set) var isStale = false
+
+    /// Short reconnects (e.g. returning to the app) should not flash the "no connection" hint.
+    static let staleDelay: Duration = .seconds(5)
 
     @ObservationIgnored private var clientTask: Task<Void, Never>?
     @ObservationIgnored private var settlingTracker = SettlingTracker()
     @ObservationIgnored private var settlingTask: Task<Void, Never>?
+    @ObservationIgnored private var staleTask: Task<Void, Never>?
 
     init(mode: Mode) {
         self.mode = mode
@@ -92,12 +98,22 @@ final class PoolStore {
     func start() {
         guard case .live(let host) = mode, clientTask == nil,
               let url = OspaProtocol.url(host: host) else { return }
-        let client = OspaClient(url: url)
+        let client = OspaClient(url: url, password: Keychain.controllerPassword)
+        // A new connection starts unconnected, even if a state from before is still shown.
+        connection = .connecting
+        updateStale()
         clientTask = Task { [weak self] in
             for await event in client.events() {
                 self?.handle(event)
             }
         }
+    }
+
+    /// Reconnects, e.g. after the password changed.
+    func restart() {
+        let wasRunning = clientTask != nil
+        stop()
+        if wasRunning || connection == .accessDenied { start() }
     }
 
     /// Stops reading. Call when the app goes to the background.
@@ -111,6 +127,7 @@ final class PoolStore {
     }
 
     private func handle(_ event: OspaClient.Event) {
+        defer { updateStale() }
         switch event {
         case .connecting:
             // Keep the last known state visible while reconnecting.
@@ -127,6 +144,27 @@ final class PoolStore {
             connection = .accessDenied
         case .disconnected(let reason):
             connection = .disconnected(reason: reason)
+        }
+    }
+
+    /// Shows the stale hint only after the connection has been gone for `staleDelay`.
+    private func updateStale() {
+        guard case .live = mode, hasState, connection != .connected else {
+            staleTask?.cancel()
+            staleTask = nil
+            isStale = false
+            return
+        }
+        if connection == .accessDenied {
+            isStale = true
+            return
+        }
+        guard staleTask == nil, !isStale else { return }
+        staleTask = Task { [weak self] in
+            try? await Task.sleep(for: PoolStore.staleDelay)
+            guard let self, !Task.isCancelled else { return }
+            self.staleTask = nil
+            if self.connection != .connected { self.isStale = true }
         }
     }
 

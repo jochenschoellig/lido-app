@@ -8,7 +8,7 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 ## Features (nach Priorität des Nutzers)
 1. **Poolzustand**: Läuft die Filterpumpe (`FilteranlageBetrieb`)? Messwerte Temperatur, Chlor, pH, Redox (`TempIst_1_2`, `ChlorIst`, `pHIst`, `RedoxIst`). Die Werte stimmen **nur bei laufender Pumpe**, das entspricht `WasserwerteGueltig`. Nach einem Pumpenstart brauchen sie einige Minuten, bis sie stimmen. Die App zeigt sie dann trotzdem an, aber mit dem Hinweis „Werte stabilisieren sich …“, bis sich alle Werte nur noch in einem kleinen Korridor bewegen (Wunsch des Nutzers vom 2026-11-26). Sonst zeigt die App sie als ungültig bzw. veraltet an. Wird Frischwasser nachgefüllt (`MvFrischwasser`)?
    - **Zeitprogramm der Filterpumpe** anzeigen (aus `FilterLaufzeiten`, Idee des Nutzers vom 2026-11-25): welches Programm gerade läuft bzw. wann die Pumpe als Nächstes startet. **Anzeige im Status der Filterpumpen-Kachel**, z. B. „Läuft bis 16:00“ bzw. „Aus · Start 12:00“. Eine Detailansicht ist nicht nötig (Entscheidung des Nutzers).
-2. **Warn- und Störmeldungen** (`Sammelstoerung`, `SammelWarnung` und die einzelnen Meldungsfelder)
+2. **Warn- und Störmeldungen** (`Sammelstoerung`, `SammelWarnung` und die einzelnen Meldungsfelder). **Nur anzeigen, nicht quittieren** (Entscheidung vom 2026-11-26): Meldungen bleiben oben sichtbar, bis sie von selbst verschwinden oder am Display bzw. in der Web-App quittiert werden.
 3. **Abdeckung steuern** (öffnen/schließen/stoppen). ⚠️ Sicherheitskritisch, wird nie live getestet.
 4. **Licht steuern** (an/aus, Dimmer, DMX-Szenen). Das Licht kann RGBW-Farben und einen Farbwechselmodus. Das Menü der Web-App dafür findet der Nutzer kompliziert, die App soll das einfacher lösen (Hinweis vom 2026-11-26).
 5. **Einstellungen** wie Sollwerte (Temperatur, pH, Chlor/Redox usw.)
@@ -38,11 +38,12 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 - **Schnittstellen-Doku auf Englisch** (2026-11-25): Die API-Dokumentation wird vollständig auf Englisch geschrieben, damit sie für das spätere Home-Assistant-Projekt und für andere Entwickler nutzbar ist. Die übrige Projektdoku bleibt Deutsch.
 - **Veröffentlichung**: Die API-Doku wird später in einem **eigenen öffentlichen Projekt** veröffentlicht. Deshalb ist sie eigenständig geschrieben (ohne Bezug auf diese App) und enthält **keine persönlichen Daten**: keine echte IP- oder MAC-Adresse, keine Mitschnitte des Nutzers, nur neutrale Beispielwerte.
 - **Benachrichtigungen** (2026-11-24): Meldungen werden **beim Öffnen der App sehr deutlich** angezeigt. Darüber hinaus fragen nur die **Widgets** (Home- und Sperrbildschirm) im Rahmen ihres Timeline-Budgets im Hintergrund ab: verbinden, Komplettzustand lesen, trennen. Kein Background-App-Refresh, keine lokalen Push-Mitteilungen, keine Menüleisten-App. Verlässliche Benachrichtigungen kommen später über die **Home-Assistant-Integration** (HA läuft beim Nutzer bereits).
+- **Verbindungsabbruch deutlich anzeigen** (2026-11-26): Ist die App länger als 5 s nicht verbunden, werden alle Kacheln ausgegraut und oben erscheint „Keine Verbindung zur Steuerung · Stand <Uhrzeit>“.
 - **Mac-App**: eine normale Fenster-App, keine Menüleisten- oder Hintergrund-App.
 - **App-Name: „Ospa“** (Anzeigename unter dem Icon).
 - **Nur lokales Netz** (2026-11-24): Die App verbindet sich direkt mit der Steuerung im WLAN. Für unterwegs plant der Nutzer später ein VPN. Die App braucht dafür keinen eigenen Cloud-Dienst, die Adresse der Steuerung muss aber einstellbar sein (Default `192.168.1.76`).
 - **Plattformen** (2026-11-24): so universell wie möglich, aber nativ. Ein SwiftUI-Multiplatform-Target für iPhone, iPad und **Mac (natives macOS, kein Catalyst)**. Adaptive Layouts für alle Bildschirmgrößen, ausdrücklich auch das iPhone Duo (Außendisplay und aufgeklappt). Apple Watch kommt später infrage.
-- Kein Passwort nötig (die Steuerung akzeptiert ein leeres Passwort). Ein optionales Passwort wird trotzdem unterstützt und in der Keychain gespeichert.
+- Kein Passwort nötig (die Steuerung akzeptiert ein leeres Passwort). Ein **optionales Passwortfeld** kommt trotzdem in die Einstellungen, falls später eines gesetzt wird (bestätigt 2026-11-26). Gespeichert wird es in der Keychain.
 - Steuerbefehle werden nicht live getestet. Die Abdeckung ist sicherheitskritisch, Licht nur nach Freigabe (siehe `CLAUDE.md`).
 
 ## Konzept: Absicherung der Abdeckung (vom Nutzer bestätigt am 2026-11-24)

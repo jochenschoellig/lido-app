@@ -26,8 +26,9 @@ struct AccessoryTile: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(2)
+                    .font(OspaStyle.tileTitleFont)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Text(status)
                     .font(.subheadline)
                     .foregroundStyle(isActive ? Color.black.opacity(0.55) : .white.opacity(0.7))
@@ -55,7 +56,9 @@ struct MeasurementTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(title, systemImage: systemImage)
-                .font(.subheadline.weight(.semibold))
+                .font(OspaStyle.tileTitleFont)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .foregroundStyle(.white.opacity(0.85))
 
             Spacer(minLength: 0)
@@ -140,3 +143,4 @@ extension View {
         }
     }
 }
+

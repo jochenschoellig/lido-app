@@ -9,6 +9,13 @@ enum OspaStyle {
     /// All tiles share this content height (plus padding), so they can later be rearranged freely.
     static let tileContentHeight: CGFloat = 120
     static let spacing: CGFloat = 12
+    /// Tile titles (user decision on 2026-11-26): 16 pt on iPhone and iPad. On the Mac they must not be
+    /// larger than the window title "Pool", which macOS draws at 15 pt bold in the unified toolbar.
+    #if os(macOS)
+    static let tileTitleFont: Font = .system(size: 15, weight: .semibold)
+    #else
+    static let tileTitleFont: Font = .system(size: 16, weight: .semibold)
+    #endif
 }
 
 /// Dashboard background, like a Home wallpaper: deep Ospa navy fading into pool water.
