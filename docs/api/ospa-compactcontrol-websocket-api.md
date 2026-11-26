@@ -113,7 +113,7 @@ Types: `bool`, `int`, `float`, `string`, `int[]` (JSON array). "Observed" values
 
 ### 7.1 Water values
 
-The probes only measure correctly while water circulates. When the filter pump is off, `WasserwerteGueltig` is `false` and the values are stale or meaningless (the web app then shows `-----`). The controller may still send changes of these values.
+The probes only measure correctly while water circulates. When the filter pump is off, `WasserwerteGueltig` is `false` and the values are meaningless (the web app then shows `-----`): they reflect the water standing at the probes in the equipment room. On one installation the temperature read about 20 °C with the pump off, while the pool was at about 6 °C. The controller still sends changes of these values. Right after a pump start the values need a few minutes to settle (see [§9](#9-behavior-and-timing)).
 
 | Datapoint | Type | Unit | Meaning |
 |---|---|---|---|
@@ -139,7 +139,7 @@ The probes only measure correctly while water circulates. When the filter pump i
 | `Halblast` | bool | Half-load operation (reduced pump speed) *(inferred)* |
 | `HeizungEin` | bool | Heating active |
 | `MvFrischwasser` | bool | Fresh water solenoid valve open, i.e. the pool is being refilled |
-| `SbEin` | bool | Pool ("Schwimmbad") operation on *(inferred)* |
+| `SbEin` | bool | Pool ("Schwimmbad") operation on. Switched to `true` together with `FilteranlageBetrieb` when the pump started *(inferred)* |
 | `MitWasserspeicher` | bool | Installation has a surge tank; enables the gutter cleaning feature |
 | `RinneEin` | bool | Gutter cleaning running |
 
@@ -311,6 +311,17 @@ Observed on one installation:
 - **Every login triggers a full state for all clients.** When any client logs in, *all* connected clients receive the complete state (both messages) again. Clients must handle full states at any time. Confirmed again when a user opened the web app while another client was connected.
 - **Changes made elsewhere are pushed to all clients.** Switching the light or selecting scenes in the web app produced state messages on a second, passive client within the same second.
 - **Deltas** contain only changed datapoints. With the pump off, the water temperature changed by 0.1 °C roughly every 15 minutes and pH by 0.01 occasionally, even though `WasserwerteGueltig` was `false`.
+- **Pump start sequence** (filter pump switched on temporarily from the web app, winter, cold pool):
+
+  | Time | Message |
+  |---|---|
+  | +0 s | `{"m_FilterpumpeVoruebergehendSchalten": 1}` |
+  | +2 s | `{"m_SbEin": true, "m_FilteranlageBetrieb": true}` |
+  | +3 s | `{"m_TempIst_1_2": 21.0, "m_RedoxIst": 711, "m_pHIst": 6.84, "m_ChlorIst": 0.04, "m_WasserwerteGueltig": true}` |
+  | then | Water values about once per second |
+
+- **Values settle slowly after the pump starts.** `WasserwerteGueltig` became `true` three seconds after the pump started, but the probes still showed the water standing in the pipes and the equipment room. The temperature fell from 21.0 °C to about 6 °C over roughly three minutes (the actual pool temperature in winter), pH rose from 6.80 to over 7.2, and chlorine peaked at 0.49 mg/l before falling. Clients should treat values in the first minutes after a pump start as provisional.
+- **While the pump runs, values update often:** roughly every 1–3 seconds per value during settling, each message carrying only the values that changed.
 - The web app reconnects every 3 seconds after a connection loss, without limit.
 - The controller does not reply to the heartbeat.
 

@@ -111,6 +111,11 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - Der Nutzer hat die Farben bestätigt. Ergebnis in der englischen Doku, Abschnitt 7.4.1: `AppLichtSzene` = `[Szene, Operation, R, G, B, W, Geschwindigkeit, Modus]`.
 - Das Licht ist RGBW-fähig und hat einen Farbwechselmodus. Das Menü der Web-App dafür findet der Nutzer kompliziert (wichtig für M5).
 
+## Pumpentest vom 2026-11-26 (Nutzer schaltet in der Web-App „Vorübergehend einschalten“)
+- 08:52:02 `FilterpumpeVoruebergehendSchalten: 1`, 08:52:04 `SbEin` und `FilteranlageBetrieb` true, 08:52:05 `WasserwerteGueltig` true und alle Werte
+- Wassertemperatur 21,0 °C (Wasser im Technikraum) fällt in etwa 3 Minuten auf rund 6 °C (echte Beckentemperatur im Winter). pH steigt von 6,80 auf über 7,2, Chlor steigt kurz auf 0,49 mg/l und fällt dann wieder.
+- Werte kommen etwa im Sekundentakt. Komplettzustände um 08:32:01, 08:51:48, 08:52:18 und 08:52:29 sind Logins anderer Clients (Web-App bzw. Ospa-App).
+
 ## Offene Punkte
 - Delta-Updates bei laufender Anlage mitschneiden (Takt, Rundung)
 - Bedeutung von `AppAbdeckung[0..6]` (aus `CoverControl` bekannt: `[2]` = Öffnen aktiv/läuft, `[3]` = Auf-Taste hervorgehoben, `[4]` = Schließen aktiv/läuft, `[5]` = Zu-Taste hervorgehoben. Am 2026-11-24 war der Wert `[1,0,0,0,0,1,0]`, die Abdeckung also vermutlich zu. Die Web-App löst Auf/Zu/Stopp mit einem einfachen Tipp aus, ohne Bestätigung und ohne Gedrückthalten.), `FilterBetriebsart`, `FilterLaufzeiten` klären
