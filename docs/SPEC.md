@@ -23,7 +23,7 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
   - **Folge für uns:** Unsere Widgets sollen **nicht** auf HomeView erscheinen. Beim Bau der Widgets prüfen, ob sich HomeView per `disfavoredLocations` o. Ä. ausschließen lässt. Ohne die nötige Berechtigung erscheinen sie dort ohnehin nicht. Laut Sekundärquellen (MacObserver, Entwicklervereinbarung 6.4) ist dafür eventuell ein CarPlay-Entitlement in einer von Apple festgelegten Kategorie nötig. Das ist **nicht verifiziert**, ebenso wie die Frage, ob das mit dem kostenlosen Personal Team funktioniert.
   - Markenfarben sparsam einsetzen (HIG): Wiedererkennung ja, aber nicht auf Kosten der Information.
 - **Ospa-Farben** als Akzent für den Wiedererkennungswert. Aus dem CSS der Web-App: Primärfarbe `#17274F` (dunkles Marineblau, Ospa-spezifisch). Die übrigen Farben dort (`#26A69A`, `#9C27B0` usw.) sind Quasar-Defaults und keine Markenfarben.
-- **Widget-artige Kacheln** (z. B. Wasserwerte, Filterpumpe, Nachspeisung, Meldungen, Licht, Abdeckung, Temperatur), die der Nutzer wie Apps und Widgets auf dem iOS-Homescreen **frei anordnen** kann (Bearbeitungsmodus, Drag & Drop, ggf. verschiedene Kachelgrößen). Die Anordnung bleibt lokal gespeichert.
+- **Widget-artige Kacheln** (z. B. Wasserwerte, Filterpumpe, Nachspeisung, Meldungen, Licht, Abdeckung, Temperatur) in einer festen Reihenfolge.
 
 ## Später (vom Nutzer gewünscht, nicht im ersten Schritt)
 - iOS-Systemintegration: Widgets (Home- und Sperrbildschirm), Steuerelemente im Kontrollzentrum, Action-Button, App Intents/Kurzbefehle/Siri, ggf. Live Activity
