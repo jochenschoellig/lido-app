@@ -6,7 +6,6 @@ struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
     @AppStorage(TileOrder.key) private var storedOrder = ""
-    @State private var draggedTile: TileID?
     /// False until the first state has been shown. The switch from the "Verbinde …" placeholder to the
     /// tiles must not be animated, otherwise the footer slides down after launch (seen on the Mac).
     @State private var showedFirstState = false
@@ -83,17 +82,9 @@ struct DashboardView: View {
                 if !state.waterValuesValid {
                     WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
                 }
-                // Long-press (iOS) or click (Mac) and drag a tile to move it. No edit mode, no buttons.
-                LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
-                    ForEach(visibleTiles) { tile in
-                        self.tile(tile)
-                            .contentShape(.dragPreview, RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous))
-                            .onDrag {
-                                draggedTile = tile
-                                return NSItemProvider(object: tile.rawValue as NSString)
-                            }
-                            .onDrop(of: [.text], delegate: TileDropDelegate(target: tile, dragged: $draggedTile, order: orderBinding))
-                    }
+                // Moving tiles works like on the Home Screen (iOS) and like desktop widgets (Mac), see `TileGrid`.
+                TileGrid(tiles: visibleTiles, order: orderBinding, columns: columns) { tile in
+                    self.tile(tile)
                 }
             }
         }
@@ -231,27 +222,6 @@ private struct StatusSummary: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .glassEffect(.regular, in: .capsule)
-    }
-}
-
-/// Moves the dragged tile live while it hovers over other tiles, like on the Home Screen.
-private struct TileDropDelegate: DropDelegate {
-    let target: TileID
-    @Binding var dragged: TileID?
-    @Binding var order: [TileID]
-
-    func dropEntered(info: DropInfo) {
-        guard let dragged, dragged != target else { return }
-        withAnimation(.smooth(duration: 0.25)) {
-            order = TileOrder.move(dragged, onto: target, in: order)
-        }
-    }
-
-    func dropUpdated(info: DropInfo) -> DropProposal? { DropProposal(operation: .move) }
-
-    func performDrop(info: DropInfo) -> Bool {
-        dragged = nil
-        return true
     }
 }
 
