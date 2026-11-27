@@ -2,7 +2,7 @@
 #
 # Listens on 127.0.0.1:56525/user, accepts any login, sends the captured snapshot and logs every frame
 # it receives. A write like {"m_TempSoll_1": 28.2} is confirmed by broadcasting the new value, as the real
-# controller is expected to do. With --ignore-writes it never confirms (to test the app's timeout).
+# controller does; selecting a light scene is confirmed with the scene, its colors and the dimmer; editing a scene (get, preview, save, cancel) like the web app expects. With --ignore-writes it never confirms (to test the app's timeout).
 #
 #   python3 tools/fake_controller.py [--ignore-writes] [--log received.jsonl]
 #   then start the app with the launch argument  -controllerHost 127.0.0.1
@@ -18,6 +18,7 @@ parser.add_argument("--log", default=None, help="append received frames as JSON 
 args = parser.parse_args()
 
 frames = [f["data"] for f in json.load(open(SNAPSHOT)) if f["data"].startswith('{"m_')]
+BUTTON_COLORS = next(json.loads(f)["m_AppLichtBtnFarben"] for f in frames if "m_AppLichtBtnFarben" in f)
 clients, lock = [], threading.Lock()
 
 
@@ -83,6 +84,21 @@ def serve(sock):
                 for frame in frames:
                     send(sock, frame)
             writes = {k: v for k, v in message.items() if k.startswith("m_")}
+            scene = writes.get("m_AppLichtSzene")
+            if isinstance(scene, list) and len(scene) == 8:
+                # Like the real controller (observed 2026-11-26): selecting a scene (operation 1) reports the
+                # scene, its colors and the dimmer together. Get (0) and cancel (4) report the stored colors,
+                # preview (2) and save (3) echo the sent values; save also stores them as the button colors
+                # (assumed, not observed on the real controller yet).
+                number, operation = scene[0], scene[1]
+                if operation == 3 and number < 6:
+                    BUTTON_COLORS[2 + 6 * number: 8 + 6 * number] = scene[2:]
+                colors = BUTTON_COLORS[2 + 6 * number: 8 + 6 * number] if number < 6 else [0] * 6
+                writes = {"m_AppLichtSzene": [number, 0] + (scene[2:] if operation in (2, 3) else colors)}
+                if operation == 3:
+                    writes["m_AppLichtBtnFarben"] = BUTTON_COLORS
+                if operation == 1:
+                    writes.update({"m_LichtSzene": number, "m_Uws1SchwimmbeckenDimmer": 100 if number == 0 else 0})
             if writes and not args.ignore_writes:
                 time.sleep(0.5)
                 with lock:

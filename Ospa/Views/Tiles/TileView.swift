@@ -8,16 +8,29 @@ struct AccessoryTile: View {
     let systemImage: String
     var isActive = false
     var activeTint: Color = .orange
+    /// Overrides `activeTint` for the icon circle, e.g. the light's scene color or a rainbow.
+    var activeFill: AnyShapeStyle? = nil
+    /// Color of the symbol in the active circle; dark on light circles.
+    var activeSymbolColor: Color = .white
     var symbolAnimates = false
+    /// The glass reacts to touches. Off for tiles with their own press feedback (light).
+    var interactive = true
+    /// A small symbol after the status, e.g. the color change speed.
+    var statusSymbol: String? = nil
+    /// Spoken instead of `status`, when the visible text leaves out something (light: "An"/"Aus").
+    var accessibilityStatus: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             ZStack {
                 Circle()
-                    .fill(isActive ? activeTint : .white.opacity(0.18))
+                    .fill(isActive ? (activeFill ?? AnyShapeStyle(activeTint)) : AnyShapeStyle(.white.opacity(0.18)))
+                    // A thin edge, so light colors (white scenes) stay visible on the bright tile.
+                    .overlay { Circle().strokeBorder(.black.opacity(isActive ? 0.08 : 0), lineWidth: 1) }
                 Image(systemName: systemImage)
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(isActive ? activeSymbolColor : .white)
+                    .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.rotate, options: .repeat(.continuous), isActive: symbolAnimates)
             }
             .frame(width: 38, height: 38)
@@ -29,7 +42,10 @@ struct AccessoryTile: View {
                     .font(OspaStyle.tileTitleFont)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(status)
+                HStack(spacing: 4) {
+                    Text(status)
+                    if let statusSymbol { Image(systemName: statusSymbol).imageScale(.small) }
+                }
                     .font(.subheadline)
                     .foregroundStyle(isActive ? Color.black.opacity(0.55) : .white.opacity(0.7))
                     .lineLimit(2)
@@ -38,9 +54,9 @@ struct AccessoryTile: View {
         .foregroundStyle(isActive ? Color.black.opacity(0.85) : .white)
         .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
         .padding(14)
-        .tileBackground(isActive: isActive)
+        .tileBackground(isActive: isActive, interactive: interactive)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title), \(status)")
+        .accessibilityLabel("\(title), \(accessibilityStatus ?? status)")
     }
 }
 
@@ -132,15 +148,14 @@ struct WaterValuesPausedCard: View {
 }
 
 extension View {
-    func tileBackground(isActive: Bool) -> some View {
+    /// Active tiles are bright, inactive ones Liquid Glass. The glass is always there and the bright fill fades
+    /// over it, so switching keeps the view's identity: replacing the background view made the new glass appear
+    /// with its own effect, which looked odd when switching the light off by tapping (user report).
+    /// `interactive` lets the glass react to touches; tiles with their own press feedback turn it off.
+    func tileBackground(isActive: Bool, interactive: Bool = true) -> some View {
         let shape = RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous)
-        return Group {
-            if isActive {
-                background(.white.opacity(0.92), in: shape)
-            } else {
-                glassEffect(.regular.interactive(), in: shape)
-            }
-        }
+        return background { shape.fill(.white.opacity(isActive ? 0.92 : 0)) }
+            .glassEffect(.regular.interactive(interactive), in: shape)
     }
 }
 

@@ -11,6 +11,9 @@ struct OspaApp: App {
                 .environment(store)
                 #if os(macOS)
                 .background(LaunchWindowSize())
+                // Below about 295 pt, macOS moves the settings button into the toolbar's overflow menu (»).
+                // The window can't get that narrow (user request); WindowGroup takes the minimum from here.
+                .frame(minWidth: 320)
                 #endif
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     // Only keep the connection open while the app is visible.

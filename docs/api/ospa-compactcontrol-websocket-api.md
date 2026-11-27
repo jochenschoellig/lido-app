@@ -200,7 +200,9 @@ Observed scenes on one installation:
 
 When a scene is selected, the controller sends `LichtSzene`, `AppLichtSzene` and `Uws1SchwimmbeckenDimmer` together in one message. While a user browses scenes in the web app, `AppLichtSzene` is repeated about once per second (answers to the web app's "get scene" requests).
 
-`AppLichtBtnFarben` starts with two values (`255, 1`, meaning unknown) followed by six values per scene. They resemble the scene colors but are not identical (e.g. scene 5: `238, 223, 255, 223, 177, 1` vs. `238, 0, 255, 255, 177, 1`), so they are probably display colors for the buttons rather than the DMX values. The web app also reads scene names from configuration variables `s_NameLichtszene1` … `s_NameLichtszene9`, which suggests up to nine scenes; where the controller provides them is unknown.
+`AppLichtBtnFarben` starts with two values (`255, 1`, meaning unknown) followed by six values per scene in the same order as `AppLichtSzene[2…7]`: red, green, blue, white, speed, mode. They resemble the scene colors but are not identical (e.g. scene 5: `238, 223, 255, 223, 177, 1` vs. `238, 0, 255, 255, 177, 1`), so they are display colors for the buttons rather than the DMX values. The web app colors each scene button with the first three values and shows a rainbow instead when the mode value is non-zero.
+
+**How the web app's light dialog works** (from its code): with `DmxLichtsteuerungVorhanden` it shows an on/off button and six scene buttons (scenes 0–5) and **no dimmer**; the dimmer slider (`Uws1SchwimmbeckenDimmer`) appears only for `LichtDimmbar` installations without DMX. Tapping a scene button sends *select* (operation 1). Holding a scene button for 300 ms sends *get* (operation 0) repeatedly until `AppLichtSzene` reports that scene, then opens a color editor (color wheel for red/green/blue, a slider for white, speed and mode) that previews with *set* (2) and ends with *save* (3) or *cancel* (4). The web app also reads scene names from configuration variables `s_NameLichtszene1` … `s_NameLichtszene9`, which suggests up to nine scenes; where the controller provides them is unknown.
 
 ### 7.5 Cover
 
@@ -276,14 +278,14 @@ Boolean datapoints; `true` means active. `Sammelstoerung` (collective fault) and
 
 ## 8. Writing datapoints (commands)
 
-> ⚠️ **Except for the target temperature, none of the commands below has been verified by the author against a real controller.** They are taken from the web app code. Read the [safety note](#ospa-compactcontrol-web-s--local-websocket-api) first.
+> ⚠️ **Except for the target temperature and switching the light, none of the commands below has been verified by the author against a real controller.** They are taken from the web app code. Read the [safety note](#ospa-compactcontrol-web-s--local-websocket-api) first.
 
 Writing uses the same format as reading: send the datapoint with the `m_` prefix and the new value. The web app's generic settings dialog builds commands as `{"m_" + datapoint: value}`.
 
 | Action | Message | Notes |
 |---|---|---|
 | Set target temperature | `{"m_TempSoll_1": 28.0}` | Step 0.2 °C, range 3–38 °C in the web app's settings (8–38 °C in another dialog). The web app sends the value with `JSON.stringify` when the user confirms (`28`, `28.2`); cancelling sends the previous value again. It adds the steps as floating point numbers, so values like `28.200000000000003` can occur; rounding to one decimal is recommended. **Verified on a real controller:** the controller acknowledges the write within about 0.3 s by sending the new value as a normal delta (`{"m_TempSoll_1":5.2}`); an integer such as `5` is accepted and reported back as `5.0`. |
-| Light on / off | `{"m_Uws1SchwimmbeckenEin": true}` / `false` | |
+| Light on / off | `{"m_Uws1SchwimmbeckenEin": true}` / `false` | **Verified on a real controller:** acknowledged within about 0.2 s with the same value as a delta (`{"m_Uws1SchwimmbeckenEin":true}`). |
 | Dim light | `{"m_Uws1SchwimmbeckenDimmer": 70}` | 0–100 |
 | Filter pump temporarily on | `{"m_FilterpumpeVoruebergehendSchalten": 1}` | Only in `FilterBetriebsart == 2` |
 | Filter pump temporarily off | `{"m_FilterpumpeVoruebergehendSchalten": 2}` | |
@@ -298,6 +300,8 @@ Writing uses the same format as reading: send the datapoint with the `m_` prefix
 | Light scene: set (preview) | `{"m_AppLichtSzene": [scene, 2, r, g, b, w, speed, mode]}` | Value layout as in [§7.4.1](#741-light-scenes) |
 | Light scene: save | `{"m_AppLichtSzene": [scene, 3, r, g, b, w, speed, mode]}` | |
 | Light scene: cancel | `{"m_AppLichtSzene": [scene, 4, 0, 0, 0, 0, 0, 0]}` | |
+
+Observed for *get*, *set* and *cancel* (the light was off): *get* is answered within about 0.2 s with `AppLichtSzene` holding the scene's stored values (operation `0`); *set* is echoed with the sent values (operation `0`); *cancel* reports the stored values again together with `Uws1SchwimmbeckenDimmer`. The active scene (`LichtSzene`) and the light's on/off state did not change. The stored values can differ a lot from the button color in `AppLichtBtnFarben` (a scene shown as yellow button stored green). After *save* the controller updates `AppLichtBtnFarben` itself: the button color is the light color brightened by the white channel (each channel at least about 0.875 × white; white 255 gives 223), e.g. stored `234, 255, 0, W 255` → button `234, 255, 223, 223`.
 
 The first element of `AppAbdeckung` is the cover number; installations with several covers use `1…n`.
 

@@ -33,7 +33,7 @@ public struct PoolState: Sendable, Equatable {
 
     public subscript(name: String) -> DatapointValue? { datapoints[name] }
 
-    private func bool(_ name: String) -> Bool { datapoints[name]?.boolValue ?? false }
+    func bool(_ name: String) -> Bool { datapoints[name]?.boolValue ?? false }
     private func double(_ name: String) -> Double? { datapoints[name]?.doubleValue }
 }
 
