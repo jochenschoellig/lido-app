@@ -8,6 +8,10 @@ struct AccessoryTile: View {
     let systemImage: String
     var isActive = false
     var activeTint: Color = .orange
+    /// Overrides `activeTint` for the icon circle, e.g. the light's scene color or a rainbow.
+    var activeFill: AnyShapeStyle? = nil
+    /// Color of the symbol in the active circle; dark on light circles.
+    var activeSymbolColor: Color = .white
     var symbolAnimates = false
     /// The glass reacts to touches. Off for tiles with their own press feedback (light).
     var interactive = true
@@ -16,10 +20,13 @@ struct AccessoryTile: View {
         VStack(alignment: .leading, spacing: 10) {
             ZStack {
                 Circle()
-                    .fill(isActive ? activeTint : .white.opacity(0.18))
+                    .fill(isActive ? (activeFill ?? AnyShapeStyle(activeTint)) : AnyShapeStyle(.white.opacity(0.18)))
+                    // A thin edge, so light colors (white scenes) stay visible on the bright tile.
+                    .overlay { Circle().strokeBorder(.black.opacity(isActive ? 0.08 : 0), lineWidth: 1) }
                 Image(systemName: systemImage)
                     .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(isActive ? activeSymbolColor : .white)
+                    .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.rotate, options: .repeat(.continuous), isActive: symbolAnimates)
             }
             .frame(width: 38, height: 38)

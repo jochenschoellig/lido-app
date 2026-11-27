@@ -116,16 +116,16 @@ struct DashboardView: View {
             MessagesBanner(messages: state.activeMessages)
         }
 
-        GlassEffectContainer(spacing: OspaStyle.spacing) {
-            VStack(spacing: OspaStyle.spacing) {
-                if !state.waterValuesValid {
-                    // In winter, this card is the way to the target temperature.
-                    temperatureButton(id: "card.waterValuesPaused") { temperatureSource }
-                }
-                LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
-                    if state.waterValuesValid { waterTiles }
-                    controlTiles
-                }
+        // No GlassEffectContainer around the tiles: inside one, the glass ignores `scaleEffect`, so a pressed tile
+        // shrank its content and bright fill but not its glass (double edge, user report).
+        VStack(spacing: OspaStyle.spacing) {
+            if !state.waterValuesValid {
+                // In winter, this card is the way to the target temperature.
+                temperatureButton(id: "card.waterValuesPaused") { temperatureSource }
+            }
+            LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
+                if state.waterValuesValid { waterTiles }
+                controlTiles
             }
         }
     }
@@ -178,9 +178,13 @@ struct DashboardView: View {
 
     /// The light tile as drawn, also used by the overlay for the copy that grows into the card.
     private var lightTileFace: some View {
-        AccessoryTile(title: "Licht", status: lightStatus,
-                      systemImage: store.displayedLightOn ? "lightbulb.max.fill" : "lightbulb.fill",
-                      isActive: store.displayedLightOn, activeTint: .yellow, interactive: false)
+        // The icon circle shows the selected scene's color (user request), the color change scene as a rainbow.
+        let scene = state.lightScenes.first { $0.number == store.displayedLightScene }
+        return AccessoryTile(title: "Licht", status: lightStatus,
+                             systemImage: store.displayedLightOn ? "lightbulb.max.fill" : "lightbulb.slash.fill",
+                             isActive: store.displayedLightOn, activeTint: .yellow, activeFill: scene?.fill,
+                             activeSymbolColor: scene?.isLight == true ? .black.opacity(0.7) : .white,
+                             interactive: false)
     }
 
     /// A short tap on the whole tile switches the light, a long press opens its card with the colors

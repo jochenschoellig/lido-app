@@ -30,14 +30,18 @@ struct TargetTemperatureView: View {
     }
 
     var body: some View {
-        VStack(spacing: 14) {
-            CardHeader(title: "Temperatur", close: close)
-            content
-        }
-        .padding(20)
-        #if os(macOS)
-        .frame(width: 300, height: 470)
-        #endif
+        content
+            .padding(20)
+            #if os(iOS)
+            // Keeps the wide value clear of the close button on narrow screens (iPhone Duo outer display).
+            .padding(.top, 12)
+            #endif
+            .cardCloseButton(close)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Temperatur")
+            #if os(macOS)
+            .frame(width: 300, height: 450)
+            #endif
     }
 
     private var content: some View {
@@ -76,7 +80,9 @@ struct TargetTemperatureView: View {
             }
             .font(.subheadline)
             .multilineTextAlignment(.center)
-            .frame(minHeight: 44, alignment: .top)
+            .lineLimit(2)
+            // Always room for the water line and a two-line message, so a message never moves the card.
+            .frame(height: 70, alignment: .top)
         }
         .disabled(!store.canWrite)
         .onAppear { store.clearTargetTemperatureError() }

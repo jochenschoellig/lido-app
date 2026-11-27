@@ -27,14 +27,14 @@ struct LightView: View {
     }
 
     var body: some View {
-        VStack(spacing: 14) {
-            CardHeader(title: "Licht", close: close)
-            content
-        }
-        .padding(20)
-        #if os(macOS)
-        .frame(width: 300, height: 450)
-        #endif
+        content
+            .padding(20)
+            .cardCloseButton(close)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Licht")
+            #if os(macOS)
+            .frame(width: 300, height: 420)
+            #endif
     }
 
     private var content: some View {
@@ -61,7 +61,7 @@ struct LightView: View {
                         if !dragging { store.setLightDimmer(Int(dimmerDraft)) }
                     }
                 } else {
-                    LightSwitch(isOn: isOn, color: selectedScene.map(Self.color) ?? .yellow,
+                    LightSwitch(isOn: isOn, color: selectedScene?.color ?? .yellow,
                                 colorChange: selectedScene?.colorChange ?? false) {
                         store.clearLightErrors()
                         store.setLight(!isOn)
@@ -75,10 +75,12 @@ struct LightView: View {
                 sceneGrid
             }
 
+            // Always room for two lines, so a message never moves or shrinks the rest of the card.
             statusLine
                 .font(.subheadline)
                 .multilineTextAlignment(.center)
-                .frame(minHeight: 28, alignment: .top)
+                .lineLimit(2)
+                .frame(height: 40, alignment: .top)
         }
         .disabled(!store.canWrite)
         .onAppear { store.clearLightErrors() }
@@ -108,7 +110,7 @@ struct LightView: View {
                     store.clearLightErrors()
                     store.selectLightScene(scene.number)
                 } label: {
-                    SceneCircle(color: Self.color(scene), colorChange: scene.colorChange, selected: selected)
+                    SceneCircle(color: scene.color, colorChange: scene.colorChange, selected: selected)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Szene \(scene.number + 1), \(scene.colorName)")
@@ -138,8 +140,22 @@ struct LightView: View {
         }
     }
 
-    static func color(_ scene: LightScene) -> Color {
-        Color(red: Double(scene.red) / 255, green: Double(scene.green) / 255, blue: Double(scene.blue) / 255)
+}
+
+extension LightScene {
+    /// The scene's display color (the color change scene: its first color, see `fill`).
+    var color: Color {
+        Color(red: Double(red) / 255, green: Double(green) / 255, blue: Double(blue) / 255)
+    }
+
+    /// Fill for circles and the switch: the color, or a rainbow for the color change scene.
+    var fill: AnyShapeStyle {
+        colorChange ? AnyShapeStyle(SceneCircle.rainbow) : AnyShapeStyle(color)
+    }
+
+    /// Light colors (the white scenes, yellow) need a dark symbol on top.
+    var isLight: Bool {
+        !colorChange && (0.299 * Double(red) + 0.587 * Double(green) + 0.114 * Double(blue)) / 255 > 0.6
     }
 }
 
@@ -157,12 +173,14 @@ private struct LightSwitch: View {
                 Capsule().fill(.white.opacity(0.15))
                 if isOn {
                     Capsule()
-                        .fill(colorChange ? AnyShapeStyle(SceneCircle.rainbow)
+                        // Color change: a horizontal rainbow (user request), the circles keep the round one.
+                        .fill(colorChange ? AnyShapeStyle(LinearGradient(colors: SceneCircle.rainbowColors,
+                                                                         startPoint: .leading, endPoint: .trailing))
                               : AnyShapeStyle(LinearGradient(colors: [color.opacity(0.75), color],
                                                              startPoint: .bottom, endPoint: .top)))
                         .transition(.opacity)
                 }
-                Image(systemName: isOn ? "lightbulb.max.fill" : "lightbulb.fill")
+                Image(systemName: isOn ? "lightbulb.max.fill" : "lightbulb.slash.fill")
                     .font(.system(size: 30, weight: .semibold))
                     .foregroundStyle(isOn ? .black.opacity(0.65) : .white.opacity(0.8))
                     .padding(.bottom, 26)
@@ -180,12 +198,13 @@ private struct LightSwitch: View {
 }
 
 /// A scene's color as a circle; the color change scene as a rainbow.
-private struct SceneCircle: View {
+struct SceneCircle: View {
     let color: Color
     let colorChange: Bool
     let selected: Bool
 
-    static let rainbow = AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center)
+    static let rainbowColors: [Color] = [.red, .yellow, .green, .cyan, .blue, .purple, .red]
+    static let rainbow = AngularGradient(colors: rainbowColors, center: .center)
 
     var body: some View {
         Circle()

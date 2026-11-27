@@ -67,10 +67,8 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
 
                     // The tile itself growing: fades out quickly when opening, back in (and sharp) only shortly
                     // before landing. The card's glass is gone by then, so the copy lands looking exactly like the
-                    // real tile (in a glass container like on the dashboard) and swapping them does not flicker.
-                    GlassEffectContainer {
-                        source()
-                    }
+                    // real tile and swapping them does not flicker.
+                    source()
                         .frame(width: tile.width, height: tile.height)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)

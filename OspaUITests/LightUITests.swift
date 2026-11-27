@@ -59,15 +59,26 @@ final class LightUITests: XCTestCase {
         XCTAssertTrue(element("light.scene.0").isSelected)
 
         element("light.scene.2").tap()
+        // "Wird übernommen …" shows only until the demo confirms after 1.5 s, and XCUITest's tap itself can take
+        // about a second (it waits for the app to idle), so the test checks the result instead of the message.
         XCTAssertTrue(waitUntil(1) { self.element("light.scene.2").isSelected })
         XCTAssertFalse(element("light.scene.0").isSelected)
-        XCTAssertTrue(element("light.sending").waitForExistence(timeout: 2))
         XCTAssertTrue(element("light.sending").waitForNonExistence(timeout: 5))
         XCTAssertTrue(element("light.scene.2").isSelected)
 
         app.buttons["Schließen"].firstMatch.tap()
         XCTAssertTrue(element("light.state").waitForNonExistence(timeout: 3))
         XCTAssertTrue(waitUntil(2) { self.tile.label.contains("An · Gelb") }, tile.label)
+
+        tile.press(forDuration: 1)
+        XCTAssertTrue(element("light.scene.5").waitForExistence(timeout: 3))
+        XCTAssertEqual(element("light.scene.5").label, "Szene 6, Farbwechsel")
+        element("light.scene.5").tap()
+        XCTAssertTrue(waitUntil(1) { self.element("light.scene.5").isSelected })
+        XCTAssertTrue(element("light.sending").waitForNonExistence(timeout: 5))
+        sleep(1)
+        app.buttons["Schließen"].firstMatch.tap()
+        XCTAssertTrue(waitUntil(3) { self.tile.label.contains("An · Farbwechsel") }, tile.label)
     }
 
     func testTheBigSwitchInTheCardTurnsTheLightOff() {
