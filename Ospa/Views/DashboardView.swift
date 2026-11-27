@@ -212,9 +212,6 @@ struct DashboardView: View {
             #if os(iOS)
             .sensoryFeedback(.impact(weight: .medium), trigger: showsLight) { _, shows in shows }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { lightSourceFrame = $0 }
-            .opacity(lightCardVisible ? 0 : 1)
-            // Appears at once when the card has landed, in the same frame the copy disappears (see TileZoomOverlay).
-            .animation(nil, value: lightCardVisible)
             #endif
             #if os(macOS)
             .lightPopover(isPresented: $showsLight, initialDimmer: state.lightDimmer)
@@ -231,10 +228,6 @@ struct DashboardView: View {
             .accessibilityIdentifier(id)
             #if os(iOS)
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { temperatureSourceFrame = $0 }
-            // While the card is open, the overlay draws a copy of the tile that grows into it (like Apple Home).
-            .opacity(temperatureCardVisible ? 0 : 1)
-            // Appears at once when the card has landed, in the same frame the copy disappears (see TileZoomOverlay).
-            .animation(nil, value: temperatureCardVisible)
             #endif
             #if os(macOS)
             .targetTemperaturePopover(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)

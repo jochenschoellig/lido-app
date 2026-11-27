@@ -11,7 +11,7 @@ import SwiftUI
 /// the card's layout. The screen behind is only dimmed slightly (user request).
 struct TileZoomOverlay<Source: View, Card: View>: View {
     @Binding var isPresented: Bool
-    /// True from opening until the closing animation has finished; the dashboard hides the real tile meanwhile.
+    /// True from opening until the closing animation has finished; blocks touches on the dashboard meanwhile.
     @Binding var isVisible: Bool
     let sourceFrame: CGRect
     /// The tiles' area in global coordinates, without the title bar and the safe area. The card is centered in it,
@@ -22,6 +22,8 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
     @ViewBuilder let card: () -> Card
 
     @State private var expanded = false
+    /// From the start of the closing animation until the overlay is gone.
+    @State private var closing = false
     @State private var cardSize = CGSize.zero
 
     private static var cardCornerRadius: CGFloat { 36 }
@@ -65,15 +67,16 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                         .frame(width: shape.width, height: shape.height)
                         .position(x: shape.midX, y: shape.midY)
 
-                    // The tile itself growing: fades out quickly when opening, back in (and sharp) only shortly
-                    // before landing. The card's glass is gone by then, so the copy lands looking exactly like the
-                    // real tile and swapping them does not flicker.
+                    // A copy of the tile that grows with the glass and fades out quickly, so the card seems to grow
+                    // out of the tile. Only when opening: the real tile always stays in its place (hiding it left a
+                    // hole wherever the card did not cover it, user report), so closing needs no copy, the card
+                    // just shrinks into the tile and fades away there.
                     source()
                         .frame(width: tile.width, height: tile.height)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
-                        .animation(expanded ? .easeOut(duration: 0.12) : .easeOut(duration: 0.12).delay(0.08)) {
-                            $0.blur(radius: expanded ? 6 : 0).opacity(expanded ? 0 : 1)
+                        .animation(expanded ? .easeOut(duration: 0.12) : nil) {
+                            $0.blur(radius: expanded ? 6 : 0).opacity(expanded || closing ? 0 : 1)
                         }
                         .scaleEffect(tileScale)
                         .position(x: shape.midX, y: shape.midY)
@@ -118,19 +121,13 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                     withAnimation(Self.openAnimation) { expanded = true }
                 }
             } else {
-                withAnimation(Self.closeAnimation, completionCriteria: .removed) {
+                closing = true
+                withAnimation(Self.closeAnimation) {
                     expanded = false
                 } completion: {
-                    // `.removed`: only once the copy has really settled on the tile (the default fires while it is
-                    // still about a point off). Then swap the landed copy for the real tile in one frame. Any crossfade dims the tile for a moment,
-                    // because the copy's half transparent glass covers the real tile's text. A hard swap is
-                    // invisible as long as both look exactly alike: the card's glass is gone by now, and the
-                    // tiles are not in a GlassEffectContainer (the copy could not be in the same one).
-                    if !isPresented {
-                        var transaction = Transaction()
-                        transaction.disablesAnimations = true
-                        withTransaction(transaction) { isVisible = false }
-                    }
+                    // The card has shrunk into the tile and faded out; nothing is left to swap.
+                    closing = false
+                    if !isPresented { isVisible = false }
                 }
             }
         }
