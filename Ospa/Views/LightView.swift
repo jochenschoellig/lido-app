@@ -79,7 +79,12 @@ struct LightView: View {
     private var content: some View {
         VStack(spacing: 16) {
             VStack(spacing: 0) {
-                Text(stateTitle)
+                HStack(spacing: 5) {
+                    Text(stateTitle)
+                    if let scene = selectedScene, scene.colorChange, !state.lightDimmerAvailable {
+                        Image(systemName: scene.speedSymbol).accessibilityHidden(true)
+                    }
+                }
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
                 Text(isOn ? "An" : "Aus")
@@ -140,7 +145,8 @@ struct LightView: View {
     /// "Gelb", "70 %" or "Licht" above the big state.
     private var stateTitle: String {
         if state.lightDimmerAvailable { return isOn ? "Helligkeit \(Int(dimmerDraft)) %" : "Licht" }
-        return selectedScene?.colorName ?? "Licht"
+        guard let scene = selectedScene else { return "Licht" }
+        return scene.colorChange ? "Farbwechsel · \(scene.speedName)" : scene.colorName
     }
 
     /// The scenes as color circles, the selected one with a ring. Two rows of three would also fit, but one row

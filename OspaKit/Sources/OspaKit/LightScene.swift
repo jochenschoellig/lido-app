@@ -38,6 +38,24 @@ public struct LightScene: Sendable, Equatable, Identifiable {
         }
     }
 
+    /// "langsam", "mittel" or "schnell" for the color change speed (0 = slow, 255 = fast, seen by the user).
+    public var speedName: String { Self.speedName(speed) }
+
+    /// SF Symbol for the color change speed: a gauge whose needle follows the speed (user request).
+    public var speedSymbol: String { Self.speedSymbol(speed) }
+
+    public static func speedName(_ speed: Int) -> String {
+        let percent = Double(speed) / 255
+        return percent <= 1.0 / 3 ? "langsam" : percent >= 2.0 / 3 ? "schnell" : "mittel"
+    }
+
+    /// The gauge exists with the needle at 0, 33, 50, 67 and 100 %, so this picks the nearest.
+    public static func speedSymbol(_ speed: Int) -> String {
+        let percent = Double(speed) / 255 * 100
+        let step = [0, 33, 50, 67, 100].min { abs(Double($0) - percent) < abs(Double($1) - percent) }!
+        return "gauge.with.dots.needle.\(step)percent"
+    }
+
     /// A German color name for labels and VoiceOver, e.g. "Gelb", "Weiß" or "Farbwechsel".
     public var colorName: String {
         if colorChange { return "Farbwechsel" }

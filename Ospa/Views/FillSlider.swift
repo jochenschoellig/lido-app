@@ -13,6 +13,9 @@ struct FillSlider: View {
     let label: String
     let valueText: String
     let identifier: String
+    /// Symbols at the top and bottom end of the track, e.g. fast and slow (speed slider).
+    var topSymbol: String? = nil
+    var bottomSymbol: String? = nil
     let onChange: (Double) -> Void
     let onDragging: (Bool) -> Void
 
@@ -40,6 +43,17 @@ struct FillSlider: View {
                             .frame(width: 44, height: 5)
                             .padding(.top, 8)
                     }
+            }
+            .overlay {
+                VStack {
+                    if let topSymbol { Image(systemName: topSymbol).opacity(0.75) }
+                    Spacer()
+                    if let bottomSymbol { Image(systemName: bottomSymbol) }
+                }
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(.white)
+                .padding(.vertical, 22)
+                .accessibilityHidden(true)
             }
             .clipShape(.capsule)
             .glassEffect(.regular, in: .capsule)

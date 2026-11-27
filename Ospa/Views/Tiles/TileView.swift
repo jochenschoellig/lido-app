@@ -15,6 +15,10 @@ struct AccessoryTile: View {
     var symbolAnimates = false
     /// The glass reacts to touches. Off for tiles with their own press feedback (light).
     var interactive = true
+    /// A small symbol after the status, e.g. the color change speed.
+    var statusSymbol: String? = nil
+    /// Spoken instead of `status`, when the visible text leaves out something (light: "An"/"Aus").
+    var accessibilityStatus: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -38,7 +42,10 @@ struct AccessoryTile: View {
                     .font(OspaStyle.tileTitleFont)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(status)
+                HStack(spacing: 4) {
+                    Text(status)
+                    if let statusSymbol { Image(systemName: statusSymbol).imageScale(.small) }
+                }
                     .font(.subheadline)
                     .foregroundStyle(isActive ? Color.black.opacity(0.55) : .white.opacity(0.7))
                     .lineLimit(2)
@@ -49,7 +56,7 @@ struct AccessoryTile: View {
         .padding(14)
         .tileBackground(isActive: isActive, interactive: interactive)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title), \(status)")
+        .accessibilityLabel("\(title), \(accessibilityStatus ?? status)")
     }
 }
 

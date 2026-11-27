@@ -39,7 +39,9 @@ struct LightSceneEditor: View {
                     column("Tempo", percent(draft.speed)) {
                         FillSlider(value: Double(draft.speed), range: 0...255, step: 13, isEnabled: store.canWrite,
                                    fill: Self.speedFill, label: "Tempo",
-                                   valueText: "\(percent(draft.speed))", identifier: "lightScene.speed") { value in
+                                   valueText: "\(percent(draft.speed))", identifier: "lightScene.speed",
+                                   topSymbol: "gauge.with.dots.needle.100percent",
+                                   bottomSymbol: "gauge.with.dots.needle.0percent") { value in
                             draft.speed = Int(min(max(value, 0), 255).rounded())
                             changed()
                         } onDragging: { dragging in

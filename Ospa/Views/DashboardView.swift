@@ -180,11 +180,13 @@ struct DashboardView: View {
     private var lightTileFace: some View {
         // The icon circle shows the selected scene's color (user request), the color change scene as a rainbow.
         let scene = state.lightScenes.first { $0.number == store.displayedLightScene }
-        return AccessoryTile(title: "Licht", status: lightStatus,
+        return AccessoryTile(title: "Licht", status: lightTileText,
                              systemImage: store.displayedLightOn ? "lightbulb.max.fill" : "lightbulb.slash.fill",
                              isActive: store.displayedLightOn, activeTint: .yellow, activeFill: scene?.fill,
                              activeSymbolColor: scene?.isLight == true ? .black.opacity(0.7) : .white,
-                             interactive: false)
+                             interactive: false,
+                             statusSymbol: lightStatus.hasPrefix("Nicht") || scene?.colorChange != true ? nil : scene?.speedSymbol,
+                             accessibilityStatus: lightStatus)
     }
 
     /// A short tap on the whole tile switches the light, a long press opens its card with the colors
@@ -279,6 +281,15 @@ struct DashboardView: View {
             return "An · \(scene.colorName)"
         }
         return "An"
+    }
+
+    /// The visible status without "An"/"Aus", the tile's brightness already shows that (user request):
+    /// "Gelb" or "Farbwechsel" (with the speed gauge), even while the light is off; without DMX "70 %" or "Aus".
+    private var lightTileText: String {
+        if store.lightWriteError != nil { return "Nicht übernommen" }
+        if state.lightDimmerAvailable { return store.displayedLightOn ? "\(state.lightDimmer) %" : "Aus" }
+        if let scene = state.lightScenes.first(where: { $0.number == store.displayedLightScene }) { return scene.colorName }
+        return store.displayedLightOn ? "An" : "Aus"
     }
 
     private var coverStatus: String {
