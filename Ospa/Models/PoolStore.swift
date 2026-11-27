@@ -45,7 +45,7 @@ final class PoolStore {
 
     /// What a write changes. Each has its own progress; a new write of the same kind replaces the old one.
     enum WriteKey: Hashable {
-        case targetTemperature, light, lightDimmer, lightScene
+        case targetTemperature, light, lightDimmer, lightScene, lightSceneEdit
     }
 
     /// Progress of a write.
@@ -229,7 +229,7 @@ final class PoolStore {
         if !displayedLightOn { setLight(true) }
     }
 
-    private static let lightKeys: [WriteKey] = [.light, .lightScene, .lightDimmer]
+    private static let lightKeys: [WriteKey] = [.light, .lightScene, .lightDimmer, .lightSceneEdit]
 
     /// The first error of the light's writes, if any.
     var lightWriteError: String? {
@@ -249,7 +249,47 @@ final class PoolStore {
         Self.lightKeys.forEach(clearWriteError)
     }
 
+    // MARK: - Editing light scenes
+
+    /// Starts editing a scene like the web app: asks for its real values, which the controller reports in
+    /// `AppLichtSzene` (`PoolState.reportedLightSceneSettings`).
+    func loadLightScene(_ scene: Int) {
+        send(.loadLightScene(scene), as: .lightSceneEdit)
+    }
+
+    /// Shows edited values on the light without saving them. Not tracked: the editor sends this often while
+    /// a slider moves, and the light itself is the feedback.
+    func previewLightScene(_ settings: LightSceneSettings) {
+        sendUntracked(.previewLightScene(settings))
+    }
+
+    /// Saves the scene, then selects it and switches the light on, like picking a scene (agreed in the design).
+    func saveLightScene(_ settings: LightSceneSettings) {
+        send(.saveLightScene(settings), as: .lightSceneEdit)
+        selectLightScene(settings.scene)
+    }
+
+    /// Ends editing without saving; the controller returns to the saved values.
+    func cancelLightSceneEdit(_ scene: Int) {
+        send(.cancelLightSceneEdit(scene), as: .lightSceneEdit)
+    }
+
     // MARK: - Sending
+
+    /// Sends a command without waiting for a confirmation.
+    private func sendUntracked(_ command: OspaCommand) {
+        switch mode {
+        case .demo:
+            Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(300))
+                guard let self else { return }
+                self.state.apply(command.simulatedReply(in: self.state))
+            }
+        case .live:
+            guard let client, connection == .connected else { return }
+            Task { try? await client.send(command) }
+        }
+    }
 
     /// Sends a command and waits up to `writeConfirmationTimeout` until the controller reports the change.
     /// In demo mode, the change is applied locally after a short delay, the way the controller reports it.

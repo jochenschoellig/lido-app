@@ -12,6 +12,8 @@ struct LightView: View {
 
     @State private var dimmerDraft: Double
     @State private var isDragging = false
+    /// The scene whose editor is pushed into the card, like a sub page in the settings of Things.
+    @State private var editingScene: Int?
 
     private let close: () -> Void
 
@@ -27,15 +29,51 @@ struct LightView: View {
     }
 
     var body: some View {
-        content
-            .padding(20)
-            .frame(height: OspaStyle.cardHeight)
-            #if os(macOS)
-            .frame(width: 300)
-            #endif
-            .cardCloseButton(close)
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel("Licht")
+        ZStack {
+            content
+                .padding(20)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .cardCloseButton(close)
+                // Moves a little to the left and fades while the editor slides in over it.
+                .offset(x: editingScene == nil ? 0 : -90)
+                .opacity(editingScene == nil ? 1 : 0)
+                .allowsHitTesting(editingScene == nil)
+                .accessibilityHidden(editingScene != nil)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Licht")
+
+            if let number = editingScene, let scene = state.lightScenes.first(where: { $0.number == number }) {
+                LightSceneEditor(scene: scene, reported: state.reportedLightSceneSettings) {
+                    withAnimation(Self.pushAnimation) { editingScene = nil }
+                }
+                .transition(.move(edge: .trailing))
+            }
+        }
+        .frame(height: OspaStyle.cardHeight)
+        #if os(macOS)
+        .frame(width: 300)
+        #endif
+        .clipped()
+        #if DEBUG
+        .task {
+            // `-editLightScene 2` opens the editor for screenshots (where XCUITest cannot long press).
+            let arguments = ProcessInfo.processInfo.arguments
+            if let index = arguments.firstIndex(of: "-editLightScene"), index + 1 < arguments.count,
+               let scene = Int(arguments[index + 1]) {
+                try? await Task.sleep(for: .milliseconds(600))
+                edit(scene)
+            }
+        }
+        #endif
+    }
+
+    /// Like a push in a navigation stack (measured from the user's recording of Things: about 0.35 s).
+    private static let pushAnimation = Animation.smooth(duration: 0.35)
+
+    private func edit(_ scene: Int) {
+        guard store.canWrite else { return }
+        store.clearLightErrors()
+        withAnimation(Self.pushAnimation) { editingScene = scene }
     }
 
     private var content: some View {
@@ -112,19 +150,27 @@ struct LightView: View {
         return HStack(spacing: 10) {
             ForEach(scenes) { scene in
                 let selected = scene.number == store.displayedLightScene
-                Button {
-                    store.clearLightErrors()
-                    store.selectLightScene(scene.number)
-                } label: {
-                    SceneCircle(color: scene.color, colorChange: scene.colorChange, selected: selected)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Szene \(scene.number + 1), \(scene.colorName)")
-                .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityIdentifier("light.scene.\(scene.number)")
+                // A short tap selects the scene, a long press edits it (like the web app and the light tile).
+                SceneCircle(color: scene.color, colorChange: scene.colorChange, selected: selected)
+                    .onTapGesture { select(scene.number) }
+                    .onLongPressGesture(minimumDuration: 0.4) { edit(scene.number) }
+                    .accessibilityElement()
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityLabel("Szene \(scene.number + 1), \(scene.colorName)")
+                    .accessibilityHint("Lange drücken, um die Farbe zu bearbeiten")
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                    .accessibilityAction { select(scene.number) }
+                    .accessibilityAction(named: "Farbe bearbeiten") { edit(scene.number) }
+                    .accessibilityIdentifier("light.scene.\(scene.number)")
             }
         }
         .frame(maxWidth: 320)
+    }
+
+    private func select(_ scene: Int) {
+        guard store.canWrite else { return }
+        store.clearLightErrors()
+        store.selectLightScene(scene)
     }
 
     @ViewBuilder private var statusLine: some View {

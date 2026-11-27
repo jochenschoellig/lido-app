@@ -128,6 +128,38 @@ final class LightUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Die Steuerung hat die Änderung nicht bestätigt."].exists)
     }
 
+    func testLongPressOnASceneEditsAndSavesIt() {
+        launch("summer")
+        openCard()
+        element("light.scene.2").press(forDuration: 1)
+        XCTAssertTrue(element("lightScene.save").waitForExistence(timeout: 3))
+        XCTAssertTrue(element("lightScene.hue").exists)
+        XCTAssertFalse(element("light.state").isHittable, "the light page is pushed aside")
+
+        app.buttons["Farbwechsel"].tap()
+        XCTAssertTrue(element("lightScene.speed").waitForExistence(timeout: 2))
+        XCTAssertFalse(element("lightScene.hue").exists)
+
+        element("lightScene.save").tap()
+        XCTAssertTrue(element("lightScene.save").waitForNonExistence(timeout: 3))
+        XCTAssertTrue(waitUntil(5) { self.element("light.scene.2").label == "Szene 3, Farbwechsel" },
+                      element("light.scene.2").label)
+        XCTAssertTrue(element("light.scene.2").isSelected)
+    }
+
+    func testBackDiscardsTheEdit() {
+        launch("summer")
+        openCard()
+        element("light.scene.4").press(forDuration: 1)
+        XCTAssertTrue(element("lightScene.back").waitForExistence(timeout: 3))
+        app.buttons["Farbwechsel"].tap()
+        element("lightScene.back").tap()
+        XCTAssertTrue(element("lightScene.back").waitForNonExistence(timeout: 3))
+        sleep(2)
+        XCTAssertEqual(element("light.scene.4").label, "Szene 5, Grün")
+        XCTAssertTrue(element("light.state").isHittable)
+    }
+
     func testNothingBehindTheOpenCardCanBeTapped() {
         launch("summer")
         openCard()

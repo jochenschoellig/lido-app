@@ -135,3 +135,8 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - Die App (M4) sendet genau `{"m_Uws1SchwimmbeckenEin":true/false}` und `{"m_AppLichtSzene":[n,1,0,0,0,0,0,0]}`, gegen `tools/fake_controller.py` geprüft.
 - **Live geprüft am 2026-11-27** (Freigabe des Nutzers für an und wieder aus): Licht war aus (Szene 0). `{"m_Uws1SchwimmbeckenEin":true}` wurde nach 0,19 s als Delta `{"m_Uws1SchwimmbeckenEin": true}` bestätigt, `false` nach 0,22 s. Danach wieder aus. Die Szenenwahl ist live noch nicht geprüft.
 
+
+## Szenen bearbeiten (M4, 2026-11-27)
+- Die App sendet wie die Web-App `get_scene` `[n,0,0,0,0,0,0,0]`, `set_scene` `[n,2,r,g,b,w,tempo,modus]` (Vorschau), `save_scene` `[n,3,…]` und `cancel_scene` `[n,4,0,0,0,0,0,0]`. Die Web-App liest danach die Werte aus `AppLichtSzene` (Weiß aus Index 5, Tempo 6, Modus 7). Das Tempo ist ein Regler 0–255 ohne Einheit mit Tacho-Symbol, `reverse` gesetzt, ob höher schneller bedeutet, ist offen.
+- Die Web-App schaltet beim Bearbeiten oder Sichern das Licht nicht selbst ein. Die App wählt nach dem Sichern die Szene und schaltet ein (Entwurf mit dem Nutzer).
+- Gegen `tools/fake_controller.py` geprüft (Laden bestätigt). **Live noch nicht geprüft**: Was die Steuerung nach Vorschau und Sichern meldet und ob sie `AppLichtBtnFarben` aktualisiert, ist offen. Nur nach Freigabe testen.

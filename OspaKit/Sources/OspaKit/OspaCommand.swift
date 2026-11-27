@@ -13,6 +13,14 @@ public enum OspaCommand: Sendable, Equatable {
     case setLightDimmer(Int)
     /// Selects a DMX light scene, 0-based (`AppLichtSzene` with operation 1, like the web app's `change_scene`).
     case selectLightScene(Int)
+    /// Asks for a scene's real values before editing it (operation 0, the web app's `get_scene`).
+    case loadLightScene(Int)
+    /// Shows edited values on the light without saving them (operation 2, `set_scene`).
+    case previewLightScene(LightSceneSettings)
+    /// Saves edited values for the scene (operation 3, `save_scene`).
+    case saveLightScene(LightSceneSettings)
+    /// Ends editing without saving, the light returns to the saved values (operation 4, `cancel_scene`).
+    case cancelLightSceneEdit(Int)
 
     /// Range and step of the web app's settings dialog (3–38 °C, 0.2 °C).
     public static let targetTemperatureRange: ClosedRange<Double> = 3...38
@@ -39,6 +47,14 @@ public enum OspaCommand: Sendable, Equatable {
             #"{"m_Uws1SchwimmbeckenDimmer":"# + String(Self.clampedDimmer(value)) + "}"
         case .selectLightScene(let scene):
             #"{"m_AppLichtSzene":["# + String(Self.clampedScene(scene)) + ",1,0,0,0,0,0,0]}"
+        case .loadLightScene(let scene):
+            Self.sceneFrame([Self.clampedScene(scene), 0, 0, 0, 0, 0, 0, 0])
+        case .previewLightScene(let settings):
+            Self.sceneFrame(settings.values(operation: 2))
+        case .saveLightScene(let settings):
+            Self.sceneFrame(settings.values(operation: 3))
+        case .cancelLightSceneEdit(let scene):
+            Self.sceneFrame([Self.clampedScene(scene), 4, 0, 0, 0, 0, 0, 0])
         }
     }
 
@@ -54,6 +70,12 @@ public enum OspaCommand: Sendable, Equatable {
             return state.lightDimmer == Self.clampedDimmer(value)
         case .selectLightScene(let scene):
             return state.lightScene == Self.clampedScene(scene)
+        // Not verified on the real controller yet: the web app waits for `AppLichtSzene` to report the scene after
+        // `get`; for the other operations we expect it to report the values like after a selection.
+        case .loadLightScene(let scene), .cancelLightSceneEdit(let scene):
+            return state.reportedLightSceneSettings?.scene == Self.clampedScene(scene)
+        case .previewLightScene(let settings), .saveLightScene(let settings):
+            return settings.matches(state.reportedLightSceneSettings)
         }
     }
 
@@ -78,7 +100,32 @@ public enum OspaCommand: Sendable, Equatable {
                                                    colors.speed, colors.colorChange ? 1 : 0].map(Double.init))
             }
             return reply
+        case .loadLightScene(let scene), .cancelLightSceneEdit(let scene):
+            let scene = Self.clampedScene(scene)
+            guard let button = state.lightScenes.first(where: { $0.number == scene }) else { return [:] }
+            return ["m_AppLichtSzene": .array(LightSceneSettings(button).values(operation: 0).map(Double.init))]
+        case .previewLightScene(let settings):
+            return ["m_AppLichtSzene": .array(settings.values(operation: 0).map(Double.init))]
+        case .saveLightScene(let settings):
+            // Assumed: the controller also updates the button colors (not verified yet).
+            var reply: [String: DatapointValue] = [
+                "m_AppLichtSzene": .array(settings.values(operation: 0).map(Double.init)),
+            ]
+            if var buttons = state.datapoints["AppLichtBtnFarben"]?.arrayValue {
+                let s = settings.clamped
+                let start = 2 + 6 * s.scene
+                if buttons.count >= start + 6 {
+                    buttons.replaceSubrange(start ..< start + 6, with: [s.red, s.green, s.blue, s.white, s.speed,
+                                                                       s.colorChange ? 1 : 0].map(Double.init))
+                    reply["m_AppLichtBtnFarben"] = .array(buttons)
+                }
+            }
+            return reply
         }
+    }
+
+    private static func sceneFrame(_ values: [Int]) -> String {
+        #"{"m_AppLichtSzene":["# + values.map(String.init).joined(separator: ",") + "]}"
     }
 
     static func clampedDimmer(_ value: Int) -> Int {
