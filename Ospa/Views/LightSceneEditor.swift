@@ -128,7 +128,7 @@ struct LightSceneEditor: View {
 
     /// Like the temperature's gradient (user request), dark enough at the top that the white handle stays visible.
     private static let whiteFill = [Color(red: 0.30, green: 0.40, blue: 0.60), Color(red: 0.72, green: 0.78, blue: 0.90)]
-    private static let speedFill = [Color.indigo, Color(red: 0.25, green: 0.70, blue: 0.85)]
+    private static let speedFill = [Color(red: 0.62, green: 0.12, blue: 0.22), Color(red: 0.95, green: 0.33, blue: 0.30)]
 
     private var colorChangeBinding: Binding<Bool> {
         Binding {
