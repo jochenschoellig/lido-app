@@ -105,4 +105,31 @@ public struct CoverStatus: Sendable, Equatable {
     public var isOpen: Bool { flag(3) }
     /// Best guess: the web app highlights the "close" button.
     public var isClosed: Bool { flag(5) }
+
+    public enum Position: Sendable, Equatable {
+        case opening, closing, open, closed
+        /// Neither moving nor at an end position, e.g. after a stop (assumed).
+        case between
+    }
+
+    public var position: Position {
+        if opening { return .opening }
+        if closing { return .closing }
+        if isOpen { return .open }
+        if isClosed { return .closed }
+        return .between
+    }
+
+    /// The assumed end state after a movement, for the demo mode: `[3]` after opening, `[5]` after closing.
+    public static let openState: [Double] = [1, 0, 0, 1, 0, 0, 0]
+    public static let closedState: [Double] = [1, 0, 0, 0, 0, 1, 0]
+}
+
+extension PoolState {
+    /// Why the cover must not be moved, from the controller's own fault messages (safety concept, rule 1).
+    public var coverFault: String? {
+        if bool("KomFehlerRolloansteuerung") { return "Störung der Rollladensteuerung" }
+        if bool("AbdeckungZeitueberschreitung") { return "Zeitüberschreitung der Abdeckung" }
+        return nil
+    }
 }

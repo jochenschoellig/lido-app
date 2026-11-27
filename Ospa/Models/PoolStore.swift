@@ -45,7 +45,7 @@ final class PoolStore {
 
     /// What a write changes. Each has its own progress; a new write of the same kind replaces the old one.
     enum WriteKey: Hashable {
-        case targetTemperature, light, lightDimmer, lightScene, lightSceneEdit
+        case targetTemperature, light, lightDimmer, lightScene, lightSceneEdit, cover
     }
 
     /// Progress of a write.
@@ -79,6 +79,13 @@ final class PoolStore {
     @ObservationIgnored private var settlingTracker = SettlingTracker()
     @ObservationIgnored private var settlingTask: Task<Void, Never>?
     @ObservationIgnored private var staleTask: Task<Void, Never>?
+    @ObservationIgnored private var demoCoverTask: Task<Void, Never>?
+
+    /// Off until the real movement of the cover has been recorded (planned for 2026-11-28) and the user has
+    /// approved it. Until then the cover can only be moved in demo mode; live, the card only shows the state.
+    static let coverControlLive = false
+    /// How long the demo cover takes from one end to the other.
+    static let demoCoverTravel: Duration = .seconds(12)
 
     init(mode: Mode) {
         self.mode = mode
@@ -147,6 +154,7 @@ final class PoolStore {
         writeTasks.values.forEach { $0.cancel() }
         writeTasks = [:]
         writes = [:]
+        demoCoverTask?.cancel()
         settlingTask?.cancel()
         settlingTask = nil
         settlingTracker = SettlingTracker()
@@ -273,6 +281,58 @@ final class PoolStore {
         send(.cancelLightSceneEdit(scene), as: .lightSceneEdit)
     }
 
+    // MARK: - Cover
+
+    /// Why the cover cannot be moved right now (safety concept, rule 1), or nil.
+    var coverLockReason: String? {
+        if !canWrite || isStale { return "Keine Verbindung zur Steuerung" }
+        if let fault = state.coverFault { return fault }
+        if case .live = mode, !Self.coverControlLive { return "Bedienung noch gesperrt, nur Anzeige" }
+        return nil
+    }
+
+    /// Stopping is allowed whenever a command can be sent at all, also with a fault.
+    var canStopCover: Bool {
+        guard canWrite, !isStale else { return false }
+        if case .live = mode { return Self.coverControlLive }
+        return true
+    }
+
+    var coverWriteError: String? {
+        if case .failed(let message) = writeStatus(.cover) { return message }
+        return nil
+    }
+
+    /// Only call after the warning was confirmed and the button held (see `CoverView`).
+    func openCover() {
+        guard coverLockReason == nil else { return }
+        sendCover(.openCover, endState: CoverStatus.openState)
+    }
+
+    func closeCover() {
+        guard coverLockReason == nil else { return }
+        sendCover(.closeCover, endState: CoverStatus.closedState)
+    }
+
+    /// One tap, no confirmation (safety concept, rule 4).
+    func stopCover() {
+        guard canStopCover else { return }
+        demoCoverTask?.cancel()
+        send(.stopCover, as: .cover)
+    }
+
+    private func sendCover(_ command: OspaCommand, endState: [Double]) {
+        demoCoverTask?.cancel()
+        send(command, as: .cover)
+        guard case .demo = mode else { return }
+        // Like the real controller (assumed): the cover moves on its own and reports the end position.
+        demoCoverTask = Task { [weak self] in
+            try? await Task.sleep(for: PoolStore.demoCoverTravel)
+            guard let self, !Task.isCancelled else { return }
+            self.state.apply(["m_AppAbdeckung": .array(endState)])
+        }
+    }
+
     // MARK: - Sending
 
     /// Sends a command without waiting for a confirmation.
@@ -298,7 +358,7 @@ final class PoolStore {
         switch mode {
         case .demo:
             writeTasks[key] = Task { [weak self] in
-                try? await Task.sleep(for: .milliseconds(1500))
+                try? await Task.sleep(for: key == .cover ? .milliseconds(600) : .milliseconds(1500))
                 guard let self, !Task.isCancelled else { return }
                 self.state.apply(command.simulatedReply(in: self.state))
                 self.writes[key] = .idle

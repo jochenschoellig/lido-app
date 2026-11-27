@@ -14,6 +14,9 @@ struct DashboardView: View {
     /// True while the light card is on screen, including its closing animation.
     @State private var lightCardVisible = false
     @State private var lightSourceFrame = CGRect.zero
+    @State private var showsCover = false
+    @State private var coverCardVisible = false
+    @State private var coverSourceFrame = CGRect.zero
     /// The light tile is pressed (it shrinks a little, like in Apple Home).
     @State private var lightTilePressed = false
     /// The tiles' area in global coordinates (below the title bar, inside the safe area); the card is centered in it.
@@ -84,9 +87,12 @@ struct DashboardView: View {
         .task {
             // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
             let arguments = CommandLine.arguments
-            guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight") else { return }
+            guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight")
+                    || arguments.contains("-openCover") else { return }
             try? await Task.sleep(for: .seconds(1.5))
-            if arguments.contains("-openLight") { showsLight = true } else { showsTargetTemperature = true }
+            if arguments.contains("-openLight") { showsLight = true }
+            else if arguments.contains("-openCover") { showsCover = true }
+            else { showsTargetTemperature = true }
         }
         #endif
         #if os(iOS)
@@ -99,6 +105,12 @@ struct DashboardView: View {
             lightTileFace
         } card: {
             LightView(initialDimmer: state.lightDimmer) { showsLight = false }
+        }
+        .tileZoomOverlay(isPresented: $showsCover, isVisible: $coverCardVisible, sourceFrame: coverSourceFrame,
+                         area: tileArea) {
+            coverTileFace
+        } card: {
+            CoverView { showsCover = false }
         }
         #endif
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
@@ -153,9 +165,7 @@ struct DashboardView: View {
                           accessibilityStatus: fullFilterStatus(at: context.date))
         }
         if state.hasCover {
-            AccessoryTile(title: "Abdeckung", status: coverStatus,
-                          systemImage: state.cover.isOpen ? "window.shade.open" : "window.shade.closed",
-                          isActive: state.cover.isMoving, activeTint: .orange)
+            coverTile
         }
         if state.hasLight {
             lightTile
@@ -175,7 +185,33 @@ struct DashboardView: View {
         }
     }
 
-    private var anyCardVisible: Bool { temperatureCardVisible || lightCardVisible }
+    private var anyCardVisible: Bool { temperatureCardVisible || lightCardVisible || coverCardVisible }
+
+    /// Bright while the pool is open or the cover moves (like an open shade in Apple Home).
+    private var coverTileFace: some View {
+        let position = state.cover.position
+        return AccessoryTile(title: "Abdeckung", status: coverStatus,
+                             systemImage: position == .open || position == .opening ? "window.shade.open"
+                                                                                    : "window.shade.closed",
+                             isActive: position != .closed, activeTint: position == .opening || position == .closing
+                                                                        ? .orange : OspaStyle.water)
+    }
+
+    /// Tapping opens `CoverView` (growing out of the tile on iOS, popover on the Mac). Never a direct action.
+    private var coverTile: some View {
+        Button { showsCover = true } label: {
+            coverTileFace.contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Zeigt die Abdeckung")
+        .accessibilityIdentifier("tile.cover")
+        #if os(iOS)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { coverSourceFrame = $0 }
+        #endif
+        #if os(macOS)
+        .coverPopover(isPresented: $showsCover)
+        #endif
+    }
 
     /// The light tile as drawn, also used by the overlay for the copy that grows into the card.
     private var lightTileFace: some View {
@@ -307,11 +343,13 @@ struct DashboardView: View {
 
     private var coverStatus: String {
         let cover = state.cover
-        if cover.opening { return "Öffnet …" }
-        if cover.closing { return "Schließt …" }
-        if cover.isOpen { return "Offen" }
-        if cover.isClosed { return "Geschlossen" }
-        return "Unbekannt"
+        switch cover.position {
+        case .opening: return "Öffnet …"
+        case .closing: return "Schließt …"
+        case .open: return "Offen"
+        case .closed: return "Geschlossen"
+        case .between: return "Gestoppt"
+        }
     }
 }
 

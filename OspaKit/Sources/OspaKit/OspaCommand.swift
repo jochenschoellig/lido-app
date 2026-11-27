@@ -2,8 +2,9 @@ import Foundation
 
 /// The commands the app may send to the controller.
 ///
-/// A closed list on purpose: every case is a reviewed write. Anything not listed here cannot be sent,
-/// in particular the cover (see the safety concept in `docs/SPEC.md`).
+/// A closed list on purpose: every case is a reviewed write. Anything not listed here cannot be sent.
+/// The cover commands may only be sent behind the safety concept in `docs/SPEC.md` (warning, confirmation and
+/// hold-to-confirm), and they are never tested on the real installation.
 public enum OspaCommand: Sendable, Equatable {
     /// Sets the pool's target temperature (`TempSoll_1`).
     case setTargetTemperature(Double)
@@ -21,6 +22,13 @@ public enum OspaCommand: Sendable, Equatable {
     case saveLightScene(LightSceneSettings)
     /// Ends editing without saving, the light returns to the saved values (operation 4, `cancel_scene`).
     case cancelLightSceneEdit(Int)
+    /// Opens the cover (`AppAbdeckung`, the web app's `toggle_cover({mode: "open"})`). The controller then moves
+    /// it on its own until the end position.
+    case openCover
+    /// Closes the cover (`toggle_cover({mode: "close"})`).
+    case closeCover
+    /// Stops a moving cover (`toggle_cover({mode: "stop"})`).
+    case stopCover
 
     /// Range and step of the web app's settings dialog (3–38 °C, 0.2 °C).
     public static let targetTemperatureRange: ClosedRange<Double> = 3...38
@@ -55,6 +63,13 @@ public enum OspaCommand: Sendable, Equatable {
             Self.sceneFrame(settings.values(operation: 3))
         case .cancelLightSceneEdit(let scene):
             Self.sceneFrame([Self.clampedScene(scene), 4, 0, 0, 0, 0, 0, 0])
+        // Copied verbatim from the web app. The meaning of the last value (15684, 23547861) is unknown.
+        case .openCover:
+            #"{"m_AppAbdeckung":[1,2,1,0,0,0,15684]}"#
+        case .closeCover:
+            #"{"m_AppAbdeckung":[1,2,0,0,1,0,23547861]}"#
+        case .stopCover:
+            #"{"m_AppAbdeckung":[1,1,0,0,0,0,0]}"#
         }
     }
 
@@ -76,6 +91,13 @@ public enum OspaCommand: Sendable, Equatable {
             return state.reportedLightSceneSettings?.scene == Self.clampedScene(scene)
         case .previewLightScene(let settings), .saveLightScene(let settings):
             return settings.matches(state.reportedLightSceneSettings)
+        // Assumed, not observed yet: the controller reports the movement in `AppAbdeckung` ([2] opening, [4] closing).
+        case .openCover:
+            return state.cover.opening || state.cover.isOpen
+        case .closeCover:
+            return state.cover.closing || state.cover.isClosed
+        case .stopCover:
+            return !state.cover.isMoving
         }
     }
 
@@ -121,6 +143,14 @@ public enum OspaCommand: Sendable, Equatable {
                 }
             }
             return reply
+        // Assumed until the real movement has been recorded: the moving flag at once, the end position comes
+        // later (the demo mode applies `CoverStatus.endState` after a while).
+        case .openCover:
+            return ["m_AppAbdeckung": .array([1, 0, 1, 0, 0, 0, 0])]
+        case .closeCover:
+            return ["m_AppAbdeckung": .array([1, 0, 0, 0, 1, 0, 0])]
+        case .stopCover:
+            return ["m_AppAbdeckung": .array([1, 0, 0, 0, 0, 0, 0])]
         }
     }
 
