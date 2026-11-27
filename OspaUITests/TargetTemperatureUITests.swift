@@ -92,6 +92,19 @@ final class TargetTemperatureUITests: XCTestCase {
         XCTAssertTrue(element("tile.temperature").isHittable)
     }
 
+    func testNothingBehindTheOpenCardCanBeTapped() {
+        launch("summer")
+        XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Einstellungen"].firstMatch.isEnabled)
+        element("tile.temperature").tap()
+        XCTAssertTrue(valueText.waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["Einstellungen"].firstMatch.isEnabled)
+
+        app.buttons["Schließen"].firstMatch.tap()
+        XCTAssertTrue(valueText.waitForNonExistence(timeout: 3))
+        XCTAssertTrue(waitUntil(2) { self.app.buttons["Einstellungen"].firstMatch.isEnabled })
+    }
+
     func testInWinterThePausedCardOpensTheEditor() {
         launch("winter")
         XCTAssertTrue(element("card.waterValuesPaused").waitForExistence(timeout: 5))

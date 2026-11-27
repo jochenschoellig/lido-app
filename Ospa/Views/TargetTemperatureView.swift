@@ -279,11 +279,14 @@ extension View {
     #else
     /// On iPhone and iPad, `TargetTemperatureView` grows out of the tapped tile like the accessory controls in
     /// Apple Home (see `TileZoomOverlay`). Apply it to the whole screen. `sourceFrame` is the tile in global
-    /// coordinates, `source` draws the tile, so a copy of it can grow into the card.
+    /// coordinates, `source` draws the tile, so a copy of it can grow into the card. `area` is the part of the
+    /// screen with the tiles (global, without title bar and safe area); the card is centered in it.
     func targetTemperatureOverlay(isPresented: Binding<Bool>, isVisible: Binding<Bool>, initial: Double,
-                                  sourceFrame: CGRect, @ViewBuilder source: @escaping () -> some View) -> some View {
+                                  sourceFrame: CGRect, area: CGRect,
+                                  @ViewBuilder source: @escaping () -> some View) -> some View {
         overlay {
-            TileZoomOverlay(isPresented: isPresented, isVisible: isVisible, sourceFrame: sourceFrame, source: source) {
+            TileZoomOverlay(isPresented: isPresented, isVisible: isVisible, sourceFrame: sourceFrame, area: area,
+                            source: source) {
                 TargetTemperatureView(initial: initial) { isPresented.wrappedValue = false }
             }
         }
@@ -305,14 +308,15 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
     /// True from opening until the closing animation has finished; the dashboard hides the real tile meanwhile.
     @Binding var isVisible: Bool
     let sourceFrame: CGRect
+    /// The tiles' area in global coordinates, without the title bar and the safe area. The card is centered in it,
+    /// so on the iPhone Duo's outer display it sits over the tiles, not under the title or the column with the
+    /// clock and the settings button.
+    let area: CGRect
     let source: () -> Source
     @ViewBuilder let card: () -> Card
 
     @State private var expanded = false
     @State private var cardSize = CGSize.zero
-    /// The safe area in global coordinates. The card is centered horizontally in it, so on the iPhone Duo's outer
-    /// display it sits over the tiles and not under the column with the clock and the settings button.
-    @State private var safeFrame = CGRect.zero
 
     private static var cardCornerRadius: CGFloat { 36 }
     // Measured from a screen recording of Apple Home: the card flies back into the tile in about 0.25 s without
@@ -322,21 +326,16 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
     private static var closeAnimation: Animation { .smooth(duration: 0.28) }
 
     var body: some View {
-        ZStack {
-            Color.clear
-                .allowsHitTesting(false)
-                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { safeFrame = $0 }
-            zoom
-        }
-    }
-
-    private var zoom: some View {
         GeometryReader { proxy in
             let container = proxy.frame(in: .global)
             let tile = sourceFrame.offsetBy(dx: -container.minX, dy: -container.minY)
-            let safe = safeFrame.isEmpty ? CGRect(origin: .zero, size: container.size)
-                : safeFrame.offsetBy(dx: -container.minX, dy: -container.minY)
-            let target = CGRect(x: safe.midX - cardSize.width / 2, y: (container.height - cardSize.height) / 2,
+            let safe = area.isEmpty ? CGRect(origin: .zero, size: container.size)
+                : area.offsetBy(dx: -container.minX, dy: -container.minY)
+            // Centered in the tiles' area; if the card is taller, it may reach into the title bar, never further.
+            let centeredY = safe.midY - cardSize.height / 2
+            let target = CGRect(x: safe.midX - cardSize.width / 2,
+                                y: cardSize.height <= safe.height ? centeredY
+                                    : max(min(centeredY, safe.maxY - cardSize.height), (container.height - cardSize.height) / 2),
                                 width: cardSize.width, height: cardSize.height)
             let shape = expanded && cardSize != .zero ? target : tile
             let tileScale = tile.width > 0 ? shape.width / tile.width : 1

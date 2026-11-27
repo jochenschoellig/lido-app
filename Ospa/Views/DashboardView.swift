@@ -10,6 +10,8 @@ struct DashboardView: View {
     @State private var temperatureCardVisible = false
     /// The tapped temperature tile (or winter card) in global coordinates; the card grows out of it.
     @State private var temperatureSourceFrame = CGRect.zero
+    /// The tiles' area in global coordinates (below the title bar, inside the safe area); the card is centered in it.
+    @State private var tileArea = CGRect.zero
     /// False until the first state has been shown. The switch from the "Verbinde …" placeholder to the
     /// tiles must not be animated, otherwise the footer slides in after launch.
     @State private var showedFirstState = false
@@ -45,6 +47,8 @@ struct DashboardView: View {
                 .padding(.bottom, 32)
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
+                // Behind the open temperature card, nothing else can be tapped until it has fully closed.
+                .allowsHitTesting(!temperatureCardVisible)
                 .animation(showedFirstState ? .smooth : nil, value: state)
                 .onChange(of: store.hasState, initial: true) { _, hasState in
                     // Enable animations only after the first state was rendered without one.
@@ -52,6 +56,9 @@ struct DashboardView: View {
                 }
             }
             .background { PoolBackground() }
+            // The scroll view's frame already leaves out the title bar and the safe area (on the iPhone Duo's
+            // outer display also the column with the clock and the settings button).
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { tileArea = $0 }
             .navigationTitle("Pool")
             #if os(iOS)
             .toolbarTitleDisplayMode(.inlineLarge)
@@ -60,6 +67,7 @@ struct DashboardView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
+                        .disabled(temperatureCardVisible)
                 }
             }
             .sheet(isPresented: $showsSettings) {
@@ -76,7 +84,7 @@ struct DashboardView: View {
         #endif
         #if os(iOS)
         .targetTemperatureOverlay(isPresented: $showsTargetTemperature, isVisible: $temperatureCardVisible,
-                                  initial: state.targetTemperature ?? 28, sourceFrame: temperatureSourceFrame) {
+                                  initial: state.targetTemperature ?? 28, sourceFrame: temperatureSourceFrame, area: tileArea) {
             temperatureSource
         }
         #endif
