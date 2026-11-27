@@ -28,21 +28,15 @@ struct LightView: View {
 
     var body: some View {
         content
-            .padding(20)
-            .frame(height: OspaStyle.cardHeight)
+            .cardLayout(title: stateTitle)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Licht")
-            #if os(macOS)
-            .frame(width: 300)
-            #endif
     }
 
     private var content: some View {
         VStack(spacing: 16) {
             VStack(spacing: 0) {
-                Text(stateTitle)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+                CardInlineTitle(stateTitle)
                 Text(isOn ? "An" : "Aus")
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .contentTransition(.interpolate)

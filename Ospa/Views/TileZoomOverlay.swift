@@ -85,8 +85,23 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                     // Its layout is always the final one. When closing it stays visible while flying into the tile,
                     // blurring and fading on the way.
                     ZStack {
-                        card()
-                            .frame(maxWidth: 360)
+                        // A native navigation bar without background carries the card's title (`navigationTitle`)
+                        // and later pushes sub pages inside the card, like the settings in Things.
+                        NavigationStack {
+                            card()
+                                .navigationBarTitleDisplayMode(.inline)
+                                .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
+                                .containerBackground(.clear, for: .navigation)
+                                .toolbar {
+                                    // Back again on all cards (user request, 2026-11-27); tapping beside closes too.
+                                    ToolbarItem(placement: .topBarTrailing) {
+                                        Button(role: .close) { isPresented = false }
+                                            .accessibilityIdentifier("card.close")
+                                    }
+                                }
+                        }
+                        .frame(maxWidth: 360)
+                        .frame(height: OspaStyle.cardHeight)
                             .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
                             .padding(.horizontal, 20)
                             .frame(width: safe.width)
@@ -104,7 +119,7 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                             .position(x: shape.midX, y: shape.midY)
                     }
                     .accessibilityAddTraits(.isModal)
-                    // No close button (user request): tapping beside the card closes it, VoiceOver's escape
+                    // Closes with the X, by tapping beside the card and with VoiceOver's escape
                     // gesture (two-finger scrub) too.
                     .accessibilityAction(.escape) { isPresented = false }
                 }

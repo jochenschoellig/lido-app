@@ -31,21 +31,15 @@ struct TargetTemperatureView: View {
 
     var body: some View {
         content
-            .padding(20)
-            .frame(height: OspaStyle.cardHeight)
+            .cardLayout(title: "Solltemperatur")
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Temperatur")
-            #if os(macOS)
-            .frame(width: 300)
-            #endif
     }
 
     private var content: some View {
         VStack(spacing: 16) {
             VStack(spacing: 0) {
-                Text("Solltemperatur")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+                CardInlineTitle("Solltemperatur")
                 Text("\(draft.formatted(digits: 1)) °C")
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .monospacedDigit()
