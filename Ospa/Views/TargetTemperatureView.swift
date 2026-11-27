@@ -296,7 +296,8 @@ extension View {
 ///
 /// Three layers share one spring: the card's glass morphs from the tile's frame to the card's frame; a copy of
 /// the tile starts exactly on top of the real one and grows with it, fading out early; the card's content grows
-/// from the tile's size and fades in. Closing runs backwards and the copy lands exactly on the tile, so hiding
+/// from the tile's size and fades in. Closing runs backwards like in Apple Home: the content stays visible while
+/// it flies into the tile, blurring and fading on the way and the copy lands exactly on the tile, so hiding
 /// the overlay and showing the real tile again is invisible. Only frames, transforms and opacity animate, never
 /// the card's layout. The screen behind is only dimmed slightly (user request).
 private struct TileZoomOverlay<Source: View, Card: View>: View {
@@ -311,8 +312,11 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
     @State private var cardSize = CGSize.zero
 
     private static var cardCornerRadius: CGFloat { 36 }
-    private static var openAnimation: Animation { .spring(duration: 0.5, bounce: 0.18) }
-    private static var closeAnimation: Animation { .spring(duration: 0.42, bounce: 0.04) }
+    // Measured from a screen recording of Apple Home: the card flies back into the tile in about 0.25 s without
+    // overshoot, its content still visible, blurring and fading on the way; the tile's own content appears only
+    // shortly before landing.
+    private static var openAnimation: Animation { .spring(duration: 0.4, bounce: 0.1) }
+    private static var closeAnimation: Animation { .smooth(duration: 0.28) }
 
     var body: some View {
         GeometryReader { proxy in
@@ -323,6 +327,7 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
             let shape = expanded && cardSize != .zero ? target : tile
             let tileScale = tile.width > 0 ? shape.width / tile.width : 1
             let cardScale = cardSize.width > 0 ? shape.width / cardSize.width : 1
+            let shapeCornerRadius = expanded ? Self.cardCornerRadius : OspaStyle.tileCornerRadius
 
             if isVisible {
                 ZStack {
@@ -333,34 +338,47 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
 
                     // The card's glass, morphing from the tile's frame to the card's frame. Slightly navy, so bright
                     // tiles behind do not shine through. Fades out while landing, so it never doubles the tile's glass.
+                    // Only the opacity gets its own timing (scoped), the frame follows the shared animation.
                     Color.clear
-                        .glassEffect(.regular.tint(OspaStyle.navy.opacity(0.45)), in: RoundedRectangle(
-                            cornerRadius: expanded ? Self.cardCornerRadius : OspaStyle.tileCornerRadius, style: .continuous))
-                        .opacity(expanded ? 1 : 0)
-                        .animation(expanded ? nil : .easeIn(duration: 0.16).delay(0.14), value: expanded)
+                        .glassEffect(.regular.tint(OspaStyle.navy.opacity(0.45)),
+                                     in: RoundedRectangle(cornerRadius: shapeCornerRadius, style: .continuous))
+                        .animation(expanded ? nil : .easeIn(duration: 0.08).delay(0.22)) { $0.opacity(expanded ? 1 : 0) }
                         .frame(width: shape.width, height: shape.height)
                         .position(x: shape.midX, y: shape.midY)
 
-                    // The tile itself growing: fades out quickly when opening, back in shortly before landing.
+                    // The tile itself growing: fades out quickly when opening, back in (and sharp) only shortly
+                    // before landing.
                     source()
                         .frame(width: tile.width, height: tile.height)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
-                        .opacity(expanded ? 0 : 1)
-                        .animation(expanded ? .easeOut(duration: 0.14) : .easeOut(duration: 0.14).delay(0.04), value: expanded)
+                        .animation(expanded ? .easeOut(duration: 0.12) : .easeOut(duration: 0.12).delay(0.14)) {
+                            $0.blur(radius: expanded ? 6 : 0).opacity(expanded ? 0 : 1)
+                        }
                         .scaleEffect(tileScale)
                         .position(x: shape.midX, y: shape.midY)
 
-                    // The card's content, growing from the tile's size. Its layout is always the final one.
-                    card()
-                        .frame(maxWidth: 360)
-                        .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
-                        .padding(.horizontal, 20)
-                        .opacity(expanded ? 1 : 0)
-                        .animation(expanded ? .easeOut(duration: 0.22).delay(0.06) : .easeOut(duration: 0.12), value: expanded)
-                        .scaleEffect(expanded ? 1 : cardScale)
-                        .offset(x: expanded ? 0 : tile.midX - target.midX, y: expanded ? 0 : tile.midY - target.midY)
-                        .accessibilityAddTraits(.isModal)
+                    // The card's content, scaled to the glass's width and cut off at its edge, like in Apple Home.
+                    // Its layout is always the final one. When closing it stays visible while flying into the tile,
+                    // blurring and fading on the way.
+                    ZStack {
+                        card()
+                            .frame(maxWidth: 360)
+                            .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
+                            .padding(.horizontal, 20)
+                            .animation(expanded ? .easeOut(duration: 0.24).delay(0.04) : .easeIn(duration: 0.24)) {
+                                $0.blur(radius: expanded ? 0 : 8).opacity(expanded ? 1 : 0)
+                            }
+                            .scaleEffect(expanded ? 1 : cardScale)
+                            .offset(x: expanded ? 0 : tile.midX - target.midX, y: expanded ? 0 : tile.midY - target.midY)
+                    }
+                    .frame(width: container.width, height: container.height)
+                    .mask {
+                        RoundedRectangle(cornerRadius: shapeCornerRadius, style: .continuous)
+                            .frame(width: shape.width, height: shape.height)
+                            .position(x: shape.midX, y: shape.midY)
+                    }
+                    .accessibilityAddTraits(.isModal)
                 }
                 .frame(width: container.width, height: container.height)
             }
