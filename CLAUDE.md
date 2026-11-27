@@ -12,7 +12,7 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1** und **M2** sind fertig, **M3** läuft: Solltemperatur ändern, der erste Schreibbefehl.
+Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1**, **M2** und **M3** (Solltemperatur ändern, der erste Schreibbefehl) sind fertig. **M4** (Licht) läuft.
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack
@@ -74,8 +74,8 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 
 ## Roadmap
 - [x] **M1** Grundgerüst und Poolzustand (nur lesen): `OspaKit` mit WebSocket-Client, Login, Zustandsmodell und Fixture-Tests. Kacheln für Wasserwerte (ungültig/veraltet, wenn die Pumpe aus ist), Filterpumpe und Nachspeisung auf iPhone, iPad und Mac.
-- [ ] **M2** Meldungen deutlich anzeigen, Verbindungsstatus, Einstellungen (Adresse, optionales Passwort in der Keychain)
-- [ ] **M3** Solltemperatur ändern (erster Schreibbefehl, Live-Test nur nach Freigabe)
+- [x] **M2** Meldungen deutlich anzeigen, Verbindungsstatus, Einstellungen (Adresse, optionales Passwort in der Keychain)
+- [x] **M3** Solltemperatur ändern (erster Schreibbefehl, Live-Test nur nach Freigabe)
 - [ ] **M4** Licht: an/aus, Dimmer, ggf. Szenen (Live-Test nur nach Freigabe)
 - [ ] **M5** Abdeckung mit dem Sicherheitskonzept aus `docs/SPEC.md`, getestet nur gegen einen Mock
 - [ ] **M6** Widgets für Home- und Sperrbildschirm, danach Kontrollzentrum, App Intents und Action-Button (nie für die Abdeckung)
