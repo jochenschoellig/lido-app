@@ -11,7 +11,7 @@ final class CoverUITests: XCTestCase {
     }
 
     private func launch(_ scenario: String) {
-        app.launchArguments = ["-demoScenario", scenario]
+        app.launchArguments = ["-demoScenario", scenario, "-coverTravel", "4"]
         app.launch()
     }
 
@@ -37,7 +37,7 @@ final class CoverUITests: XCTestCase {
 
     private var state: String { element("cover.state").label }
 
-    func testClosingNeedsTheStatementAndHolding() {
+    func testClosingNeedsHolding() {
         launch("summer")
         openCard()
         XCTAssertEqual(state, "Offen")
@@ -47,23 +47,18 @@ final class CoverUITests: XCTestCase {
         let hold = element("cover.hold")
         XCTAssertTrue(hold.waitForExistence(timeout: 2))
 
-        // Without the statement, holding does nothing.
-        hold.press(forDuration: 2.5)
-        element("cover.back").tap()
-        XCTAssertTrue(waitUntil(2) { self.state == "Offen" })
-
-        // A short press with the statement does nothing either.
-        element("cover.close").tap()
-        let statement = element("cover.seesPool")
-        XCTAssertTrue(statement.waitForExistence(timeout: 2))
-        statement.switches.firstMatch.exists ? statement.switches.firstMatch.tap() : statement.tap()
+        // A short press does nothing.
         hold.press(forDuration: 0.8)
         XCTAssertTrue(hold.exists, "still on the warning page")
+        element("cover.back").tap()
+        XCTAssertTrue(waitUntil(2) { self.state == "Offen" })
+        element("cover.close").tap()
+        XCTAssertTrue(hold.waitForExistence(timeout: 2))
 
         // Holding long enough closes.
         hold.press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Schließt …" }, state)
-        XCTAssertTrue(waitUntil(16) { self.state == "Zu" }, state)
+        XCTAssertTrue(waitUntil(10) { self.state == "Zu" }, state)
     }
 
     func testStopWorksWithOneTap() {
@@ -71,9 +66,7 @@ final class CoverUITests: XCTestCase {
         openCard()
         XCTAssertEqual(state, "Zu")
         element("cover.open").tap()
-        let statement = element("cover.seesPool")
-        XCTAssertTrue(statement.waitForExistence(timeout: 2))
-        statement.switches.firstMatch.exists ? statement.switches.firstMatch.tap() : statement.tap()
+        XCTAssertTrue(element("cover.hold").waitForExistence(timeout: 2))
         element("cover.hold").press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Öffnet …" }, state)
 

@@ -3,8 +3,8 @@ import OspaKit
 
 /// The pool cover (M5) with the safety concept from `docs/SPEC.md`:
 /// 1. the buttons are locked without a safe state, and the reason is shown,
-/// 2. opening or closing first pushes a warning with the statement "Ich sehe das Becken, niemand ist im Wasser",
-/// 3. then the button must be held for 2 s (`HoldToConfirmButton`), releasing early sends nothing,
+/// 2. opening or closing first pushes a warning (the statement toggle was dropped by the user on 2026-11-27),
+/// 3. there the button must be held for 2 s (`HoldToConfirmButton`), releasing early sends nothing,
 /// 4. while moving, a large stop button works with one tap.
 ///
 /// The controller reports no position, only the movement and the end positions (assumed, see `CoverStatus`).
@@ -52,6 +52,8 @@ struct CoverView: View {
         #if DEBUG
         .task {
             // `-confirmCover` opens the warning page for screenshots.
+            // `-closeCoverNow` starts closing in demo mode (the store refuses it live), for screenshots of the movement.
+            if ProcessInfo.processInfo.arguments.contains("-closeCoverNow"), case .demo = store.mode { store.closeCover() }
             guard ProcessInfo.processInfo.arguments.contains("-confirmCover") else { return }
             try? await Task.sleep(for: .milliseconds(600))
             withAnimation(Self.pushAnimation) { confirming = cover.isOpen ? .close : .open }
@@ -83,7 +85,7 @@ struct CoverView: View {
                     .accessibilityIdentifier("cover.state")
             }
 
-            CoverPicture(position: cover.position)
+            CoverPicture(estimate: store.coverEstimate, moving: cover.isMoving)
                 .frame(maxHeight: .infinity)
 
             Group {
@@ -168,20 +170,64 @@ enum CoverAction: String {
     var symbol: String { self == .open ? "window.shade.open" : "window.shade.closed" }
 }
 
-/// The cover as a large symbol in a glass circle; it pulses while the cover moves.
+/// The cover drawn as a window with a roller shade: the shade slowly moves down or up while the cover moves.
+/// SF Symbols can bounce, pulse or swap, but `window.shade.*` has no animation that moves the shade itself, so it
+/// is drawn here. The position is estimated (`CoverEstimate`), the controller reports none.
 private struct CoverPicture: View {
-    let position: CoverStatus.Position
+    let estimate: CoverEstimate
+    let moving: Bool
 
     var body: some View {
-        Image(systemName: position == .open || position == .opening ? "window.shade.open" : "window.shade.closed")
-            .font(.system(size: 72, weight: .regular))
-            .contentTransition(.symbolEffect(.replace))
-            .symbolEffect(.pulse, options: .repeat(.continuous),
-                          isActive: position == .opening || position == .closing)
-            .foregroundStyle(.white)
-            .frame(width: 150, height: 150)
-            .glassEffect(.regular, in: .circle)
-            .accessibilityHidden(true)
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !moving)) { context in
+            CoverShape(closed: estimate.closedFraction(at: context.date))
+        }
+        .frame(width: 130, height: 170)
+        .animation(.smooth(duration: 0.6), value: estimate)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct CoverShape: View {
+    /// 0 = open, 1 = closed.
+    let closed: Double
+
+    var body: some View {
+        GeometryReader { proxy in
+            let size = proxy.size
+            let box: CGFloat = 22
+            let inner = size.height - box - 10
+            ZStack(alignment: .top) {
+                // Window frame with the pool behind it.
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(LinearGradient(colors: [OspaStyle.water.opacity(0.9), Color.cyan.opacity(0.55)],
+                                         startPoint: .top, endPoint: .bottom))
+                    .overlay {
+                        Image(systemName: "water.waves")
+                            .font(.system(size: 40))
+                            .foregroundStyle(.white.opacity(0.35))
+                            .offset(y: 14)
+                    }
+                    .padding(.top, box - 4)
+                // The shade: slats from the box downwards.
+                VStack(spacing: 3) {
+                    ForEach(0..<14, id: \.self) { _ in
+                        RoundedRectangle(cornerRadius: 2).fill(Color(white: 0.93)).frame(height: 8)
+                    }
+                }
+                .frame(height: inner, alignment: .bottom)
+                .frame(height: max(inner * closed, 0), alignment: .bottom)
+                .clipped()
+                .padding(.horizontal, 8)
+                .padding(.top, box)
+                // The box at the top.
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(.white)
+                    .frame(height: box)
+            }
+            .clipShape(.rect(cornerRadius: 18))
+            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(.white.opacity(0.6), lineWidth: 3) }
+            .frame(width: size.width, height: size.height)
+        }
     }
 }
 
@@ -191,8 +237,6 @@ private struct CoverConfirmView: View {
     let action: CoverAction
     let back: () -> Void
     let confirmed: () -> Void
-
-    @State private var seesPool = false
 
     var body: some View {
         VStack(spacing: 18) {
@@ -219,16 +263,9 @@ private struct CoverConfirmView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Toggle("Ich sehe das Becken, niemand ist im Wasser", isOn: $seesPool)
-                .font(.subheadline.weight(.semibold))
-                .toggleStyle(.switch)
-                .padding(14)
-                .glassEffect(.regular, in: .rect(cornerRadius: 18))
-                .accessibilityIdentifier("cover.seesPool")
-
             Spacer(minLength: 0)
 
-            HoldToConfirmButton(title: action.title, symbol: action.symbol, isEnabled: seesPool, action: confirmed)
+            HoldToConfirmButton(title: action.title, action: confirmed)
         }
         .padding(.horizontal, 20)
         .padding(.top, CardCloseButton.inset)
@@ -238,12 +275,11 @@ private struct CoverConfirmView: View {
     }
 }
 
-/// Must be held for `duration` (safety concept, rule 3): a ring fills, the haptics get stronger, releasing early
-/// cancels and sends nothing. VoiceOver users trigger it with the default action once the statement is confirmed.
+/// Must be held for `duration` (safety concept, rule 3), like the skip button on Netflix: the text stays the same
+/// and the button fills from the left while held. Releasing early drains it and sends nothing; the haptics get
+/// stronger while it fills. VoiceOver users trigger it with the default action.
 struct HoldToConfirmButton: View {
     let title: String
-    let symbol: String
-    let isEnabled: Bool
     let action: () -> Void
 
     static let duration: Double = 2
@@ -254,51 +290,45 @@ struct HoldToConfirmButton: View {
     @State private var stage = 0
 
     var body: some View {
-        HStack(spacing: 12) {
-            ZStack {
-                Circle().stroke(.white.opacity(0.25), lineWidth: 5)
-                Circle()
-                    .trim(from: 0, to: progress)
-                    .stroke(.white, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                Image(systemName: symbol)
-                    .font(.system(size: 17, weight: .semibold))
+        Text("\(title) – gedrückt halten")
+            .font(.headline)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .frame(maxWidth: .infinity, minHeight: 60)
+            .padding(.horizontal, 16)
+            .background(alignment: .leading) {
+                GeometryReader { proxy in
+                    Rectangle()
+                        .fill(Color.orange)
+                        .frame(width: proxy.size.width * progress)
+                }
             }
-            .frame(width: 40, height: 40)
-            Text(holdTask == nil ? "\(title): 2 Sekunden halten" : "Weiter halten …")
-                .font(.headline)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-        }
-        .frame(maxWidth: .infinity, minHeight: 64)
-        .padding(.horizontal, 12)
-        .background(Capsule().fill(isEnabled ? Color.orange.opacity(0.85) : .white.opacity(0.12)))
-        .glassEffect(.regular, in: .capsule)
-        .opacity(isEnabled ? 1 : 0.5)
-        .contentShape(.capsule)
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in if holdTask == nil && isEnabled { begin() } }
-                .onEnded { _ in cancel() }
-        )
-        #if os(iOS)
-        .sensoryFeedback(trigger: stage) { _, stage in
-            switch stage {
-            case 1: .impact(weight: .light)
-            case 2: .impact(weight: .medium)
-            case 3: .impact(weight: .heavy)
-            case 4: .success
-            default: nil
+            .background(.white.opacity(0.12))
+            .clipShape(.capsule)
+            .glassEffect(.regular, in: .capsule)
+            .contentShape(.capsule)
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in if holdTask == nil && progress == 0 { begin() } }
+                    .onEnded { _ in cancel() }
+            )
+            #if os(iOS)
+            .sensoryFeedback(trigger: stage) { _, stage in
+                switch stage {
+                case 1: .impact(weight: .light)
+                case 2: .impact(weight: .medium)
+                case 3: .impact(weight: .heavy)
+                case 4: .success
+                default: nil
+                }
             }
-        }
-        #endif
-        .accessibilityElement(children: .ignore)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityLabel(title)
-        .accessibilityHint(isEnabled ? "Doppeltippen \(title.lowercased()) die Abdeckung"
-                                     : "Erst bestätigen, dass Sie das Becken sehen")
-        .accessibilityAction { if isEnabled { action() } }
-        .accessibilityIdentifier("cover.hold")
+            #endif
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(title)
+            .accessibilityHint("Gedrückt halten. Mit VoiceOver: Doppeltippen.")
+            .accessibilityAction { action() }
+            .accessibilityIdentifier("cover.hold")
     }
 
     private func begin() {
@@ -306,8 +336,7 @@ struct HoldToConfirmButton: View {
         holdTask = Task {
             let start = ContinuousClock.now
             while !Task.isCancelled {
-                let elapsed = Double((ContinuousClock.now - start).components.attoseconds) / 1e18
-                    + Double((ContinuousClock.now - start).components.seconds)
+                let elapsed = (ContinuousClock.now - start) / .seconds(1)
                 progress = min(elapsed / Self.duration, 1)
                 stage = progress >= 1 ? 4 : min(3, Int(progress * 3) + 1)
                 if progress >= 1 {
@@ -324,7 +353,7 @@ struct HoldToConfirmButton: View {
         holdTask?.cancel()
         holdTask = nil
         stage = 0
-        withAnimation(.snappy) { progress = 0 }
+        withAnimation(.smooth(duration: 0.3)) { progress = 0 }
     }
 }
 

@@ -56,7 +56,11 @@ final class PoolStore {
         case failed(String)
     }
 
-    private(set) var state: PoolState
+    private(set) var state: PoolState {
+        didSet { if state.cover != oldValue.cover { coverEstimate.update(to: state.cover.position, at: .now) } }
+    }
+    /// Where the cover probably is, estimated from the movement and `coverTravel` (the controller reports no position).
+    private(set) var coverEstimate = CoverEstimate()
     private(set) var connection: Connection
     /// Time of the last message that changed the state.
     private(set) var lastUpdate: Date?
@@ -84,8 +88,16 @@ final class PoolStore {
     /// Off until the real movement of the cover has been recorded (planned for 2026-11-28) and the user has
     /// approved it. Until then the cover can only be moved in demo mode; live, the card only shows the state.
     static let coverControlLive = false
-    /// How long the demo cover takes from one end to the other.
-    static let demoCoverTravel: Duration = .seconds(12)
+    /// How long the cover takes from one end to the other: an estimate (the user expects over a minute), also
+    /// used by the demo mode. UI tests shorten it with the launch argument `-coverTravel <seconds>` (Debug only).
+    static let coverTravel: Double = {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-coverTravel"), index + 1 < arguments.count,
+           let seconds = Double(arguments[index + 1]) { return seconds }
+        #endif
+        return 70
+    }()
 
     init(mode: Mode) {
         self.mode = mode
@@ -98,6 +110,7 @@ final class PoolStore {
             connection = .demo
             lastUpdate = .now
         }
+        coverEstimate = CoverEstimate(position: state.cover.position)
     }
 
     var hasState: Bool { !state.datapoints.isEmpty }
@@ -325,9 +338,12 @@ final class PoolStore {
         demoCoverTask?.cancel()
         send(command, as: .cover)
         guard case .demo = mode else { return }
+        // From where the cover is now to the end, plus the reply delay before it starts moving.
+        let target: Double = command == .closeCover ? 1 : 0
+        let travel = abs(target - coverEstimate.closedFraction(at: .now)) * Self.coverTravel + 0.6
         // Like the real controller (assumed): the cover moves on its own and reports the end position.
         demoCoverTask = Task { [weak self] in
-            try? await Task.sleep(for: PoolStore.demoCoverTravel)
+            try? await Task.sleep(for: .seconds(travel))
             guard let self, !Task.isCancelled else { return }
             self.state.apply(["m_AppAbdeckung": .array(endState)])
         }
@@ -425,6 +441,39 @@ final class PoolStore {
                 if !self.valuesSettling { break }
             }
             self?.settlingTask = nil
+        }
+    }
+}
+
+/// The cover's estimated position, 0 = open, 1 = closed. The controller only reports the movement and the end
+/// positions, so while it moves the position is extrapolated with `PoolStore.coverTravel` and kept short of the
+/// end until the controller reports it.
+struct CoverEstimate: Equatable {
+    private(set) var closed: Double = 1
+    private(set) var movingSince: Date?
+    /// +1 closing, -1 opening.
+    private(set) var direction: Double = 0
+
+    init() {}
+
+    init(position: CoverStatus.Position) {
+        update(to: position, at: .now)
+    }
+
+    func closedFraction(at date: Date, travel: Double = PoolStore.coverTravel) -> Double {
+        guard let since = movingSince else { return closed }
+        let moved = closed + direction * date.timeIntervalSince(since) / max(travel, 1)
+        return min(max(moved, 0.03), 0.97)
+    }
+
+    mutating func update(to position: CoverStatus.Position, at date: Date) {
+        let current = closedFraction(at: date)
+        switch position {
+        case .opening: closed = movingSince == nil ? closed : current; movingSince = date; direction = -1
+        case .closing: closed = movingSince == nil ? closed : current; movingSince = date; direction = 1
+        case .open: closed = 0; movingSince = nil; direction = 0
+        case .closed: closed = 1; movingSince = nil; direction = 0
+        case .between: closed = current; movingSince = nil; direction = 0
         }
     }
 }
