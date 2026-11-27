@@ -13,6 +13,8 @@ extension PoolState {
             "m_WasserwerteGueltig": .bool(false), "m_Redoxregelung": .bool(false),
             "m_FilteranlageBetrieb": .bool(false), "m_FilterBetriebsart": .number(2),
             "m_FilterpumpeVoruebergehendSchalten": .number(0),
+            // The real program: daily 12:00-16:00, a second window without weekdays.
+            "m_FilterLaufzeiten": .array([43200, 57600, 254, 46800, 86400, 0, 0, 0, 0, 2]),
             "m_HeizungEin": .bool(false), "m_MvFrischwasser": .bool(false), "m_Halblast": .bool(false),
             "m_LichtVorhanden": .bool(true), "m_LichtDimmbar": .bool(true),
             "m_Uws1SchwimmbeckenEin": .bool(false), "m_Uws1SchwimmbeckenDimmer": .number(100),
@@ -38,6 +40,8 @@ extension PoolState {
             "m_HeizungEin": .bool(true), "m_MvFrischwasser": .bool(true),
             "m_Uws1SchwimmbeckenEin": .bool(true),
             "m_AppAbdeckung": .array([1, 0, 0, 1, 0, 0, 0]),
+            // Fictional, so the running pump always has an end time: 0-8, 8-20 and 20-24 every day.
+            "m_FilterLaufzeiten": .array([0, 28800, 254, 28800, 72000, 254, 72000, 86400, 254, 2]),
         ])
         return state
     }()
