@@ -38,7 +38,7 @@ struct LightSceneEditor: View {
                 if draft.colorChange {
                     column("Tempo", percent(draft.speed)) {
                         FillSlider(value: Double(draft.speed), range: 0...255, step: 13, isEnabled: store.canWrite,
-                                   fill: [.white.opacity(0.75), .white], label: "Tempo",
+                                   fill: Self.speedFill, label: "Tempo",
                                    valueText: "\(percent(draft.speed))", identifier: "lightScene.speed") { value in
                             draft.speed = Int(min(max(value, 0), 255).rounded())
                             changed()
@@ -58,7 +58,7 @@ struct LightSceneEditor: View {
                     }
                     column("Weiß", percent(draft.white)) {
                         FillSlider(value: Double(draft.white), range: 0...255, step: 13, isEnabled: store.canWrite,
-                                   fill: [.white.opacity(0.75), .white], label: "Weiß",
+                                   fill: Self.whiteFill, label: "Weiß",
                                    valueText: "\(percent(draft.white))", identifier: "lightScene.white") { value in
                             draft.white = Int(min(max(value, 0), 255).rounded())
                             changed()
@@ -125,6 +125,10 @@ struct LightSceneEditor: View {
         }
         return result
     }
+
+    /// Like the temperature's gradient (user request), dark enough at the top that the white handle stays visible.
+    private static let whiteFill = [Color(red: 0.30, green: 0.40, blue: 0.60), Color(red: 0.72, green: 0.78, blue: 0.90)]
+    private static let speedFill = [Color.indigo, Color(red: 0.25, green: 0.70, blue: 0.85)]
 
     private var colorChangeBinding: Binding<Bool> {
         Binding {
@@ -219,11 +223,12 @@ struct LightSceneEditor: View {
 
     private var saveButton: some View {
         Button(action: save) {
+            // Styled like the back button and the card's X (user request).
             Image(systemName: "checkmark")
-                .font(.system(size: CardCloseButton.symbolSize, weight: .bold))
-                .foregroundStyle(OspaStyle.navy)
+                .font(.system(size: CardCloseButton.symbolSize, weight: .semibold))
+                .foregroundStyle(.secondary)
                 .frame(width: CardCloseButton.diameter, height: CardCloseButton.diameter)
-                .background(.white, in: .circle)
+                .glassEffect(.regular.interactive(), in: .circle)
                 .contentShape(.circle)
         }
         .buttonStyle(.plain)
