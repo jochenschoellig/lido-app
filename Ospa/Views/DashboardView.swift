@@ -10,6 +10,12 @@ struct DashboardView: View {
     @State private var temperatureCardVisible = false
     /// The tapped temperature tile (or winter card) in global coordinates; the card grows out of it.
     @State private var temperatureSourceFrame = CGRect.zero
+    @State private var showsLight = false
+    /// True while the light card is on screen, including its closing animation.
+    @State private var lightCardVisible = false
+    @State private var lightSourceFrame = CGRect.zero
+    /// The light tile is pressed (it shrinks a little, like in Apple Home).
+    @State private var lightTilePressed = false
     /// The tiles' area in global coordinates (below the title bar, inside the safe area); the card is centered in it.
     @State private var tileArea = CGRect.zero
     /// False until the first state has been shown. The switch from the "Verbinde …" placeholder to the
@@ -48,7 +54,7 @@ struct DashboardView: View {
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
                 // Behind the open temperature card, nothing else can be tapped until it has fully closed.
-                .allowsHitTesting(!temperatureCardVisible)
+                .allowsHitTesting(!anyCardVisible)
                 .animation(showedFirstState ? .smooth : nil, value: state)
                 .onChange(of: store.hasState, initial: true) { _, hasState in
                     // Enable animations only after the first state was rendered without one.
@@ -67,7 +73,7 @@ struct DashboardView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
-                        .disabled(temperatureCardVisible)
+                        .disabled(anyCardVisible)
                 }
             }
             .sheet(isPresented: $showsSettings) {
@@ -77,15 +83,22 @@ struct DashboardView: View {
         #if DEBUG
         .task {
             // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
-            guard CommandLine.arguments.contains("-openTargetTemperature") else { return }
+            let arguments = CommandLine.arguments
+            guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight") else { return }
             try? await Task.sleep(for: .seconds(1.5))
-            showsTargetTemperature = true
+            if arguments.contains("-openLight") { showsLight = true } else { showsTargetTemperature = true }
         }
         #endif
         #if os(iOS)
         .targetTemperatureOverlay(isPresented: $showsTargetTemperature, isVisible: $temperatureCardVisible,
                                   initial: state.targetTemperature ?? 28, sourceFrame: temperatureSourceFrame, area: tileArea) {
             temperatureSource
+        }
+        .tileZoomOverlay(isPresented: $showsLight, isVisible: $lightCardVisible, sourceFrame: lightSourceFrame,
+                         area: tileArea) {
+            lightTileFace
+        } card: {
+            LightView(initialDimmer: state.lightDimmer) { showsLight = false }
         }
         #endif
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
@@ -144,8 +157,7 @@ struct DashboardView: View {
                           isActive: state.cover.isMoving, activeTint: .orange)
         }
         if state.hasLight {
-            AccessoryTile(title: "Licht", status: lightStatus, systemImage: state.lightOn ? "lightbulb.max.fill" : "lightbulb.fill",
-                          isActive: state.lightOn, activeTint: .yellow)
+            lightTile
         }
     }
 
@@ -160,6 +172,47 @@ struct DashboardView: View {
         } else {
             WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
         }
+    }
+
+    private var anyCardVisible: Bool { temperatureCardVisible || lightCardVisible }
+
+    /// The light tile as drawn, also used by the overlay for the copy that grows into the card.
+    private var lightTileFace: some View {
+        AccessoryTile(title: "Licht", status: lightStatus,
+                      systemImage: store.displayedLightOn ? "lightbulb.max.fill" : "lightbulb.fill",
+                      isActive: store.displayedLightOn, activeTint: .yellow)
+    }
+
+    /// A short tap on the whole tile switches the light, a long press opens its card with the colors
+    /// (user request, differs from Apple Home where tapping the name opens the controls).
+    private var lightTile: some View {
+        lightTileFace
+            .contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+            .scaleEffect(lightTilePressed ? 0.95 : 1)
+            .animation(.snappy(duration: 0.2), value: lightTilePressed)
+            .onTapGesture {
+                store.clearLightErrors()
+                store.setLight(!store.displayedLightOn)
+            }
+            .onLongPressGesture(minimumDuration: 0.4) {
+                showsLight = true
+            } onPressingChanged: { pressing in
+                lightTilePressed = pressing
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint("Tippen schaltet das Licht, lange drücken zeigt die Farben")
+            .accessibilityAction { store.setLight(!store.displayedLightOn) }
+            .accessibilityAction(named: "Farben") { showsLight = true }
+            .accessibilityIdentifier("tile.light")
+            #if os(iOS)
+            .sensoryFeedback(.impact(weight: .medium), trigger: showsLight) { _, shows in shows }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { lightSourceFrame = $0 }
+            .opacity(lightCardVisible ? 0 : 1)
+            #endif
+            #if os(macOS)
+            .lightPopover(isPresented: $showsLight, initialDimmer: state.lightDimmer)
+            #endif
     }
 
     private func temperatureButton(id: String, @ViewBuilder label: () -> some View) -> some View {
@@ -216,9 +269,15 @@ struct DashboardView: View {
         return start.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "de_DE"))) + " " + time
     }
 
+    /// "An · Gelb", "An · 70 %" or "Aus". Shows the switch command's target at once (see `displayedLightOn`).
     private var lightStatus: String {
-        guard state.lightOn else { return "Aus" }
-        return state.lightDimmable ? "An · \(state.lightDimmer) %" : "An"
+        if store.lightWriteError != nil { return "Nicht übernommen" }
+        guard store.displayedLightOn else { return "Aus" }
+        if state.lightDimmerAvailable { return "An · \(state.lightDimmer) %" }
+        if let scene = state.lightScenes.first(where: { $0.number == store.displayedLightScene }) {
+            return "An · \(scene.colorName)"
+        }
+        return "An"
     }
 
     private var coverStatus: String {

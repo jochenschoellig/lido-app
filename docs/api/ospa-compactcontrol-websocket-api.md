@@ -200,7 +200,9 @@ Observed scenes on one installation:
 
 When a scene is selected, the controller sends `LichtSzene`, `AppLichtSzene` and `Uws1SchwimmbeckenDimmer` together in one message. While a user browses scenes in the web app, `AppLichtSzene` is repeated about once per second (answers to the web app's "get scene" requests).
 
-`AppLichtBtnFarben` starts with two values (`255, 1`, meaning unknown) followed by six values per scene. They resemble the scene colors but are not identical (e.g. scene 5: `238, 223, 255, 223, 177, 1` vs. `238, 0, 255, 255, 177, 1`), so they are probably display colors for the buttons rather than the DMX values. The web app also reads scene names from configuration variables `s_NameLichtszene1` … `s_NameLichtszene9`, which suggests up to nine scenes; where the controller provides them is unknown.
+`AppLichtBtnFarben` starts with two values (`255, 1`, meaning unknown) followed by six values per scene in the same order as `AppLichtSzene[2…7]`: red, green, blue, white, speed, mode. They resemble the scene colors but are not identical (e.g. scene 5: `238, 223, 255, 223, 177, 1` vs. `238, 0, 255, 255, 177, 1`), so they are display colors for the buttons rather than the DMX values. The web app colors each scene button with the first three values and shows a rainbow instead when the mode value is non-zero.
+
+**How the web app's light dialog works** (from its code): with `DmxLichtsteuerungVorhanden` it shows an on/off button and six scene buttons (scenes 0–5) and **no dimmer**; the dimmer slider (`Uws1SchwimmbeckenDimmer`) appears only for `LichtDimmbar` installations without DMX. Tapping a scene button sends *select* (operation 1). Holding a scene button for 300 ms sends *get* (operation 0) repeatedly until `AppLichtSzene` reports that scene, then opens a color editor (color wheel for red/green/blue, a slider for white, speed and mode) that previews with *set* (2) and ends with *save* (3) or *cancel* (4). The web app also reads scene names from configuration variables `s_NameLichtszene1` … `s_NameLichtszene9`, which suggests up to nine scenes; where the controller provides them is unknown.
 
 ### 7.5 Cover
 

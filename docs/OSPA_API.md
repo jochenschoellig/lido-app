@@ -127,3 +127,10 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - Bedeutung von `AppAbdeckung[0..6]` (aus `CoverControl` bekannt: `[2]` = Öffnen aktiv/läuft, `[3]` = Auf-Taste hervorgehoben, `[4]` = Schließen aktiv/läuft, `[5]` = Zu-Taste hervorgehoben. Am 2026-11-24 war der Wert `[1,0,0,0,0,1,0]`, die Abdeckung also vermutlich zu. Die Web-App löst Auf/Zu/Stopp mit einem einfachen Tipp aus, ohne Bestätigung und ohne Gedrückthalten.), `FilterBetriebsart`, `FilterLaufzeiten` klären
 - Restliche Chunks auswerten (Sollwerte, Filtermodus, Zeitprogramme)
 - Was passiert bei mehreren gleichzeitigen Clients (Web-App und iOS-App)?
+
+## Licht-Dialog der Web-App (Code gelesen am 2026-11-27)
+- Quelle: `assets/LightControl.*.js` (nur per HTTP GET geladen, nichts gesendet). Ergebnis in der englischen Doku, Abschnitt 7.4.1.
+- Mit DMX (unsere Anlage) zeigt die Web-App **keinen Dimmer**, nur an/aus und 6 Szenenknöpfe (Szenen 0–5). Kurz tippen wählt die Szene (`[n,1,0,0,0,0,0,0]`), 300 ms halten öffnet den Farbeditor.
+- Unsere Szenenknöpfe laut `AppLichtBtnFarben`: 0 und 1 und 3 fast weiß, 2 Gelb, 4 Grün, 5 Farbwechsel.
+- Die App (M4) sendet genau `{"m_Uws1SchwimmbeckenEin":true/false}` und `{"m_AppLichtSzene":[n,1,0,0,0,0,0,0]}`, gegen `tools/fake_controller.py` geprüft. Ein Live-Test steht noch aus (nur nach Freigabe).
+

@@ -16,6 +16,11 @@ extension PoolState {
             "m_HeizungEin": .bool(false), "m_MvFrischwasser": .bool(false), "m_Halblast": .bool(false),
             "m_LichtVorhanden": .bool(true), "m_LichtDimmbar": .bool(true),
             "m_Uws1SchwimmbeckenEin": .bool(false), "m_Uws1SchwimmbeckenDimmer": .number(100),
+            "m_DmxLichtsteuerungVorhanden": .bool(true), "m_LichtSzene": .number(0),
+            "m_AppLichtSzene": .array([0, 0, 0, 51, 255, 255, 0, 0]),
+            "m_AppLichtBtnFarben": .array([255, 1, 235, 235, 255, 235, 0, 0, 228, 228, 255, 228, 0, 0, 255, 255, 0, 0,
+                                           0, 0, 230, 230, 255, 230, 0, 0, 36, 255, 80, 0, 0, 0, 238, 223, 255, 223,
+                                           177, 1]),
             "m_AbdeckungVorhanden": .bool(true), "m_WebAbdeckungSichtbar": .bool(true),
             "m_AppAbdeckung": .array([1, 0, 0, 0, 0, 1, 0]),
             "m_Sammelstoerung": .bool(false), "m_SammelWarnung": .bool(false),
@@ -31,7 +36,7 @@ extension PoolState {
             "m_pHIst": .number(7.12), "m_RedoxIst": .number(745), "m_ChlorIst": .number(0.48),
             "m_WasserwerteGueltig": .bool(true), "m_FilteranlageBetrieb": .bool(true),
             "m_HeizungEin": .bool(true), "m_MvFrischwasser": .bool(true),
-            "m_Uws1SchwimmbeckenEin": .bool(true), "m_Uws1SchwimmbeckenDimmer": .number(70),
+            "m_Uws1SchwimmbeckenEin": .bool(true),
             "m_AppAbdeckung": .array([1, 0, 0, 1, 0, 0, 0]),
         ])
         return state
