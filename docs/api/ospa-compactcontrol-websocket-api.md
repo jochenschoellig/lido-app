@@ -276,13 +276,13 @@ Boolean datapoints; `true` means active. `Sammelstoerung` (collective fault) and
 
 ## 8. Writing datapoints (commands)
 
-> ⚠️ **None of the commands below has been verified by the author against a real controller.** They are taken from the web app code. Read the [safety note](#ospa-compactcontrol-web-s--local-websocket-api) first.
+> ⚠️ **Except for the target temperature, none of the commands below has been verified by the author against a real controller.** They are taken from the web app code. Read the [safety note](#ospa-compactcontrol-web-s--local-websocket-api) first.
 
 Writing uses the same format as reading: send the datapoint with the `m_` prefix and the new value. The web app's generic settings dialog builds commands as `{"m_" + datapoint: value}`.
 
 | Action | Message | Notes |
 |---|---|---|
-| Set target temperature | `{"m_TempSoll_1": 28.0}` | Step 0.2 °C, range 3–38 °C in the web app's settings (8–38 °C in another dialog) |
+| Set target temperature | `{"m_TempSoll_1": 28.0}` | Step 0.2 °C, range 3–38 °C in the web app's settings (8–38 °C in another dialog). The web app sends the value with `JSON.stringify` when the user confirms (`28`, `28.2`); cancelling sends the previous value again. It adds the steps as floating point numbers, so values like `28.200000000000003` can occur; rounding to one decimal is recommended. **Verified on a real controller:** the controller acknowledges the write within about 0.3 s by sending the new value as a normal delta (`{"m_TempSoll_1":5.2}`); an integer such as `5` is accepted and reported back as `5.0`. |
 | Light on / off | `{"m_Uws1SchwimmbeckenEin": true}` / `false` | |
 | Dim light | `{"m_Uws1SchwimmbeckenDimmer": 70}` | 0–100 |
 | Filter pump temporarily on | `{"m_FilterpumpeVoruebergehendSchalten": 1}` | Only in `FilterBetriebsart == 2` |

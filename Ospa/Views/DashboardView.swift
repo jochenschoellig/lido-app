@@ -5,6 +5,16 @@ import OspaKit
 struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
+    @State private var showsTargetTemperature = false
+    /// True while the temperature card is on screen, including its closing animation.
+    @State private var temperatureCardVisible = false
+    /// The tapped temperature tile (or winter card) in global coordinates; the card grows out of it.
+    @State private var temperatureSourceFrame = CGRect.zero
+    /// The tiles' area in global coordinates (below the title bar, inside the safe area); the card is centered in it.
+    @State private var tileArea = CGRect.zero
+    /// False until the first state has been shown. The switch from the "Verbinde …" placeholder to the
+    /// tiles must not be animated, otherwise the footer slides in after launch.
+    @State private var showedFirstState = false
 
     private var state: PoolState { store.state }
     private let columns = [GridItem(.adaptive(minimum: OspaStyle.tileMinWidth), spacing: OspaStyle.spacing)]
@@ -37,9 +47,18 @@ struct DashboardView: View {
                 .padding(.bottom, 32)
                 .frame(maxWidth: 1100)
                 .frame(maxWidth: .infinity)
-                .animation(.smooth, value: state)
+                // Behind the open temperature card, nothing else can be tapped until it has fully closed.
+                .allowsHitTesting(!temperatureCardVisible)
+                .animation(showedFirstState ? .smooth : nil, value: state)
+                .onChange(of: store.hasState, initial: true) { _, hasState in
+                    // Enable animations only after the first state was rendered without one.
+                    if hasState { DispatchQueue.main.async { showedFirstState = true } } else { showedFirstState = false }
+                }
             }
             .background { PoolBackground() }
+            // The scroll view's frame already leaves out the title bar and the safe area (on the iPhone Duo's
+            // outer display also the column with the clock and the settings button).
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { tileArea = $0 }
             .navigationTitle("Pool")
             #if os(iOS)
             .toolbarTitleDisplayMode(.inlineLarge)
@@ -48,12 +67,27 @@ struct DashboardView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
+                        .disabled(temperatureCardVisible)
                 }
             }
             .sheet(isPresented: $showsSettings) {
                 SettingsView()
             }
         }
+        #if DEBUG
+        .task {
+            // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
+            guard CommandLine.arguments.contains("-openTargetTemperature") else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            showsTargetTemperature = true
+        }
+        #endif
+        #if os(iOS)
+        .targetTemperatureOverlay(isPresented: $showsTargetTemperature, isVisible: $temperatureCardVisible,
+                                  initial: state.targetTemperature ?? 28, sourceFrame: temperatureSourceFrame, area: tileArea) {
+            temperatureSource
+        }
+        #endif
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
         // light; overriding only the environment let it switch colors while scrolling (iPhone Duo outer display).
         .preferredColorScheme(.dark)
@@ -72,7 +106,8 @@ struct DashboardView: View {
         GlassEffectContainer(spacing: OspaStyle.spacing) {
             VStack(spacing: OspaStyle.spacing) {
                 if !state.waterValuesValid {
-                    WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+                    // In winter, this card is the way to the target temperature.
+                    temperatureButton(id: "card.waterValuesPaused") { temperatureSource }
                 }
                 LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
                     if state.waterValuesValid { waterTiles }
@@ -83,9 +118,7 @@ struct DashboardView: View {
     }
 
     @ViewBuilder private var waterTiles: some View {
-        MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
-                        target: state.targetTemperature.map { $0.formatted(digits: 1) },
-                        systemImage: "thermometer.and.liquid.waves")
+        temperatureButton(id: "tile.temperature") { temperatureSource }
         MeasurementTile(title: "pH", value: format(state.pH, 2), unit: "",
                         target: state.pHTarget.map { $0.formatted(digits: 2) },
                         systemImage: "testtube.2")
@@ -114,6 +147,37 @@ struct DashboardView: View {
             AccessoryTile(title: "Licht", status: lightStatus, systemImage: state.lightOn ? "lightbulb.max.fill" : "lightbulb.fill",
                           isActive: state.lightOn, activeTint: .yellow)
         }
+    }
+
+    /// Tapping opens `TargetTemperatureView` (growing out of the tile on iOS, popover on the Mac).
+    /// The tile that opens the target temperature: the temperature tile, or the winter card while the water
+    /// values are invalid. Also drawn by the overlay, which grows a copy of it into the card.
+    @ViewBuilder private var temperatureSource: some View {
+        if state.waterValuesValid {
+            MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
+                            target: state.targetTemperature.map { $0.formatted(digits: 1) },
+                            systemImage: "thermometer.and.liquid.waves")
+        } else {
+            WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+        }
+    }
+
+    private func temperatureButton(id: String, @ViewBuilder label: () -> some View) -> some View {
+        // The whole tile is tappable, not only its text and symbol.
+        Button { showsTargetTemperature = true } label: {
+            label().contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+        }
+            .buttonStyle(.plain)
+            .accessibilityHint("Solltemperatur ändern")
+            .accessibilityIdentifier(id)
+            #if os(iOS)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { temperatureSourceFrame = $0 }
+            // While the card is open, the overlay draws a copy of the tile that grows into it (like Apple Home).
+            .opacity(temperatureCardVisible ? 0 : 1)
+            #endif
+            #if os(macOS)
+            .targetTemperaturePopover(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)
+            #endif
     }
 
     private func format(_ value: Double?, _ digits: Int) -> String {

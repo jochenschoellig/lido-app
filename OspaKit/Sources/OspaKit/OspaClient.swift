@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// A text-frame WebSocket connection. Abstracted so the client can be tested with a mock.
 public protocol WebSocketConnection: Sendable {
@@ -13,9 +14,14 @@ public protocol WebSocketConnector: Sendable {
     func connect(to url: URL) async throws -> any WebSocketConnection
 }
 
-/// Read-only client for the controller: connects, logs in, sends heartbeats, merges state
-/// updates and reconnects after errors. It never sends control commands.
+/// Client for the controller: connects, logs in, sends heartbeats, merges state updates and
+/// reconnects after errors. It only writes when the app calls `send(_:)` with an `OspaCommand`.
 public final class OspaClient: Sendable {
+    public enum SendError: Error, Equatable {
+        /// There is no logged-in connection right now.
+        case notConnected
+    }
+
     public enum Event: Sendable, Equatable {
         case connecting
         case connected
@@ -28,6 +34,8 @@ public final class OspaClient: Sendable {
     private let password: String
     private let connector: any WebSocketConnector
     private let reconnectDelay: Duration
+    /// The connection after a successful login, used by `send(_:)`.
+    private let loggedInConnection = Mutex<(any WebSocketConnection)?>(nil)
 
     public init(url: URL, password: String = "", connector: any WebSocketConnector = URLSessionConnector(),
                 reconnectDelay: Duration = .seconds(3)) {
@@ -54,6 +62,13 @@ public final class OspaClient: Sendable {
         }
     }
 
+    /// Sends a command over the current connection. Throws `SendError.notConnected` while not logged in.
+    /// The controller confirms a change by broadcasting the new value like any other state update.
+    public func send(_ command: OspaCommand) async throws {
+        guard let connection = loggedInConnection.withLock({ $0 }) else { throw SendError.notConnected }
+        try await connection.send(command.frame)
+    }
+
     /// Runs one connection. Returns `true` if the controller denied access.
     private func runSession(continuation: AsyncStream<Event>.Continuation) async -> Bool {
         let connection: any WebSocketConnection
@@ -63,7 +78,10 @@ public final class OspaClient: Sendable {
             continuation.yield(.disconnected(reason: error.localizedDescription))
             return false
         }
-        defer { connection.close() }
+        defer {
+            loggedInConnection.withLock { $0 = nil }
+            connection.close()
+        }
 
         var proto = OspaProtocol(password: password)
         let heartbeat = Task {
@@ -82,7 +100,9 @@ public final class OspaClient: Sendable {
                 for reply in replies { try await connection.send(reply) }
                 for event in events {
                     switch event {
-                    case .loggedIn: continuation.yield(.connected)
+                    case .loggedIn:
+                        loggedInConnection.withLock { $0 = connection }
+                        continuation.yield(.connected)
                     case .accessDenied:
                         continuation.yield(.accessDenied)
                         return true
