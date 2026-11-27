@@ -146,10 +146,11 @@ struct DashboardView: View {
     /// Order requested by the user: filter pump, cover, light.
     @ViewBuilder private var controlTiles: some View {
         TimelineView(.everyMinute) { context in
-            AccessoryTile(title: "Filterpumpe", status: filterStatus(at: context.date),
+            AccessoryTile(title: "Filterpumpe", status: filterStatus(at: context.date, short: true),
                           systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
                           isActive: state.filterRunning, activeTint: OspaStyle.water,
-                          symbolAnimates: state.filterRunning)
+                          symbolAnimates: state.filterRunning,
+                          accessibilityStatus: fullFilterStatus(at: context.date))
         }
         if state.hasCover {
             AccessoryTile(title: "Abdeckung", status: coverStatus,
@@ -240,8 +241,20 @@ struct DashboardView: View {
         value.map { $0.formatted(digits: digits) } ?? "–"
     }
 
-    /// Status including the timer program, e.g. "Läuft bis 16:00" or "Aus · Start 12:00".
-    private func filterStatus(at date: Date) -> String {
+    /// Status including the timer program, e.g. "Läuft bis 16:00" or "Aus · Start 12:00". `short` leaves out
+    /// "Läuft"/"Aus"/"an"/"aus" for the tile, whose brightness already shows that (user request): "bis 16:00".
+    private func filterStatus(at date: Date, short: Bool = false) -> String {
+        let full = fullFilterStatus(at: date)
+        guard short else { return full }
+        for prefix in ["Läuft ", "Aus · ", "Vorübergehend aus", "Vorübergehend an"] where full.hasPrefix(prefix) {
+            let rest = String(full.dropFirst(prefix.count))
+            if prefix.hasPrefix("Vorübergehend") { return "Vorübergehend" + rest }
+            return rest
+        }
+        return full
+    }
+
+    private func fullFilterStatus(at date: Date) -> String {
         let schedule = state.filterSchedule?.status(at: date)
         switch state.filterOverride {
         case .temporarilyOn: return "Vorübergehend an"
