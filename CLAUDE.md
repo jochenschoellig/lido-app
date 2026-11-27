@@ -12,7 +12,7 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
-Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1**, **M2** und **M3** (Solltemperatur ändern, der erste Schreibbefehl) sind fertig. **M4** (Licht) läuft: an/aus und DMX-Szenen, noch ohne Live-Test.
+Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1**, **M2** und **M3** (Solltemperatur ändern, der erste Schreibbefehl) sind fertig. **M4** (Licht) läuft: an/aus (live geprüft am 2026-11-27) und DMX-Szenen (Szenenwahl noch nicht live geprüft).
 Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack

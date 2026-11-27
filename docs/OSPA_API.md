@@ -132,5 +132,6 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - Quelle: `assets/LightControl.*.js` (nur per HTTP GET geladen, nichts gesendet). Ergebnis in der englischen Doku, Abschnitt 7.4.1.
 - Mit DMX (unsere Anlage) zeigt die Web-App **keinen Dimmer**, nur an/aus und 6 Szenenknöpfe (Szenen 0–5). Kurz tippen wählt die Szene (`[n,1,0,0,0,0,0,0]`), 300 ms halten öffnet den Farbeditor.
 - Unsere Szenenknöpfe laut `AppLichtBtnFarben`: 0 und 1 und 3 fast weiß, 2 Gelb, 4 Grün, 5 Farbwechsel.
-- Die App (M4) sendet genau `{"m_Uws1SchwimmbeckenEin":true/false}` und `{"m_AppLichtSzene":[n,1,0,0,0,0,0,0]}`, gegen `tools/fake_controller.py` geprüft. Ein Live-Test steht noch aus (nur nach Freigabe).
+- Die App (M4) sendet genau `{"m_Uws1SchwimmbeckenEin":true/false}` und `{"m_AppLichtSzene":[n,1,0,0,0,0,0,0]}`, gegen `tools/fake_controller.py` geprüft.
+- **Live geprüft am 2026-11-27** (Freigabe des Nutzers für an und wieder aus): Licht war aus (Szene 0). `{"m_Uws1SchwimmbeckenEin":true}` wurde nach 0,19 s als Delta `{"m_Uws1SchwimmbeckenEin": true}` bestätigt, `false` nach 0,22 s. Danach wieder aus. Die Szenenwahl ist live noch nicht geprüft.
 
