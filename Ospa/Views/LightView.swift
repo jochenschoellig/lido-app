@@ -28,7 +28,12 @@ struct LightView: View {
 
     var body: some View {
         content
-            .cardLayout(title: stateTitle)
+            .padding(20)
+            .frame(height: OspaStyle.cardHeight)
+            #if os(macOS)
+            .frame(width: 300)
+            #endif
+            .cardCloseButton(close)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Licht")
     }
@@ -36,7 +41,9 @@ struct LightView: View {
     private var content: some View {
         VStack(spacing: 16) {
             VStack(spacing: 0) {
-                CardInlineTitle(stateTitle)
+                Text(stateTitle)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
                 Text(isOn ? "An" : "Aus")
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .contentTransition(.interpolate)
