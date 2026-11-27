@@ -101,6 +101,9 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                             .position(x: shape.midX, y: shape.midY)
                     }
                     .accessibilityAddTraits(.isModal)
+                    // No close button (user request): tapping beside the card closes it, VoiceOver's escape
+                    // gesture (two-finger scrub) too.
+                    .accessibilityAction(.escape) { isPresented = false }
                 }
                 .frame(width: container.width, height: container.height)
             }

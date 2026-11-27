@@ -21,6 +21,11 @@ final class TargetTemperatureUITests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
+    /// The cards have no close button (user request); tapping beside them closes them.
+    private func tapBesideTheCard() {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
+    }
+
     private func waitUntil(_ timeout: TimeInterval, _ condition: () -> Bool) -> Bool {
         let end = Date().addingTimeInterval(timeout)
         while Date() < end {
@@ -45,7 +50,7 @@ final class TargetTemperatureUITests: XCTestCase {
         XCTAssertTrue(element("targetTemperature.sending").waitForExistence(timeout: 3))
         XCTAssertTrue(element("targetTemperature.sending").waitForNonExistence(timeout: 5))
 
-        app.buttons["Schließen"].firstMatch.tap()
+        tapBesideTheCard()
         XCTAssertTrue(element("tile.temperature").waitForExistence(timeout: 3))
         XCTAssertTrue(element("tile.temperature").label.contains("Sollwert 29,4"), element("tile.temperature").label)
     }
@@ -56,12 +61,8 @@ final class TargetTemperatureUITests: XCTestCase {
         element("tile.temperature").tap()
         XCTAssertTrue(valueText.waitForExistence(timeout: 3))
         sleep(1)  // let the opening animation settle
-        // Remember where the close button is: right after a change, XCUITest cannot re-resolve the element,
-        // so it is tapped by position like a finger.
-        let closeFrame = app.buttons["Schließen"].firstMatch.frame
         app.buttons["Kälter"].tap()
-        app.coordinate(withNormalizedOffset: .zero)
-            .withOffset(CGVector(dx: closeFrame.midX, dy: closeFrame.midY)).tap()
+        tapBesideTheCard()
 
         XCTAssertTrue(waitUntil(5) {
             let tile = self.element("tile.temperature")
@@ -100,7 +101,7 @@ final class TargetTemperatureUITests: XCTestCase {
         XCTAssertTrue(valueText.waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["Einstellungen"].firstMatch.isEnabled)
 
-        app.buttons["Schließen"].firstMatch.tap()
+        tapBesideTheCard()
         XCTAssertTrue(valueText.waitForNonExistence(timeout: 3))
         XCTAssertTrue(waitUntil(2) { self.app.buttons["Einstellungen"].firstMatch.isEnabled })
     }

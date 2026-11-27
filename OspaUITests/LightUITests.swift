@@ -21,6 +21,11 @@ final class LightUITests: XCTestCase {
 
     private var tile: XCUIElement { element("tile.light") }
 
+    /// The cards have no close button (user request); tapping beside them closes them.
+    private func tapBesideTheCard() {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
+    }
+
     private func waitUntil(_ timeout: TimeInterval, _ condition: () -> Bool) -> Bool {
         let end = Date().addingTimeInterval(timeout)
         while Date() < end {
@@ -66,7 +71,7 @@ final class LightUITests: XCTestCase {
         XCTAssertTrue(element("light.sending").waitForNonExistence(timeout: 5))
         XCTAssertTrue(element("light.scene.2").isSelected)
 
-        app.buttons["Schließen"].firstMatch.tap()
+        tapBesideTheCard()
         XCTAssertTrue(element("light.state").waitForNonExistence(timeout: 3))
         XCTAssertTrue(waitUntil(2) { self.tile.label.contains("An · Gelb") }, tile.label)
 
@@ -77,7 +82,7 @@ final class LightUITests: XCTestCase {
         XCTAssertTrue(waitUntil(1) { self.element("light.scene.5").isSelected })
         XCTAssertTrue(element("light.sending").waitForNonExistence(timeout: 5))
         sleep(1)
-        app.buttons["Schließen"].firstMatch.tap()
+        tapBesideTheCard()
         XCTAssertTrue(waitUntil(3) { self.tile.label.contains("An · Farbwechsel") }, tile.label)
     }
 

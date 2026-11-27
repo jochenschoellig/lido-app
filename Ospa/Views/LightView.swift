@@ -29,11 +29,11 @@ struct LightView: View {
     var body: some View {
         content
             .padding(20)
-            .cardCloseButton(close)
+            .frame(height: OspaStyle.cardHeight)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Licht")
             #if os(macOS)
-            .frame(width: 300, height: 420)
+            .frame(width: 300)
             #endif
     }
 
@@ -69,18 +69,23 @@ struct LightView: View {
                 }
             }
             .frame(width: 104)
-            .frame(minHeight: 130, maxHeight: 230)
+            .frame(minHeight: 130, maxHeight: .infinity)
 
             if !state.lightScenes.isEmpty {
                 sceneGrid
             }
 
-            // Always room for two lines, so a message never moves or shrinks the rest of the card.
-            statusLine
-                .font(.subheadline)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .frame(height: 40, alignment: .top)
+            // Always room for one message line, as in the temperature card, so a message never moves the content.
+            // (A fixed frame on the empty status alone would reserve nothing.)
+            Color.clear
+                .frame(height: OspaStyle.cardStatusHeight)
+                .overlay {
+                    statusLine
+                        .font(.subheadline)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
         }
         .disabled(!store.canWrite)
         .onAppear { store.clearLightErrors() }
@@ -173,9 +178,9 @@ private struct LightSwitch: View {
                 Capsule().fill(.white.opacity(0.15))
                 if isOn {
                     Capsule()
-                        // Color change: a horizontal rainbow (user request), the circles keep the round one.
+                        // Color change: a rainbow from top to bottom (user request), the circles keep the round one.
                         .fill(colorChange ? AnyShapeStyle(LinearGradient(colors: SceneCircle.rainbowColors,
-                                                                         startPoint: .leading, endPoint: .trailing))
+                                                                         startPoint: .top, endPoint: .bottom))
                               : AnyShapeStyle(LinearGradient(colors: [color.opacity(0.75), color],
                                                              startPoint: .bottom, endPoint: .top)))
                         .transition(.opacity)

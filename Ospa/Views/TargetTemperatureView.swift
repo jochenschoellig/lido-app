@@ -32,15 +32,11 @@ struct TargetTemperatureView: View {
     var body: some View {
         content
             .padding(20)
-            #if os(iOS)
-            // Keeps the wide value clear of the close button on narrow screens (iPhone Duo outer display).
-            .padding(.top, 12)
-            #endif
-            .cardCloseButton(close)
+            .frame(height: OspaStyle.cardHeight)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Temperatur")
             #if os(macOS)
-            .frame(width: 300, height: 450)
+            .frame(width: 300)
             #endif
     }
 
@@ -67,7 +63,7 @@ struct TargetTemperatureView: View {
                 if !dragging { scheduleSend() }
             }
             .frame(width: 104)
-            .frame(minHeight: 130, maxHeight: 230)
+            .frame(minHeight: 130, maxHeight: .infinity)
 
             HStack(spacing: 40) {
                 stepButton(-step, systemImage: "minus", label: "Kälter")
@@ -76,13 +72,14 @@ struct TargetTemperatureView: View {
 
             VStack(spacing: 6) {
                 waterLine
-                statusLine
+                // Always room for one message line, so "Wird übernommen …" never moves the content.
+                // (A fixed frame on the empty status alone would reserve nothing.)
+                Color.clear
+                    .frame(height: OspaStyle.cardStatusHeight)
+                    .overlay { statusLine.lineLimit(1).minimumScaleFactor(0.7) }
             }
             .font(.subheadline)
             .multilineTextAlignment(.center)
-            .lineLimit(2)
-            // Always room for the water line and a two-line message, so a message never moves the card.
-            .frame(height: 70, alignment: .top)
         }
         .disabled(!store.canWrite)
         .onAppear { store.clearTargetTemperatureError() }
