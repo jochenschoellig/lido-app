@@ -301,7 +301,7 @@ Writing uses the same format as reading: send the datapoint with the `m_` prefix
 | Light scene: save | `{"m_AppLichtSzene": [scene, 3, r, g, b, w, speed, mode]}` | |
 | Light scene: cancel | `{"m_AppLichtSzene": [scene, 4, 0, 0, 0, 0, 0, 0]}` | |
 
-Observed for *get*, *set* and *cancel* (the light was off): *get* is answered within about 0.2 s with `AppLichtSzene` holding the scene's stored values (operation `0`); *set* is echoed with the sent values (operation `0`); *cancel* reports the stored values again together with `Uws1SchwimmbeckenDimmer`. The active scene (`LichtSzene`) and the light's on/off state did not change. The stored values can differ a lot from the button color in `AppLichtBtnFarben` (a scene shown as yellow button stored green). *Save* has not been observed yet.
+Observed for *get*, *set* and *cancel* (the light was off): *get* is answered within about 0.2 s with `AppLichtSzene` holding the scene's stored values (operation `0`); *set* is echoed with the sent values (operation `0`); *cancel* reports the stored values again together with `Uws1SchwimmbeckenDimmer`. The active scene (`LichtSzene`) and the light's on/off state did not change. The stored values can differ a lot from the button color in `AppLichtBtnFarben` (a scene shown as yellow button stored green). After *save* the controller updates `AppLichtBtnFarben` itself: the button color is the light color brightened by the white channel (each channel at least about 0.875 × white; white 255 gives 223), e.g. stored `234, 255, 0, W 255` → button `234, 255, 223, 223`.
 
 The first element of `AppAbdeckung` is the cover number; installations with several covers use `1…n`.
 

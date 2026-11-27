@@ -144,7 +144,20 @@ final class LightUITests: XCTestCase {
         XCTAssertTrue(element("lightScene.save").waitForNonExistence(timeout: 3))
         XCTAssertTrue(waitUntil(5) { self.element("light.scene.2").label == "Szene 3, Farbwechsel" },
                       element("light.scene.2").label)
-        XCTAssertTrue(element("light.scene.2").isSelected)
+    }
+
+    func testSavingDoesNotSwitchTheLightOn() {
+        launch("winter")
+        openCard()
+        XCTAssertEqual(element("light.state").label, "Aus")
+        element("light.scene.4").press(forDuration: 1)
+        XCTAssertTrue(element("lightScene.save").waitForExistence(timeout: 3))
+        app.buttons["Farbwechsel"].tap()
+        element("lightScene.save").tap()
+        XCTAssertTrue(waitUntil(5) { self.element("light.scene.4").label == "Szene 5, Farbwechsel" },
+                      element("light.scene.4").label)
+        sleep(2)
+        XCTAssertEqual(element("light.state").label, "Aus")
     }
 
     func testBackDiscardsTheEdit() {

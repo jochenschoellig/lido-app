@@ -263,10 +263,9 @@ final class PoolStore {
         sendUntracked(.previewLightScene(settings))
     }
 
-    /// Saves the scene, then selects it and switches the light on, like picking a scene (agreed in the design).
+    /// Only saves the scene: changing a color must not switch the light on (user request, 2026-11-27).
     func saveLightScene(_ settings: LightSceneSettings) {
         send(.saveLightScene(settings), as: .lightSceneEdit)
-        selectLightScene(settings.scene)
     }
 
     /// Ends editing without saving; the controller returns to the saved values.
