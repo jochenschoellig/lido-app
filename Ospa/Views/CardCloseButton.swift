@@ -2,8 +2,8 @@ import SwiftUI
 
 extension View {
     /// The X at the top right of a card (user request, 2026-11-27). On iOS it sits concentric in the card's
-    /// corner (inset = corner radius 36 − button radius 22), which the user liked. In the Mac popover concentric
-    /// was too squeezed, so it keeps the card's content margin of 20 pt there. Tapping beside the card closes too.
+    /// corner (inset = corner radius 36 − button radius 22), which the user liked. In the Mac popover it is
+    /// centered on the height of the small title (user request). Tapping beside the card closes too.
     func cardCloseButton(_ close: @escaping () -> Void) -> some View {
         overlay(alignment: .topTrailing) {
             Button(action: close) {
@@ -31,8 +31,9 @@ enum CardCloseButton {
     static let symbolSize: CGFloat = 17
     #endif
     #if os(macOS)
-    /// The same margin as the card's content (`padding(20)`).
-    static let inset: CGFloat = 20
+    /// Centered on the small title above the value (measured from the user's screenshot, about 26 pt from the
+    /// top), the same distance from the right edge.
+    static let inset: CGFloat = 12
     #else
     /// Concentric in `TileZoomOverlay`'s corner (radius 36).
     static let inset: CGFloat = 36 - diameter / 2
