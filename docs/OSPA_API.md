@@ -139,4 +139,9 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 ## Szenen bearbeiten (M4, 2026-11-27)
 - Die App sendet wie die Web-App `get_scene` `[n,0,0,0,0,0,0,0]`, `set_scene` `[n,2,r,g,b,w,tempo,modus]` (Vorschau), `save_scene` `[n,3,…]` und `cancel_scene` `[n,4,0,0,0,0,0,0]`. Die Web-App liest danach die Werte aus `AppLichtSzene` (Weiß aus Index 5, Tempo 6, Modus 7). Das Tempo ist ein Regler 0–255 ohne Einheit mit Tacho-Symbol, `reverse` gesetzt, ob höher schneller bedeutet, ist offen.
 - Die Web-App schaltet beim Bearbeiten oder Sichern das Licht nicht selbst ein. Die App wählt nach dem Sichern die Szene und schaltet ein (Entwurf mit dem Nutzer).
-- Gegen `tools/fake_controller.py` geprüft (Laden bestätigt). **Live noch nicht geprüft**: Was die Steuerung nach Vorschau und Sichern meldet und ob sie `AppLichtBtnFarben` aktualisiert, ist offen. Nur nach Freigabe testen.
+- Gegen `tools/fake_controller.py` geprüft (Laden bestätigt).
+- **Live geprüft am 2026-11-27** (Freigabe: Szene laden, kurz Vorschau, abbrechen, nichts sichern). Licht war aus, aktive Szene 2:
+  - Laden `[2,0,0,0,0,0,0,0]` → nach 0,19 s `AppLichtSzene [2,0,13,255,0,0,0,0]` (die echten Werte von Szene 2 sind Grün 13/255/0, nicht das Gelb der Knopffarbe).
+  - Vorschau `[2,2,255,0,160,0,0,0]` → nach 0,2 s Echo `[2,0,255,0,160,0,0,0]`.
+  - Abbrechen `[2,4,…]` → nach 0,3 s `AppLichtSzene [2,0,13,255,0,0,0,0]` und `Uws1SchwimmbeckenDimmer 0`. Danach unverändert: Szene 2, Licht aus.
+  - Das entspricht genau den Annahmen der App (`isConfirmed`). Offen bleibt nur das Sichern (Rückmeldung, `AppLichtBtnFarben`) und die Richtung des Tempos.

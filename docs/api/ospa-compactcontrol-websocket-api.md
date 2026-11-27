@@ -301,6 +301,8 @@ Writing uses the same format as reading: send the datapoint with the `m_` prefix
 | Light scene: save | `{"m_AppLichtSzene": [scene, 3, r, g, b, w, speed, mode]}` | |
 | Light scene: cancel | `{"m_AppLichtSzene": [scene, 4, 0, 0, 0, 0, 0, 0]}` | |
 
+Observed for *get*, *set* and *cancel* (the light was off): *get* is answered within about 0.2 s with `AppLichtSzene` holding the scene's stored values (operation `0`); *set* is echoed with the sent values (operation `0`); *cancel* reports the stored values again together with `Uws1SchwimmbeckenDimmer`. The active scene (`LichtSzene`) and the light's on/off state did not change. The stored values can differ a lot from the button color in `AppLichtBtnFarben` (a scene shown as yellow button stored green). *Save* has not been observed yet.
+
 The first element of `AppAbdeckung` is the cover number; installations with several covers use `1…n`.
 
 **Other datapoints.** Because writing is generic, the controller might also accept writes to datapoints the web app never writes (e.g. `pHSoll`, `RedoxSoll`, `ChlorSoll`, `FilterLaufzeiten`, `FilterBetriebsart`). This is untested. Such writes could change water chemistry or the filter program; the web app deliberately leaves them to the controller's own display.
