@@ -118,12 +118,19 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                     withAnimation(Self.openAnimation) { expanded = true }
                 }
             } else {
-                withAnimation(Self.closeAnimation) {
+                withAnimation(Self.closeAnimation, completionCriteria: .removed) {
                     expanded = false
                 } completion: {
-                    // Crossfade the landed copy into the real tile: glass in and outside the overlay never looks
-                    // exactly alike, so a hard swap shows as a short flicker.
-                    if !isPresented { withAnimation(.easeInOut(duration: 0.12)) { isVisible = false } }
+                    // `.removed`: only once the copy has really settled on the tile (the default fires while it is
+                    // still about a point off). Then swap the landed copy for the real tile in one frame. Any crossfade dims the tile for a moment,
+                    // because the copy's half transparent glass covers the real tile's text. A hard swap is
+                    // invisible as long as both look exactly alike: the card's glass is gone by now, and the
+                    // tiles are not in a GlassEffectContainer (the copy could not be in the same one).
+                    if !isPresented {
+                        var transaction = Transaction()
+                        transaction.disablesAnimations = true
+                        withTransaction(transaction) { isVisible = false }
+                    }
                 }
             }
         }
