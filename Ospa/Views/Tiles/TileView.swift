@@ -9,6 +9,8 @@ struct AccessoryTile: View {
     var isActive = false
     var activeTint: Color = .orange
     var symbolAnimates = false
+    /// The glass reacts to touches. Off for tiles with their own press feedback (light).
+    var interactive = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -38,7 +40,7 @@ struct AccessoryTile: View {
         .foregroundStyle(isActive ? Color.black.opacity(0.85) : .white)
         .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
         .padding(14)
-        .tileBackground(isActive: isActive)
+        .tileBackground(isActive: isActive, interactive: interactive)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title), \(status)")
     }
@@ -132,15 +134,14 @@ struct WaterValuesPausedCard: View {
 }
 
 extension View {
-    func tileBackground(isActive: Bool) -> some View {
+    /// Active tiles are bright, inactive ones Liquid Glass. The glass is always there and the bright fill fades
+    /// over it, so switching keeps the view's identity: replacing the background view made the new glass appear
+    /// with its own effect, which looked odd when switching the light off by tapping (user report).
+    /// `interactive` lets the glass react to touches; tiles with their own press feedback turn it off.
+    func tileBackground(isActive: Bool, interactive: Bool = true) -> some View {
         let shape = RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous)
-        return Group {
-            if isActive {
-                background(.white.opacity(0.92), in: shape)
-            } else {
-                glassEffect(.regular.interactive(), in: shape)
-            }
-        }
+        return background { shape.fill(.white.opacity(isActive ? 0.92 : 0)) }
+            .glassEffect(.regular.interactive(interactive), in: shape)
     }
 }
 

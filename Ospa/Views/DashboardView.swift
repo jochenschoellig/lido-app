@@ -180,7 +180,7 @@ struct DashboardView: View {
     private var lightTileFace: some View {
         AccessoryTile(title: "Licht", status: lightStatus,
                       systemImage: store.displayedLightOn ? "lightbulb.max.fill" : "lightbulb.fill",
-                      isActive: store.displayedLightOn, activeTint: .yellow)
+                      isActive: store.displayedLightOn, activeTint: .yellow, interactive: false)
     }
 
     /// A short tap on the whole tile switches the light, a long press opens its card with the colors
@@ -192,7 +192,7 @@ struct DashboardView: View {
             .animation(.snappy(duration: 0.2), value: lightTilePressed)
             .onTapGesture {
                 store.clearLightErrors()
-                store.setLight(!store.displayedLightOn)
+                withAnimation(.smooth(duration: 0.25)) { store.setLight(!store.displayedLightOn) }
             }
             .onLongPressGesture(minimumDuration: 0.4) {
                 showsLight = true
