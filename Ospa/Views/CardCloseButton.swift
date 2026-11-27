@@ -1,9 +1,9 @@
 import SwiftUI
 
 extension View {
-    /// The X at the top right of a card (user request, 2026-11-27). It sits concentric in the card's corner:
-    /// its distance from both edges is the corner radius minus its own radius, so its circle follows the rounding.
-    /// Tapping beside the card closes it too.
+    /// The X at the top right of a card (user request, 2026-11-27). On iOS it sits concentric in the card's
+    /// corner (inset = corner radius 36 − button radius 22), which the user liked. In the Mac popover concentric
+    /// was too squeezed, so it keeps the card's content margin of 20 pt there. Tapping beside the card closes too.
     func cardCloseButton(_ close: @escaping () -> Void) -> some View {
         overlay(alignment: .topTrailing) {
             Button(action: close) {
@@ -24,15 +24,17 @@ extension View {
 
 enum CardCloseButton {
     #if os(macOS)
-    /// Corner radius of a popover on macOS 27, measured from a screenshot (about 18 pt).
-    static let cornerRadius: CGFloat = 18
-    static let diameter: CGFloat = 26
-    static let symbolSize: CGFloat = 11
+    static let diameter: CGFloat = 28
+    static let symbolSize: CGFloat = 12
     #else
-    /// `TileZoomOverlay`'s card corner radius.
-    static let cornerRadius: CGFloat = 36
     static let diameter: CGFloat = 44
     static let symbolSize: CGFloat = 17
     #endif
-    static var inset: CGFloat { cornerRadius - diameter / 2 }
+    #if os(macOS)
+    /// The same margin as the card's content (`padding(20)`).
+    static let inset: CGFloat = 20
+    #else
+    /// Concentric in `TileZoomOverlay`'s corner (radius 36).
+    static let inset: CGFloat = 36 - diameter / 2
+    #endif
 }
