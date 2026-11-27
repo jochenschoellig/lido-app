@@ -223,10 +223,10 @@ final class PoolStore {
         send(.setLightDimmer(value), as: .lightDimmer)
     }
 
-    /// Selects a scene and switches the light on if it is off, like picking a color in Apple Home.
+    /// Selects a scene without switching the light on (user request, 2026-11-27): with the light off, it only
+    /// sets the color for the next time it is switched on.
     func selectLightScene(_ scene: Int) {
         if displayedLightScene != scene { send(.selectLightScene(scene), as: .lightScene) }
-        if !displayedLightOn { setLight(true) }
     }
 
     private static let lightKeys: [WriteKey] = [.light, .lightScene, .lightDimmer, .lightSceneEdit]

@@ -96,15 +96,15 @@ final class LightUITests: XCTestCase {
         XCTAssertEqual(element("light.state").label, "Aus")
     }
 
-    func testPickingASceneSwitchesTheLightOn() {
+    func testPickingASceneKeepsTheLightOff() {
         launch("winter")
         openCard()
         XCTAssertEqual(element("light.state").label, "Aus")
         element("light.scene.4").tap()
-        XCTAssertTrue(waitUntil(1) { self.element("light.state").label == "An" })
+        XCTAssertTrue(waitUntil(1) { self.element("light.scene.4").isSelected })
         XCTAssertTrue(element("light.sending").waitForNonExistence(timeout: 5))
         XCTAssertTrue(element("light.scene.4").isSelected)
-        XCTAssertEqual(element("light.state").label, "An")
+        XCTAssertEqual(element("light.state").label, "Aus")
     }
 
     /// Against `tools/fake_controller.py` instead of demo data, so the real write path runs. Only with
