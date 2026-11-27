@@ -1,6 +1,7 @@
 // Renders frames of a screen recording into one contact sheet, to check animations frame by frame.
 // Record: xcrun simctl io <UDID> recordVideo --codec h264 --force rec.mov  (stop with Ctrl-C / kill -INT)
-// Usage:  swift tools/video_frames.swift <video> <out.png> <start s> <end s> <step s> [columns]
+// Usage:  swift tools/video_frames.swift <video> <out.png> <start s> <end s> <step s> [columns] [crop x,y,w,h]
+// The optional crop is in fractions of the frame (0–1, origin top left), e.g. 0,0.1,0.6,0.3 to zoom into a tile.
 import AVFoundation
 import AppKit
 let a = CommandLine.arguments
@@ -8,13 +9,19 @@ let asset = AVURLAsset(url: URL(fileURLWithPath: a[1]))
 let gen = AVAssetImageGenerator(asset: asset)
 gen.appliesPreferredTrackTransform = true
 gen.requestedTimeToleranceBefore = .zero; gen.requestedTimeToleranceAfter = .zero
-gen.maximumSize = CGSize(width: 300, height: 650)
+let crop = a.count > 7 ? a[7].split(separator: ",").compactMap { Double($0) } : []
+gen.maximumSize = crop.count == 4 ? .zero : CGSize(width: 300, height: 650)
 let start = Double(a[3])!, end = Double(a[4])!, step = Double(a[5])!
 let cols = a.count > 6 ? Int(a[6])! : 8
 var images: [(Double, CGImage)] = []
 var t = start
 while t <= end + 0.0001 {
-    if let img = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) { images.append((t, img)) }
+    if var img = try? gen.copyCGImage(at: CMTime(seconds: t, preferredTimescale: 600), actualTime: nil) {
+        if crop.count == 4, let cropped = img.cropping(to: CGRect(
+            x: crop[0] * Double(img.width), y: crop[1] * Double(img.height),
+            width: crop[2] * Double(img.width), height: crop[3] * Double(img.height))) { img = cropped }
+        images.append((t, img))
+    }
     t += step
 }
 guard let first = images.first?.1 else { print("no frames"); exit(1) }

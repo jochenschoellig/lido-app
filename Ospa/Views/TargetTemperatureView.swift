@@ -310,6 +310,9 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
 
     @State private var expanded = false
     @State private var cardSize = CGSize.zero
+    /// The safe area in global coordinates. The card is centered horizontally in it, so on the iPhone Duo's outer
+    /// display it sits over the tiles and not under the column with the clock and the settings button.
+    @State private var safeFrame = CGRect.zero
 
     private static var cardCornerRadius: CGFloat { 36 }
     // Measured from a screen recording of Apple Home: the card flies back into the tile in about 0.25 s without
@@ -319,10 +322,21 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
     private static var closeAnimation: Animation { .smooth(duration: 0.28) }
 
     var body: some View {
+        ZStack {
+            Color.clear
+                .allowsHitTesting(false)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { safeFrame = $0 }
+            zoom
+        }
+    }
+
+    private var zoom: some View {
         GeometryReader { proxy in
             let container = proxy.frame(in: .global)
             let tile = sourceFrame.offsetBy(dx: -container.minX, dy: -container.minY)
-            let target = CGRect(x: (container.width - cardSize.width) / 2, y: (container.height - cardSize.height) / 2,
+            let safe = safeFrame.isEmpty ? CGRect(origin: .zero, size: container.size)
+                : safeFrame.offsetBy(dx: -container.minX, dy: -container.minY)
+            let target = CGRect(x: safe.midX - cardSize.width / 2, y: (container.height - cardSize.height) / 2,
                                 width: cardSize.width, height: cardSize.height)
             let shape = expanded && cardSize != .zero ? target : tile
             let tileScale = tile.width > 0 ? shape.width / tile.width : 1
@@ -342,17 +356,20 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
                     Color.clear
                         .glassEffect(.regular.tint(OspaStyle.navy.opacity(0.45)),
                                      in: RoundedRectangle(cornerRadius: shapeCornerRadius, style: .continuous))
-                        .animation(expanded ? nil : .easeIn(duration: 0.08).delay(0.22)) { $0.opacity(expanded ? 1 : 0) }
+                        .animation(expanded ? nil : .easeIn(duration: 0.1).delay(0.1)) { $0.opacity(expanded ? 1 : 0) }
                         .frame(width: shape.width, height: shape.height)
                         .position(x: shape.midX, y: shape.midY)
 
                     // The tile itself growing: fades out quickly when opening, back in (and sharp) only shortly
-                    // before landing.
-                    source()
+                    // before landing. The card's glass is gone by then, so the copy lands looking exactly like the
+                    // real tile (in a glass container like on the dashboard) and swapping them does not flicker.
+                    GlassEffectContainer {
+                        source()
+                    }
                         .frame(width: tile.width, height: tile.height)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
-                        .animation(expanded ? .easeOut(duration: 0.12) : .easeOut(duration: 0.12).delay(0.14)) {
+                        .animation(expanded ? .easeOut(duration: 0.12) : .easeOut(duration: 0.12).delay(0.08)) {
                             $0.blur(radius: expanded ? 6 : 0).opacity(expanded ? 0 : 1)
                         }
                         .scaleEffect(tileScale)
@@ -366,11 +383,13 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
                             .frame(maxWidth: 360)
                             .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
                             .padding(.horizontal, 20)
+                            .frame(width: safe.width)
                             .animation(expanded ? .easeOut(duration: 0.24).delay(0.04) : .easeIn(duration: 0.24)) {
                                 $0.blur(radius: expanded ? 0 : 8).opacity(expanded ? 1 : 0)
                             }
                             .scaleEffect(expanded ? 1 : cardScale)
-                            .offset(x: expanded ? 0 : tile.midX - target.midX, y: expanded ? 0 : tile.midY - target.midY)
+                            .offset(x: (expanded ? target.midX : tile.midX) - container.width / 2,
+                                    y: (expanded ? target.midY : tile.midY) - container.height / 2)
                     }
                     .frame(width: container.width, height: container.height)
                     .mask {
@@ -396,7 +415,9 @@ private struct TileZoomOverlay<Source: View, Card: View>: View {
                 withAnimation(Self.closeAnimation) {
                     expanded = false
                 } completion: {
-                    if !isPresented { isVisible = false }
+                    // Crossfade the landed copy into the real tile: glass in and outside the overlay never looks
+                    // exactly alike, so a hard swap shows as a short flicker.
+                    if !isPresented { withAnimation(.easeInOut(duration: 0.12)) { isVisible = false } }
                 }
             }
         }

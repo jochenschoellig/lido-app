@@ -66,6 +66,14 @@ struct DashboardView: View {
                 SettingsView()
             }
         }
+        #if DEBUG
+        .task {
+            // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
+            guard CommandLine.arguments.contains("-openTargetTemperature") else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            showsTargetTemperature = true
+        }
+        #endif
         #if os(iOS)
         .targetTemperatureOverlay(isPresented: $showsTargetTemperature, isVisible: $temperatureCardVisible,
                                   initial: state.targetTemperature ?? 28, sourceFrame: temperatureSourceFrame) {
@@ -147,7 +155,10 @@ struct DashboardView: View {
     }
 
     private func temperatureButton(id: String, @ViewBuilder label: () -> some View) -> some View {
-        Button { showsTargetTemperature = true } label: { label() }
+        // The whole tile is tappable, not only its text and symbol.
+        Button { showsTargetTemperature = true } label: {
+            label().contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+        }
             .buttonStyle(.plain)
             .accessibilityHint("Solltemperatur ändern")
             .accessibilityIdentifier(id)
