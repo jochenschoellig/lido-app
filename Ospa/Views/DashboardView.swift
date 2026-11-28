@@ -190,14 +190,16 @@ struct DashboardView: View {
 
     private var anyCardVisible: Bool { temperatureCardVisible || lightCardVisible || coverCardVisible }
 
-    /// Bright while the pool is open or the cover moves (like an open shade in Apple Home).
+    /// Bright after "open" was pressed or while this app's command probably runs, orange while moving. The
+    /// controller only reports the last button pressed, not where the cover is.
     private var coverTileFace: some View {
-        let position = state.cover.position
-        return AccessoryTile(title: "Abdeckung", status: coverStatus,
-                             systemImage: position == .open || position == .opening ? "window.shade.open"
-                                                                                    : "window.shade.closed",
-                             isActive: position != .closed, activeTint: position == .opening || position == .closing
-                                                                        ? .orange : OspaStyle.water)
+        let move = store.coverMove
+        let button = move?.action.button ?? state.cover.lastButton
+        return AccessoryTile(title: "Abdeckung",
+                             status: CoverText.tile(press: store.coverPress, move: move, cover: state.cover),
+                             systemImage: button == .close ? "window.shade.closed" : "window.shade.open",
+                             isActive: button != .close || move != nil,
+                             activeTint: move != nil ? .orange : OspaStyle.water)
     }
 
     /// Tapping opens `CoverView` (growing out of the tile on iOS, popover on the Mac). Never a direct action.
@@ -342,17 +344,6 @@ struct DashboardView: View {
         if state.lightDimmerAvailable { return store.displayedLightOn ? "\(state.lightDimmer) %" : "Aus" }
         if let scene = state.lightScenes.first(where: { $0.number == store.displayedLightScene }) { return scene.colorName }
         return store.displayedLightOn ? "An" : "Aus"
-    }
-
-    private var coverStatus: String {
-        let cover = state.cover
-        switch cover.position {
-        case .opening: return "Öffnet …"
-        case .closing: return "Schließt …"
-        case .open: return "Offen"
-        case .closed: return "Geschlossen"
-        case .between: return "Gestoppt"
-        }
     }
 }
 

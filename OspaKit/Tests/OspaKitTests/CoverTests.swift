@@ -4,25 +4,42 @@ import Testing
 @Test func coverFramesMatchTheWebApp() {
     #expect(OspaCommand.openCover.frame == #"{"m_AppAbdeckung":[1,2,1,0,0,0,15684]}"#)
     #expect(OspaCommand.closeCover.frame == #"{"m_AppAbdeckung":[1,2,0,0,1,0,23547861]}"#)
-    #expect(OspaCommand.stopCover.frame == #"{"m_AppAbdeckung":[1,1,0,0,0,0,0]}"#)
 }
 
-@Test func coverPositionFromAppAbdeckung() {
-    #expect(CoverStatus(raw: [1, 0, 0, 0, 0, 1, 0]).position == .closed)  // the real snapshot
-    #expect(CoverStatus(raw: CoverStatus.openState).position == .open)
-    #expect(CoverStatus(raw: [1, 0, 1, 0, 0, 0, 0]).position == .opening)
-    #expect(CoverStatus(raw: [1, 0, 0, 0, 1, 0, 0]).position == .closing)
-    #expect(CoverStatus(raw: [1, 0, 0, 0, 0, 0, 0]).position == .between)
+@Test func lastButtonFromAppAbdeckung() {
+    #expect(CoverStatus(raw: [1, 0, 0, 0, 0, 1, 0]).lastButton == .close)  // the real snapshot
+    #expect(CoverStatus(raw: [1, 0, 0, 1, 0, 0, 0]).lastButton == .open)
+    #expect(CoverStatus(raw: [1, 0, 0, 0, 0, 0, 0]).lastButton == .none)  // after the web app's stop button
+    #expect(CoverStatus(raw: []).lastButton == .none)
 }
 
-@Test func coverCommandsAreConfirmedByTheMovement() {
+/// The recording of 2026-11-28: every press is a message of its own, also a second press of the same button,
+/// while the full state of each login does not count.
+@Test func pressReportsFromTheRecording() {
+    var state = PoolState()
+    let login: [String: DatapointValue] = [
+        "m_AbdeckungVorhanden": .bool(true), "m_WebAbdeckungSichtbar": .bool(true),
+        "m_AppAbdeckung": .array([1, 0, 0, 0, 0, 1, 0]),
+    ]
+    state.apply(login)
+    #expect(state.coverPressReports == 0)
+    state.apply(["m_AppAbdeckung": .array([1, 0, 0, 1, 0, 0, 0])])  // 11:34:39 open
+    state.apply(["m_AppAbdeckung": .array([1, 0, 0, 1, 0, 0, 0])])  // the same button again
+    #expect(state.coverPressReports == 2)
+    #expect(state.cover.lastButton == .open)
+    state.apply(login)  // another device logs in
+    #expect(state.coverPressReports == 2)
+}
+
+@Test func coverCommandsReplyWithTheButton() {
     var state = PoolState.sampleWinter
+    let before = state.coverPressReports
     state.apply(OspaCommand.openCover.simulatedReply(in: state))
-    #expect(state.cover.opening)
+    #expect(state.cover.lastButton == .open)
     #expect(OspaCommand.openCover.isConfirmed(by: state))
-    state.apply(OspaCommand.stopCover.simulatedReply(in: state))
-    #expect(OspaCommand.stopCover.isConfirmed(by: state))
-    #expect(state.cover.position == .between)
+    #expect(state.coverPressReports == before + 1)
+    state.apply(OspaCommand.closeCover.simulatedReply(in: state))
+    #expect(OspaCommand.closeCover.isConfirmed(by: state))
 }
 
 @Test func coverFaultsLockTheCover() {

@@ -212,19 +212,24 @@ When a scene is selected, the controller sends `LichtSzene`, `AppLichtSzene` and
 | `WebAbdeckungSichtbar` | bool | Cover control enabled for the web app |
 | `AppAbdeckung` | int[7] | Cover state and command array |
 
-`AppAbdeckung` as read by the web app *(inferred)*:
+`AppAbdeckung` in state messages:
 
 | Index | Meaning |
 |---|---|
 | 0 | Cover number (always `1` on single-cover installations) |
-| 1 | Operation (in commands: `1` stop, `2` move) |
-| 2 | Opening in progress |
-| 3 | "Open" button highlighted (cover open) |
-| 4 | Closing in progress |
-| 5 | "Close" button highlighted (cover closed) |
-| 6 | Opaque value used in commands |
+| 1 | Operation (in commands: `1` stop, `2` move); `0` in state messages |
+| 2 | Read by the web app as "opening"; **never set** in a recorded open/close cycle |
+| 3 | Last button pressed was "open" |
+| 4 | Read by the web app as "closing"; **never set** in a recorded open/close cycle |
+| 5 | Last button pressed was "close" |
+| 6 | Opaque value used in commands; `0` in state messages |
 
-Observed: `[1, 0, 0, 0, 0, 1, 0]` with the cover closed.
+Observed on a real installation while opening, stopping and closing the cover from the web app:
+
+- **Only the last button pressed is reported**, immediately: `[1,0,0,1,0,0,0]` after "open", `[1,0,0,0,0,1,0]` after "close", `[1,0,0,0,0,0,0]` after "stop". Nothing is reported while the cover moves or when it reaches an end position. There is no position.
+- **Every press is broadcast as a message of its own**, even when the value does not change (pressing the same button twice). The full state that the controller broadcasts to all clients whenever a client logs in also contains `AppAbdeckung`, together with `AbdeckungVorhanden`, so the two can be told apart.
+- **The stop command does not stop the cover.** It only changes the reported buttons. Sending the **same direction again** while the cover moves stops it.
+- The controller does not report which client sent a command.
 
 ### 7.6 Messages (warnings and faults)
 
@@ -294,7 +299,7 @@ Writing uses the same format as reading: send the datapoint with the `m_` prefix
 | Acknowledge alarm | `{"m_AlarmLeckageErkannt": 0}`, `{"m_ErrTestAquaStop1": 0}`, `{"m_ErrTestAquaStop2": 0}`, `{"m_AlarmMaxFrischwasserNachspeisung": 0}`, `{"m_AbschaltenWegenDurchflussmangel": 0}` | |
 | **Open cover** ⚠️ | `{"m_AppAbdeckung": [1, 2, 1, 0, 0, 0, 15684]}` | Danger to life if people are in the water |
 | **Close cover** ⚠️ | `{"m_AppAbdeckung": [1, 2, 0, 0, 1, 0, 23547861]}` | Danger to life if people are in the water |
-| Stop cover | `{"m_AppAbdeckung": [1, 1, 0, 0, 0, 0, 0]}` | |
+| Stop cover | `{"m_AppAbdeckung": [1, 1, 0, 0, 0, 0, 0]}` | Sent by the web app, but **does not stop the cover**; send the same direction again instead ([§7.5](#75-cover)) |
 | Light scene: get | `{"m_AppLichtSzene": [scene, 0, 0, 0, 0, 0, 0, 0]}` | |
 | Light scene: select | `{"m_AppLichtSzene": [scene, 1, 0, 0, 0, 0, 0, 0]}` | |
 | Light scene: set (preview) | `{"m_AppLichtSzene": [scene, 2, r, g, b, w, speed, mode]}` | Value layout as in [§7.4.1](#741-light-scenes) |
@@ -409,7 +414,7 @@ websocat ws://192.0.2.10:56525/user
 
 - Weekday bit order in `FilterLaufzeiten` and the meaning of its last element.
 - Values of `FilterBetriebsart` other than `2`.
-- Exact semantics of `AppAbdeckung` (indices 1 and 6 in state messages, the large numbers in open/close commands).
+- Exact semantics of `AppAbdeckung`: the large numbers in open/close commands, whether indices 2 and 4 are ever set, and whether a key switch at the pool is reported.
 - Confirmation of the light scene speed/mode values, the first two values of `AppLichtBtnFarben`, and the number and names of the scenes.
 - Whether the controller accepts writes to datapoints the web app never writes.
 - Whether idle connections without heartbeat are closed, and after how long.

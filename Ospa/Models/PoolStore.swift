@@ -57,10 +57,21 @@ final class PoolStore {
     }
 
     private(set) var state: PoolState {
-        didSet { if state.cover != oldValue.cover { coverEstimate.update(to: state.cover.position, at: .now) } }
+        didSet {
+            if state.coverPressReports > coverPressesSeen {
+                noteCoverPress(state.cover.lastButton)
+            } else if let press = coverPress, press.button != state.cover.lastButton {
+                // Pressed while this app was not connected: who and when is unknown.
+                coverPress = nil
+            }
+            coverPressesSeen = state.coverPressReports
+        }
     }
-    /// Where the cover probably is, estimated from the movement and `coverTravel` (the controller reports no position).
-    private(set) var coverEstimate = CoverEstimate()
+    /// The last cover button press this app has seen, nil if none since the start (the controller only reports
+    /// the last button, not who pressed it or when).
+    private(set) var coverPress: CoverPress?
+    /// While the cover probably moves after a command from this app: the direction and the estimated end.
+    private(set) var coverMove: CoverMove?
     private(set) var connection: Connection
     /// Time of the last message that changed the state.
     private(set) var lastUpdate: Date?
@@ -83,10 +94,14 @@ final class PoolStore {
     @ObservationIgnored private var settlingTracker = SettlingTracker()
     @ObservationIgnored private var settlingTask: Task<Void, Never>?
     @ObservationIgnored private var staleTask: Task<Void, Never>?
-    @ObservationIgnored private var demoCoverTask: Task<Void, Never>?
+    /// Press reports of the current state already handled; a new connection starts counting at 0.
+    @ObservationIgnored private var coverPressesSeen = 0
+    /// A cover command sent by this app, until the controller reports the press.
+    @ObservationIgnored private var pendingCoverCommand: (action: CoverAction, stops: Bool, sent: Date)?
+    @ObservationIgnored private var coverMoveTask: Task<Void, Never>?
 
-    /// Off until the real movement of the cover has been recorded (planned for 2026-11-28) and the user has
-    /// approved it. Until then the cover can only be moved in demo mode; live, the card only shows the state.
+    /// Off until the user approves controlling the real cover. Until then the cover can only be moved in demo
+    /// mode; live, the card only shows the last button pressed.
     static let coverControlLive = false
     /// How long the cover takes from one end to the other: an estimate (the user expects over a minute), also
     /// used by the demo mode. UI tests shorten it with the launch argument `-coverTravel <seconds>` (Debug only).
@@ -110,7 +125,7 @@ final class PoolStore {
             connection = .demo
             lastUpdate = .now
         }
-        coverEstimate = CoverEstimate(position: state.cover.position)
+        coverPressesSeen = state.coverPressReports
     }
 
     var hasState: Bool { !state.datapoints.isEmpty }
@@ -122,14 +137,17 @@ final class PoolStore {
         guard newMode != mode else { return }
         let wasRunning = clientTask != nil
         stop()
+        coverPress = nil
         mode = newMode
         switch newMode {
         case .live:
+            coverPressesSeen = 0
             state = PoolState()
             lastUpdate = nil
             connection = .connecting
             if wasRunning { start() }
         case .demo(let scenario):
+            coverPressesSeen = scenario.state.coverPressReports
             state = scenario.state
             lastUpdate = .now
             connection = .demo
@@ -167,7 +185,9 @@ final class PoolStore {
         writeTasks.values.forEach { $0.cancel() }
         writeTasks = [:]
         writes = [:]
-        demoCoverTask?.cancel()
+        // While the app is away, someone else may press the cover buttons: the estimate is over.
+        endCoverMove()
+        pendingCoverCommand = nil
         settlingTask?.cancel()
         settlingTask = nil
         settlingTracker = SettlingTracker()
@@ -181,6 +201,8 @@ final class PoolStore {
             // Keep the last known state visible while reconnecting.
             if connection != .connected { connection = .connecting }
         case .connected:
+            // A new connection counts the cover presses from 0 again.
+            coverPressesSeen = 0
             connection = .connected
         case .state(let newState):
             state = newState
@@ -304,9 +326,10 @@ final class PoolStore {
         return nil
     }
 
-    /// Stopping is allowed whenever a command can be sent at all, also with a fault.
+    /// Stopping means sending the same direction again, so it is only offered while this app's own movement
+    /// probably runs (`coverMove`); a press from another device ends that.
     var canStopCover: Bool {
-        guard canWrite, !isStale else { return false }
+        guard coverMove != nil, canWrite, !isStale else { return false }
         if case .live = mode { return Self.coverControlLive }
         return true
     }
@@ -317,37 +340,81 @@ final class PoolStore {
     }
 
     /// Only call after the warning was confirmed and the button held (see `CoverView`).
-    func openCover() {
-        guard coverLockReason == nil else { return }
-        sendCover(.openCover, endState: CoverStatus.openState)
-    }
+    func openCover() { startCover(.open) }
 
-    func closeCover() {
-        guard coverLockReason == nil else { return }
-        sendCover(.closeCover, endState: CoverStatus.closedState)
-    }
+    func closeCover() { startCover(.close) }
 
-    /// One tap, no confirmation (safety concept, rule 4).
+    /// One tap, no confirmation (safety concept, rule 4): sends the direction of the movement again, which stops
+    /// the cover (the web app's stop button does not).
     func stopCover() {
-        guard canStopCover else { return }
-        demoCoverTask?.cancel()
-        send(.stopCover, as: .cover)
+        guard canStopCover, let move = coverMove else { return }
+        sendCover(move.action, stops: true)
     }
 
-    private func sendCover(_ command: OspaCommand, endState: [Double]) {
-        demoCoverTask?.cancel()
-        send(command, as: .cover)
-        guard case .demo = mode else { return }
-        // From where the cover is now to the end, plus the reply delay before it starts moving.
-        let target: Double = command == .closeCover ? 1 : 0
-        let travel = abs(target - coverEstimate.closedFraction(at: .now)) * Self.coverTravel + 0.6
-        // Like the real controller (assumed): the cover moves on its own and reports the end position.
-        demoCoverTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(travel))
-            guard let self, !Task.isCancelled else { return }
-            self.state.apply(["m_AppAbdeckung": .array(endState)])
+    private func startCover(_ action: CoverAction) {
+        // While it moves, the same command would stop it: only the stop button is offered then.
+        guard coverLockReason == nil, coverMove == nil else { return }
+        sendCover(action, stops: false)
+    }
+
+    private func sendCover(_ action: CoverAction, stops: Bool) {
+        pendingCoverCommand = (action, stops, .now)
+        send(action == .open ? .openCover : .closeCover, as: .cover)
+    }
+
+    /// A press report arrived. It is this app's own command when it matches the one just sent, otherwise another
+    /// device pressed (see `docs/OSPA_API.md`). The value is the same for a second press, so only this report
+    /// confirms a cover command, not the value itself.
+    private func noteCoverPress(_ button: CoverStatus.Button) {
+        let now = Date.now
+        if let pending = pendingCoverCommand, button == pending.action.button,
+           now.timeIntervalSince(pending.sent) < Self.writeConfirmationTimeout / .seconds(1) {
+            pendingCoverCommand = nil
+            writeTasks[.cover]?.cancel()
+            writeTasks[.cover] = nil
+            writes[.cover] = .idle
+            coverPress = CoverPress(button: button, date: now, fromThisApp: true, stopped: pending.stops)
+            if pending.stops {
+                endCoverMove()
+            } else {
+                startCoverMove(pending.action, at: now)
+            }
+        } else {
+            // Another device pressed: whether it started or stopped the cover is unknown.
+            coverPress = CoverPress(button: button, date: now, fromThisApp: false, stopped: false)
+            endCoverMove()
         }
     }
+
+    private func startCoverMove(_ action: CoverAction, at date: Date) {
+        let move = CoverMove(action: action, since: date, until: date.addingTimeInterval(Self.coverTravel))
+        coverMove = move
+        coverMoveTask?.cancel()
+        coverMoveTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.coverTravel))
+            guard let self, !Task.isCancelled, self.coverMove == move else { return }
+            self.coverMove = nil
+        }
+    }
+
+    private func endCoverMove() {
+        coverMoveTask?.cancel()
+        coverMoveTask = nil
+        coverMove = nil
+    }
+
+    #if DEBUG
+    /// Demo only: a press from another device, e.g. the web app (launch argument `-coverOtherDevice <seconds>`).
+    func simulateOtherDeviceCoverPress(_ button: CoverStatus.Button) {
+        guard case .demo = mode else { return }
+        let raw: [Double] = switch button {
+        case .open: CoverStatus.openPressed
+        case .close: CoverStatus.closePressed
+        case .none: [1, 0, 0, 0, 0, 0, 0]
+        }
+        state.apply(["m_AppAbdeckung": .array(raw)])
+    }
+    #endif
 
     // MARK: - Sending
 
@@ -401,7 +468,8 @@ final class PoolStore {
 
     private func confirmWritesIfReported(_ newState: PoolState) {
         for (key, status) in writes {
-            guard case .sending(let command) = status, command.isConfirmed(by: newState) else { continue }
+            // Cover commands are confirmed by their press report (`noteCoverPress`).
+            guard key != .cover, case .sending(let command) = status, command.isConfirmed(by: newState) else { continue }
             writeTasks[key]?.cancel()
             writeTasks[key] = nil
             writes[key] = .idle
@@ -445,35 +513,25 @@ final class PoolStore {
     }
 }
 
-/// The cover's estimated position, 0 = open, 1 = closed. The controller only reports the movement and the end
-/// positions, so while it moves the position is extrapolated with `PoolStore.coverTravel` and kept short of the
-/// end until the controller reports it.
-struct CoverEstimate: Equatable {
-    private(set) var closed: Double = 1
-    private(set) var movingSince: Date?
-    /// +1 closing, -1 opening.
-    private(set) var direction: Double = 0
+/// A cover button press the app has seen.
+struct CoverPress: Equatable {
+    let button: CoverStatus.Button
+    let date: Date
+    let fromThisApp: Bool
+    /// This app sent the direction a second time to stop the cover.
+    let stopped: Bool
+}
 
-    init() {}
+/// The cover probably moving after a command from this app. The controller reports neither the movement nor the
+/// end, so it is estimated with `PoolStore.coverTravel`.
+struct CoverMove: Equatable {
+    let action: CoverAction
+    let since: Date
+    let until: Date
 
-    init(position: CoverStatus.Position) {
-        update(to: position, at: .now)
+    func progress(at date: Date) -> Double {
+        min(max(date.timeIntervalSince(since) / until.timeIntervalSince(since), 0), 1)
     }
 
-    func closedFraction(at date: Date, travel: Double = PoolStore.coverTravel) -> Double {
-        guard let since = movingSince else { return closed }
-        let moved = closed + direction * date.timeIntervalSince(since) / max(travel, 1)
-        return min(max(moved, 0.03), 0.97)
-    }
-
-    mutating func update(to position: CoverStatus.Position, at date: Date) {
-        let current = closedFraction(at: date)
-        switch position {
-        case .opening: closed = movingSince == nil ? closed : current; movingSince = date; direction = -1
-        case .closing: closed = movingSince == nil ? closed : current; movingSince = date; direction = 1
-        case .open: closed = 0; movingSince = nil; direction = 0
-        case .closed: closed = 1; movingSince = nil; direction = 0
-        case .between: closed = current; movingSince = nil; direction = 0
-        }
-    }
+    func remaining(at date: Date) -> TimeInterval { max(until.timeIntervalSince(date), 0) }
 }

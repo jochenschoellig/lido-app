@@ -9,6 +9,8 @@ public struct PoolState: Sendable, Equatable {
 
     /// Datapoints keyed by name without the `m_` prefix.
     public private(set) var datapoints: [String: DatapointValue]
+    /// How many cover button presses the controller has reported since this state was created (see `apply`).
+    public private(set) var coverPressReports = 0
 
     public init(datapoints: [String: DatapointValue] = [:]) {
         self.datapoints = datapoints
@@ -18,6 +20,12 @@ public struct PoolState: Sendable, Equatable {
     public mutating func apply(_ message: [String: DatapointValue]) {
         for (key, value) in message where key.hasPrefix(Self.datapointPrefix) {
             datapoints[String(key.dropFirst(Self.datapointPrefix.count))] = value
+        }
+        // A button press on the cover arrives as a message of its own, also when the value does not change
+        // (observed 2026-11-28). The full state that every login triggers also carries `AppAbdeckung`, but
+        // together with `AbdeckungVorhanden`, so it does not count.
+        if message["m_AppAbdeckung"] != nil, message["m_AbdeckungVorhanden"] == nil {
+            coverPressReports += 1
         }
     }
 
@@ -90,7 +98,12 @@ public enum FilterOverride: Int, Sendable {
     case temporarilyOff = 2
 }
 
-/// Cover state from `AppAbdeckung`. Semantics partly inferred from the web app, see `docs/OSPA_API.md`.
+/// Cover state from `AppAbdeckung`.
+///
+/// Recorded on 2026-11-28 while the cover was opened, closed and stopped from the web app: the controller only
+/// reports the **last button pressed**, at once: `[3]` = "open", `[5]` = "close", neither after the web app's
+/// stop button. It reports no movement (`[2]` and `[4]` were never set), no end position and no position. The web
+/// app's stop button does not stop the cover; pressing the same direction a second time does.
 public struct CoverStatus: Sendable, Equatable {
     public let raw: [Double]
 
@@ -98,31 +111,21 @@ public struct CoverStatus: Sendable, Equatable {
 
     private func flag(_ index: Int) -> Bool { raw.indices.contains(index) && raw[index] != 0 }
 
-    public var opening: Bool { flag(2) }
-    public var closing: Bool { flag(4) }
-    public var isMoving: Bool { opening || closing }
-    /// Best guess: the web app highlights the "open" button.
-    public var isOpen: Bool { flag(3) }
-    /// Best guess: the web app highlights the "close" button.
-    public var isClosed: Bool { flag(5) }
-
-    public enum Position: Sendable, Equatable {
-        case opening, closing, open, closed
-        /// Neither moving nor at an end position, e.g. after a stop (assumed).
-        case between
+    public enum Button: Sendable, Equatable {
+        case open, close
+        /// Neither direction, after the web app's stop button (which does not stop the cover).
+        case none
     }
 
-    public var position: Position {
-        if opening { return .opening }
-        if closing { return .closing }
-        if isOpen { return .open }
-        if isClosed { return .closed }
-        return .between
+    public var lastButton: Button {
+        if flag(3) { return .open }
+        if flag(5) { return .close }
+        return .none
     }
 
-    /// The assumed end state after a movement, for the demo mode: `[3]` after opening, `[5]` after closing.
-    public static let openState: [Double] = [1, 0, 0, 1, 0, 0, 0]
-    public static let closedState: [Double] = [1, 0, 0, 0, 0, 1, 0]
+    /// The value the controller reports after an "open" or "close" press.
+    public static let openPressed: [Double] = [1, 0, 0, 1, 0, 0, 0]
+    public static let closePressed: [Double] = [1, 0, 0, 0, 0, 1, 0]
 }
 
 extension PoolState {
