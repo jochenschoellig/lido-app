@@ -1,86 +1,50 @@
 import SwiftUI
 import OspaKit
 
-/// The pool cover (M5), design A of the user ("remote control", 2026-11-28), with the safety concept from
-/// `docs/SPEC.md`:
+/// The pool cover (M5), design A of the user ("remote control", 2026-11-28), on one page (user request, 2026-11-28),
+/// with the safety concept from `docs/SPEC.md`:
 /// 1. the buttons are locked without a safe state, and the reason is shown,
-/// 2. opening or closing first pushes a warning (the statement toggle was dropped by the user on 2026-11-27),
-/// 3. there the button must be held for 2 s (`HoldToConfirmButton`), releasing early sends nothing,
+/// 2. the warning is always on the card, above the buttons,
+/// 3. "Öffnen" and "Schließen" must be held for 2 s (`HoldToConfirmButton`), releasing early sends nothing,
 /// 4. while this app's own movement probably runs, a large stop button works with one tap. It sends the same
 ///    direction again: that stops the cover, the web app's stop command does not.
 ///
 /// The controller only reports the last button pressed, at once (see `CoverStatus`): no movement, no end position.
 /// So the card shows the last press, and when this app saw it, the time and whether it came from this app. After
-/// an own command the movement is estimated with `PoolStore.coverTravel` and shown as a ring around the picture.
+/// an own command the remaining travel time is estimated with `PoolStore.coverTravel`.
 struct CoverView: View {
     @Environment(PoolStore.self) private var store
-    /// The movement waiting for confirmation, pushed into the card like the light scene editor.
-    @State private var confirming: CoverAction?
 
     let close: () -> Void
 
     private var cover: CoverStatus { store.state.cover }
 
     var body: some View {
-        ZStack {
-            content
-                .padding(20)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .cardCloseButton(close)
-                .offset(x: confirming == nil ? 0 : -90)
-                .opacity(confirming == nil ? 1 : 0)
-                .allowsHitTesting(confirming == nil)
-                .accessibilityHidden(confirming != nil)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel("Abdeckung")
-
-            if let action = confirming {
-                CoverConfirmView(action: action) {
-                    withAnimation(Self.pushAnimation) { confirming = nil }
-                } confirmed: {
-                    switch action {
-                    case .open: store.openCover()
-                    case .close: store.closeCover()
-                    }
-                    withAnimation(Self.pushAnimation) { confirming = nil }
+        content
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .cardCloseButton(close)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Abdeckung")
+            .frame(height: OspaStyle.cardHeight)
+            #if os(macOS)
+            .frame(width: 300)
+            #endif
+            .onAppear { store.clearWriteError(.cover) }
+            #if DEBUG
+            .task {
+                let arguments = ProcessInfo.processInfo.arguments
+                // `-closeCoverNow` starts closing in demo mode (the store refuses it live), for screenshots.
+                if arguments.contains("-closeCoverNow"), case .demo = store.mode { store.closeCover() }
+                // `-coverOtherDevice <s>` lets another device press "open" after a while (demo only).
+                if let index = arguments.firstIndex(of: "-coverOtherDevice"), index + 1 < arguments.count,
+                   let seconds = Double(arguments[index + 1]) {
+                    try? await Task.sleep(for: .seconds(seconds))
+                    store.simulateOtherDeviceCoverPress(.open)
                 }
-                .transition(.move(edge: .trailing))
             }
-        }
-        .frame(height: OspaStyle.cardHeight)
-        #if os(macOS)
-        .frame(width: 300)
-        #endif
-        .clipped()
-        .onAppear { store.clearWriteError(.cover) }
-        #if DEBUG
-        .task {
-            let arguments = ProcessInfo.processInfo.arguments
-            // `-closeCoverNow` starts closing in demo mode (the store refuses it live), for screenshots.
-            if arguments.contains("-closeCoverNow"), case .demo = store.mode { store.closeCover() }
-            // `-coverOtherDevice <s>` lets another device press "open" after a while (demo only).
-            if let index = arguments.firstIndex(of: "-coverOtherDevice"), index + 1 < arguments.count,
-               let seconds = Double(arguments[index + 1]) {
-                try? await Task.sleep(for: .seconds(seconds))
-                store.simulateOtherDeviceCoverPress(.open)
-            }
-            // `-confirmCover` opens the warning page for screenshots.
-            guard arguments.contains("-confirmCover") else { return }
-            try? await Task.sleep(for: .milliseconds(600))
-            withAnimation(Self.pushAnimation) { confirming = cover.lastButton == .open ? .close : .open }
-        }
-        #endif
-        // A lock while the warning is open (e.g. the connection drops) takes the user back. So does a movement
-        // starting meanwhile: then only the stop button is offered.
-        .onChange(of: store.coverLockReason) { _, reason in
-            if reason != nil { withAnimation(Self.pushAnimation) { confirming = nil } }
-        }
-        .onChange(of: store.coverMove) { _, move in
-            if move != nil { withAnimation(Self.pushAnimation) { confirming = nil } }
-        }
+            #endif
     }
-
-    static let pushAnimation = Animation.smooth(duration: 0.35)
 
     private var content: some View {
         VStack(spacing: 16) {
@@ -98,6 +62,7 @@ struct CoverView: View {
                     Text(CoverText.detail(press: store.coverPress, move: store.coverMove, at: context.date))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                        .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                         .accessibilityIdentifier("cover.detail")
@@ -106,8 +71,19 @@ struct CoverView: View {
                 .animation(.snappy, value: store.coverMove)
             }
 
-            CoverPicture(button: cover.lastButton, move: store.coverMove)
+            Image(systemName: symbol)
+                .font(.system(size: 72))
+                .contentTransition(.symbolEffect(.replace))
                 .frame(maxHeight: .infinity)
+                .accessibilityHidden(true)
+
+            Label {
+                Text("Nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden.")
+            } icon: {
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
+            }
+            .font(.footnote.weight(.medium))
+            .fixedSize(horizontal: false, vertical: true)
 
             Group {
                 if store.coverMove != nil {
@@ -122,10 +98,12 @@ struct CoverView: View {
                     .accessibilityHint("Sendet die Richtung noch einmal, das hält die Abdeckung an.")
                     .accessibilityIdentifier("cover.stop")
                 } else {
+                    // Both stay enabled: the controller never reports whether the cover is already at the end.
                     HStack(spacing: 12) {
-                        moveButton(.open)
-                        moveButton(.close)
+                        HoldToConfirmButton(title: "Öffnen", identifier: "cover.open") { store.openCover() }
+                        HoldToConfirmButton(title: "Schließen", identifier: "cover.close") { store.closeCover() }
                     }
+                    .disabled(store.coverLockReason != nil)
                 }
             }
             .animation(.snappy, value: store.coverMove == nil)
@@ -142,19 +120,9 @@ struct CoverView: View {
         }
     }
 
-    /// Both buttons stay enabled: the controller never reports whether the cover is already at the end.
-    private func moveButton(_ action: CoverAction) -> some View {
-        Button {
-            store.clearWriteError(.cover)
-            withAnimation(Self.pushAnimation) { confirming = action }
-        } label: {
-            Label(action.title, systemImage: action.symbol)
-                .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 56)
-        }
-        .buttonStyle(.glass)
-        .disabled(store.coverLockReason != nil)
-        .accessibilityIdentifier("cover.\(action.rawValue)")
+    /// The last button, or the direction of this app's own movement.
+    private var symbol: String {
+        (store.coverMove?.action.button ?? cover.lastButton) == .close ? "window.shade.closed" : "window.shade.open"
     }
 
     @ViewBuilder private var statusLine: some View {
@@ -171,6 +139,9 @@ struct CoverView: View {
                 Text("Wird gesendet …")
             }
             .foregroundStyle(.secondary)
+        } else if store.coverMove == nil {
+            Text("Zum Auslösen gedrückt halten")
+                .foregroundStyle(.secondary)
         }
     }
 }
@@ -178,8 +149,6 @@ struct CoverView: View {
 enum CoverAction: String {
     case open, close
 
-    var title: String { self == .open ? "Öffnen" : "Schließen" }
-    var symbol: String { self == .open ? "window.shade.open" : "window.shade.closed" }
     /// The button the controller reports after this command.
     var button: CoverStatus.Button { self == .open ? .open : .close }
 }
@@ -189,7 +158,11 @@ enum CoverText {
     static func title(press: CoverPress?, move: CoverMove?, cover: CoverStatus) -> String {
         if let move { return move.action == .open ? "Öffnet …" : "Schließt …" }
         if let press, press.stopped { return "Angehalten" }
-        return pressed(press?.button ?? cover.lastButton)
+        return switch press?.button ?? cover.lastButton {
+        case .open: "Öffnen gedrückt"
+        case .close: "Schließen gedrückt"
+        case .none: "Stopp gedrückt"
+        }
     }
 
     static func detail(press: CoverPress?, move: CoverMove?, at date: Date) -> String {
@@ -212,136 +185,6 @@ enum CoverText {
         case .none: "Stopp gedrückt"
         }
     }
-
-    private static func pressed(_ button: CoverStatus.Button) -> String {
-        switch button {
-        case .open: "Öffnen gedrückt"
-        case .close: "Schließen gedrückt"
-        case .none: "Stopp gedrückt"
-        }
-    }
-}
-
-/// The cover drawn as a window with a roller shade, after the last button pressed (the controller reports no
-/// position). While this app's own command probably runs, a ring around it fills with the estimated travel time.
-private struct CoverPicture: View {
-    let button: CoverStatus.Button
-    let move: CoverMove?
-
-    private var closed: Double {
-        switch move?.action.button ?? button {
-        case .open: 0.1
-        case .close: 1
-        case .none: 0.5
-        }
-    }
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 10, paused: move == nil)) { context in
-            ZStack {
-                Circle()
-                    .stroke(.white.opacity(move == nil ? 0 : 0.15), lineWidth: 6)
-                Circle()
-                    .trim(from: 0, to: move?.progress(at: context.date) ?? 0)
-                    .stroke(Color.orange, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                    .opacity(move == nil ? 0 : 1)
-                CoverShape(closed: closed)
-                    .frame(width: 104, height: 124)
-            }
-        }
-        .frame(width: 190, height: 190)
-        .animation(.smooth(duration: 0.6), value: closed)
-        .accessibilityHidden(true)
-    }
-}
-
-private struct CoverShape: View {
-    /// 0 = open, 1 = closed.
-    let closed: Double
-
-    var body: some View {
-        GeometryReader { proxy in
-            let size = proxy.size
-            let box: CGFloat = 22
-            let inner = size.height - box - 10
-            ZStack(alignment: .top) {
-                // Window frame with the pool behind it.
-                RoundedRectangle(cornerRadius: 18)
-                    .fill(LinearGradient(colors: [OspaStyle.water.opacity(0.9), Color.cyan.opacity(0.55)],
-                                         startPoint: .top, endPoint: .bottom))
-                    .overlay {
-                        Image(systemName: "water.waves")
-                            .font(.system(size: 40))
-                            .foregroundStyle(.white.opacity(0.35))
-                            .offset(y: 14)
-                    }
-                    .padding(.top, box - 4)
-                // The shade: slats from the box downwards.
-                VStack(spacing: 3) {
-                    ForEach(0..<14, id: \.self) { _ in
-                        RoundedRectangle(cornerRadius: 2).fill(Color(white: 0.93)).frame(height: 8)
-                    }
-                }
-                .frame(height: inner, alignment: .bottom)
-                .frame(height: max(inner * closed, 0), alignment: .bottom)
-                .clipped()
-                .padding(.horizontal, 8)
-                .padding(.top, box)
-                // The box at the top.
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(.white)
-                    .frame(height: box)
-            }
-            .clipShape(.rect(cornerRadius: 18))
-            .overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(.white.opacity(0.6), lineWidth: 3) }
-            .frame(width: size.width, height: size.height)
-        }
-    }
-}
-
-/// The warning page (safety concept, rules 2 and 3).
-private struct CoverConfirmView: View {
-    @Environment(PoolStore.self) private var store
-    let action: CoverAction
-    let back: () -> Void
-    let confirmed: () -> Void
-
-    var body: some View {
-        VStack(spacing: 18) {
-            HStack {
-                Button(action: back) {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: CardCloseButton.symbolSize, weight: .semibold))
-                        .frame(width: CardCloseButton.diameter, height: CardCloseButton.diameter)
-                }
-                .buttonStyle(.plain)
-                .glassEffect(.regular.interactive(), in: .circle)
-                .accessibilityLabel("Zurück")
-                .accessibilityIdentifier("cover.back")
-                Spacer()
-            }
-
-            Image(systemName: "exclamationmark.triangle.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(.yellow)
-                .accessibilityHidden(true)
-
-            Text("Abdeckung nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden.")
-                .font(.body.weight(.medium))
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Spacer(minLength: 0)
-
-            HoldToConfirmButton(title: action.title, action: confirmed)
-        }
-        .padding(.horizontal, 20)
-        .padding(.top, CardCloseButton.inset)
-        .padding(.bottom, 20 + OspaStyle.cardStatusHeight)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.clear)
-    }
 }
 
 /// Must be held for `duration` (safety concept, rule 3), like the skip button on Netflix: the text stays the same
@@ -349,22 +192,24 @@ private struct CoverConfirmView: View {
 /// stronger while it fills. VoiceOver users trigger it with the default action.
 struct HoldToConfirmButton: View {
     let title: String
+    let identifier: String
     let action: () -> Void
 
     static let duration: Double = 2
 
+    @Environment(\.isEnabled) private var isEnabled
     @State private var progress: Double = 0
     @State private var holdTask: Task<Void, Never>?
     /// 1–3 while holding, for increasing haptics; 4 when done.
     @State private var stage = 0
 
     var body: some View {
-        Text("\(title) – gedrückt halten")
+        Text(title)
             .font(.headline)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            .frame(maxWidth: .infinity, minHeight: 60)
-            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .padding(.horizontal, 12)
             .background(alignment: .leading) {
                 GeometryReader { proxy in
                     Rectangle()
@@ -376,11 +221,13 @@ struct HoldToConfirmButton: View {
             .clipShape(.capsule)
             .glassEffect(.regular, in: .capsule)
             .contentShape(.capsule)
+            .opacity(isEnabled ? 1 : 0.4)
             .gesture(
                 DragGesture(minimumDistance: 0)
-                    .onChanged { _ in if holdTask == nil && progress == 0 { begin() } }
+                    .onChanged { _ in if isEnabled && holdTask == nil && progress == 0 { begin() } }
                     .onEnded { _ in cancel() }
             )
+            .onChange(of: isEnabled) { _, enabled in if !enabled { cancel() } }
             #if os(iOS)
             .sensoryFeedback(trigger: stage) { _, stage in
                 switch stage {
@@ -396,8 +243,8 @@ struct HoldToConfirmButton: View {
             .accessibilityAddTraits(.isButton)
             .accessibilityLabel(title)
             .accessibilityHint("Gedrückt halten. Mit VoiceOver: Doppeltippen.")
-            .accessibilityAction { action() }
-            .accessibilityIdentifier("cover.hold")
+            .accessibilityAction { if isEnabled { action() } }
+            .accessibilityIdentifier(identifier)
     }
 
     private func begin() {

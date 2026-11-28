@@ -44,20 +44,15 @@ final class CoverUITests: XCTestCase {
         XCTAssertEqual(element("cover.detail").label, "Zeitpunkt unbekannt")
         XCTAssertTrue(element("cover.open").isEnabled, "the end position is never reported")
 
-        element("cover.close").tap()
-        let hold = element("cover.hold")
-        XCTAssertTrue(hold.waitForExistence(timeout: 2))
-
-        // A short press does nothing.
-        hold.press(forDuration: 0.8)
-        XCTAssertTrue(hold.exists, "still on the warning page")
-        element("cover.back").tap()
-        XCTAssertTrue(waitUntil(2) { self.state == "Öffnen gedrückt" })
-        element("cover.close").tap()
-        XCTAssertTrue(hold.waitForExistence(timeout: 2))
+        // A tap or a short press does nothing.
+        let close = element("cover.close")
+        close.tap()
+        close.press(forDuration: 0.8)
+        usleep(1_000_000)
+        XCTAssertEqual(state, "Öffnen gedrückt")
 
         // Holding long enough closes; after the estimated travel time the card shows the press.
-        hold.press(forDuration: 2.6)
+        close.press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Schließt …" }, state)
         XCTAssertTrue(element("cover.stop").exists)
         XCTAssertTrue(waitUntil(10) { self.state == "Schließen gedrückt" }, state)
@@ -69,9 +64,7 @@ final class CoverUITests: XCTestCase {
         launch("winter")
         openCard()
         XCTAssertEqual(state, "Schließen gedrückt")
-        element("cover.open").tap()
-        XCTAssertTrue(element("cover.hold").waitForExistence(timeout: 2))
-        element("cover.hold").press(forDuration: 2.6)
+        element("cover.open").press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Öffnet …" }, state)
 
         let stop = element("cover.stop")
@@ -88,9 +81,7 @@ final class CoverUITests: XCTestCase {
         app.launchArguments = ["-demoScenario", "winter", "-coverTravel", "30", "-coverOtherDevice", "8"]
         app.launch()
         openCard()
-        element("cover.open").tap()
-        XCTAssertTrue(element("cover.hold").waitForExistence(timeout: 2))
-        element("cover.hold").press(forDuration: 2.6)
+        element("cover.open").press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Öffnet …" }, state)
         XCTAssertTrue(waitUntil(10) { self.state == "Öffnen gedrückt" }, state)
         XCTAssertTrue(element("cover.detail").label.hasSuffix("an einem anderen Gerät"), element("cover.detail").label)
