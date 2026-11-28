@@ -45,7 +45,10 @@ struct DashboardView: View {
                     } else {
                         ConnectionPlaceholder(connection: store.connection)
                     }
-                    ConnectionFooter(connection: store.connection, lastUpdate: store.lastUpdate)
+                    // While connected the tiles say enough (user request): no footer.
+                    if store.connection != .connected {
+                        ConnectionFooter(connection: store.connection, lastUpdate: store.lastUpdate)
+                    }
                 }
                 .padding(.horizontal, 20)
                 #if os(macOS)
@@ -444,7 +447,7 @@ private struct ConnectionPlaceholder: View {
     }
 }
 
-/// Small connection line at the bottom of the dashboard.
+/// Small connection line at the bottom of the dashboard, hidden while connected.
 private struct ConnectionFooter: View {
     let connection: PoolStore.Connection
     let lastUpdate: Date?
