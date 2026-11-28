@@ -467,13 +467,14 @@ private struct ConnectionFooter: View {
     }
 
     private var text: String {
-        let updated = lastUpdate.map { " · aktualisiert \($0.formatted(date: .omitted, time: .shortened))" } ?? ""
+        // The controller only sends changes, so while connected everything shown is current: no time.
+        let stand = lastUpdate.map { " · Stand \($0.formatted(date: .omitted, time: .shortened))" } ?? ""
         switch connection {
-        case .connected: return "Verbunden" + updated
+        case .connected: return "Verbunden"
         case .demo: return "Demodaten"
-        case .connecting: return "Verbinde …" + updated
+        case .connecting: return "Verbinde …" + stand
         case .accessDenied: return "Zugriff verweigert"
-        case .disconnected: return "Keine Verbindung, neuer Versuch …" + updated
+        case .disconnected: return "Keine Verbindung, neuer Versuch …" + stand
         }
     }
 }
