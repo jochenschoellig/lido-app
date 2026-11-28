@@ -61,6 +61,7 @@ struct DashboardView: View {
                 .frame(maxWidth: .infinity)
                 // Behind the open temperature card, nothing else can be tapped until it has fully closed.
                 .allowsHitTesting(!anyCardVisible)
+                .environment(\.tilesReactToTouches, !anyCardVisible)
                 .animation(showedFirstState ? .smooth : nil, value: state)
                 .onChange(of: store.hasState, initial: true) { _, hasState in
                     // Enable animations only after the first state was rendered without one.
@@ -190,7 +191,8 @@ struct DashboardView: View {
 
     private var anyCardVisible: Bool { temperatureCardVisible || lightCardVisible || coverCardVisible }
 
-    /// Bright after "open" was pressed or while this app's command probably runs, orange while moving. The
+    /// Bright after "open" was pressed or while this app's command probably runs, red while it probably moves
+    /// (user request; until the estimated travel time `PoolStore.coverTravel` has passed). The
     /// controller only reports the last button pressed, not where the cover is.
     private var coverTileFace: some View {
         let move = store.coverMove
@@ -199,7 +201,7 @@ struct DashboardView: View {
                              status: CoverText.tile(press: store.coverPress, move: move, cover: state.cover),
                              systemImage: button == .close ? "window.shade.closed" : "window.shade.open",
                              isActive: button != .close || move != nil,
-                             activeTint: move != nil ? .orange : OspaStyle.water)
+                             activeTint: move != nil ? .red : OspaStyle.water)
     }
 
     /// Tapping opens `CoverView` (growing out of the tile on iOS, popover on the Mac). Never a direct action.

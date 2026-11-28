@@ -183,7 +183,7 @@ struct LightSceneEditor: View {
         Button(action: discard) {
             Image(systemName: "chevron.left")
                 .font(.system(size: CardCloseButton.symbolSize, weight: .semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
                 .frame(width: CardCloseButton.diameter, height: CardCloseButton.diameter)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .contentShape(.circle)
@@ -199,7 +199,7 @@ struct LightSceneEditor: View {
             // Styled like the back button and the card's X (user request).
             Image(systemName: "checkmark")
                 .font(.system(size: CardCloseButton.symbolSize, weight: .semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
                 .frame(width: CardCloseButton.diameter, height: CardCloseButton.diameter)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .contentShape(.circle)

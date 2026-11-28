@@ -153,9 +153,26 @@ extension View {
     /// with its own effect, which looked odd when switching the light off by tapping (user report).
     /// `interactive` lets the glass react to touches; tiles with their own press feedback turn it off.
     func tileBackground(isActive: Bool, interactive: Bool = true) -> some View {
+        modifier(TileBackground(isActive: isActive, interactive: interactive))
+    }
+}
+
+extension EnvironmentValues {
+    /// False while a card is open: interactive glass reacts to touches even where hit testing is off, so the
+    /// tiles behind the card grew when a button in the card was pressed (user report, 2026-11-28).
+    @Entry var tilesReactToTouches = true
+}
+
+private struct TileBackground: ViewModifier {
+    let isActive: Bool
+    let interactive: Bool
+    @Environment(\.tilesReactToTouches) private var reactsToTouches
+
+    func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous)
-        return background { shape.fill(.white.opacity(isActive ? 0.92 : 0)) }
-            .glassEffect(.regular.interactive(interactive), in: shape)
+        content
+            .background { shape.fill(.white.opacity(isActive ? 0.92 : 0)) }
+            .glassEffect(.regular.interactive(interactive && reactsToTouches), in: shape)
     }
 }
 

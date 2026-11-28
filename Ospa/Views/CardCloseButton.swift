@@ -7,9 +7,10 @@ extension View {
     func cardCloseButton(_ close: @escaping () -> Void) -> some View {
         overlay(alignment: .topTrailing) {
             Button(action: close) {
+                // Bright like the settings button on the dashboard (user request).
                 Image(systemName: "xmark")
                     .font(.system(size: CardCloseButton.symbolSize, weight: .semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.primary)
                     .frame(width: CardCloseButton.diameter, height: CardCloseButton.diameter)
                     .glassEffect(.regular.interactive(), in: .circle)
                     .contentShape(.circle)

@@ -94,8 +94,9 @@ struct CoverView: View {
                 } else {
                     // Both stay enabled: the controller never reports whether the cover is already at the end.
                     HStack(spacing: 12) {
-                        HoldToConfirmButton(title: "Öffnen", identifier: "cover.open") { store.openCover() }
+                        // Schließen left, Öffnen right (user request).
                         HoldToConfirmButton(title: "Schließen", identifier: "cover.close") { store.closeCover() }
+                        HoldToConfirmButton(title: "Öffnen", identifier: "cover.open") { store.openCover() }
                     }
                     .disabled(store.coverLockReason != nil)
                 }
