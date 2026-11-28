@@ -21,7 +21,7 @@ struct CoverView: View {
 
     var body: some View {
         content
-            .padding(20)
+            .cardContentPadding()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .cardCloseButton(close)
             .accessibilityElement(children: .contain)
@@ -47,25 +47,16 @@ struct CoverView: View {
     }
 
     private var content: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: OspaStyle.cardSpacing) {
             TimelineView(.periodic(from: .now, by: 1)) { context in
-                VStack(spacing: 2) {
+                CardHeader {
                     Text("Abdeckung")
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.secondary)
+                } value: {
                     Text(CoverText.title(press: store.coverPress, move: store.coverMove, cover: cover))
-                        .font(.system(size: 36, weight: .semibold, design: .rounded))
                         .contentTransition(.interpolate)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
                         .accessibilityIdentifier("cover.state")
-                    Text(CoverText.detail(press: store.coverPress, move: store.coverMove, at: context.date))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                        .accessibilityIdentifier("cover.detail")
+                } detail: {
+                    detail(at: context.date)
                 }
                 .animation(.snappy, value: store.coverPress)
                 .animation(.snappy, value: store.coverMove)
@@ -78,7 +69,7 @@ struct CoverView: View {
                 .accessibilityHidden(true)
 
             Label {
-                Text("Nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden.")
+                Text("Nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden. Zum Auslösen gedrückt halten.")
             } icon: {
                 Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
             }
@@ -87,13 +78,16 @@ struct CoverView: View {
 
             Group {
                 if store.coverMove != nil {
+                    // Exactly `cardControlHeight` high: the prominent glass button style would add its own padding.
                     Button(action: store.stopCover) {
                         Text("Anhalten")
                             .font(.title3.weight(.semibold))
-                            .frame(maxWidth: .infinity, minHeight: 56)
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .glassEffect(.regular.tint(.red).interactive(), in: .capsule)
+                            .contentShape(.capsule)
                     }
-                    .buttonStyle(.glassProminent)
-                    .tint(.red)
+                    .buttonStyle(.plain)
                     .disabled(!store.canStopCover)
                     .accessibilityHint("Sendet die Richtung noch einmal, das hält die Abdeckung an.")
                     .accessibilityIdentifier("cover.stop")
@@ -106,17 +100,8 @@ struct CoverView: View {
                     .disabled(store.coverLockReason != nil)
                 }
             }
+            .cardControlRow()
             .animation(.snappy, value: store.coverMove == nil)
-
-            Color.clear
-                .frame(height: OspaStyle.cardStatusHeight)
-                .overlay {
-                    statusLine
-                        .font(.subheadline)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
         }
     }
 
@@ -125,23 +110,20 @@ struct CoverView: View {
         (store.coverMove?.action.button ?? cover.lastButton) == .close ? "window.shade.closed" : "window.shade.open"
     }
 
-    @ViewBuilder private var statusLine: some View {
+    /// When and where the last press came from; a lock or a message replaces it.
+    @ViewBuilder private func detail(at date: Date) -> some View {
         if let reason = store.coverLockReason {
             Label(reason, systemImage: "lock.fill")
-                .foregroundStyle(.secondary)
                 .accessibilityIdentifier("cover.lock")
         } else if let error = store.coverWriteError {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
         } else if case .sending = store.writeStatus(.cover) {
-            HStack(spacing: 6) {
-                ProgressView().controlSize(.small)
-                Text("Wird gesendet …")
-            }
-            .foregroundStyle(.secondary)
-        } else if store.coverMove == nil {
-            Text("Zum Auslösen gedrückt halten")
-                .foregroundStyle(.secondary)
+            CardProgressMessage(text: "Wird gesendet …")
+        } else {
+            Text(CoverText.detail(press: store.coverPress, move: store.coverMove, at: date))
+                .monospacedDigit()
+                .accessibilityIdentifier("cover.detail")
         }
     }
 }
@@ -208,8 +190,9 @@ struct HoldToConfirmButton: View {
             .font(.headline)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            .frame(maxWidth: .infinity, minHeight: 56)
             .padding(.horizontal, 12)
+            .frame(maxWidth: .infinity)
+            .frame(height: OspaStyle.cardControlHeight)
             .background(alignment: .leading) {
                 GeometryReader { proxy in
                     Rectangle()

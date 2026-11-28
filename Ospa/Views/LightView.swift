@@ -31,7 +31,7 @@ struct LightView: View {
     var body: some View {
         ZStack {
             content
-                .padding(20)
+                .cardContentPadding()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .cardCloseButton(close)
                 // Moves a little to the left and fades while the editor slides in over it.
@@ -77,21 +77,21 @@ struct LightView: View {
     }
 
     private var content: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 0) {
+        VStack(spacing: OspaStyle.cardSpacing) {
+            CardHeader {
                 HStack(spacing: 5) {
                     Text(stateTitle)
                     if let scene = selectedScene, scene.colorChange, !state.lightDimmerAvailable {
                         Image(systemName: scene.speedSymbol).accessibilityHidden(true)
                     }
                 }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+            } value: {
                 Text(isOn ? "An" : "Aus")
-                    .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .contentTransition(.interpolate)
                     .animation(.snappy, value: isOn)
                     .accessibilityIdentifier("light.state")
+            } detail: {
+                message
             }
 
             Group {
@@ -112,24 +112,16 @@ struct LightView: View {
                     }
                 }
             }
-            .frame(width: 104)
+            .frame(width: OspaStyle.cardSliderWidth)
             .frame(minHeight: 130, maxHeight: .infinity)
 
-            if !state.lightScenes.isEmpty {
-                sceneGrid
-            }
-
-            // Always room for one message line, as in the temperature card, so a message never moves the content.
-            // (A fixed frame on the empty status alone would reserve nothing.)
-            Color.clear
-                .frame(height: OspaStyle.cardStatusHeight)
-                .overlay {
-                    statusLine
-                        .font(.subheadline)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+            // Stays empty without scenes (dimmer only), so the large control ends where it does in every card.
+            Group {
+                if !state.lightScenes.isEmpty {
+                    sceneGrid
                 }
+            }
+            .cardControlRow()
         }
         .disabled(!store.canWrite)
         .onAppear { store.clearLightErrors() }
@@ -179,22 +171,16 @@ struct LightView: View {
         store.selectLightScene(scene)
     }
 
-    @ViewBuilder private var statusLine: some View {
+    /// The detail line under "An"/"Aus": only messages.
+    @ViewBuilder private var message: some View {
         if !store.canWrite {
             Label("Keine Verbindung zur Steuerung", systemImage: "wifi.exclamationmark")
-                .foregroundStyle(.secondary)
         } else if let error = store.lightWriteError {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
         } else if store.isSendingLight {
-            HStack(spacing: 6) {
-                ProgressView().controlSize(.small)
-                Text("Wird übernommen …")
-            }
-            .foregroundStyle(.secondary)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Wird übernommen …")
-            .accessibilityIdentifier("light.sending")
+            CardProgressMessage(text: "Wird übernommen …")
+                .accessibilityIdentifier("light.sending")
         }
     }
 
