@@ -80,8 +80,13 @@ struct LightSceneEditor: View {
             }
             .frame(minHeight: 130, maxHeight: .infinity)
 
-            ModeSwitch(colorChange: colorChangeBinding)
-                .cardControlRow()
+            CardSegmentedSwitch(selection: colorChangeBinding, options: [
+                .init(title: "Farbe", value: false, identifier: "lightScene.color"),
+                .init(title: "Farbwechsel", value: true, identifier: "lightScene.colorChange"),
+            ])
+            .accessibilityLabel("Modus")
+            .accessibilityIdentifier("lightScene.mode")
+            .cardControlRow()
         }
         .cardContentPadding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -300,40 +305,5 @@ struct HueSlider: View {
             @unknown default: break
             }
         }
-    }
-}
-
-/// "Farbe" or "Farbwechsel", a segmented switch exactly `cardControlHeight` high like the large buttons of the other
-/// cards (the system's segmented picker cannot be made that high).
-private struct ModeSwitch: View {
-    @Binding var colorChange: Bool
-
-    var body: some View {
-        HStack(spacing: 4) {
-            segment("Farbe", selected: !colorChange) { colorChange = false }
-            segment("Farbwechsel", selected: colorChange) { colorChange = true }
-        }
-        .padding(4)
-        .frame(height: OspaStyle.cardControlHeight)
-        .glassEffect(.regular, in: .capsule)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Modus")
-        .accessibilityIdentifier("lightScene.mode")
-    }
-
-    private func segment(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(.headline)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background {
-                    if selected { Capsule().fill(.white.opacity(0.25)) }
-                }
-                .contentShape(.capsule)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

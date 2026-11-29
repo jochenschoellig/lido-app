@@ -77,3 +77,46 @@ struct CardProgressMessage: View {
         .accessibilityLabel(text)
     }
 }
+
+/// A segmented switch exactly `cardControlHeight` high like the large buttons of the other cards (the system's
+/// segmented picker cannot be made that high). Used for "Farbe"/"Farbwechsel" and the filter pump.
+struct CardSegmentedSwitch<Value: Hashable>: View {
+    struct Option {
+        let title: String
+        let value: Value
+        let identifier: String
+    }
+
+    @Binding var selection: Value
+    let options: [Option]
+
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(options, id: \.value) { option in
+                let selected = option.value == selection
+                Button { selection = option.value } label: {
+                    Text(option.title)
+                        .font(.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background {
+                            if selected { Capsule().fill(.white.opacity(0.25)) }
+                        }
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+                .accessibilityIdentifier(option.identifier)
+            }
+        }
+        .padding(4)
+        .frame(height: OspaStyle.cardControlHeight)
+        .glassEffect(.regular, in: .capsule)
+        .opacity(isEnabled ? 1 : 0.4)
+        .animation(.snappy, value: selection)
+        .accessibilityElement(children: .contain)
+    }
+}

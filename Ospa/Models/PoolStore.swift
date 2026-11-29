@@ -45,7 +45,7 @@ final class PoolStore {
 
     /// What a write changes. Each has its own progress; a new write of the same kind replaces the old one.
     enum WriteKey: Hashable {
-        case targetTemperature, light, lightDimmer, lightScene, lightSceneEdit, cover
+        case targetTemperature, light, lightDimmer, lightScene, lightSceneEdit, cover, filter
     }
 
     /// Progress of a write.
@@ -290,6 +290,39 @@ final class PoolStore {
 
     func clearLightErrors() {
         Self.lightKeys.forEach(clearWriteError)
+    }
+
+    // MARK: - Filter pump
+
+    /// Off until the user approves switching the real filter pump. Until then it can only be switched in demo
+    /// mode (and against the fake controller); live, the card only shows the state.
+    static let filterControlLive = false
+
+    /// Why the filter pump cannot be switched right now, or nil.
+    var filterLockReason: String? {
+        if !canWrite || isStale { return "Keine Verbindung zur Steuerung" }
+        // Like the web app: temporary on/off only in timer operation.
+        if state.filterMode != 2 { return "Betrieb über Uhr erforderlich" }
+        if case .live(let host) = mode, !Self.filterControlLive, host != "127.0.0.1" {
+            return "Bedienung noch gesperrt, nur Anzeige"
+        }
+        return nil
+    }
+
+    /// The override as the user expects it: while a command is on its way, its target (see `displayedLightOn`).
+    var displayedFilterOverride: FilterOverride {
+        if case .sending(.setFilterOverride(let override)) = writeStatus(.filter) { return override }
+        return state.filterOverride
+    }
+
+    var filterWriteError: String? {
+        if case .failed(let message) = writeStatus(.filter) { return message }
+        return nil
+    }
+
+    func setFilterOverride(_ override: FilterOverride) {
+        guard filterLockReason == nil, override != displayedFilterOverride else { return }
+        send(.setFilterOverride(override), as: .filter)
     }
 
     // MARK: - Editing light scenes

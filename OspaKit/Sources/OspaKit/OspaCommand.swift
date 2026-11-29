@@ -27,6 +27,10 @@ public enum OspaCommand: Sendable, Equatable {
     case openCover
     /// Closes the cover (`toggle_cover({mode: "close"})`), and stops it when sent again while it closes.
     case closeCover
+    /// Switches the filter pump temporarily on or off, or back to the timer program
+    /// (`FilterpumpeVoruebergehendSchalten`, like the web app's buttons). Only allowed in `FilterBetriebsart` 2.
+    /// The controller resets a temporary override at the next program start.
+    case setFilterOverride(FilterOverride)
     // The web app's stop frame `[1,1,0,0,0,0,0]` is left out on purpose: it changes the buttons but does not stop
     // the cover (observed 2026-11-28).
 
@@ -68,6 +72,8 @@ public enum OspaCommand: Sendable, Equatable {
             #"{"m_AppAbdeckung":[1,2,1,0,0,0,15684]}"#
         case .closeCover:
             #"{"m_AppAbdeckung":[1,2,0,0,1,0,23547861]}"#
+        case .setFilterOverride(let override):
+            #"{"m_FilterpumpeVoruebergehendSchalten":"# + String(override.rawValue) + "}"
         }
     }
 
@@ -95,6 +101,8 @@ public enum OspaCommand: Sendable, Equatable {
             return state.cover.lastButton == .open
         case .closeCover:
             return state.cover.lastButton == .close
+        case .setFilterOverride(let override):
+            return state.filterOverride == override
         }
     }
 
@@ -145,6 +153,18 @@ public enum OspaCommand: Sendable, Equatable {
             return ["m_AppAbdeckung": .array(CoverStatus.openPressed)]
         case .closeCover:
             return ["m_AppAbdeckung": .array(CoverStatus.closePressed)]
+        // Observed: the override at once, the pump about 2 s later and the water values valid after 3 s; the demo
+        // applies them together. Back to the program, the pump follows the timer program.
+        case .setFilterOverride(let override):
+            let running = switch override {
+            case .temporarilyOn: true
+            case .temporarilyOff: false
+            case .none: if case .runningUntil? = state.filterSchedule?.status(at: .now) { true } else { false }
+            }
+            return [
+                "m_FilterpumpeVoruebergehendSchalten": .number(Double(override.rawValue)),
+                "m_SbEin": .bool(running), "m_FilteranlageBetrieb": .bool(running), "m_WasserwerteGueltig": .bool(running),
+            ]
         }
     }
 

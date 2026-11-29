@@ -17,6 +17,9 @@ struct DashboardView: View {
     @State private var showsCover = false
     @State private var coverCardVisible = false
     @State private var coverSourceFrame = CGRect.zero
+    @State private var showsFilter = false
+    @State private var filterCardVisible = false
+    @State private var filterSourceFrame = CGRect.zero
     /// The light tile is pressed (it shrinks a little, like in Apple Home).
     @State private var lightTilePressed = false
     /// The tiles' area in global coordinates (below the title bar, inside the safe area); the card is centered in it.
@@ -92,10 +95,11 @@ struct DashboardView: View {
             // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
             let arguments = CommandLine.arguments
             guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight")
-                    || arguments.contains("-openCover") else { return }
+                    || arguments.contains("-openCover") || arguments.contains("-openFilter") else { return }
             try? await Task.sleep(for: .seconds(1.5))
             if arguments.contains("-openLight") { showsLight = true }
             else if arguments.contains("-openCover") { showsCover = true }
+            else if arguments.contains("-openFilter") { showsFilter = true }
             else { showsTargetTemperature = true }
         }
         #endif
@@ -109,6 +113,12 @@ struct DashboardView: View {
             lightTileFace
         } card: {
             LightView(initialDimmer: state.lightDimmer) { showsLight = false }
+        }
+        .tileZoomOverlay(isPresented: $showsFilter, isVisible: $filterCardVisible, sourceFrame: filterSourceFrame,
+                         area: tileArea) {
+            filterTileFace(at: .now)
+        } card: {
+            FilterPumpView { showsFilter = false }
         }
         .tileZoomOverlay(isPresented: $showsCover, isVisible: $coverCardVisible, sourceFrame: coverSourceFrame,
                          area: tileArea) {
@@ -161,13 +171,7 @@ struct DashboardView: View {
 
     /// Order requested by the user: filter pump, cover, light.
     @ViewBuilder private var controlTiles: some View {
-        TimelineView(.everyMinute) { context in
-            AccessoryTile(title: "Filterpumpe", status: filterStatus(at: context.date, short: true),
-                          systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
-                          isActive: state.filterRunning, activeTint: OspaStyle.water,
-                          symbolAnimates: state.filterRunning,
-                          accessibilityStatus: fullFilterStatus(at: context.date))
-        }
+        filterTile
         if state.hasCover {
             coverTile
         }
@@ -189,7 +193,36 @@ struct DashboardView: View {
         }
     }
 
-    private var anyCardVisible: Bool { temperatureCardVisible || lightCardVisible || coverCardVisible }
+    private var anyCardVisible: Bool {
+        temperatureCardVisible || lightCardVisible || coverCardVisible || filterCardVisible
+    }
+
+    private func filterTileFace(at date: Date) -> some View {
+        AccessoryTile(title: "Filterpumpe", status: FilterText.tile(state, at: date),
+                      systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
+                      isActive: state.filterRunning, activeTint: OspaStyle.water,
+                      symbolAnimates: state.filterRunning,
+                      accessibilityStatus: FilterText.full(state, at: date))
+    }
+
+    /// Tapping opens `FilterPumpView` (growing out of the tile on iOS, popover on the Mac).
+    private var filterTile: some View {
+        Button { showsFilter = true } label: {
+            TimelineView(.everyMinute) { context in
+                filterTileFace(at: context.date)
+            }
+            .contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Filterpumpe schalten")
+        .accessibilityIdentifier("tile.filter")
+        #if os(iOS)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filterSourceFrame = $0 }
+        #endif
+        #if os(macOS)
+        .filterPopover(isPresented: $showsFilter)
+        #endif
+    }
 
     /// Bright after "open" was pressed or while this app's command probably runs, red while it probably moves
     /// (user request; until the estimated travel time `PoolStore.coverTravel` has passed). The
@@ -282,50 +315,6 @@ struct DashboardView: View {
 
     private func format(_ value: Double?, _ digits: Int) -> String {
         value.map { $0.formatted(digits: digits) } ?? "–"
-    }
-
-    /// Status including the timer program, e.g. "Läuft bis 16:00" or "Aus · Start 12:00". `short` leaves out
-    /// "Läuft"/"Aus"/"an"/"aus" for the tile, whose brightness already shows that (user request): "bis 16:00".
-    private func filterStatus(at date: Date, short: Bool = false) -> String {
-        let full = fullFilterStatus(at: date)
-        guard short else { return full }
-        for prefix in ["Läuft ", "Aus · ", "Vorübergehend aus", "Vorübergehend an"] where full.hasPrefix(prefix) {
-            let rest = String(full.dropFirst(prefix.count))
-            if prefix.hasPrefix("Vorübergehend") { return "Vorübergehend" + rest }
-            return rest
-        }
-        return full
-    }
-
-    private func fullFilterStatus(at date: Date) -> String {
-        let schedule = state.filterSchedule?.status(at: date)
-        switch state.filterOverride {
-        case .temporarilyOn: return "Vorübergehend an"
-        case .temporarilyOff:
-            // The user wants to know when the pump starts again. Confirmed on 2026-11-26: the controller
-            // resets the override at the next program start and starts the pump.
-            if case .nextStart(let start)? = schedule {
-                return "Vorübergehend aus · Start \(Self.relativeStart(start, now: date))"
-            }
-            return "Vorübergehend aus"
-        case .none: break
-        }
-        if state.filterRunning {
-            if case .runningUntil(let end)? = schedule { return "Läuft bis \(end.formatted(date: .omitted, time: .shortened))" }
-            return "Läuft"
-        }
-        if case .nextStart(let start)? = schedule { return "Aus · Start \(Self.relativeStart(start, now: date))" }
-        return "Aus"
-    }
-
-    /// "12:00", "morgen 12:00" or "Mo 12:00".
-    static func relativeStart(_ start: Date, now: Date, calendar: Calendar = .current) -> String {
-        let time = start.formatted(date: .omitted, time: .shortened)
-        if calendar.isDate(start, inSameDayAs: now) { return time }
-        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(start, inSameDayAs: tomorrow) {
-            return "morgen \(time)"
-        }
-        return start.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "de_DE"))) + " " + time
     }
 
     /// "An · Gelb", "An · 70 %" or "Aus". Shows the switch command's target at once (see `displayedLightOn`).
