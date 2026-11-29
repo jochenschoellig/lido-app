@@ -82,9 +82,11 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - [x] **M2** Meldungen deutlich anzeigen, Verbindungsstatus, Einstellungen (Adresse, optionales Passwort in der Keychain)
 - [x] **M3** Solltemperatur ändern (erster Schreibbefehl, Live-Test nur nach Freigabe)
 - [x] **M4** Licht: an/aus, Dimmer, Szenen wählen und bearbeiten
-- [ ] **M5** Abdeckung mit dem Sicherheitskonzept aus `docs/SPEC.md`, getestet nur gegen einen Mock (Oberfläche fertig, offen: echte Fahrzeit in `coverTravel`, Live-Freigabe)
+- [ ] **M5** Abdeckung mit dem Sicherheitskonzept aus `docs/SPEC.md`, getestet nur gegen einen Mock (Oberfläche fertig, offen: echte Fahrzeit in `coverTravel`, **Bezeichnungen der Zustände** in Karte und Kachel mit dem Nutzer besprechen, wenn er die Fahrzeit misst; er ist damit noch nicht zufrieden und schaut sie sich selbst noch an, Stand 2026-11-29; danach Live-Freigabe)
 - [x] Filterpumpe vorübergehend an/aus (2026-11-29)
 - [ ] **M6** Widgets für Home- und Sperrbildschirm, danach Kontrollzentrum, App Intents und Action-Button (nie für die Abdeckung)
+- [ ] **M7** Lokalisierung
+- [ ] **M8** Release-fähig machen (TestFlight, README, Open Source usw.)
 - Später, als separates Projekt: Home-Assistant-Integration
 
 ## Arbeitsweise
