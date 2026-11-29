@@ -45,7 +45,8 @@ struct FilterPumpView: View {
             Image(systemName: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill")
                 .font(.system(size: 72))
                 .symbolEffect(.rotate, options: .repeat(.continuous), isActive: state.filterRunning)
-                .contentTransition(.symbolEffect(.replace))
+                // A new view per state, otherwise the slashed fan kept turning after switching off.
+                .id(state.filterRunning)
                 .frame(maxHeight: .infinity)
                 .accessibilityHidden(true)
 

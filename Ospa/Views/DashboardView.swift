@@ -306,7 +306,12 @@ struct DashboardView: View {
             .accessibilityHint("Solltemperatur ändern")
             .accessibilityIdentifier(id)
             #if os(iOS)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { temperatureSourceFrame = $0 }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                // When the pump stops, the temperature tile is replaced by the winter card (or the other way round).
+                // The leaving one may report its old frame last, and the card then grew out of the wrong place
+                // (user report, 2026-11-29): only the one that is shown sets the source.
+                if (id == "card.waterValuesPaused") == !state.waterValuesValid { temperatureSourceFrame = frame }
+            }
             #endif
             #if os(macOS)
             .targetTemperaturePopover(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)

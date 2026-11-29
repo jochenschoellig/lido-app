@@ -30,8 +30,10 @@ struct AccessoryTile: View {
                 Image(systemName: systemImage)
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(isActive ? activeSymbolColor : .white)
-                    .contentTransition(.symbolEffect(.replace))
                     .symbolEffect(.rotate, options: .repeat(.continuous), isActive: symbolAnimates)
+                    // A new view when the animation stops: otherwise the stopped fan kept turning after the symbol
+                    // changed to the slashed one (seen on 2026-11-29).
+                    .id(symbolAnimates)
             }
             .frame(width: 38, height: 38)
 

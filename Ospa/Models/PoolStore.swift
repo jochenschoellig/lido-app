@@ -294,9 +294,8 @@ final class PoolStore {
 
     // MARK: - Filter pump
 
-    /// Off until the user approves switching the real filter pump. Until then it can only be switched in demo
-    /// mode (and against the fake controller); live, the card only shows the state.
-    static let filterControlLive = false
+    /// Approved by the user for the real installation on 2026-11-29.
+    static let filterControlLive = true
 
     /// Why the filter pump cannot be switched right now, or nil.
     var filterLockReason: String? {
