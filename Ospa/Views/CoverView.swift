@@ -68,17 +68,19 @@ struct CoverView: View {
                 .frame(maxHeight: .infinity)
                 .accessibilityHidden(true)
 
-            // Narrower than the buttons, the symbol centered on the text's height (user request).
-            HStack(alignment: .center, spacing: 10) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.title3)
-                    .foregroundStyle(.yellow)
-                    .accessibilityHidden(true)
-                Text("Nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden.")
-                    .fixedSize(horizontal: false, vertical: true)
+            // Just as wide as the text needs without an extra line (user request: three lines on the iPhone),
+            // centered, the symbol centered on the text's height.
+            NarrowestFit {
+                HStack(alignment: .center, spacing: 10) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.title3)
+                        .foregroundStyle(.yellow)
+                        .accessibilityHidden(true)
+                    Text("Nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden.")
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.footnote.weight(.medium))
             }
-            .font(.footnote.weight(.medium))
-            .padding(.horizontal, 16)
 
             Group {
                 if store.coverMove != nil {
@@ -130,6 +132,35 @@ struct CoverView: View {
                 .monospacedDigit()
                 .accessibilityIdentifier("cover.detail")
         }
+    }
+}
+
+/// Lays out its content as narrow as possible without making it taller than at the full width, e.g. a wrapped
+/// text keeps its number of lines but gets balanced line lengths instead of one long and one short line.
+struct NarrowestFit: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let view = subviews.first else { return .zero }
+        let width = narrowestWidth(of: view, within: proposal.width)
+        return CGSize(width: proposal.width ?? width, height: view.sizeThatFits(.init(width: width, height: nil)).height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let view = subviews.first else { return }
+        let width = narrowestWidth(of: view, within: bounds.width)
+        view.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center,
+                   proposal: .init(width: width, height: nil))
+    }
+
+    private func narrowestWidth(of view: LayoutSubview, within available: CGFloat?) -> CGFloat {
+        let maxWidth = available ?? view.sizeThatFits(.unspecified).width
+        let height = view.sizeThatFits(.init(width: maxWidth, height: nil)).height
+        var low: CGFloat = 0, high = maxWidth
+        // Binary search for the smallest width that keeps the height.
+        while high - low > 1 {
+            let mid = (low + high) / 2
+            if view.sizeThatFits(.init(width: mid, height: nil)).height <= height + 0.5 { high = mid } else { low = mid }
+        }
+        return ceil(high)
     }
 }
 
