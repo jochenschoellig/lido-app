@@ -76,7 +76,7 @@ struct CoverView: View {
                         .font(.title3)
                         .foregroundStyle(.yellow)
                         .accessibilityHidden(true)
-                    Text("Nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden.")
+                    Text("Nur betätigen, wenn du das Schwimmbecken siehst. Lebensgefahr, wenn sich Personen im Wasser befinden.")
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .font(.footnote.weight(.medium))
