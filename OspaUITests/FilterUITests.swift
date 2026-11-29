@@ -34,24 +34,28 @@ final class FilterUITests: XCTestCase {
         XCTAssertTrue(element("filter.state").waitForExistence(timeout: 3))
     }
 
-    /// Summer: the program runs all day; off until the next program start, then back to the program.
-    func testSwitchingOffAndBackToTheProgram() {
+    /// Summer: the program runs all day. Holding switches the pump off until the next program start, a tap does
+    /// nothing.
+    func testHoldingSwitchesOff() {
         openCard("summer")
         XCTAssertEqual(state, "Läuft")
-        XCTAssertTrue(element("filter.program").isSelected)
+        let button = element("filter.switch")
+        XCTAssertEqual(button.label, "Ausschalten")
 
-        element("filter.off").tap()
+        button.tap()
+        usleep(2_000_000)
+        XCTAssertEqual(state, "Läuft", "a tap does nothing")
+
+        button.press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(4) { self.state == "Aus" }, state)
         XCTAssertTrue(element("filter.detail").label.hasPrefix("Vorübergehend aus"), element("filter.detail").label)
-
-        element("filter.program").tap()
-        XCTAssertTrue(waitUntil(4) { self.state == "Läuft" }, state)
+        XCTAssertEqual(element("filter.switch").label, "Einschalten")
     }
 
-    /// Winter: the pump is off; switching it on makes the water values valid.
-    func testSwitchingOnInWinter() {
+    /// Winter: the pump is off; switching it on makes it run temporarily.
+    func testHoldingSwitchesOnInWinter() {
         openCard("winter")
-        element("filter.on").tap()
+        element("filter.switch").press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(4) { self.state == "Läuft" }, state)
         XCTAssertEqual(element("filter.detail").label, "Vorübergehend an")
     }

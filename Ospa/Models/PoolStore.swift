@@ -309,20 +309,16 @@ final class PoolStore {
         return nil
     }
 
-    /// The override as the user expects it: while a command is on its way, its target (see `displayedLightOn`).
-    var displayedFilterOverride: FilterOverride {
-        if case .sending(.setFilterOverride(let override)) = writeStatus(.filter) { return override }
-        return state.filterOverride
-    }
-
     var filterWriteError: String? {
         if case .failed(let message) = writeStatus(.filter) { return message }
         return nil
     }
 
-    func setFilterOverride(_ override: FilterOverride) {
-        guard filterLockReason == nil, override != displayedFilterOverride else { return }
-        send(.setFilterOverride(override), as: .filter)
+    /// Switches the pump temporarily on or off, like the web app's buttons; the controller returns to the timer
+    /// program at its next start.
+    func switchFilter(on: Bool) {
+        guard filterLockReason == nil else { return }
+        send(.setFilterOverride(on ? .temporarilyOn : .temporarilyOff), as: .filter)
     }
 
     // MARK: - Editing light scenes

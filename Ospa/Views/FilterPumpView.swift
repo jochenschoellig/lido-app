@@ -1,10 +1,11 @@
 import SwiftUI
 import OspaKit
 
-/// Switches the filter pump like the web app (`FilterpumpeVoruebergehendSchalten`): temporarily off, back to the
-/// timer program, or temporarily on. Laid out like the other cards (`CardLayout`): the state and the program on
-/// top, the fan in the middle, the three modes in the bottom row. A temporary override lasts until the next
-/// program start, where the controller resets it.
+/// Switches the filter pump on or off (user decision, 2026-11-29): one button, because the state is known, and it
+/// must be held like the cover's buttons (`HoldToConfirmButton`), so the pump is never switched by accident.
+/// It sends the web app's "temporarily on/off" (`FilterpumpeVoruebergehendSchalten` 1/2), which the controller
+/// resets at the next program start; the button does not say "temporarily", the detail line does.
+/// Laid out like the other cards (`CardLayout`): the state and the program on top, the fan in the middle.
 struct FilterPumpView: View {
     @Environment(PoolStore.self) private var store
 
@@ -48,27 +49,19 @@ struct FilterPumpView: View {
                 .frame(maxHeight: .infinity)
                 .accessibilityHidden(true)
 
-            CardSegmentedSwitch(selection: overrideBinding, options: [
-                .init(title: "Aus", value: FilterOverride.temporarilyOff, identifier: "filter.off"),
-                .init(title: "Programm", value: .none, identifier: "filter.program"),
-                .init(title: "An", value: .temporarilyOn, identifier: "filter.on"),
-            ])
-            .disabled(store.filterLockReason != nil)
-            .accessibilityLabel("Betrieb")
+            // A new identity per state, so a running hold never carries over to the opposite command.
+            HoldToConfirmButton(title: state.filterRunning ? "Ausschalten" : "Einschalten", identifier: "filter.switch") {
+                store.clearWriteError(.filter)
+                store.switchFilter(on: !state.filterRunning)
+            }
+            .id(state.filterRunning)
+            .disabled(store.filterLockReason != nil || isSending)
             .cardControlRow()
         }
-        #if os(iOS)
-        .sensoryFeedback(.selection, trigger: store.displayedFilterOverride)
-        #endif
     }
 
-    private var overrideBinding: Binding<FilterOverride> {
-        Binding {
-            store.displayedFilterOverride
-        } set: { override in
-            store.clearWriteError(.filter)
-            store.setFilterOverride(override)
-        }
+    private var isSending: Bool {
+        if case .sending = store.writeStatus(.filter) { true } else { false }
     }
 
     /// The program (e.g. "bis 16:00", "Vorübergehend aus · Start 12:00"); a lock or a message replaces it.
