@@ -5,11 +5,9 @@ enum OspaStyle {
     static let navy = Color("OspaNavy")
     static let water = Color(red: 0x1F / 255, green: 0x7A / 255, blue: 0xB8 / 255)
     static let tileCornerRadius: CGFloat = 24
-    /// Height of the overlay cards (temperature, light). All cards are equally high (user request); the large
-    /// control in the middle takes the remaining space, and one line at the bottom is kept for messages.
+    /// Height of the overlay cards. All cards are equally high (user request); the large control in the middle
+    /// takes the remaining space. The layout of all cards is in `Views/CardLayout.swift`.
     static let cardHeight: CGFloat = 520
-    /// Room for "Wird übernommen …" or an error at the bottom of a card, so a message never moves the content.
-    static let cardStatusHeight: CGFloat = 22
     static let tileMinWidth: CGFloat = 160
     /// All tiles share this content height (plus padding).
     static let tileContentHeight: CGFloat = 120

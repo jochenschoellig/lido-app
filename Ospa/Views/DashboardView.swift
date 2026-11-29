@@ -14,6 +14,12 @@ struct DashboardView: View {
     /// True while the light card is on screen, including its closing animation.
     @State private var lightCardVisible = false
     @State private var lightSourceFrame = CGRect.zero
+    @State private var showsCover = false
+    @State private var coverCardVisible = false
+    @State private var coverSourceFrame = CGRect.zero
+    @State private var showsFilter = false
+    @State private var filterCardVisible = false
+    @State private var filterSourceFrame = CGRect.zero
     /// The light tile is pressed (it shrinks a little, like in Apple Home).
     @State private var lightTilePressed = false
     /// The tiles' area in global coordinates (below the title bar, inside the safe area); the card is centered in it.
@@ -42,7 +48,10 @@ struct DashboardView: View {
                     } else {
                         ConnectionPlaceholder(connection: store.connection)
                     }
-                    ConnectionFooter(connection: store.connection, lastUpdate: store.lastUpdate)
+                    // While connected the tiles say enough (user request): no footer.
+                    if store.connection != .connected {
+                        ConnectionFooter(connection: store.connection, lastUpdate: store.lastUpdate)
+                    }
                 }
                 .padding(.horizontal, 20)
                 #if os(macOS)
@@ -55,6 +64,7 @@ struct DashboardView: View {
                 .frame(maxWidth: .infinity)
                 // Behind the open temperature card, nothing else can be tapped until it has fully closed.
                 .allowsHitTesting(!anyCardVisible)
+                .environment(\.tilesReactToTouches, !anyCardVisible)
                 .animation(showedFirstState ? .smooth : nil, value: state)
                 .onChange(of: store.hasState, initial: true) { _, hasState in
                     // Enable animations only after the first state was rendered without one.
@@ -84,9 +94,13 @@ struct DashboardView: View {
         .task {
             // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
             let arguments = CommandLine.arguments
-            guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight") else { return }
+            guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight")
+                    || arguments.contains("-openCover") || arguments.contains("-openFilter") else { return }
             try? await Task.sleep(for: .seconds(1.5))
-            if arguments.contains("-openLight") { showsLight = true } else { showsTargetTemperature = true }
+            if arguments.contains("-openLight") { showsLight = true }
+            else if arguments.contains("-openCover") { showsCover = true }
+            else if arguments.contains("-openFilter") { showsFilter = true }
+            else { showsTargetTemperature = true }
         }
         #endif
         #if os(iOS)
@@ -99,6 +113,18 @@ struct DashboardView: View {
             lightTileFace
         } card: {
             LightView(initialDimmer: state.lightDimmer) { showsLight = false }
+        }
+        .tileZoomOverlay(isPresented: $showsFilter, isVisible: $filterCardVisible, sourceFrame: filterSourceFrame,
+                         area: tileArea) {
+            filterTileFace(at: .now)
+        } card: {
+            FilterPumpView { showsFilter = false }
+        }
+        .tileZoomOverlay(isPresented: $showsCover, isVisible: $coverCardVisible, sourceFrame: coverSourceFrame,
+                         area: tileArea) {
+            coverTileFace
+        } card: {
+            CoverView { showsCover = false }
         }
         #endif
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
@@ -145,17 +171,9 @@ struct DashboardView: View {
 
     /// Order requested by the user: filter pump, cover, light.
     @ViewBuilder private var controlTiles: some View {
-        TimelineView(.everyMinute) { context in
-            AccessoryTile(title: "Filterpumpe", status: filterStatus(at: context.date, short: true),
-                          systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
-                          isActive: state.filterRunning, activeTint: OspaStyle.water,
-                          symbolAnimates: state.filterRunning,
-                          accessibilityStatus: fullFilterStatus(at: context.date))
-        }
+        filterTile
         if state.hasCover {
-            AccessoryTile(title: "Abdeckung", status: coverStatus,
-                          systemImage: state.cover.isOpen ? "window.shade.open" : "window.shade.closed",
-                          isActive: state.cover.isMoving, activeTint: .orange)
+            coverTile
         }
         if state.hasLight {
             lightTile
@@ -175,7 +193,65 @@ struct DashboardView: View {
         }
     }
 
-    private var anyCardVisible: Bool { temperatureCardVisible || lightCardVisible }
+    private var anyCardVisible: Bool {
+        temperatureCardVisible || lightCardVisible || coverCardVisible || filterCardVisible
+    }
+
+    private func filterTileFace(at date: Date) -> some View {
+        AccessoryTile(title: "Filterpumpe", status: FilterText.tile(state, at: date),
+                      systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
+                      isActive: state.filterRunning, activeTint: OspaStyle.water,
+                      symbolAnimates: state.filterRunning,
+                      accessibilityStatus: FilterText.full(state, at: date))
+    }
+
+    /// Tapping opens `FilterPumpView` (growing out of the tile on iOS, popover on the Mac).
+    private var filterTile: some View {
+        Button { showsFilter = true } label: {
+            TimelineView(.everyMinute) { context in
+                filterTileFace(at: context.date)
+            }
+            .contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Filterpumpe schalten")
+        .accessibilityIdentifier("tile.filter")
+        #if os(iOS)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filterSourceFrame = $0 }
+        #endif
+        #if os(macOS)
+        .filterPopover(isPresented: $showsFilter)
+        #endif
+    }
+
+    /// Bright after "open" was pressed or while this app's command probably runs, red while it probably moves
+    /// (user request; until the estimated travel time `PoolStore.coverTravel` has passed). The
+    /// controller only reports the last button pressed, not where the cover is.
+    private var coverTileFace: some View {
+        let move = store.coverMove
+        let button = move?.action.button ?? state.cover.lastButton
+        return AccessoryTile(title: "Abdeckung",
+                             status: CoverText.tile(press: store.coverPress, move: move, cover: state.cover),
+                             systemImage: button == .close ? "window.shade.closed" : "window.shade.open",
+                             isActive: button != .close || move != nil,
+                             activeTint: move != nil ? .red : OspaStyle.water)
+    }
+
+    /// Tapping opens `CoverView` (growing out of the tile on iOS, popover on the Mac). Never a direct action.
+    private var coverTile: some View {
+        Button { showsCover = true } label: {
+            coverTileFace.contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Zeigt die Abdeckung")
+        .accessibilityIdentifier("tile.cover")
+        #if os(iOS)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { coverSourceFrame = $0 }
+        #endif
+        #if os(macOS)
+        .coverPopover(isPresented: $showsCover)
+        #endif
+    }
 
     /// The light tile as drawn, also used by the overlay for the copy that grows into the card.
     private var lightTileFace: some View {
@@ -230,7 +306,12 @@ struct DashboardView: View {
             .accessibilityHint("Solltemperatur ändern")
             .accessibilityIdentifier(id)
             #if os(iOS)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { temperatureSourceFrame = $0 }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                // When the pump stops, the temperature tile is replaced by the winter card (or the other way round).
+                // The leaving one may report its old frame last, and the card then grew out of the wrong place
+                // (user report, 2026-11-29): only the one that is shown sets the source.
+                if (id == "card.waterValuesPaused") == !state.waterValuesValid { temperatureSourceFrame = frame }
+            }
             #endif
             #if os(macOS)
             .targetTemperaturePopover(isPresented: $showsTargetTemperature, initial: state.targetTemperature ?? 28)
@@ -239,50 +320,6 @@ struct DashboardView: View {
 
     private func format(_ value: Double?, _ digits: Int) -> String {
         value.map { $0.formatted(digits: digits) } ?? "–"
-    }
-
-    /// Status including the timer program, e.g. "Läuft bis 16:00" or "Aus · Start 12:00". `short` leaves out
-    /// "Läuft"/"Aus"/"an"/"aus" for the tile, whose brightness already shows that (user request): "bis 16:00".
-    private func filterStatus(at date: Date, short: Bool = false) -> String {
-        let full = fullFilterStatus(at: date)
-        guard short else { return full }
-        for prefix in ["Läuft ", "Aus · ", "Vorübergehend aus", "Vorübergehend an"] where full.hasPrefix(prefix) {
-            let rest = String(full.dropFirst(prefix.count))
-            if prefix.hasPrefix("Vorübergehend") { return "Vorübergehend" + rest }
-            return rest
-        }
-        return full
-    }
-
-    private func fullFilterStatus(at date: Date) -> String {
-        let schedule = state.filterSchedule?.status(at: date)
-        switch state.filterOverride {
-        case .temporarilyOn: return "Vorübergehend an"
-        case .temporarilyOff:
-            // The user wants to know when the pump starts again. Confirmed on 2026-11-26: the controller
-            // resets the override at the next program start and starts the pump.
-            if case .nextStart(let start)? = schedule {
-                return "Vorübergehend aus · Start \(Self.relativeStart(start, now: date))"
-            }
-            return "Vorübergehend aus"
-        case .none: break
-        }
-        if state.filterRunning {
-            if case .runningUntil(let end)? = schedule { return "Läuft bis \(end.formatted(date: .omitted, time: .shortened))" }
-            return "Läuft"
-        }
-        if case .nextStart(let start)? = schedule { return "Aus · Start \(Self.relativeStart(start, now: date))" }
-        return "Aus"
-    }
-
-    /// "12:00", "morgen 12:00" or "Mo 12:00".
-    static func relativeStart(_ start: Date, now: Date, calendar: Calendar = .current) -> String {
-        let time = start.formatted(date: .omitted, time: .shortened)
-        if calendar.isDate(start, inSameDayAs: now) { return time }
-        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(start, inSameDayAs: tomorrow) {
-            return "morgen \(time)"
-        }
-        return start.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "de_DE"))) + " " + time
     }
 
     /// "An · Gelb", "An · 70 %" or "Aus". Shows the switch command's target at once (see `displayedLightOn`).
@@ -303,15 +340,6 @@ struct DashboardView: View {
         if state.lightDimmerAvailable { return store.displayedLightOn ? "\(state.lightDimmer) %" : "Aus" }
         if let scene = state.lightScenes.first(where: { $0.number == store.displayedLightScene }) { return scene.colorName }
         return store.displayedLightOn ? "An" : "Aus"
-    }
-
-    private var coverStatus: String {
-        let cover = state.cover
-        if cover.opening { return "Öffnet …" }
-        if cover.closing { return "Schließt …" }
-        if cover.isOpen { return "Offen" }
-        if cover.isClosed { return "Geschlossen" }
-        return "Unbekannt"
     }
 }
 
@@ -406,7 +434,7 @@ private struct ConnectionPlaceholder: View {
     }
 }
 
-/// Small connection line at the bottom of the dashboard.
+/// Small connection line at the bottom of the dashboard, hidden while connected.
 private struct ConnectionFooter: View {
     let connection: PoolStore.Connection
     let lastUpdate: Date?
@@ -429,13 +457,14 @@ private struct ConnectionFooter: View {
     }
 
     private var text: String {
-        let updated = lastUpdate.map { " · aktualisiert \($0.formatted(date: .omitted, time: .shortened))" } ?? ""
+        // The controller only sends changes, so while connected everything shown is current: no time.
+        let stand = lastUpdate.map { " · Stand \($0.formatted(date: .omitted, time: .shortened))" } ?? ""
         switch connection {
-        case .connected: return "Verbunden" + updated
+        case .connected: return "Verbunden"
         case .demo: return "Demodaten"
-        case .connecting: return "Verbinde …" + updated
+        case .connecting: return "Verbinde …" + stand
         case .accessDenied: return "Zugriff verweigert"
-        case .disconnected: return "Keine Verbindung, neuer Versuch …" + updated
+        case .disconnected: return "Keine Verbindung, neuer Versuch …" + stand
         }
     }
 }

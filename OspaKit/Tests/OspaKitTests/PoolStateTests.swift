@@ -38,7 +38,7 @@ import Testing
         #expect(state.hasLight && state.lightDimmable && !state.lightOn)
         #expect(state.lightDimmer == 100)
         #expect(state.hasCover)
-        #expect(state.cover.isClosed && !state.cover.isMoving)
+        #expect(state.cover.lastButton == .close)
         #expect(state.activeMessages.isEmpty)
     }
 

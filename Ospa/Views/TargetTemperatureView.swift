@@ -31,7 +31,7 @@ struct TargetTemperatureView: View {
 
     var body: some View {
         content
-            .padding(20)
+            .cardContentPadding()
             .frame(height: OspaStyle.cardHeight)
             #if os(macOS)
             .frame(width: 300)
@@ -42,17 +42,17 @@ struct TargetTemperatureView: View {
     }
 
     private var content: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 0) {
+        VStack(spacing: OspaStyle.cardSpacing) {
+            CardHeader {
                 Text("Solltemperatur")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+            } value: {
                 Text("\(draft.formatted(digits: 1)) °C")
-                    .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .contentTransition(.numericText(value: draft))
                     .animation(.snappy, value: draft)
                     .accessibilityIdentifier("targetTemperature.value")
+            } detail: {
+                detail
             }
 
             FillSlider(value: draft, range: range, step: step, isEnabled: store.canWrite,
@@ -63,24 +63,14 @@ struct TargetTemperatureView: View {
                 isDragging = dragging
                 if !dragging { scheduleSend() }
             }
-            .frame(width: 104)
+            .frame(width: OspaStyle.cardSliderWidth)
             .frame(minHeight: 130, maxHeight: .infinity)
 
-            HStack(spacing: 40) {
+            HStack(spacing: 52) {
                 stepButton(-step, systemImage: "minus", label: "Kälter")
                 stepButton(step, systemImage: "plus", label: "Wärmer")
             }
-
-            VStack(spacing: 6) {
-                waterLine
-                // Always room for one message line, so "Wird übernommen …" never moves the content.
-                // (A fixed frame on the empty status alone would reserve nothing.)
-                Color.clear
-                    .frame(height: OspaStyle.cardStatusHeight)
-                    .overlay { statusLine.lineLimit(1).minimumScaleFactor(0.7) }
-            }
-            .font(.subheadline)
-            .multilineTextAlignment(.center)
+            .cardControlRow()
         }
         .disabled(!store.canWrite)
         .onAppear { store.clearTargetTemperatureError() }
@@ -103,58 +93,51 @@ struct TargetTemperatureView: View {
         if case .sending = store.targetTemperatureWrite { true } else { false }
     }
 
-    @ViewBuilder private var waterLine: some View {
-        HStack(spacing: 10) {
-            if state.waterValuesValid, let water = state.waterTemperature {
-                Label("Wasser \(water.formatted(digits: 1)) °C", systemImage: "thermometer.and.liquid.waves")
-            } else {
-                Label("Wasser: keine Messung", systemImage: "fanblades.slash.fill")
-            }
-            if state.heatingOn {
-                Label("Heizt", systemImage: "flame.fill").foregroundStyle(.orange)
-            }
-        }
-        .foregroundStyle(.secondary)
-    }
-
-    @ViewBuilder private var statusLine: some View {
+    /// The water temperature under the target; a message replaces it for a while.
+    @ViewBuilder private var detail: some View {
         if !store.canWrite {
             Label("Keine Verbindung zur Steuerung", systemImage: "wifi.exclamationmark")
-                .foregroundStyle(.secondary)
         } else {
             switch store.targetTemperatureWrite {
             case .sending:
-                HStack(spacing: 6) {
-                    ProgressView().controlSize(.small)
-                    Text("Wird übernommen …")
-                }
-                .foregroundStyle(.secondary)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Wird übernommen …")
-                .accessibilityIdentifier("targetTemperature.sending")
+                CardProgressMessage(text: "Wird übernommen …")
+                    .accessibilityIdentifier("targetTemperature.sending")
             case .failed(let message):
                 Label(message, systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.yellow)
             case .idle:
-                EmptyView()
+                HStack(spacing: 10) {
+                    if state.waterValuesValid, let water = state.waterTemperature {
+                        Label("Wasser \(water.formatted(digits: 1)) °C", systemImage: "thermometer.and.liquid.waves")
+                    } else {
+                        Label("Wasser: keine Messung", systemImage: "fanblades.slash.fill")
+                    }
+                    if state.heatingOn {
+                        Label("Heizt", systemImage: "flame.fill").foregroundStyle(.orange)
+                    }
+                }
             }
         }
     }
 
+    /// Exactly `cardControlHeight` round: the glass button style would add its own padding.
     private func stepButton(_ delta: Double, systemImage: String, label: String) -> some View {
-        Button {
+        let atLimit = delta < 0 ? draft <= range.lowerBound : draft >= range.upperBound
+        return Button {
             change(to: draft + delta)
             scheduleSend()
         } label: {
             Image(systemName: systemImage)
                 .font(.title2.weight(.semibold))
-                .frame(width: 52, height: 52)
+                .foregroundStyle(atLimit || !store.canWrite ? .tertiary : .primary)
+                .frame(width: OspaStyle.cardControlHeight, height: OspaStyle.cardControlHeight)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .contentShape(.circle)
         }
-        .buttonStyle(.glass)
-        .buttonBorderShape(.circle)
+        .buttonStyle(.plain)
         .buttonRepeatBehavior(.enabled)
         .accessibilityLabel(label)
-        .disabled(delta < 0 ? draft <= range.lowerBound : draft >= range.upperBound)
+        .disabled(atLimit)
     }
 
     private func change(to value: Double) {

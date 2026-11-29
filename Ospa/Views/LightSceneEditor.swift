@@ -4,8 +4,8 @@ import OspaKit
 /// Edits a light scene's color (design agreed with the user on 2026-11-27, see the Claude Design artifact
 /// "Ospa – Lichtfarben bearbeiten"): pushed into the light card by a long press on a scene circle.
 ///
-/// Mode "Farbe": a hue slider and a white slider; mode "Farbwechsel": only the speed. Values stand above the
-/// sliders like in the temperature card. Like the web app, changes show on the light at once (preview, operation 2),
+/// Mode "Farbe": a hue slider and a white slider; mode "Farbwechsel": only the speed. Laid out like the other cards
+/// (`CardHeader`: color name and white, or speed and its name). Like the web app, changes show on the light at once (preview, operation 2),
 /// the check mark saves them (3), the back arrow, the X of the card and tapping beside it discard them (4).
 struct LightSceneEditor: View {
     @Environment(PoolStore.self) private var store
@@ -33,65 +33,62 @@ struct LightSceneEditor: View {
     }
 
     var body: some View {
-        VStack(spacing: 16) {
-            HStack(alignment: .top, spacing: 20) {
+        VStack(spacing: OspaStyle.cardSpacing) {
+            // Like the other cards: what is edited on top, the values in the big line and the detail line.
+            CardHeader {
+                Text("Szene \(scene + 1) · \(draft.colorChange ? "Tempo" : "Farbe")")
+            } value: {
+                Text(draft.colorChange ? percent(draft.speed) : settings.colorName)
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+            } detail: {
+                detail
+            }
+
+            HStack(spacing: 24) {
                 if draft.colorChange {
-                    column("Tempo", percent(draft.speed)) {
-                        FillSlider(value: Double(draft.speed), range: 0...255, step: 13, isEnabled: store.canWrite,
-                                   fill: Self.speedFill, label: "Tempo",
-                                   valueText: "\(percent(draft.speed))", identifier: "lightScene.speed",
-                                   topSymbol: "gauge.with.dots.needle.100percent",
-                                   bottomSymbol: "gauge.with.dots.needle.0percent") { value in
-                            draft.speed = Int(min(max(value, 0), 255).rounded())
-                            changed()
-                        } onDragging: { dragging in
-                            if !dragging { previewNow() }
-                        }
+                    FillSlider(value: Double(draft.speed), range: 0...255, step: 13, isEnabled: store.canWrite,
+                               fill: Self.speedFill, label: "Tempo",
+                               valueText: "\(percent(draft.speed))", identifier: "lightScene.speed",
+                               topSymbol: "gauge.with.dots.needle.100percent",
+                               bottomSymbol: "gauge.with.dots.needle.0percent") { value in
+                        draft.speed = Int(min(max(value, 0), 255).rounded())
+                        changed()
+                    } onDragging: { dragging in
+                        if !dragging { previewNow() }
                     }
+                    .frame(width: OspaStyle.cardSliderWidth)
                 } else {
-                    column("Farbe", settings.colorName) {
-                        HueSlider(hue: hue, isEnabled: store.canWrite) { value in
-                            hue = value
-                            hueChanged = true
-                            changed()
-                        } onDragging: { dragging in
-                            if !dragging { previewNow() }
-                        }
+                    HueSlider(hue: hue, isEnabled: store.canWrite) { value in
+                        hue = value
+                        hueChanged = true
+                        changed()
+                    } onDragging: { dragging in
+                        if !dragging { previewNow() }
                     }
-                    column("Weiß", percent(draft.white)) {
-                        FillSlider(value: Double(draft.white), range: 0...255, step: 13, isEnabled: store.canWrite,
-                                   fill: Self.whiteFill, label: "Weiß",
-                                   valueText: "\(percent(draft.white))", identifier: "lightScene.white") { value in
-                            draft.white = Int(min(max(value, 0), 255).rounded())
-                            changed()
-                        } onDragging: { dragging in
-                            if !dragging { previewNow() }
-                        }
+                    .frame(width: OspaStyle.cardSliderWidth)
+                    FillSlider(value: Double(draft.white), range: 0...255, step: 13, isEnabled: store.canWrite,
+                               fill: Self.whiteFill, label: "Weiß",
+                               valueText: "\(percent(draft.white))", identifier: "lightScene.white") { value in
+                        draft.white = Int(min(max(value, 0), 255).rounded())
+                        changed()
+                    } onDragging: { dragging in
+                        if !dragging { previewNow() }
                     }
+                    .frame(width: OspaStyle.cardSliderWidth)
                 }
             }
-            // Below the back and save buttons, so long values never run into them on narrow screens.
-            .padding(.top, 24)
-            .frame(maxHeight: .infinity)
+            .frame(minHeight: 130, maxHeight: .infinity)
 
-            Picker("Modus", selection: colorChangeBinding) {
-                Text("Farbe").tag(false)
-                Text("Farbwechsel").tag(true)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
+            CardSegmentedSwitch(selection: colorChangeBinding, options: [
+                .init(title: "Farbe", value: false, identifier: "lightScene.color"),
+                .init(title: "Farbwechsel", value: true, identifier: "lightScene.colorChange"),
+            ])
+            .accessibilityLabel("Modus")
             .accessibilityIdentifier("lightScene.mode")
-
-            Color.clear
-                .frame(height: OspaStyle.cardStatusHeight)
-                .overlay {
-                    statusLine
-                        .font(.subheadline)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
+            .cardControlRow()
         }
-        .padding(20)
+        .cardContentPadding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .topLeading) { backButton }
         .overlay(alignment: .topTrailing) { saveButton }
@@ -187,32 +184,11 @@ struct LightSceneEditor: View {
 
     // MARK: - Views
 
-    private func column(_ label: String, _ value: String, @ViewBuilder slider: () -> some View) -> some View {
-        VStack(spacing: 12) {
-            VStack(spacing: 0) {
-                Text(label)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-                Text(value)
-                    .font(.system(size: 34, weight: .semibold, design: .rounded))
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .contentTransition(.numericText())
-            }
-            .accessibilityHidden(true)
-            slider()
-                .frame(width: 96)
-                .frame(maxHeight: .infinity)
-        }
-        .frame(width: 110)
-    }
-
     private var backButton: some View {
         Button(action: discard) {
             Image(systemName: "chevron.left")
                 .font(.system(size: CardCloseButton.symbolSize, weight: .semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
                 .frame(width: CardCloseButton.diameter, height: CardCloseButton.diameter)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .contentShape(.circle)
@@ -228,7 +204,7 @@ struct LightSceneEditor: View {
             // Styled like the back button and the card's X (user request).
             Image(systemName: "checkmark")
                 .font(.system(size: CardCloseButton.symbolSize, weight: .semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
                 .frame(width: CardCloseButton.diameter, height: CardCloseButton.diameter)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .contentShape(.circle)
@@ -239,23 +215,19 @@ struct LightSceneEditor: View {
         .accessibilityIdentifier("lightScene.save")
     }
 
-    @ViewBuilder private var statusLine: some View {
+    /// Under the value: the white (color) or the speed's name (color change); a message replaces it for a while.
+    @ViewBuilder private var detail: some View {
         if !store.canWrite {
             Label("Keine Verbindung zur Steuerung", systemImage: "wifi.exclamationmark")
-                .foregroundStyle(.secondary)
         } else if let error = store.lightWriteError {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
         } else if case .sending(.loadLightScene) = store.writeStatus(.lightSceneEdit) {
-            HStack(spacing: 6) {
-                ProgressView().controlSize(.small)
-                Text("Wird geladen …")
-            }
-            .foregroundStyle(.secondary)
-            .accessibilityElement(children: .combine)
-        } else if touched {
-            Label("Vorschau im Pool", systemImage: "eye")
-                .foregroundStyle(.secondary)
+            CardProgressMessage(text: "Wird geladen …")
+        } else if draft.colorChange {
+            Text(LightScene.speedName(draft.speed))
+        } else {
+            Text("Weiß \(percent(draft.white))")
         }
     }
 

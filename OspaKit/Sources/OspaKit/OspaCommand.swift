@@ -2,8 +2,9 @@ import Foundation
 
 /// The commands the app may send to the controller.
 ///
-/// A closed list on purpose: every case is a reviewed write. Anything not listed here cannot be sent,
-/// in particular the cover (see the safety concept in `docs/SPEC.md`).
+/// A closed list on purpose: every case is a reviewed write. Anything not listed here cannot be sent.
+/// The cover commands may only be sent behind the safety concept in `docs/SPEC.md` (warning and hold-to-confirm),
+/// and they are never tested on the real installation.
 public enum OspaCommand: Sendable, Equatable {
     /// Sets the pool's target temperature (`TempSoll_1`).
     case setTargetTemperature(Double)
@@ -21,6 +22,17 @@ public enum OspaCommand: Sendable, Equatable {
     case saveLightScene(LightSceneSettings)
     /// Ends editing without saving, the light returns to the saved values (operation 4, `cancel_scene`).
     case cancelLightSceneEdit(Int)
+    /// Opens the cover (`AppAbdeckung`, the web app's `toggle_cover({mode: "open"})`). The cover then moves on its
+    /// own until the end position. Sent again while it moves, it stops it (observed 2026-11-28).
+    case openCover
+    /// Closes the cover (`toggle_cover({mode: "close"})`), and stops it when sent again while it closes.
+    case closeCover
+    /// Switches the filter pump temporarily on or off, or back to the timer program
+    /// (`FilterpumpeVoruebergehendSchalten`, like the web app's buttons). Only allowed in `FilterBetriebsart` 2.
+    /// The controller resets a temporary override at the next program start.
+    case setFilterOverride(FilterOverride)
+    // The web app's stop frame `[1,1,0,0,0,0,0]` is left out on purpose: it changes the buttons but does not stop
+    // the cover (observed 2026-11-28).
 
     /// Range and step of the web app's settings dialog (3–38 °C, 0.2 °C).
     public static let targetTemperatureRange: ClosedRange<Double> = 3...38
@@ -55,6 +67,13 @@ public enum OspaCommand: Sendable, Equatable {
             Self.sceneFrame(settings.values(operation: 3))
         case .cancelLightSceneEdit(let scene):
             Self.sceneFrame([Self.clampedScene(scene), 4, 0, 0, 0, 0, 0, 0])
+        // Copied verbatim from the web app. The meaning of the last value (15684, 23547861) is unknown.
+        case .openCover:
+            #"{"m_AppAbdeckung":[1,2,1,0,0,0,15684]}"#
+        case .closeCover:
+            #"{"m_AppAbdeckung":[1,2,0,0,1,0,23547861]}"#
+        case .setFilterOverride(let override):
+            #"{"m_FilterpumpeVoruebergehendSchalten":"# + String(override.rawValue) + "}"
         }
     }
 
@@ -76,6 +95,14 @@ public enum OspaCommand: Sendable, Equatable {
             return state.reportedLightSceneSettings?.scene == Self.clampedScene(scene)
         case .previewLightScene(let settings), .saveLightScene(let settings):
             return settings.matches(state.reportedLightSceneSettings)
+        // Necessary, not sufficient: the value is the same for a second press. `PoolStore` also waits for a new
+        // press report (`PoolState.coverPressReports`).
+        case .openCover:
+            return state.cover.lastButton == .open
+        case .closeCover:
+            return state.cover.lastButton == .close
+        case .setFilterOverride(let override):
+            return state.filterOverride == override
         }
     }
 
@@ -121,6 +148,23 @@ public enum OspaCommand: Sendable, Equatable {
                 }
             }
             return reply
+        // Observed 2026-11-28: the pressed button at once, nothing when the cover arrives.
+        case .openCover:
+            return ["m_AppAbdeckung": .array(CoverStatus.openPressed)]
+        case .closeCover:
+            return ["m_AppAbdeckung": .array(CoverStatus.closePressed)]
+        // Observed: the override at once, the pump about 2 s later and the water values valid after 3 s; the demo
+        // applies them together. Back to the program, the pump follows the timer program.
+        case .setFilterOverride(let override):
+            let running = switch override {
+            case .temporarilyOn: true
+            case .temporarilyOff: false
+            case .none: if case .runningUntil? = state.filterSchedule?.status(at: .now) { true } else { false }
+            }
+            return [
+                "m_FilterpumpeVoruebergehendSchalten": .number(Double(override.rawValue)),
+                "m_SbEin": .bool(running), "m_FilteranlageBetrieb": .bool(running), "m_WasserwerteGueltig": .bool(running),
+            ]
         }
     }
 

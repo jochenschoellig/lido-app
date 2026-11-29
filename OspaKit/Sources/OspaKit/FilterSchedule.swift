@@ -79,6 +79,24 @@ public struct FilterSchedule: Sendable, Equatable {
         return .noProgram
     }
 
+    /// The next start of any window after `date`, also while a window is running. A temporary override ends there
+    /// (the controller resets it at the next program start).
+    public func nextStart(after date: Date, calendar: Calendar = .current) -> Date? {
+        let enabled = enabledWindows
+        let startOfToday = calendar.startOfDay(for: date)
+        for dayOffset in 0...7 {
+            guard let day = calendar.date(byAdding: .day, value: dayOffset, to: startOfToday) else { continue }
+            let weekday = isoWeekday(of: day, calendar: calendar)
+            let starts = enabled
+                .filter { $0.applies(onISOWeekday: weekday) }
+                .map { day.addingTimeInterval(TimeInterval($0.start)) }
+                .filter { $0 > date }
+                .sorted()
+            if let next = starts.first { return next }
+        }
+        return nil
+    }
+
     private func isoWeekday(of date: Date, calendar: Calendar) -> Int {
         // Calendar weekday: 1 = Sunday ... 7 = Saturday. ISO: 1 = Monday ... 7 = Sunday.
         let weekday = calendar.component(.weekday, from: date)

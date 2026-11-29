@@ -57,7 +57,7 @@ Zustand am 2026-11-24 (Winterbetrieb?): Wasser 20,2 °C, Soll **5,0 °C**, `Wass
 | `FilterpumpeVoruebergehendSchalten` | Filterpumpe vorübergehend schalten (Modus) | |
 | `LichtVorhanden`, `LichtDimmbar`, `Uws1SchwimmbeckenEin`, `Uws1SchwimmbeckenDimmer` | Unterwasserscheinwerfer: vorhanden, dimmbar, an/aus, Dimmwert 0–100 | |
 | `DmxLichtsteuerungVorhanden`, `AppLichtSzene`, `AppLichtBtnFarben`, `LichtSzene` | DMX-Lichtszenen | |
-| `AbdeckungVorhanden`, `WebAbdeckungSichtbar`, `AppAbdeckung` | Abdeckung (Rollladen). `AppAbdeckung[2]` = aktiv, `[3]` = gedrückt | |
+| `AbdeckungVorhanden`, `WebAbdeckungSichtbar`, `AppAbdeckung` | Abdeckung (Rollladen). `AppAbdeckung` meldet nur den zuletzt gedrückten Knopf: `[3]` = Öffnen, `[5]` = Schließen (Mitschnitt 2026-11-28) | |
 | `MitWasserspeicher`, `RinneEin` | Wasserspeicher bzw. Rinnenreinigung | |
 | `Anlagenname` | Name der Anlage im Header | |
 | `Sammelstoerung`, `SammelWarnung` | Sammelmeldung für Störung bzw. Warnung | |
@@ -74,7 +74,7 @@ Nur nach Rücksprache mit dem Nutzer senden. Alle Befehle stammen aus dem Code d
 | Licht dimmen | `{"m_Uws1SchwimmbeckenDimmer": 0–100}` |
 | Abdeckung öffnen | `{"m_AppAbdeckung":[1,2,1,0,0,0,15684]}` |
 | Abdeckung schließen | `{"m_AppAbdeckung":[1,2,0,0,1,0,23547861]}` |
-| Abdeckung stoppen | `{"m_AppAbdeckung":[1,1,0,0,0,0,0]}` |
+| Abdeckung stoppen | `{"m_AppAbdeckung":[1,1,0,0,0,0,0]}`, **wirkt nicht** (nur die Knöpfe ändern sich). Anhalten = dieselbe Richtung noch einmal senden |
 | Filterpumpe vorübergehend schalten | `{"m_FilterpumpeVoruebergehendSchalten": n}`. Sendet man den aktuell aktiven Wert noch einmal, schickt die Web-App 0 (Umschalter). |
 | Rinnenreinigung | `{"m_RinneEin": value}` |
 | Lichtszene: abrufen / wählen / setzen / speichern / abbrechen | `{"m_AppLichtSzene":[szene, op, …6 Werte]}` mit op 0 = abrufen, 1 = wählen, 2 = setzen, 3 = speichern, 4 = abbrechen |
@@ -146,3 +146,23 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
   - Abbrechen `[2,4,…]` → nach 0,3 s `AppLichtSzene [2,0,13,255,0,0,0,0]` und `Uws1SchwimmbeckenDimmer 0`. Danach unverändert: Szene 2, Licht aus.
   - Das entspricht genau den Annahmen der App (`isConfirmed`). Offen blieb das Sichern.
 - **Sichern vom Nutzer in der App ausprobiert (2026-11-27)**, danach passiv mitgelesen: Szene 2 ist jetzt `AppLichtSzene [2,0,234,255,0,255,0,0]`, und die Steuerung hat `AppLichtBtnFarben` selbst angepasst: Szene 2 → `234,255,223,223,0,0`, Szene 3 → `115,0,255,0,0,0`. Die Knopffarbe ist offenbar die Lichtfarbe, aufgehellt um den Weißanteil (jeder Kanal mindestens etwa 0,875 × Weiß, Weiß 255 → 223), so auch bei Szene 5 (`238,0,255,W255` → `238,223,255,223`). Die App nimmt beim Sichern ein Echo von `AppLichtSzene` als Bestätigung, das passt. Offen bleibt nur die Richtung des Tempos.
+
+## Mitschnitt Abdeckung (2026-11-28)
+
+`captures/2026-11-28_cover_movement.jsonl`, 11:19–12:04, nur mitgelesen. Der Nutzer hat die Abdeckung über die Web-App geöffnet, gestoppt und geschlossen:
+
+| Uhrzeit | `AppAbdeckung` | Aktion |
+|---|---|---|
+| bis 11:34 | `[1,0,0,0,0,1,0]` | (zu) |
+| 11:34:39 | `[1,0,0,1,0,0,0]` | Öffnen gedrückt, danach 13 min keine Meldung |
+| 11:47:37 | `[1,0,0,0,0,1,0]` | Schließen |
+| 11:47:50, 11:47:55 | `[1,0,0,0,0,0,0]` | Stopp, wirkt laut Nutzer nicht |
+| 11:48:04 | `[1,0,0,0,0,1,0]` | Schließen |
+| 11:48:16, 11:48:22 | `[1,0,0,1,0,0,0]` | Öffnen, zweimal |
+| 11:48:29 | `[1,0,0,0,0,1,0]` | Schließen |
+
+- `[2]`/`[4]` (Bewegung) waren nie gesetzt, eine Endlage oder Position wird nicht gemeldet. Die Werte kommen sofort beim Drücken.
+- Jeder Druck kommt als eigene Nachricht, auch wenn sich der Wert nicht ändert. Bei jeder Anmeldung eines Geräts (hier 11:20, 11:30, 11:34, 11:47, die Web-App) schickt die Steuerung allen den kompletten Zustand, darin auch `AppAbdeckung`, aber zusammen mit `AbdeckungVorhanden`.
+- Laut Nutzer hält ein zweites Drücken derselben Richtung die Abdeckung an. Der Stopp-Befehl der Web-App ändert nur die Knöpfe.
+- Fehlerwerte blieben `false`. Kein anderer Datenpunkt hängt mit der Abdeckung zusammen.
+- Offen: die echte Fahrzeit (Schätzung in der App 70 s) und ob ein Schlüsselschalter am Becken gemeldet wird.
