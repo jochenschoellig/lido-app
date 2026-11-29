@@ -68,13 +68,17 @@ struct CoverView: View {
                 .frame(maxHeight: .infinity)
                 .accessibilityHidden(true)
 
-            Label {
+            // Narrower than the buttons, the symbol centered on the text's height (user request).
+            HStack(alignment: .center, spacing: 10) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.title3)
+                    .foregroundStyle(.yellow)
+                    .accessibilityHidden(true)
                 Text("Nur betätigen, wenn Sie das Schwimmbecken sehen. Lebensgefahr, wenn sich Personen im Wasser befinden. Zum Auslösen gedrückt halten.")
-            } icon: {
-                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .font(.footnote.weight(.medium))
-            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 16)
 
             Group {
                 if store.coverMove != nil {
@@ -151,7 +155,7 @@ enum CoverText {
     static func detail(press: CoverPress?, move: CoverMove?, at date: Date) -> String {
         if let move {
             let seconds = Int(move.remaining(at: date).rounded(.up))
-            return seconds > 0 ? "vermutlich, noch ca. \(seconds) s" : "vermutlich"
+            return "noch ca. \(max(seconds, 1)) s"
         }
         guard let press else { return "Zeitpunkt unbekannt" }
         let time = press.date.formatted(date: .omitted, time: .shortened)
