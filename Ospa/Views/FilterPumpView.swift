@@ -65,7 +65,7 @@ struct FilterPumpView: View {
         if case .sending = store.writeStatus(.filter) { true } else { false }
     }
 
-    /// The program (e.g. "bis 16:00", "Vorübergehend aus · Start 12:00"); a lock or a message replaces it.
+    /// The program (e.g. "bis 16:00", "Start 12:00"); a lock or a message replaces it.
     @ViewBuilder private func detail(at date: Date) -> some View {
         if let reason = store.filterLockReason {
             Label(reason, systemImage: "lock.fill")
@@ -85,16 +85,16 @@ struct FilterPumpView: View {
 
 /// The filter pump's texts for the tile, the card and VoiceOver, including the timer program.
 enum FilterText {
-    /// E.g. "Läuft bis 16:00", "Aus · Start 12:00", "Vorübergehend aus · Start 12:00".
+    /// E.g. "Läuft bis 16:00", "Aus · Start 12:00" (also when switched off until the next start), "Vorübergehend an".
     static func full(_ state: PoolState, at date: Date) -> String {
         let schedule = state.filterSchedule?.status(at: date)
         switch state.filterOverride {
         case .temporarilyOn: return "Vorübergehend an"
         case .temporarilyOff:
-            // The user wants to know when the pump starts again. Confirmed on 2026-11-26: the controller
-            // resets the override at the next program start and starts the pump.
-            if case .nextStart(let start)? = schedule {
-                return "Vorübergehend aus · Start \(relativeStart(start, now: date))"
+            // The controller resets the override at the next program start and starts the pump (confirmed on
+            // 2026-11-26), so the start is all the user needs, no "temporarily" (user request, 2026-11-29).
+            if let start = state.filterSchedule?.nextStart(after: date) {
+                return "Aus · Start \(relativeStart(start, now: date))"
             }
             return "Vorübergehend aus"
         case .none: break
@@ -119,7 +119,7 @@ enum FilterText {
     }
 
     /// Under "Läuft"/"Aus" in the card: the program, without repeating the state ("bis 16:00", "Start 12:00",
-    /// "Vorübergehend aus · Start 12:00", "Nach Zeitprogramm").
+    /// "Vorübergehend an").
     static func detail(_ state: PoolState, at date: Date) -> String {
         let full = full(state, at: date)
         for prefix in ["Läuft ", "Aus · "] where full.hasPrefix(prefix) { return String(full.dropFirst(prefix.count)) }

@@ -48,7 +48,7 @@ final class FilterUITests: XCTestCase {
 
         button.press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(4) { self.state == "Aus" }, state)
-        XCTAssertTrue(element("filter.detail").label.hasPrefix("Vorübergehend aus"), element("filter.detail").label)
+        XCTAssertTrue(element("filter.detail").label.hasPrefix("Start "), element("filter.detail").label)
         XCTAssertEqual(element("filter.switch").label, "Einschalten")
     }
 
