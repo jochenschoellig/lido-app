@@ -101,6 +101,13 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - Simulatoren: iPhone 18 Pro `E21B0FB2-D293-43C1-9DFB-DD20B91DEE96`, iPhone Duo `CDABB50C-61E0-497E-B409-564D49D5B89C`. Die Simulator-Oberfläche öffnet man mit `open -a /Applications/Xcode.app/Contents/Applications/DeviceHub.app`.
 - Gerät des Nutzers: iPhone Duo, UDID `00008160-0001758A36C00036`. Signing über das Personal Team, das kostenlose Signing läuft nach 7 Tagen ab.
 
+## Versionen und Releases (festgelegt 2026-11-30)
+- **Semantic Versioning** `MAJOR.MINOR.PATCH`: 0.x bis zum App-Store-Start, dann 1.0.0. Neue Funktionen erhöhen MINOR, reine Fehlerbehebungen PATCH. `MARKETING_VERSION` im Projekt ist immer die Version, an der gerade gearbeitet wird (zurzeit 0.7.0).
+- **Build-Nummer** (`CURRENT_PROJECT_VERSION`): beim Hochladen die Anzahl der Commits auf `main` (`git rev-list --count main`), steigt dadurch immer.
+- **Rückwirkend pro Meilenstein getaggt**: v0.1.0 (M1) bis v0.6.0 (M6) auf den jeweiligen Merges. 0.7.0 erscheint mit dem ersten TestFlight-Build, sobald der Nutzer Mitglied im Apple Developer Program ist (bisher kostenloses Personal Team, damit kein TestFlight).
+- **`CHANGELOG.md`** nach „Keep a Changelog“, englisch, aus Sicht der Nutzer. Neue Einträge immer unter `[Unreleased]`; beim Release in eine Version mit Datum verschieben und die Vergleichslinks unten anpassen.
+- **Release**: Changelog und `MARKETING_VERSION` per PR in `main`, dann annotierten Tag `vX.Y.Z` auf den Merge und `gh release create vX.Y.Z --title "X.Y.Z" --notes "$(python3 -I tools/changelog_section.py X.Y.Z)"`. Derselbe Text dient als „What to Test“ in TestFlight bzw. als Neuerungen im App Store.
+
 ## Git-Branches
 - Git-Repo mit Remote `origin` = `git@github.com:jochenschoellig/ospa-app.git` (privat), Branch `main`. Die Git-Identität ist nur lokal im Repo gesetzt. Mitschnitte der Steuerung (`captures/`) dürfen nur ins Repo, solange es privat ist.
 - Pull Requests legt Claude mit `gh pr create` an (`gh` ist als `jochenschoellig` angemeldet).
