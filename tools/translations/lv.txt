@@ -201,4 +201,4 @@
 210|Ievadīt manuāli
 211|Ūdens rādītāji vienā skatienā
 212|Laipni lūdzam Lido
-213|Lido ir neoficiāla lietotne baseiniem ar Ospa-CompactControl Web S un nav saistīta ar Ospa.
+213|Lido ir neoficiāla lietotne baseiniem ar Ospa CompactControl Web S un nav saistīta ar Ospa.

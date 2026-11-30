@@ -201,4 +201,4 @@
 210|Handmatig invoeren
 211|Waterwaarden in één oogopslag
 212|Welkom bij Lido
-213|Lido is een onofficiële app voor zwembaden met een Ospa-CompactControl Web S en is niet verbonden aan Ospa.
+213|Lido is een onofficiële app voor zwembaden met een Ospa CompactControl Web S en is niet verbonden aan Ospa.

@@ -201,4 +201,4 @@
 210|Megadás kézzel
 211|A víz értékei egy pillantással
 212|Üdvözöl a Lido
-213|A Lido nem hivatalos app Ospa-CompactControl Web S vezérlésű medencékhez, és nem kapcsolódik az Ospához.
+213|A Lido nem hivatalos app Ospa CompactControl Web S vezérlésű medencékhez, és nem kapcsolódik az Ospához.

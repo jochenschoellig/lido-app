@@ -201,4 +201,4 @@
 210|Introduzir manualmente
 211|Os valores da água num relance
 212|Bem-vindo ao Lido
-213|O Lido é uma app não oficial para piscinas com Ospa-CompactControl Web S e não está associado à Ospa.
+213|O Lido é uma app não oficial para piscinas com Ospa CompactControl Web S e não está associado à Ospa.

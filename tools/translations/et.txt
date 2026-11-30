@@ -201,4 +201,4 @@
 210|Sisesta käsitsi
 211|Vee näitajad ühe pilguga
 212|Tere tulemast Lidosse
-213|Lido on mitteametlik rakendus basseinidele, millel on Ospa-CompactControl Web S, ega ole seotud Ospaga.
+213|Lido on mitteametlik rakendus basseinidele, millel on Ospa CompactControl Web S, ega ole seotud Ospaga.

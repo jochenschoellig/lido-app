@@ -201,4 +201,4 @@
 210|Indtast manuelt
 211|Vandværdier på et øjeblik
 212|Velkommen til Lido
-213|Lido er en uofficiel app til pools med Ospa-CompactControl Web S og har ingen tilknytning til Ospa.
+213|Lido er en uofficiel app til pools med Ospa CompactControl Web S og har ingen tilknytning til Ospa.

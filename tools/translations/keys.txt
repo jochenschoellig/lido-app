@@ -201,4 +201,4 @@
 210|Von Hand eingeben
 211|Wasserwerte auf einen Blick
 212|Willkommen bei Lido
-213|Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S und gehört nicht zu Ospa.
+213|Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S und gehört nicht zu Ospa.

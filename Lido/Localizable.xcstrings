@@ -9619,156 +9619,156 @@
         }
       }
     },
-    "Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S und gehört nicht zu Ospa." : {
+    "Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S und gehört nicht zu Ospa." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido is an unofficial app for pools with an Ospa-CompactControl Web S and is not affiliated with Ospa."
+            "value" : "Lido is an unofficial app for pools with an Ospa CompactControl Web S and is not affiliated with Ospa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido est une app non officielle pour les piscines équipées d’un Ospa-CompactControl Web S et n’est pas liée à Ospa."
+            "value" : "Lido est une app non officielle pour les piscines équipées d’un Ospa CompactControl Web S et n’est pas liée à Ospa."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido es una app no oficial para piscinas con Ospa-CompactControl Web S y no está vinculada a Ospa."
+            "value" : "Lido es una app no oficial para piscinas con Ospa CompactControl Web S y no está vinculada a Ospa."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido és una app no oficial per a piscines amb Ospa-CompactControl Web S i no està vinculada a Ospa."
+            "value" : "Lido és una app no oficial per a piscines amb Ospa CompactControl Web S i no està vinculada a Ospa."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido è un’app non ufficiale per piscine con Ospa-CompactControl Web S e non è affiliata a Ospa."
+            "value" : "Lido è un’app non ufficiale per piscine con Ospa CompactControl Web S e non è affiliata a Ospa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Lido é uma app não oficial para piscinas com Ospa-CompactControl Web S e não está associado à Ospa."
+            "value" : "O Lido é uma app não oficial para piscinas com Ospa CompactControl Web S e não está associado à Ospa."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido is een onofficiële app voor zwembaden met een Ospa-CompactControl Web S en is niet verbonden aan Ospa."
+            "value" : "Lido is een onofficiële app voor zwembaden met een Ospa CompactControl Web S en is niet verbonden aan Ospa."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido är en inofficiell app för pooler med Ospa-CompactControl Web S och har ingen koppling till Ospa."
+            "value" : "Lido är en inofficiell app för pooler med Ospa CompactControl Web S och har ingen koppling till Ospa."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido er en uofficiel app til pools med Ospa-CompactControl Web S og har ingen tilknytning til Ospa."
+            "value" : "Lido er en uofficiel app til pools med Ospa CompactControl Web S og har ingen tilknytning til Ospa."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido er en uoffisiell app for bassenger med Ospa-CompactControl Web S og er ikke tilknyttet Ospa."
+            "value" : "Lido er en uoffisiell app for bassenger med Ospa CompactControl Web S og er ikke tilknyttet Ospa."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido on epävirallinen app altaille, joissa on Ospa-CompactControl Web S, eikä se liity Ospaan."
+            "value" : "Lido on epävirallinen app altaille, joissa on Ospa CompactControl Web S, eikä se liity Ospaan."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido to nieoficjalna aplikacja do basenów z Ospa-CompactControl Web S, niezwiązana z firmą Ospa."
+            "value" : "Lido to nieoficjalna aplikacja do basenów z Ospa CompactControl Web S, niezwiązana z firmą Ospa."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido je neoficiální aplikace pro bazény s Ospa-CompactControl Web S a nemá vztah k firmě Ospa."
+            "value" : "Lido je neoficiální aplikace pro bazény s Ospa CompactControl Web S a nemá vztah k firmě Ospa."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido je neoficiálna aplikácia pre bazény s Ospa-CompactControl Web S a nemá vzťah k firme Ospa."
+            "value" : "Lido je neoficiálna aplikácia pre bazény s Ospa CompactControl Web S a nemá vzťah k firme Ospa."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Lido nem hivatalos app Ospa-CompactControl Web S vezérlésű medencékhez, és nem kapcsolódik az Ospához."
+            "value" : "A Lido nem hivatalos app Ospa CompactControl Web S vezérlésű medencékhez, és nem kapcsolódik az Ospához."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido este o aplicație neoficială pentru piscine cu Ospa-CompactControl Web S și nu este afiliată cu Ospa."
+            "value" : "Lido este o aplicație neoficială pentru piscine cu Ospa CompactControl Web S și nu este afiliată cu Ospa."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido je neslužbena aplikacija za bazene s Ospa-CompactControl Web S i nije povezana s tvrtkom Ospa."
+            "value" : "Lido je neslužbena aplikacija za bazene s Ospa CompactControl Web S i nije povezana s tvrtkom Ospa."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido je neuradna aplikacija za bazene z Ospa-CompactControl Web S in ni povezana s podjetjem Ospa."
+            "value" : "Lido je neuradna aplikacija za bazene z Ospa CompactControl Web S in ni povezana s podjetjem Ospa."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido е неофициално приложение за басейни с Ospa-CompactControl Web S и не е свързано с Ospa."
+            "value" : "Lido е неофициално приложение за басейни с Ospa CompactControl Web S и не е свързано с Ospa."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido — неофіційна програма для басейнів з Ospa-CompactControl Web S, не пов’язана з Ospa."
+            "value" : "Lido — неофіційна програма для басейнів з Ospa CompactControl Web S, не пов’язана з Ospa."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido — неофициальное приложение для бассейнов с Ospa-CompactControl Web S, не связанное с Ospa."
+            "value" : "Lido — неофициальное приложение для бассейнов с Ospa CompactControl Web S, не связанное с Ospa."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido on mitteametlik rakendus basseinidele, millel on Ospa-CompactControl Web S, ega ole seotud Ospaga."
+            "value" : "Lido on mitteametlik rakendus basseinidele, millel on Ospa CompactControl Web S, ega ole seotud Ospaga."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido ir neoficiāla lietotne baseiniem ar Ospa-CompactControl Web S un nav saistīta ar Ospa."
+            "value" : "Lido ir neoficiāla lietotne baseiniem ar Ospa CompactControl Web S un nav saistīta ar Ospa."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Lido“ yra neoficiali programa baseinams su „Ospa-CompactControl Web S“, nesusijusi su „Ospa“."
+            "value" : "„Lido“ yra neoficiali programa baseinams su „Ospa CompactControl Web S“, nesusijusi su „Ospa“."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Lido είναι ανεπίσημη εφαρμογή για πισίνες με Ospa-CompactControl Web S και δεν συνδέεται με την Ospa."
+            "value" : "Το Lido είναι ανεπίσημη εφαρμογή για πισίνες με Ospa CompactControl Web S και δεν συνδέεται με την Ospa."
           }
         }
       }

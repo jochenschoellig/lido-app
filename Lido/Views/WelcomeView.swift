@@ -10,60 +10,59 @@ struct WelcomeView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 32) {
-                    VStack(spacing: 16) {
-                        Image("WelcomeIcon")
-                            .resizable()
-                            .frame(width: 88, height: 88)
-                            .accessibilityHidden(true)
-                        Text("Willkommen bei Lido")
-                            .font(.largeTitle.bold())
-                            .multilineTextAlignment(.center)
+            // One scroll view for everything: on small screens (outer display of the iPhone Duo) the features would
+            // otherwise slide under fixed buttons. At least as tall as the screen, so the buttons sit at the bottom.
+            GeometryReader { geometry in
+                ScrollView {
+                    VStack(spacing: 32) {
+                        VStack(spacing: 16) {
+                            Image("WelcomeIcon")
+                                .resizable()
+                                .frame(width: 88, height: 88)
+                                .accessibilityHidden(true)
+                            Text("Willkommen bei Lido")
+                                .font(.largeTitle.bold())
+                                .multilineTextAlignment(.center)
+                        }
+                        VStack(alignment: .leading, spacing: 22) {
+                            FeatureRow(symbol: "thermometer.and.liquid.waves", title: Text("Wasserwerte auf einen Blick"),
+                                       detail: Text("Temperatur, pH, Chlor und Redox, dazu Meldungen der Steuerung."))
+                            FeatureRow(symbol: "lightbulb.max.fill", title: Text("Licht, Pumpe und Abdeckung"),
+                                       detail: Text("Licht und Farben, Filterpumpe und Abdeckung direkt steuern."))
+                            FeatureRow(symbol: "wifi", title: Text("Nur im eigenen WLAN"),
+                                       detail: Text("Ohne Cloud und ohne Konto: Lido spricht direkt mit deiner Steuerung."))
+                        }
+                        Spacer(minLength: 0)
+                        VStack(spacing: 14) {
+                            Text("Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S und gehört nicht zu Ospa.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                            Button {
+                                showsSetup = true
+                            } label: {
+                                Text("Steuerung einrichten")
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 6)
+                            }
+                            .buttonStyle(.glassProminent)
+                            .controlSize(.large)
+                            Button("Demo ansehen") {
+                                store.setMode(.demo(.summer))
+                            }
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(.primary)
+                            .padding(.vertical, 4)
+                        }
                     }
-                    VStack(alignment: .leading, spacing: 22) {
-                        FeatureRow(symbol: "thermometer.and.liquid.waves", title: Text("Wasserwerte auf einen Blick"),
-                                   detail: Text("Temperatur, pH, Chlor und Redox, dazu Meldungen der Steuerung."))
-                        FeatureRow(symbol: "lightbulb.max.fill", title: Text("Licht, Pumpe und Abdeckung"),
-                                   detail: Text("Licht und Farben, Filterpumpe und Abdeckung direkt steuern."))
-                        FeatureRow(symbol: "wifi", title: Text("Nur im eigenen WLAN"),
-                                   detail: Text("Ohne Cloud und ohne Konto: Lido spricht direkt mit deiner Steuerung."))
-                    }
+                    .padding(.horizontal, 32)
+                    .padding(.top, 48)
+                    .padding(.bottom, 16)
+                    .frame(maxWidth: 520)
+                    .frame(maxWidth: .infinity, minHeight: geometry.size.height)
                 }
-                .padding(.horizontal, 32)
-                .padding(.top, 48)
-                .padding(.bottom, 24)
-                .frame(maxWidth: 520)
-                .frame(maxWidth: .infinity)
-            }
-            .scrollBounceBehavior(.basedOnSize)
-            .safeAreaInset(edge: .bottom) {
-                VStack(spacing: 14) {
-                    Text(verbatim: Self.unbreakableProductName(
-                        String(localized: "Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S und gehört nicht zu Ospa.")))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                    Button {
-                        showsSetup = true
-                    } label: {
-                        Text("Steuerung einrichten")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 6)
-                    }
-                    .buttonStyle(.glassProminent)
-                    .controlSize(.large)
-                    Button("Demo ansehen") {
-                        store.setMode(.demo(.summer))
-                    }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.primary)
-                    .padding(.vertical, 4)
-                }
-                .padding(.horizontal, 32)
-                .padding(.bottom, 16)
-                .frame(maxWidth: 520)
+                .scrollBounceBehavior(.basedOnSize)
             }
             .background(PoolBackground())
             .navigationDestination(isPresented: $showsSetup) { ControllerSetupView() }
@@ -76,20 +75,6 @@ struct WelcomeView: View {
             #endif
         }
         .preferredColorScheme(.dark)
-    }
-}
-
-extension WelcomeView {
-    /// Keeps the product name on one line: "Ospa-" at the end of a line and "CompactControl Web S" on the next looked
-    /// broken (user request). Non-breaking hyphen and spaces at display time, so the translations stay as they are.
-    /// The last word stays with the one before, so "Ospa." does not stand alone on the last line.
-    static func unbreakableProductName(_ text: String) -> String {
-        var result = text.replacingOccurrences(of: "Ospa-CompactControl", with: "Ospa\u{2011}CompactControl")
-            .replacingOccurrences(of: "Web S", with: "Web\u{00A0}S")
-        if let lastSpace = result.lastIndex(of: " ") {
-            result.replaceSubrange(lastSpace...lastSpace, with: "\u{00A0}")
-        }
-        return result
     }
 }
 

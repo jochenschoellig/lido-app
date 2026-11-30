@@ -201,4 +201,4 @@
 210|Įvesti rankiniu būdu
 211|Vandens rodikliai vienu žvilgsniu
 212|Sveiki atvykę į „Lido“
-213|„Lido“ yra neoficiali programa baseinams su „Ospa-CompactControl Web S“, nesusijusi su „Ospa“.
+213|„Lido“ yra neoficiali programa baseinams su „Ospa CompactControl Web S“, nesusijusi su „Ospa“.

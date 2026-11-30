@@ -201,4 +201,4 @@
 210|Syötä käsin
 211|Veden arvot yhdellä silmäyksellä
 212|Tervetuloa Lidoon
-213|Lido on epävirallinen app altaille, joissa on Ospa-CompactControl Web S, eikä se liity Ospaan.
+213|Lido on epävirallinen app altaille, joissa on Ospa CompactControl Web S, eikä se liity Ospaan.
