@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Ospa/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" width="128" alt="Ospa app icon">
+<img src="docs/images/app-icon.png" width="128" alt="Ospa app icon">
 
 # Ospa
 
