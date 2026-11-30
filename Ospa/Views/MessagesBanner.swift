@@ -44,8 +44,9 @@ struct MessagesBanner: View {
     private var headline: String {
         let faults = messages.filter { $0.severity == .fault }.count
         let warnings = messages.count - faults
-        return [faults > 0 ? "\(faults) Störung\(faults == 1 ? "" : "en")" : nil,
-                warnings > 0 ? "\(warnings) Warnung\(warnings == 1 ? "" : "en")" : nil]
+        // Plural forms per language are in the string catalog.
+        return [faults > 0 ? String(localized: "\(faults) Störungen") : nil,
+                warnings > 0 ? String(localized: "\(warnings) Warnungen") : nil]
             .compactMap { $0 }
             .joined(separator: ", ")
     }

@@ -86,7 +86,7 @@ struct LightView: View {
                     }
                 }
             } value: {
-                Text(isOn ? "An" : "Aus")
+                (isOn ? Text("An") : Text("Aus"))
                     .contentTransition(.interpolate)
                     .animation(.snappy, value: isOn)
                     .accessibilityIdentifier("light.state")
@@ -97,7 +97,7 @@ struct LightView: View {
             Group {
                 if state.lightDimmerAvailable {
                     FillSlider(value: dimmerDraft, range: 0...100, step: 10, isEnabled: store.canWrite && isOn,
-                               fill: [.yellow.opacity(0.7), .yellow], label: "Helligkeit",
+                               fill: [.yellow.opacity(0.7), .yellow], label: String(localized: "Helligkeit"),
                                valueText: "\(Int(dimmerDraft)) Prozent", identifier: "light.dimmer") { newValue in
                         dimmerDraft = min(max(newValue.rounded(), 0), 100)
                     } onDragging: { dragging in
@@ -136,9 +136,11 @@ struct LightView: View {
 
     /// "Gelb", "70 %" or "Licht" above the big state.
     private var stateTitle: String {
-        if state.lightDimmerAvailable { return isOn ? "Helligkeit \(Int(dimmerDraft)) %" : "Licht" }
-        guard let scene = selectedScene else { return "Licht" }
-        return scene.colorChange ? "Farbwechsel · \(scene.speedName)" : scene.colorName
+        if state.lightDimmerAvailable {
+            return isOn ? String(localized: "Helligkeit \(Int(dimmerDraft)) %") : String(localized: "Licht")
+        }
+        guard let scene = selectedScene else { return String(localized: "Licht") }
+        return scene.colorChange ? String(localized: "Farbwechsel · \(scene.speedName)") : scene.colorName
     }
 
     /// The scenes as color circles, the selected one with a ring. Two rows of three would also fit, but one row
@@ -179,7 +181,7 @@ struct LightView: View {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
         } else if store.isSendingLight {
-            CardProgressMessage(text: "Wird übernommen …")
+            CardProgressMessage(text: String(localized: "Wird übernommen …"))
                 .accessibilityIdentifier("light.sending")
         }
     }
@@ -236,7 +238,7 @@ private struct LightSwitch: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Licht")
-        .accessibilityValue(isOn ? "An" : "Aus")
+        .accessibilityValue(isOn ? Text("An") : Text("Aus"))
         .accessibilityIdentifier("light.switch")
     }
 }

@@ -46,7 +46,7 @@ import Testing
     #expect(LightScene.speedSymbol(128) == "gauge.with.dots.needle.50percent")
     #expect(LightScene.speedSymbol(177) == "gauge.with.dots.needle.67percent")
     #expect(LightScene.speedSymbol(255) == "gauge.with.dots.needle.100percent")
-    #expect(LightScene.speedName(0) == "langsam")
-    #expect(LightScene.speedName(128) == "mittel")
-    #expect(LightScene.speedName(255) == "schnell")
+    #expect(LightScene.speedName(0) == String(localized: "langsam", bundle: .ospaKit))
+    #expect(LightScene.speedName(128) == String(localized: "mittel", bundle: .ospaKit))
+    #expect(LightScene.speedName(255) == String(localized: "schnell", bundle: .ospaKit))
 }

@@ -1,0 +1,706 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "Abdeckung: Zeitüberschreitung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover: timeout"
+          }
+        }
+      }
+    },
+    "Aqua-Stop-Test 1 fehlgeschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aqua-Stop test 1 failed"
+          }
+        }
+      }
+    },
+    "Aqua-Stop-Test 2 fehlgeschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aqua-Stop test 2 failed"
+          }
+        }
+      }
+    },
+    "Aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "Bitte den Kundendienst verständigen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please contact customer service."
+          }
+        }
+      }
+    },
+    "Bitte Dosiermittel nachfüllen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please refill the dosing agent."
+          }
+        }
+      }
+    },
+    "Blau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue"
+          }
+        }
+      }
+    },
+    "BlueClear-Anlage 1: Salz nachfüllen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BlueClear unit 1: refill salt"
+          }
+        }
+      }
+    },
+    "BlueClear-Anlage 2: Salz nachfüllen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BlueClear unit 2: refill salt"
+          }
+        }
+      }
+    },
+    "BlueClear-Anlage 3: Salz nachfüllen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BlueClear unit 3: refill salt"
+          }
+        }
+      }
+    },
+    "BlueClear-Anlage 4: Salz nachfüllen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BlueClear unit 4: refill salt"
+          }
+        }
+      }
+    },
+    "Chlor leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chlorine empty"
+          }
+        }
+      }
+    },
+    "Chlordosierung sofort prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the chlorine dosing immediately."
+          }
+        }
+      }
+    },
+    "Chlorregelung prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the chlorine control."
+          }
+        }
+      }
+    },
+    "Chlorwert zu hoch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chlorine too high"
+          }
+        }
+      }
+    },
+    "Chlorwert zu niedrig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chlorine too low"
+          }
+        }
+      }
+    },
+    "Das Aqua-Stop-Ventil wurde geschlossen, weil trotz geschlossenem Frischwasserventil Durchfluss gemessen wurde. Bitte das System auf Leckagen prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Aqua-Stop valve was closed because flow was measured although the fresh water valve was closed. Please check the system for leaks."
+          }
+        }
+      }
+    },
+    "Desinfektion schlecht. Chlordosierung sofort prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poor disinfection. Check the chlorine dosing immediately."
+          }
+        }
+      }
+    },
+    "Desinfektion schlecht. pH-Wert sofort senken und Dosierung prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poor disinfection. Lower the pH immediately and check the dosing."
+          }
+        }
+      }
+    },
+    "Die BlueClear-Anlage wird abgeschaltet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The BlueClear unit is switched off."
+          }
+        }
+      }
+    },
+    "Die Filterpumpe ist aus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The filter pump is off."
+          }
+        }
+      }
+    },
+    "Die Regelung wird abgeschaltet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The control is switched off."
+          }
+        }
+      }
+    },
+    "Durchflussmangel am Messwertgeber" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insufficient flow at the sensor"
+          }
+        }
+      }
+    },
+    "Farbwechsel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color Change"
+          }
+        }
+      }
+    },
+    "Filterpumpe wegen Durchflussmangel abgeschaltet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter pump switched off due to insufficient flow"
+          }
+        }
+      }
+    },
+    "Filterrückspülung abgebrochen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter backwash aborted"
+          }
+        }
+      }
+    },
+    "Gelb" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow"
+          }
+        }
+      }
+    },
+    "Grün" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler Abdeckung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error cover"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler Analogmodul" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error analog module"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler Aqua-Stop" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error Aqua-Stop"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler BlueClear-Anlage 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error BlueClear unit 1"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler BlueClear-Anlage 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error BlueClear unit 2"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler BlueClear-Anlage 3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error BlueClear unit 3"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler BlueClear-Anlage 4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error BlueClear unit 4"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler Filtersteuerung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error filter control"
+          }
+        }
+      }
+    },
+    "Kommunikationsfehler Lichtmodul" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communication error light module"
+          }
+        }
+      }
+    },
+    "Korrosionsgefahr. pH-Wert sofort anheben und Dosierung prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risk of corrosion. Raise the pH immediately and check the dosing."
+          }
+        }
+      }
+    },
+    "langsam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "slow"
+          }
+        }
+      }
+    },
+    "Leckage erkannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leak detected"
+          }
+        }
+      }
+    },
+    "Maximale Frischwasser-Nachspeisung überschritten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum fresh water refill exceeded"
+          }
+        }
+      }
+    },
+    "mittel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "medium"
+          }
+        }
+      }
+    },
+    "Orange" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orange"
+          }
+        }
+      }
+    },
+    "pH-Heber leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pH plus empty"
+          }
+        }
+      }
+    },
+    "pH-Senker leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pH minus empty"
+          }
+        }
+      }
+    },
+    "pH-Wert zu hoch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pH too high"
+          }
+        }
+      }
+    },
+    "pH-Wert zu niedrig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pH too low"
+          }
+        }
+      }
+    },
+    "Pink" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pink"
+          }
+        }
+      }
+    },
+    "Redox-Wert zu hoch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redox too high"
+          }
+        }
+      }
+    },
+    "Redox-Wert zu niedrig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redox too low"
+          }
+        }
+      }
+    },
+    "Regelung nicht möglich. Umwälzung prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control not possible. Check the circulation."
+          }
+        }
+      }
+    },
+    "Reserve Chlor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chlorine low"
+          }
+        }
+      }
+    },
+    "Reserve Flockungsmittel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flocculant low"
+          }
+        }
+      }
+    },
+    "Reserve pH-Heber" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pH plus low"
+          }
+        }
+      }
+    },
+    "Reserve pH-Senker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pH minus low"
+          }
+        }
+      }
+    },
+    "Rot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red"
+          }
+        }
+      }
+    },
+    "schnell" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fast"
+          }
+        }
+      }
+    },
+    "Störung BlueClear-Anlage 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fault BlueClear unit 1"
+          }
+        }
+      }
+    },
+    "Störung BlueClear-Anlage 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fault BlueClear unit 2"
+          }
+        }
+      }
+    },
+    "Störung BlueClear-Anlage 3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fault BlueClear unit 3"
+          }
+        }
+      }
+    },
+    "Störung BlueClear-Anlage 4" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fault BlueClear unit 4"
+          }
+        }
+      }
+    },
+    "Störung der Rollladensteuerung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fault in the cover control"
+          }
+        }
+      }
+    },
+    "Störung Filterpumpe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter pump fault"
+          }
+        }
+      }
+    },
+    "Trockenlaufschutz ausgelöst" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dry-run protection triggered"
+          }
+        }
+      }
+    },
+    "Türkis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turquoise"
+          }
+        }
+      }
+    },
+    "Umwälzleistung zu gering" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circulation too low"
+          }
+        }
+      }
+    },
+    "Violett" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Violet"
+          }
+        }
+      }
+    },
+    "Wasser zu kalt für BlueClear-Anlage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water too cold for the BlueClear unit"
+          }
+        }
+      }
+    },
+    "Weiß" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
+          }
+        }
+      }
+    },
+    "Zeitüberschreitung der Abdeckung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover timeout"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

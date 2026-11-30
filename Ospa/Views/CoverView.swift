@@ -101,8 +101,8 @@ struct CoverView: View {
                     // Both stay enabled: the controller never reports whether the cover is already at the end.
                     HStack(spacing: 12) {
                         // Schließen left, Öffnen right (user request).
-                        HoldToConfirmButton(title: "Schließen", identifier: "cover.close") { store.closeCover() }
-                        HoldToConfirmButton(title: "Öffnen", identifier: "cover.open") { store.openCover() }
+                        HoldToConfirmButton(title: String(localized: "Schließen"), identifier: "cover.close") { store.closeCover() }
+                        HoldToConfirmButton(title: String(localized: "Öffnen"), identifier: "cover.open") { store.openCover() }
                     }
                     .disabled(store.coverLockReason != nil)
                 }
@@ -126,7 +126,7 @@ struct CoverView: View {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
         } else if case .sending = store.writeStatus(.cover) {
-            CardProgressMessage(text: "Wird gesendet …")
+            CardProgressMessage(text: String(localized: "Wird gesendet …"))
         } else {
             Text(CoverText.detail(press: store.coverPress, move: store.coverMove, at: date))
                 .monospacedDigit()
@@ -174,33 +174,34 @@ enum CoverAction: String {
 /// The texts of the cover card and tile. Only what the controller really reports, plus this app's own knowledge.
 enum CoverText {
     static func title(press: CoverPress?, move: CoverMove?, cover: CoverStatus) -> String {
-        if let move { return move.action == .open ? "Öffnet …" : "Schließt …" }
-        if let press, press.stopped { return "Angehalten" }
+        if let move { return move.action == .open ? String(localized: "Öffnet …") : String(localized: "Schließt …") }
+        if let press, press.stopped { return String(localized: "Angehalten") }
         return switch press?.button ?? cover.lastButton {
-        case .open: "Öffnen gedrückt"
-        case .close: "Schließen gedrückt"
-        case .none: "Stopp gedrückt"
+        case .open: String(localized: "Öffnen gedrückt")
+        case .close: String(localized: "Schließen gedrückt")
+        case .none: String(localized: "Stopp gedrückt")
         }
     }
 
     static func detail(press: CoverPress?, move: CoverMove?, at date: Date) -> String {
         if let move {
             let seconds = Int(move.remaining(at: date).rounded(.up))
-            return "noch ca. \(max(seconds, 1)) s"
+            return String(localized: "noch ca. \(max(seconds, 1)) s")
         }
-        guard let press else { return "Zeitpunkt unbekannt" }
+        guard let press else { return String(localized: "Zeitpunkt unbekannt") }
         let time = press.date.formatted(date: .omitted, time: .shortened)
-        return "um \(time) Uhr · " + (press.fromThisApp ? "in dieser App" : "an einem anderen Gerät")
+        return press.fromThisApp ? String(localized: "um \(time) Uhr · in dieser App")
+            : String(localized: "um \(time) Uhr · an einem anderen Gerät")
     }
 
     /// Short for the tile.
     static func tile(press: CoverPress?, move: CoverMove?, cover: CoverStatus) -> String {
-        if let move { return move.action == .open ? "Öffnet …" : "Schließt …" }
-        if let press, press.stopped { return "Angehalten" }
+        if let move { return move.action == .open ? String(localized: "Öffnet …") : String(localized: "Schließt …") }
+        if let press, press.stopped { return String(localized: "Angehalten") }
         return switch press?.button ?? cover.lastButton {
-        case .open: "Zuletzt auf"
-        case .close: "Zuletzt zu"
-        case .none: "Stopp gedrückt"
+        case .open: String(localized: "Zuletzt auf")
+        case .close: String(localized: "Zuletzt zu")
+        case .none: String(localized: "Stopp gedrückt")
         }
     }
 }

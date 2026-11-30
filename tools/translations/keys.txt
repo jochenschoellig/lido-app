@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · neuer Versuch läuft
+3|%@, Sollwert %@
+4|%lld Störungen
+5|%lld Warnungen
+6|Abdeckung
+7|An
+8|An · %@
+9|An · %lld %%
+10|Angehalten
+11|Anhalten
+12|Aus
+13|Aus · Start %@
+14|Ausschalten
+15|Bedienung noch gesperrt, nur Anzeige
+16|Betrieb über Uhr erforderlich
+17|bis %@
+18|Chlor
+19|Demodaten
+20|Demodaten anzeigen
+21|Der Befehl konnte nicht gesendet werden.
+22|Die Steuerung hat das Passwort abgelehnt.
+23|Die Steuerung hat die Änderung nicht bestätigt.
+24|Einschalten
+25|Einstellungen
+26|Farbe
+27|Farbe bearbeiten
+28|Farben
+29|Farbwechsel
+30|Farbwechsel · %@
+31|Fertig
+32|Filterpumpe
+33|Filterpumpe aus
+34|Filterpumpe läuft
+35|Filterpumpe läuft mit Meldungen
+36|Filterpumpe schalten
+37|Gedrückt halten. Mit VoiceOver: Doppeltippen.
+38|Heizt
+39|Helligkeit
+40|Helligkeit %lld %%
+41|IP-Adresse
+42|Kein Zeitprogramm
+43|Keine Messung
+44|Keine Verbindung zur Steuerung
+45|Keine Verbindung zur Steuerung.
+46|Keine Verbindung, neuer Versuch …
+47|Keine Verbindung, neuer Versuch … · Stand %@
+48|Kälter
+49|Lange drücken, um die Farbe zu bearbeiten
+50|Licht
+51|Läuft
+52|Läuft bis %@
+53|Meldungen
+54|Modus
+55|morgen %@
+56|Nachspeisung
+57|Nicht übernommen
+58|noch ca. %lld s
+59|Nur betätigen, wenn du das Schwimmbecken siehst. Lebensgefahr, wenn sich Personen im Wasser befinden!
+60|Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert. Die App liest die Werte nur mit und sendet keine Steuerbefehle.
+61|Passwort (optional)
+62|Passwort in den Einstellungen prüfen · %@
+63|pH
+64|Pool
+65|Redox
+66|Schließen
+67|Schließen gedrückt
+68|Schließt …
+69|Sendet die Richtung noch einmal, das hält die Abdeckung an.
+70|Sichern
+71|Soll %@ %@
+72|Solltemperatur
+73|Solltemperatur %@ °C
+74|Solltemperatur ändern
+75|Stand %@
+76|Stand unbekannt
+77|Start %@
+78|Steuerung
+79|Steuerung nicht erreichbar
+80|Stopp gedrückt
+81|Szenario
+82|Szene %lld bearbeiten
+83|Szene %lld · Farbe
+84|Szene %lld · Tempo
+85|Szene %lld, %@
+86|Temperatur
+87|Temperatur, pH, Chlor und Redox werden nur gemessen, wenn die Filterpumpe läuft.
+88|Tempo
+89|Tippen schaltet das Licht, lange drücken zeigt die Farben
+90|um %@ Uhr · an einem anderen Gerät
+91|um %@ Uhr · in dieser App
+92|Verbinde mit der Steuerung …
+93|Verbinde …
+94|Verbinde … · Stand %@
+95|Verbunden
+96|Version
+97|Vorübergehend
+98|Vorübergehend an
+99|Vorübergehend aus
+100|Wasser %@ °C
+101|Wasser: keine Messung
+102|Weiß
+103|Weiß %@
+104|Werte stabilisieren sich …
+105|Wird geladen …
+106|Wird gesendet …
+107|Wird übernommen …
+108|Wärmer
+109|Zeigt die Abdeckung
+110|Zeitpunkt unbekannt
+111|Zugriff verweigert
+112|Zuletzt auf
+113|Zuletzt zu
+114|Zurück ohne zu sichern
+115|Öffnen
+116|Öffnen gedrückt
+117|Öffnet …
+118|Über
+119|Abdeckung: Zeitüberschreitung
+120|Aqua-Stop-Test 1 fehlgeschlagen
+121|Aqua-Stop-Test 2 fehlgeschlagen
+122|Bitte den Kundendienst verständigen.
+123|Bitte Dosiermittel nachfüllen.
+124|Blau
+125|BlueClear-Anlage 1: Salz nachfüllen
+126|BlueClear-Anlage 2: Salz nachfüllen
+127|BlueClear-Anlage 3: Salz nachfüllen
+128|BlueClear-Anlage 4: Salz nachfüllen
+129|Chlor leer
+130|Chlordosierung sofort prüfen.
+131|Chlorregelung prüfen.
+132|Chlorwert zu hoch
+133|Chlorwert zu niedrig
+134|Das Aqua-Stop-Ventil wurde geschlossen, weil trotz geschlossenem Frischwasserventil Durchfluss gemessen wurde. Bitte das System auf Leckagen prüfen.
+135|Desinfektion schlecht. Chlordosierung sofort prüfen.
+136|Desinfektion schlecht. pH-Wert sofort senken und Dosierung prüfen.
+137|Die BlueClear-Anlage wird abgeschaltet.
+138|Die Filterpumpe ist aus.
+139|Die Regelung wird abgeschaltet.
+140|Durchflussmangel am Messwertgeber
+141|Filterpumpe wegen Durchflussmangel abgeschaltet
+142|Filterrückspülung abgebrochen
+143|Gelb
+144|Grün
+145|Kommunikationsfehler Abdeckung
+146|Kommunikationsfehler Analogmodul
+147|Kommunikationsfehler Aqua-Stop
+148|Kommunikationsfehler BlueClear-Anlage 1
+149|Kommunikationsfehler BlueClear-Anlage 2
+150|Kommunikationsfehler BlueClear-Anlage 3
+151|Kommunikationsfehler BlueClear-Anlage 4
+152|Kommunikationsfehler Filtersteuerung
+153|Kommunikationsfehler Lichtmodul
+154|Korrosionsgefahr. pH-Wert sofort anheben und Dosierung prüfen.
+155|langsam
+156|Leckage erkannt
+157|Maximale Frischwasser-Nachspeisung überschritten
+158|mittel
+159|Orange
+160|pH-Heber leer
+161|pH-Senker leer
+162|pH-Wert zu hoch
+163|pH-Wert zu niedrig
+164|Pink
+165|Redox-Wert zu hoch
+166|Redox-Wert zu niedrig
+167|Regelung nicht möglich. Umwälzung prüfen.
+168|Reserve Chlor
+169|Reserve Flockungsmittel
+170|Reserve pH-Heber
+171|Reserve pH-Senker
+172|Rot
+173|schnell
+174|Störung BlueClear-Anlage 1
+175|Störung BlueClear-Anlage 2
+176|Störung BlueClear-Anlage 3
+177|Störung BlueClear-Anlage 4
+178|Störung der Rollladensteuerung
+179|Störung Filterpumpe
+180|Trockenlaufschutz ausgelöst
+181|Türkis
+182|Umwälzleistung zu gering
+183|Violett
+184|Wasser zu kalt für BlueClear-Anlage
+185|Zeitüberschreitung der Abdeckung
+186|NSLocalNetworkUsageDescription=Ospa verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.

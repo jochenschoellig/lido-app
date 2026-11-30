@@ -158,13 +158,13 @@ struct DashboardView: View {
 
     @ViewBuilder private var waterTiles: some View {
         temperatureButton(id: "tile.temperature") { temperatureSource }
-        MeasurementTile(title: "pH", value: format(state.pH, 2), unit: "",
+        MeasurementTile(title: String(localized: "pH"), value: format(state.pH, 2), unit: "",
                         target: state.pHTarget.map { $0.formatted(digits: 2) },
                         systemImage: "testtube.2")
-        MeasurementTile(title: "Chlor", value: format(state.chlorine, 2), unit: "mg/l",
+        MeasurementTile(title: String(localized: "Chlor"), value: format(state.chlorine, 2), unit: "mg/l",
                         target: state.chlorineTarget.map { $0.formatted(digits: 2) },
                         systemImage: "bubbles.and.sparkles.fill")
-        MeasurementTile(title: "Redox", value: format(state.redox, 0), unit: "mV",
+        MeasurementTile(title: String(localized: "Redox"), value: format(state.redox, 0), unit: "mV",
                         target: state.redoxControlActive ? state.redoxTarget.map { $0.formatted(digits: 0) } : nil,
                         systemImage: "bolt.fill")
     }
@@ -185,7 +185,7 @@ struct DashboardView: View {
     /// values are invalid. Also drawn by the overlay, which grows a copy of it into the card.
     @ViewBuilder private var temperatureSource: some View {
         if state.waterValuesValid {
-            MeasurementTile(title: "Temperatur", value: format(state.waterTemperature, 1), unit: "°C",
+            MeasurementTile(title: String(localized: "Temperatur"), value: format(state.waterTemperature, 1), unit: "°C",
                             target: state.targetTemperature.map { $0.formatted(digits: 1) },
                             systemImage: "thermometer.and.liquid.waves")
         } else {
@@ -198,7 +198,7 @@ struct DashboardView: View {
     }
 
     private func filterTileFace(at date: Date) -> some View {
-        AccessoryTile(title: "Filterpumpe", status: FilterText.tile(state, at: date),
+        AccessoryTile(title: String(localized: "Filterpumpe"), status: FilterText.tile(state, at: date),
                       systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
                       isActive: state.filterRunning, activeTint: OspaStyle.water,
                       symbolAnimates: state.filterRunning,
@@ -230,7 +230,7 @@ struct DashboardView: View {
     private var coverTileFace: some View {
         let move = store.coverMove
         let button = move?.action.button ?? state.cover.lastButton
-        return AccessoryTile(title: "Abdeckung",
+        return AccessoryTile(title: String(localized: "Abdeckung"),
                              status: CoverText.tile(press: store.coverPress, move: move, cover: state.cover),
                              systemImage: button == .close ? "window.shade.closed" : "window.shade.open",
                              isActive: button != .close || move != nil,
@@ -257,12 +257,12 @@ struct DashboardView: View {
     private var lightTileFace: some View {
         // The icon circle shows the selected scene's color (user request), the color change scene as a rainbow.
         let scene = state.lightScenes.first { $0.number == store.displayedLightScene }
-        return AccessoryTile(title: "Licht", status: lightTileText,
+        return AccessoryTile(title: String(localized: "Licht"), status: lightTileText,
                              systemImage: store.displayedLightOn ? "lightbulb.max.fill" : "lightbulb.slash.fill",
                              isActive: store.displayedLightOn, activeTint: .yellow, activeFill: scene?.fill,
                              activeSymbolColor: scene?.isLight == true ? .black.opacity(0.7) : .white,
                              interactive: false,
-                             statusSymbol: lightStatus.hasPrefix("Nicht") || scene?.colorChange != true ? nil : scene?.speedSymbol,
+                             statusSymbol: store.lightWriteError != nil || scene?.colorChange != true ? nil : scene?.speedSymbol,
                              accessibilityStatus: lightStatus)
     }
 
@@ -324,22 +324,24 @@ struct DashboardView: View {
 
     /// "An · Gelb", "An · 70 %" or "Aus". Shows the switch command's target at once (see `displayedLightOn`).
     private var lightStatus: String {
-        if store.lightWriteError != nil { return "Nicht übernommen" }
-        guard store.displayedLightOn else { return "Aus" }
-        if state.lightDimmerAvailable { return "An · \(state.lightDimmer) %" }
+        if store.lightWriteError != nil { return String(localized: "Nicht übernommen") }
+        guard store.displayedLightOn else { return String(localized: "Aus") }
+        if state.lightDimmerAvailable { return String(localized: "An · \(state.lightDimmer) %") }
         if let scene = state.lightScenes.first(where: { $0.number == store.displayedLightScene }) {
-            return "An · \(scene.colorName)"
+            return String(localized: "An · \(scene.colorName)")
         }
-        return "An"
+        return String(localized: "An")
     }
 
     /// The visible status without "An"/"Aus", the tile's brightness already shows that (user request):
     /// "Gelb" or "Farbwechsel" (with the speed gauge), even while the light is off; without DMX "70 %" or "Aus".
     private var lightTileText: String {
-        if store.lightWriteError != nil { return "Nicht übernommen" }
-        if state.lightDimmerAvailable { return store.displayedLightOn ? "\(state.lightDimmer) %" : "Aus" }
+        if store.lightWriteError != nil { return String(localized: "Nicht übernommen") }
+        if state.lightDimmerAvailable {
+            return store.displayedLightOn ? state.lightDimmer.formatted(.percent) : String(localized: "Aus")
+        }
         if let scene = state.lightScenes.first(where: { $0.number == store.displayedLightScene }) { return scene.colorName }
-        return store.displayedLightOn ? "An" : "Aus"
+        return store.displayedLightOn ? String(localized: "An") : String(localized: "Aus")
     }
 }
 
@@ -363,7 +365,7 @@ private struct StatusSummary: View {
         }
     }
 
-    private func chip(_ text: String, _ systemImage: String) -> some View {
+    private func chip(_ text: LocalizedStringKey, _ systemImage: String) -> some View {
         Label(text, systemImage: systemImage)
             .font(.subheadline.weight(.medium))
             .foregroundStyle(.white)
@@ -399,13 +401,14 @@ private struct StaleBanner: View {
     }
 
     private var title: String {
-        connection == .accessDenied ? "Zugriff verweigert" : "Keine Verbindung zur Steuerung"
+        connection == .accessDenied ? String(localized: "Zugriff verweigert") : String(localized: "Keine Verbindung zur Steuerung")
     }
 
     private var subtitle: String {
-        let stand = lastUpdate.map { "Stand \($0.formatted(date: .omitted, time: .shortened))" } ?? "Stand unbekannt"
-        if connection == .accessDenied { return "Passwort in den Einstellungen prüfen · " + stand }
-        return stand + " · neuer Versuch läuft"
+        let stand = lastUpdate.map { String(localized: "Stand \($0.formatted(date: .omitted, time: .shortened))") }
+            ?? String(localized: "Stand unbekannt")
+        if connection == .accessDenied { return String(localized: "Passwort in den Einstellungen prüfen · \(stand)") }
+        return String(localized: "\(stand) · neuer Versuch läuft")
     }
 }
 
@@ -458,13 +461,16 @@ private struct ConnectionFooter: View {
 
     private var text: String {
         // The controller only sends changes, so while connected everything shown is current: no time.
-        let stand = lastUpdate.map { " · Stand \($0.formatted(date: .omitted, time: .shortened))" } ?? ""
+        let time = lastUpdate?.formatted(date: .omitted, time: .shortened)
         switch connection {
-        case .connected: return "Verbunden"
-        case .demo: return "Demodaten"
-        case .connecting: return "Verbinde …" + stand
-        case .accessDenied: return "Zugriff verweigert"
-        case .disconnected: return "Keine Verbindung, neuer Versuch …" + stand
+        case .connected: return String(localized: "Verbunden")
+        case .demo: return String(localized: "Demodaten")
+        case .connecting:
+            return time.map { String(localized: "Verbinde … · Stand \($0)") } ?? String(localized: "Verbinde …")
+        case .accessDenied: return String(localized: "Zugriff verweigert")
+        case .disconnected:
+            return time.map { String(localized: "Keine Verbindung, neuer Versuch … · Stand \($0)") }
+                ?? String(localized: "Keine Verbindung, neuer Versuch …")
         }
     }
 }

@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · retrying
+3|%@, target %@
+4|@one=%lld fault@other=%lld faults
+5|@one=%lld warning@other=%lld warnings
+6|Cover
+7|On
+8|On · %@
+9|On · %lld %%
+10|Stopped
+11|Stop
+12|Off
+13|Off · Starts %@
+14|Switch Off
+15|Control locked, display only
+16|Timer operation required
+17|until %@
+18|Chlorine
+19|Demo Data
+20|Show Demo Data
+21|The command could not be sent.
+22|The controller rejected the password.
+23|The controller did not confirm the change.
+24|Switch On
+25|Settings
+26|Color
+27|Edit Color
+28|Colors
+29|Color Change
+30|Color Change · %@
+31|Done
+32|Filter Pump
+33|Filter pump off
+34|Filter pump running
+35|Filter pump running with messages
+36|Switch the filter pump
+37|Press and hold. With VoiceOver: double-tap.
+38|Heating
+39|Brightness
+40|Brightness %lld %%
+41|IP Address
+42|No timer program
+43|No Measurement
+44|No connection to the controller
+45|No connection to the controller.
+46|No connection, retrying …
+47|No connection, retrying … · As of %@
+48|Cooler
+49|Press and hold to edit the color
+50|Light
+51|Running
+52|Running until %@
+53|Messages
+54|Mode
+55|tomorrow %@
+56|Refilling
+57|Not applied
+58|about %lld s left
+59|Only operate when you can see the pool. Danger to life if people are in the water!
+60|Only needed if a password is set on the controller. It is stored in the keychain. The app only reads the values and sends no control commands.
+61|Password (optional)
+62|Check the password in Settings · %@
+63|pH
+64|Pool
+65|Redox
+66|Close
+67|Close pressed
+68|Closing …
+69|Sends the direction again, which stops the cover.
+70|Save
+71|Target %@ %@
+72|Target Temperature
+73|Target temperature %@ °C
+74|Change the target temperature
+75|As of %@
+76|Last update unknown
+77|Starts %@
+78|Controller
+79|Controller not reachable
+80|Stop pressed
+81|Scenario
+82|Edit scene %lld
+83|Scene %lld · Color
+84|Scene %lld · Speed
+85|Scene %lld, %@
+86|Temperature
+87|Temperature, pH, chlorine and redox are only measured while the filter pump is running.
+88|Speed
+89|Tap to switch the light, press and hold to show the colors
+90|at %@ · on another device
+91|at %@ · in this app
+92|Connecting to the controller …
+93|Connecting …
+94|Connecting … · As of %@
+95|Connected
+96|Version
+97|Temporarily
+98|Temporarily on
+99|Temporarily off
+100|Water %@ °C
+101|Water: no measurement
+102|White
+103|White %@
+104|Values are settling …
+105|Loading …
+106|Sending …
+107|Applying …
+108|Warmer
+109|Shows the cover
+110|Time unknown
+111|Access denied
+112|Last: open
+113|Last: close
+114|Back without saving
+115|Open
+116|Open pressed
+117|Opening …
+118|About
+119|Cover: timeout
+120|Aqua-Stop test 1 failed
+121|Aqua-Stop test 2 failed
+122|Please contact customer service.
+123|Please refill the dosing agent.
+124|Blue
+125|BlueClear unit 1: refill salt
+126|BlueClear unit 2: refill salt
+127|BlueClear unit 3: refill salt
+128|BlueClear unit 4: refill salt
+129|Chlorine empty
+130|Check the chlorine dosing immediately.
+131|Check the chlorine control.
+132|Chlorine too high
+133|Chlorine too low
+134|The Aqua-Stop valve was closed because flow was measured although the fresh water valve was closed. Please check the system for leaks.
+135|Poor disinfection. Check the chlorine dosing immediately.
+136|Poor disinfection. Lower the pH immediately and check the dosing.
+137|The BlueClear unit is switched off.
+138|The filter pump is off.
+139|The control is switched off.
+140|Insufficient flow at the sensor
+141|Filter pump switched off due to insufficient flow
+142|Filter backwash aborted
+143|Yellow
+144|Green
+145|Communication error cover
+146|Communication error analog module
+147|Communication error Aqua-Stop
+148|Communication error BlueClear unit 1
+149|Communication error BlueClear unit 2
+150|Communication error BlueClear unit 3
+151|Communication error BlueClear unit 4
+152|Communication error filter control
+153|Communication error light module
+154|Risk of corrosion. Raise the pH immediately and check the dosing.
+155|slow
+156|Leak detected
+157|Maximum fresh water refill exceeded
+158|medium
+159|Orange
+160|pH plus empty
+161|pH minus empty
+162|pH too high
+163|pH too low
+164|Pink
+165|Redox too high
+166|Redox too low
+167|Control not possible. Check the circulation.
+168|Chlorine low
+169|Flocculant low
+170|pH plus low
+171|pH minus low
+172|Red
+173|fast
+174|Fault BlueClear unit 1
+175|Fault BlueClear unit 2
+176|Fault BlueClear unit 3
+177|Fault BlueClear unit 4
+178|Fault in the cover control
+179|Filter pump fault
+180|Dry-run protection triggered
+181|Turquoise
+182|Circulation too low
+183|Violet
+184|Water too cold for the BlueClear unit
+185|Cover timeout
+186|Ospa connects to your pool controller on the local network.

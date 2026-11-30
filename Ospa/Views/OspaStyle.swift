@@ -43,8 +43,8 @@ struct PoolBackground: View {
 }
 
 extension Double {
-    /// Formats a measured value with a fixed number of fraction digits in the German locale.
+    /// Formats a measured value with a fixed number of fraction digits in the user's locale.
     func formatted(digits: Int) -> String {
-        formatted(.number.precision(.fractionLength(digits)).locale(Locale(identifier: "de_DE")))
+        formatted(.number.precision(.fractionLength(digits)))
     }
 }
