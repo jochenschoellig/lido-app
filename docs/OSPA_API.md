@@ -1,19 +1,19 @@
 # Ospa – Schnittstelle der Poolsteuerung (interne Notizen)
 
-> **Die vollständige, öffentliche Referenz steht auf Englisch in [`docs/api/ospa-compactcontrol-websocket-api.md`](api/ospa-compactcontrol-websocket-api.md).** Sie ist ohne persönliche Daten geschrieben und für die Veröffentlichung in einem eigenen Projekt gedacht. Neue Erkenntnisse kommen zuerst dorthin. Diese Datei sammelt nur, was diese Anlage betrifft: Adresse, Mitschnitte, Werkzeuge und den Verlauf der Untersuchung.
+> **Die vollständige, öffentliche Referenz steht auf Englisch in [`docs/api/ospa-compactcontrol-websocket-api.md`](api/ospa-compactcontrol-websocket-api.md).** Sie ist ohne persönliche Daten geschrieben und für die Veröffentlichung in einem eigenen Projekt gedacht. Neue Erkenntnisse kommen zuerst dorthin. Diese Datei sammelt nur, was diese Anlage betrifft: Mitschnitte, Werkzeuge und den Verlauf der Untersuchung. Die Mitschnitte (`captures/…`) liegen nur lokal und sind seit 2026-11-30 nicht mehr im Repo (`.gitignore`).
 
 
 Hier steht alles, was wir über die Schnittstelle der Ospa-Steuerung herausgefunden haben. Eine offizielle API-Doku ist nicht bekannt. Die Angaben stammen aus dem Reverse Engineering der Web-App (Stand 2026-11-24).
 
 ## Gerät
 - Modell: **Ospa-CompactControl® Web S** (Angabe des Nutzers)
-- Adresse im LAN: `192.168.1.76` (MAC `9c:95:6e:8e:f8:8f`). Mac und Steuerung liegen im selben Netz 192.168.1.0/24.
+- Adresse im LAN: feste IP-Adresse im Heimnetz (steht in den Einstellungen der App, nicht im Repo). Mac und Steuerung liegen im selben Netz.
 - HTTP-Server meldet sich als `Server: CPU482` und liefert die Dateien gzip-komprimiert aus (`Content-Encoding: gzip`, auch ohne `Accept-Encoding`, deshalb `curl --compressed`)
 - Web-App „Ospa Webapp“ v2.0.0 („CCS“), Build vom 2023-03-08. Gebaut mit Quasar/Vue 3, Pinia und `vue-native-websocket-vue3`. Die Rechtsangaben in „Über“ nennen die Ospa Schwimmbadtechnik aus Mutlangen (Registergericht Ulm).
 
 ## Transport
 - Der HTTP-Server liefert **nur die statische Web-App** aus (`/`, `/assets/*.js|css`, `/manifest.json`, `/icons/*`). Es gibt keine REST-API.
-- Alle Daten und Befehle laufen über **einen WebSocket**: `ws://192.168.1.76:56525/user` (Klartext, ohne TLS)
+- Alle Daten und Befehle laufen über **einen WebSocket**: `ws://<IP der Steuerung>:56525/user` (Klartext, ohne TLS)
 - Nachrichten sind JSON-Objekte in Textframes.
 - Die Web-App sendet alle 10 s einen Heartbeat: `{"code":200,"msg":"heartbeat"}`
 - Bei einem Verbindungsabbruch verbindet sich die Web-App alle 3 s neu, ohne Versuchslimit.
@@ -98,7 +98,7 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 ## Werkzeuge
 - `tools/ws_listen.py`: passiver WebSocket-Mitschnitt ohne Login, sendet keine Anwendungsdaten
 - `tools/ws_login_listen.py`: Login wie die Web-App (Passwort optional über `OSPA_PW`), dazu Heartbeat und Mitschnitt. Das Skript verweigert das Senden von `m_…`-Befehlen.
-  Aufruf: `python3 -I tools/ws_login_listen.py 192.168.1.76 56525 /user <sekunden> <ausgabe.json>`
+  Aufruf: `python3 -I tools/ws_login_listen.py <IP der Steuerung> 56525 /user <sekunden> <ausgabe.json>`
 
 ## Beobachtungen vom 2026-11-25
 - **Mehrere Clients gleichzeitig** funktionieren: Ein zweiter Client konnte sich parallel anmelden, der erste blieb verbunden.

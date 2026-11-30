@@ -1,6 +1,6 @@
 #!/bin/sh
 # Archives Lido for iOS and macOS from the current commit and uploads both to App Store Connect (TestFlight).
-# Run on a clean main after the release PR is merged. Signing is automatic (team VLE583E3EU, account in Xcode).
+# Run on a clean main after the release PR is merged. Signing is automatic with the team from Config/Local.xcconfig.
 # Usage: sh tools/upload_release.sh
 set -e
 cd "$(dirname "$0")/.."

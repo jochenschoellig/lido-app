@@ -1,0 +1,4 @@
+// Signing team for all targets. The team ID is not in the repo: copy Local.xcconfig.example to
+// Local.xcconfig (ignored by git) and enter your own team ID from developer.apple.com › Membership.
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"
