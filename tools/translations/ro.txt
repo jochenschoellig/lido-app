@@ -7,7 +7,6 @@
 7|Pornită
 8|Pornită · %@
 9|Pornită · %lld %%
-10|Oprită
 11|Oprește
 12|Oprită
 13|Oprită · Pornire %@
@@ -64,7 +63,6 @@
 64|Piscină
 65|Redox
 66|Închide
-67|Închide apăsat
 68|Se închide …
 69|Trimite din nou aceeași direcție, ceea ce oprește acoperirea.
 70|Salvează
@@ -77,7 +75,6 @@
 77|Pornire %@
 78|Controler
 79|Controlerul nu poate fi accesat
-80|Stop apăsat
 81|Scenariu
 82|Editează scena %lld
 83|Scena %lld · Culoare
@@ -87,8 +84,6 @@
 87|Temperatura, pH-ul, clorul și redoxul sunt măsurate doar când pompa de filtrare funcționează.
 88|Viteză
 89|Atinge pentru a aprinde sau stinge, ține apăsat pentru culori
-90|la %@ · pe alt dispozitiv
-91|la %@ · în această aplicație
 92|Se conectează la controler …
 93|Se conectează …
 94|Se conectează … · Stare %@
@@ -109,11 +104,8 @@
 109|Afișează acoperirea
 110|Oră necunoscută
 111|Acces refuzat
-112|Ultima: deschide
-113|Ultima: închide
 114|Înapoi fără salvare
 115|Deschide
-116|Deschide apăsat
 117|Se deschide …
 118|Despre
 119|Acoperire: timp depășit
@@ -184,3 +176,9 @@
 184|Apa este prea rece pentru instalația BlueClear
 185|Timpul acoperirii a fost depășit
 186|Ospa se conectează la controlerul piscinei tale în rețeaua locală.
+187|Deschisă
+188|Închisă
+189|Parțial deschisă
+190|Stare necunoscută
+191|Necunoscut
+192|de la %@

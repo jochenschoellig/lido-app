@@ -7,7 +7,6 @@
 7|Wł.
 8|Wł. · %@
 9|Wł. · %lld %%
-10|Zatrzymane
 11|Zatrzymaj
 12|Wył.
 13|Wył. · Start %@
@@ -64,7 +63,6 @@
 64|Basen
 65|Redoks
 66|Zamknij
-67|Naciśnięto Zamknij
 68|Zamykanie …
 69|Wysyła ten sam kierunek ponownie, co zatrzymuje przykrycie.
 70|Zapisz
@@ -77,7 +75,6 @@
 77|Start %@
 78|Sterownik
 79|Sterownik nieosiągalny
-80|Naciśnięto Stop
 81|Scenariusz
 82|Edytuj scenę %lld
 83|Scena %lld · Kolor
@@ -87,8 +84,6 @@
 87|Temperatura, pH, chlor i redoks są mierzone tylko wtedy, gdy pracuje pompa filtrująca.
 88|Tempo
 89|Stuknij, aby włączyć lub wyłączyć, przytrzymaj, aby zobaczyć kolory
-90|o %@ · na innym urządzeniu
-91|o %@ · w tej aplikacji
 92|Łączenie ze sterownikiem …
 93|Łączenie …
 94|Łączenie … · Stan %@
@@ -109,11 +104,8 @@
 109|Pokazuje przykrycie
 110|Czas nieznany
 111|Odmowa dostępu
-112|Ostatnio: otwórz
-113|Ostatnio: zamknij
 114|Wstecz bez zapisywania
 115|Otwórz
-116|Naciśnięto Otwórz
 117|Otwieranie …
 118|Informacje
 119|Przykrycie: przekroczenie czasu
@@ -184,3 +176,9 @@
 184|Woda za zimna dla urządzenia BlueClear
 185|Przekroczenie czasu przykrycia
 186|Ospa łączy się ze sterownikiem basenu w sieci lokalnej.
+187|Otwarte
+188|Zamknięte
+189|Częściowo otwarte
+190|Stan nieznany
+191|Nieznany
+192|od %@

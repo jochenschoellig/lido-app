@@ -10,8 +10,9 @@ import OspaKit
 ///    direction again: that stops the cover, the web app's stop command does not.
 ///
 /// The controller only reports the last button pressed, at once (see `CoverStatus`): no movement, no end position.
-/// So the card shows the last press, and when this app saw it, the time and whether it came from this app. After
-/// an own command the remaining travel time is estimated with `PoolStore.coverTravel`.
+/// So the app works out where the cover probably is from the presses it saw and the travel time
+/// (`CoverSituation`, user decision 2026-11-30: the cover is used only from this app, so "Offen"/"Geschlossen"
+/// instead of "… gedrückt").
 struct CoverView: View {
     @Environment(PoolStore.self) private var store
 
@@ -52,7 +53,7 @@ struct CoverView: View {
                 CardHeader {
                     Text("Abdeckung")
                 } value: {
-                    Text(CoverText.title(press: store.coverPress, move: store.coverMove, cover: cover))
+                    Text(CoverText.title(situation))
                         .contentTransition(.interpolate)
                         .accessibilityIdentifier("cover.state")
                 } detail: {
@@ -112,12 +113,17 @@ struct CoverView: View {
         }
     }
 
-    /// The last button, or the direction of this app's own movement.
-    private var symbol: String {
-        (store.coverMove?.action.button ?? cover.lastButton) == .close ? "window.shade.closed" : "window.shade.open"
+    private var situation: CoverSituation {
+        CoverSituation(press: store.coverPress, move: store.coverMove, cover: cover)
     }
 
-    /// When and where the last press came from; a lock or a message replaces it.
+    /// Closed, or the direction of the movement.
+    private var symbol: String {
+        if case .closing = situation { return "window.shade.closed" }
+        return situation.isClosed ? "window.shade.closed" : "window.shade.open"
+    }
+
+    /// Since when it is open or closed, or the remaining travel time; a lock or a message replaces it.
     @ViewBuilder private func detail(at date: Date) -> some View {
         if let reason = store.coverLockReason {
             Label(reason, systemImage: "lock.fill")
@@ -128,7 +134,7 @@ struct CoverView: View {
         } else if case .sending = store.writeStatus(.cover) {
             CardProgressMessage(text: String(localized: "Wird gesendet …"))
         } else {
-            Text(CoverText.detail(press: store.coverPress, move: store.coverMove, at: date))
+            Text(CoverText.detail(situation, at: date))
                 .monospacedDigit()
                 .accessibilityIdentifier("cover.detail")
         }
@@ -164,45 +170,87 @@ struct NarrowestFit: Layout {
     }
 }
 
-enum CoverAction: String {
+enum CoverAction: String, Codable {
     case open, close
+
+    init?(_ button: CoverStatus.Button) {
+        switch button {
+        case .open: self = .open
+        case .close: self = .close
+        case .none: return nil
+        }
+    }
 
     /// The button the controller reports after this command.
     var button: CoverStatus.Button { self == .open ? .open : .close }
 }
 
-/// The texts of the cover card and tile. Only what the controller really reports, plus this app's own knowledge.
-enum CoverText {
-    static func title(press: CoverPress?, move: CoverMove?, cover: CoverStatus) -> String {
-        if let move { return move.action == .open ? String(localized: "Öffnet …") : String(localized: "Schließt …") }
-        if let press, press.stopped { return String(localized: "Angehalten") }
-        return switch press?.button ?? cover.lastButton {
-        case .open: String(localized: "Öffnen gedrückt")
-        case .close: String(localized: "Schließen gedrückt")
-        case .none: String(localized: "Stopp gedrückt")
+/// Where the cover probably is (user decision 2026-11-30: no "… gedrückt"). From the last press this app saw and
+/// the travel time; if it saw none, from the controller's last button, without a time.
+enum CoverSituation: Equatable {
+    case opening(until: Date)
+    case closing(until: Date)
+    /// `since` is nil when the app did not see it happen.
+    case open(since: Date?)
+    case closed(since: Date?)
+    case partlyOpen(since: Date)
+    /// Only the web app's (ineffective) stop button was pressed last.
+    case unknown
+
+    init(press: CoverPress?, move: CoverMove?, cover: CoverStatus, travel: TimeInterval = PoolStore.coverTravel) {
+        if let move {
+            self = move.action == .open ? .opening(until: move.until) : .closing(until: move.until)
+        } else if let press {
+            let arrived = press.date.addingTimeInterval(travel)
+            self = press.stopped ? .partlyOpen(since: press.date)
+                : press.action == .open ? .open(since: arrived) : .closed(since: arrived)
+        } else {
+            switch cover.lastButton {
+            case .open: self = .open(since: nil)
+            case .close: self = .closed(since: nil)
+            case .none: self = .unknown
+            }
         }
     }
 
-    static func detail(press: CoverPress?, move: CoverMove?, at date: Date) -> String {
-        if let move {
-            let seconds = Int(move.remaining(at: date).rounded(.up))
-            return String(localized: "noch ca. \(max(seconds, 1)) s")
+    var isClosed: Bool { if case .closed = self { true } else { false } }
+    var isMoving: Bool {
+        switch self {
+        case .opening, .closing: true
+        default: false
         }
-        guard let press else { return String(localized: "Zeitpunkt unbekannt") }
-        let time = press.date.formatted(date: .omitted, time: .shortened)
-        return press.fromThisApp ? String(localized: "um \(time) Uhr · in dieser App")
-            : String(localized: "um \(time) Uhr · an einem anderen Gerät")
+    }
+}
+
+/// The texts of the cover card and tile.
+enum CoverText {
+    static func title(_ situation: CoverSituation) -> String {
+        switch situation {
+        case .opening: String(localized: "Öffnet …")
+        case .closing: String(localized: "Schließt …")
+        case .open: String(localized: "Offen")
+        case .closed: String(localized: "Geschlossen")
+        case .partlyOpen: String(localized: "Teilweise offen")
+        case .unknown: String(localized: "Zustand unbekannt")
+        }
+    }
+
+    static func detail(_ situation: CoverSituation, at date: Date) -> String {
+        switch situation {
+        case .opening(let until), .closing(let until):
+            let seconds = Int(until.timeIntervalSince(date).rounded(.up))
+            return String(localized: "noch ca. \(max(seconds, 1)) s")
+        case .open(let since?), .closed(let since?), .partlyOpen(let since):
+            return String(localized: "seit \(since.formatted(date: .omitted, time: .shortened)) Uhr")
+        default:
+            return String(localized: "Zeitpunkt unbekannt")
+        }
     }
 
     /// Short for the tile.
-    static func tile(press: CoverPress?, move: CoverMove?, cover: CoverStatus) -> String {
-        if let move { return move.action == .open ? String(localized: "Öffnet …") : String(localized: "Schließt …") }
-        if let press, press.stopped { return String(localized: "Angehalten") }
-        return switch press?.button ?? cover.lastButton {
-        case .open: String(localized: "Zuletzt auf")
-        case .close: String(localized: "Zuletzt zu")
-        case .none: String(localized: "Stopp gedrückt")
-        }
+    static func tile(_ situation: CoverSituation) -> String {
+        if case .unknown = situation { return String(localized: "Unbekannt") }
+        return title(situation)
     }
 }
 

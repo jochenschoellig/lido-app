@@ -7,7 +7,6 @@
 7|Be
 8|Be · %@
 9|Be · %lld %%
-10|Megállítva
 11|Megállítás
 12|Ki
 13|Ki · Indulás %@
@@ -64,7 +63,6 @@
 64|Medence
 65|Redox
 66|Zárás
-67|Zárás megnyomva
 68|Zár …
 69|Újra elküldi ugyanazt az irányt, ami megállítja a takarót.
 70|Mentés
@@ -77,7 +75,6 @@
 77|Indulás %@
 78|Vezérlő
 79|A vezérlő nem érhető el
-80|Leállítás megnyomva
 81|Forgatókönyv
 82|%lld. jelenet szerkesztése
 83|%lld. jelenet · Szín
@@ -87,8 +84,6 @@
 87|A hőmérsékletet, a pH-t, a klórt és a redoxot csak akkor méri, ha a szűrőszivattyú működik.
 88|Sebesség
 89|Koppints a fény kapcsolásához, tartsd lenyomva a színekhez
-90|%@-kor · másik eszközön
-91|%@-kor · ebben az appban
 92|Csatlakozás a vezérlőhöz …
 93|Csatlakozás …
 94|Csatlakozás … · Állapot %@
@@ -109,11 +104,8 @@
 109|Megjeleníti a takarót
 110|Időpont ismeretlen
 111|Hozzáférés megtagadva
-112|Utoljára: nyitás
-113|Utoljára: zárás
 114|Vissza mentés nélkül
 115|Nyitás
-116|Nyitás megnyomva
 117|Nyit …
 118|Névjegy
 119|Takaró: időtúllépés
@@ -184,3 +176,9 @@
 184|A víz túl hideg a BlueClear-berendezéshez
 185|A takaró időtúllépése
 186|Az Ospa a helyi hálózaton csatlakozik a medencevezérlődhöz.
+187|Nyitva
+188|Zárva
+189|Részben nyitva
+190|Ismeretlen állapot
+191|Ismeretlen
+192|%@ óta

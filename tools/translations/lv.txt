@@ -7,7 +7,6 @@
 7|Ieslēgts
 8|Ieslēgts · %@
 9|Ieslēgts · %lld %%
-10|Apturēts
 11|Apturēt
 12|Izslēgts
 13|Izslēgts · Sākums %@
@@ -64,7 +63,6 @@
 64|Baseins
 65|Redokss
 66|Aizvērt
-67|Nospiests Aizvērt
 68|Aizveras …
 69|Vēlreiz nosūta to pašu virzienu, kas aptur pārsegu.
 70|Saglabāt
@@ -77,7 +75,6 @@
 77|Sākums %@
 78|Kontrolleris
 79|Kontrolleris nav sasniedzams
-80|Nospiests Apturēt
 81|Scenārijs
 82|Rediģēt ainu %lld
 83|Aina %lld · Krāsa
@@ -87,8 +84,6 @@
 87|Temperatūra, pH, hlors un redokss tiek mērīti tikai tad, kad darbojas filtra sūknis.
 88|Ātrums
 89|Pieskarieties, lai ieslēgtu vai izslēgtu, turiet, lai redzētu krāsas
-90|plkst. %@ · citā ierīcē
-91|plkst. %@ · šajā lietotnē
 92|Savieno ar kontrolleri …
 93|Savieno …
 94|Savieno … · Stāvoklis %@
@@ -109,11 +104,8 @@
 109|Rāda pārsegu
 110|Laiks nezināms
 111|Piekļuve liegta
-112|Pēdējais: atvērt
-113|Pēdējais: aizvērt
 114|Atpakaļ bez saglabāšanas
 115|Atvērt
-116|Nospiests Atvērt
 117|Atveras …
 118|Par lietotni
 119|Pārsegs: laika pārsniegums
@@ -184,3 +176,9 @@
 184|Ūdens BlueClear iekārtai ir pārāk auksts
 185|Pārsega laika pārsniegums
 186|Ospa lokālajā tīklā izveido savienojumu ar jūsu baseina kontrolleri.
+187|Atvērts
+188|Aizvērts
+189|Daļēji atvērts
+190|Stāvoklis nezināms
+191|Nezināms
+192|kopš %@

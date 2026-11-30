@@ -7,7 +7,6 @@
 7|Allumé
 8|Allumé · %@
 9|Allumé · %lld %%
-10|Arrêtée
 11|Arrêter
 12|Éteint
 13|Éteinte · Démarrage %@
@@ -64,7 +63,6 @@
 64|Piscine
 65|Redox
 66|Fermer
-67|Fermeture demandée
 68|Fermeture …
 69|Renvoie la même direction, ce qui arrête la couverture.
 70|Enregistrer
@@ -77,7 +75,6 @@
 77|Démarrage %@
 78|Régulateur
 79|Régulateur injoignable
-80|Arrêt demandé
 81|Scénario
 82|Modifier la scène %lld
 83|Scène %lld · Couleur
@@ -87,8 +84,6 @@
 87|La température, le pH, le chlore et le redox ne sont mesurés que lorsque la pompe de filtration tourne.
 88|Vitesse
 89|Toucher pour allumer ou éteindre, maintenir pour afficher les couleurs
-90|à %@ · sur un autre appareil
-91|à %@ · dans cette app
 92|Connexion au régulateur …
 93|Connexion …
 94|Connexion … · État %@
@@ -109,11 +104,8 @@
 109|Affiche la couverture
 110|Heure inconnue
 111|Accès refusé
-112|Dernier : ouvrir
-113|Dernier : fermer
 114|Retour sans enregistrer
 115|Ouvrir
-116|Ouverture demandée
 117|Ouverture …
 118|À propos
 119|Couverture : délai dépassé
@@ -184,3 +176,9 @@
 184|Eau trop froide pour l’unité BlueClear
 185|Délai de la couverture dépassé
 186|Ospa se connecte à votre régulateur de piscine sur le réseau local.
+187|Ouverte
+188|Fermée
+189|Partiellement ouverte
+190|État inconnu
+191|Inconnu
+192|depuis %@

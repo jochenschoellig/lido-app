@@ -7,7 +7,6 @@
 7|An
 8|An · %@
 9|An · %lld %%
-10|Angehalten
 11|Anhalten
 12|Aus
 13|Aus · Start %@
@@ -64,7 +63,6 @@
 64|Pool
 65|Redox
 66|Schließen
-67|Schließen gedrückt
 68|Schließt …
 69|Sendet die Richtung noch einmal, das hält die Abdeckung an.
 70|Sichern
@@ -77,7 +75,6 @@
 77|Start %@
 78|Steuerung
 79|Steuerung nicht erreichbar
-80|Stopp gedrückt
 81|Szenario
 82|Szene %lld bearbeiten
 83|Szene %lld · Farbe
@@ -87,8 +84,6 @@
 87|Temperatur, pH, Chlor und Redox werden nur gemessen, wenn die Filterpumpe läuft.
 88|Tempo
 89|Tippen schaltet das Licht, lange drücken zeigt die Farben
-90|um %@ Uhr · an einem anderen Gerät
-91|um %@ Uhr · in dieser App
 92|Verbinde mit der Steuerung …
 93|Verbinde …
 94|Verbinde … · Stand %@
@@ -109,11 +104,8 @@
 109|Zeigt die Abdeckung
 110|Zeitpunkt unbekannt
 111|Zugriff verweigert
-112|Zuletzt auf
-113|Zuletzt zu
 114|Zurück ohne zu sichern
 115|Öffnen
-116|Öffnen gedrückt
 117|Öffnet …
 118|Über
 119|Abdeckung: Zeitüberschreitung
@@ -184,3 +176,9 @@
 184|Wasser zu kalt für BlueClear-Anlage
 185|Zeitüberschreitung der Abdeckung
 186|NSLocalNetworkUsageDescription=Ospa verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.
+187|Offen
+188|Geschlossen
+189|Teilweise offen
+190|Zustand unbekannt
+191|Unbekannt
+192|seit %@ Uhr

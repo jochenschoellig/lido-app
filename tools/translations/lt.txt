@@ -7,7 +7,6 @@
 7|Įjungta
 8|Įjungta · %@
 9|Įjungta · %lld %%
-10|Sustabdyta
 11|Sustabdyti
 12|Išjungta
 13|Išjungta · Pradžia %@
@@ -64,7 +63,6 @@
 64|Baseinas
 65|Redoksas
 66|Uždaryti
-67|Paspausta Uždaryti
 68|Uždaroma …
 69|Dar kartą siunčia tą pačią kryptį, todėl danga sustoja.
 70|Išsaugoti
@@ -77,7 +75,6 @@
 77|Pradžia %@
 78|Valdiklis
 79|Valdiklis nepasiekiamas
-80|Paspausta Stop
 81|Scenarijus
 82|Redaguoti sceną %lld
 83|Scena %lld · Spalva
@@ -87,8 +84,6 @@
 87|Temperatūra, pH, chloras ir redoksas matuojami tik tada, kai veikia filtravimo siurblys.
 88|Greitis
 89|Bakstelėkite, kad įjungtumėte ar išjungtumėte, laikykite, kad matytumėte spalvas
-90|%@ · kitame įrenginyje
-91|%@ · šioje programoje
 92|Jungiamasi prie valdiklio …
 93|Jungiamasi …
 94|Jungiamasi … · Būsena %@
@@ -109,11 +104,8 @@
 109|Rodo baseino dangą
 110|Laikas nežinomas
 111|Prieiga atmesta
-112|Paskutinė: atidaryti
-113|Paskutinė: uždaryti
 114|Atgal neišsaugant
 115|Atidaryti
-116|Paspausta Atidaryti
 117|Atidaroma …
 118|Apie
 119|Danga: viršytas laikas
@@ -184,3 +176,9 @@
 184|Vanduo per šaltas BlueClear įrenginiui
 185|Viršytas dangos laikas
 186|Ospa vietiniame tinkle prisijungia prie jūsų baseino valdiklio.
+187|Atidaryta
+188|Uždaryta
+189|Iš dalies atidaryta
+190|Būsena nežinoma
+191|Nežinoma
+192|nuo %@

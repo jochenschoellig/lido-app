@@ -224,17 +224,16 @@ struct DashboardView: View {
         #endif
     }
 
-    /// Bright after "open" was pressed or while this app's command probably runs, red while it probably moves
-    /// (user request; until the estimated travel time `PoolStore.coverTravel` has passed). The
-    /// controller only reports the last button pressed, not where the cover is.
+    /// Bright unless closed, red while it probably moves (user request; until the estimated travel time
+    /// `PoolStore.coverTravel` has passed). See `CoverSituation`.
     private var coverTileFace: some View {
-        let move = store.coverMove
-        let button = move?.action.button ?? state.cover.lastButton
+        let situation = CoverSituation(press: store.coverPress, move: store.coverMove, cover: state.cover)
+        let closedSymbol: Bool = if case .closing = situation { true } else { situation.isClosed }
         return AccessoryTile(title: String(localized: "Abdeckung"),
-                             status: CoverText.tile(press: store.coverPress, move: move, cover: state.cover),
-                             systemImage: button == .close ? "window.shade.closed" : "window.shade.open",
-                             isActive: button != .close || move != nil,
-                             activeTint: move != nil ? .red : OspaStyle.water)
+                             status: CoverText.tile(situation),
+                             systemImage: closedSymbol ? "window.shade.closed" : "window.shade.open",
+                             isActive: !situation.isClosed,
+                             activeTint: situation.isMoving ? .red : OspaStyle.water)
     }
 
     /// Tapping opens `CoverView` (growing out of the tile on iOS, popover on the Mac). Never a direct action.

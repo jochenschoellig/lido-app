@@ -7,7 +7,6 @@
 7|Sees
 8|Sees · %@
 9|Sees · %lld %%
-10|Peatatud
 11|Peata
 12|Väljas
 13|Väljas · Algus %@
@@ -64,7 +63,6 @@
 64|Bassein
 65|Redoks
 66|Sulge
-67|Sulge vajutatud
 68|Sulgub …
 69|Saadab sama suuna uuesti, mis peatab katte.
 70|Salvesta
@@ -77,7 +75,6 @@
 77|Algus %@
 78|Juhtseade
 79|Juhtseade pole kättesaadav
-80|Stopp vajutatud
 81|Stsenaarium
 82|Muuda stseeni %lld
 83|Stseen %lld · Värv
@@ -87,8 +84,6 @@
 87|Temperatuuri, pH-d, kloori ja redoksi mõõdetakse ainult siis, kui filtripump töötab.
 88|Kiirus
 89|Puuduta valguse lülitamiseks, hoia all värvide nägemiseks
-90|kell %@ · teises seadmes
-91|kell %@ · selles rakenduses
 92|Ühendamine juhtseadmega …
 93|Ühendamine …
 94|Ühendamine … · Seis %@
@@ -109,11 +104,8 @@
 109|Näitab katet
 110|Aeg teadmata
 111|Juurdepääs keelatud
-112|Viimati: ava
-113|Viimati: sulge
 114|Tagasi salvestamata
 115|Ava
-116|Ava vajutatud
 117|Avaneb …
 118|Teave
 119|Kate: ajaületus
@@ -184,3 +176,9 @@
 184|Vesi on BlueClear-seadme jaoks liiga külm
 185|Katte ajaületus
 186|Ospa ühendub kohtvõrgus sinu basseini juhtseadmega.
+187|Avatud
+188|Suletud
+189|Osaliselt avatud
+190|Olek teadmata
+191|Teadmata
+192|alates %@
