@@ -13,18 +13,16 @@ struct WelcomeView: View {
             // One scroll view for everything: on small screens (outer display of the iPhone Duo) the features would
             // otherwise slide under fixed buttons. At least as tall as the screen, so the buttons sit at the bottom.
             GeometryReader { geometry in
+                // Low screens (outer display of the iPhone Duo, about 680 pt) get smaller gaps, so both buttons stay
+                // visible even in long languages like French.
+                let compact = geometry.size.height < 720
                 ScrollView {
-                    VStack(spacing: 32) {
-                        VStack(spacing: 16) {
-                            Image("WelcomeIcon")
-                                .resizable()
-                                .frame(width: 88, height: 88)
-                                .accessibilityHidden(true)
-                            Text("Willkommen bei Lido")
-                                .font(.largeTitle.bold())
-                                .multilineTextAlignment(.center)
-                        }
-                        VStack(alignment: .leading, spacing: 22) {
+                    VStack(spacing: compact ? 20 : 32) {
+                        Text("Willkommen bei Lido")
+                            .font(.largeTitle.bold())
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                        VStack(alignment: .leading, spacing: compact ? 14 : 22) {
                             FeatureRow(symbol: "thermometer.and.liquid.waves", title: Text("Wasserwerte auf einen Blick"),
                                        detail: Text("Temperatur, pH, Chlor und Redox, dazu Meldungen der Steuerung."))
                             FeatureRow(symbol: "lightbulb.max.fill", title: Text("Licht, Pumpe und Abdeckung"),
@@ -33,11 +31,12 @@ struct WelcomeView: View {
                                        detail: Text("Ohne Cloud und ohne Konto: Lido spricht direkt mit deiner Steuerung."))
                         }
                         Spacer(minLength: 0)
-                        VStack(spacing: 14) {
+                        VStack(spacing: compact ? 10 : 14) {
                             Text("Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S und gehört nicht zu Ospa.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
                             Button {
                                 showsSetup = true
                             } label: {
@@ -57,8 +56,8 @@ struct WelcomeView: View {
                         }
                     }
                     .padding(.horizontal, 32)
-                    .padding(.top, 48)
-                    .padding(.bottom, 16)
+                    .padding(.top, compact ? 12 : 48)
+                    .padding(.bottom, compact ? 4 : 16)
                     .frame(maxWidth: 520)
                     .frame(maxWidth: .infinity, minHeight: geometry.size.height)
                 }
