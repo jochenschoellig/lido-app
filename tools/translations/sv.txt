@@ -175,7 +175,7 @@
 183|Violett
 184|Vattnet för kallt för BlueClear-anläggningen
 185|Tidsgräns för täckningen överskriden
-186|Ospa ansluter till din poolstyrenhet i det lokala nätverket.
+186|Lido ansluter till din poolstyrenhet i det lokala nätverket.
 187|Öppen
 188|Stängd
 189|Delvis öppen

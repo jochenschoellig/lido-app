@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Ospa app are listed here.
+All notable changes to Lido are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the app uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions before 1.0.0 are previews.
 
@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Settings show the version with its build number and the commit, e.g. “0.7.0 (20)”.
 
 ### Changed
+- The app is now called **Lido**.
 - Presses from other devices count like the app's own: pressing the same direction again while the cover moves stops it.
 - The dashboard keeps its layout while a card or popover is open and updates it after closing.
 
@@ -83,10 +84,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on iPhone, iPad and Mac.
 - “No Measurement” while the pump is off, and “Values are settling …” after it starts.
 
-[Unreleased]: https://github.com/jochenschoellig/ospa-app/compare/v0.6.0...HEAD
-[0.6.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/jochenschoellig/ospa-app/releases/tag/v0.1.0
+[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/jochenschoellig/lido-app/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/jochenschoellig/lido-app/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/jochenschoellig/lido-app/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/jochenschoellig/lido-app/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/jochenschoellig/lido-app/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/jochenschoellig/lido-app/releases/tag/v0.1.0

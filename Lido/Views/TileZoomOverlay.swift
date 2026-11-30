@@ -48,7 +48,7 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
             let shape = expanded && cardSize != .zero ? target : tile
             let tileScale = tile.width > 0 ? shape.width / tile.width : 1
             let cardScale = cardSize.width > 0 ? shape.width / cardSize.width : 1
-            let shapeCornerRadius = expanded ? Self.cardCornerRadius : OspaStyle.tileCornerRadius
+            let shapeCornerRadius = expanded ? Self.cardCornerRadius : LidoStyle.tileCornerRadius
 
             if isVisible {
                 ZStack {
@@ -61,7 +61,7 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                     // tiles behind do not shine through. Fades out while landing, so it never doubles the tile's glass.
                     // Only the opacity gets its own timing (scoped), the frame follows the shared animation.
                     Color.clear
-                        .glassEffect(.regular.tint(OspaStyle.navy.opacity(0.45)),
+                        .glassEffect(.regular.tint(LidoStyle.navy.opacity(0.45)),
                                      in: RoundedRectangle(cornerRadius: shapeCornerRadius, style: .continuous))
                         .animation(expanded ? nil : .easeIn(duration: 0.1).delay(0.1)) { $0.opacity(expanded ? 1 : 0) }
                         .frame(width: shape.width, height: shape.height)

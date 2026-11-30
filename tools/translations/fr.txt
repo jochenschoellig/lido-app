@@ -175,7 +175,7 @@
 183|Violet
 184|Eau trop froide pour l’unité BlueClear
 185|Délai de la couverture dépassé
-186|Ospa se connecte à votre régulateur de piscine sur le réseau local.
+186|Lido se connecte à votre régulateur de piscine sur le réseau local.
 187|Ouverte
 188|Fermée
 189|Partiellement ouverte

@@ -175,7 +175,7 @@
 183|Violet
 184|Vandet er for koldt til BlueClear-anlægget
 185|Overdækningens tidsgrænse overskredet
-186|Ospa opretter forbindelse til din poolstyring på det lokale netværk.
+186|Lido opretter forbindelse til din poolstyring på det lokale netværk.
 187|Åben
 188|Lukket
 189|Delvist åben

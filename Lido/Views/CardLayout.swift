@@ -4,7 +4,7 @@ import SwiftUI
 /// starts below the X, the large control fills the middle, and the bottom row with the large buttons has the same
 /// height and position in every card, 20 pt above the bottom edge. There is no status line: a message
 /// ("Wird übernommen …", an error, a lock) temporarily replaces the detail line under the big value.
-extension OspaStyle {
+extension LidoStyle {
     static let cardPadding: CGFloat = 20
     /// Below the X (or back and save buttons), so the header never runs into them.
     static var cardTopPadding: CGFloat { CardCloseButton.inset + CardCloseButton.diameter }
@@ -20,14 +20,14 @@ extension OspaStyle {
 extension View {
     /// Padding of a card's content: below the X at the top, `cardPadding` elsewhere.
     func cardContentPadding() -> some View {
-        padding(.top, OspaStyle.cardTopPadding)
-            .padding([.horizontal, .bottom], OspaStyle.cardPadding)
+        padding(.top, LidoStyle.cardTopPadding)
+            .padding([.horizontal, .bottom], LidoStyle.cardPadding)
     }
 
     /// The bottom row of a card, always `cardControlHeight` high, also when it is empty.
     func cardControlRow() -> some View {
         frame(maxWidth: .infinity)
-            .frame(height: OspaStyle.cardControlHeight)
+            .frame(height: LidoStyle.cardControlHeight)
     }
 }
 
@@ -45,12 +45,12 @@ struct CardHeader<Title: View, Value: View, Detail: View>: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
             value
-                .font(OspaStyle.cardValueFont)
+                .font(LidoStyle.cardValueFont)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             // A fixed frame on an empty view alone would reserve nothing, hence the clear color.
             Color.clear
-                .frame(height: OspaStyle.cardDetailHeight)
+                .frame(height: LidoStyle.cardDetailHeight)
                 .overlay {
                     detail
                         .font(.subheadline)
@@ -113,7 +113,7 @@ struct CardSegmentedSwitch<Value: Hashable>: View {
             }
         }
         .padding(4)
-        .frame(height: OspaStyle.cardControlHeight)
+        .frame(height: LidoStyle.cardControlHeight)
         .glassEffect(.regular, in: .capsule)
         .opacity(isEnabled ? 1 : 0.4)
         .animation(.snappy, value: selection)

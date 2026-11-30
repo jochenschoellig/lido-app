@@ -41,7 +41,7 @@ struct AccessoryTile: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(OspaStyle.tileTitleFont)
+                    .font(LidoStyle.tileTitleFont)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 HStack(spacing: 4) {
@@ -54,7 +54,7 @@ struct AccessoryTile: View {
             }
         }
         .foregroundStyle(isActive ? Color.black.opacity(0.85) : .white)
-        .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: LidoStyle.tileContentHeight, maxHeight: LidoStyle.tileContentHeight, alignment: .leading)
         .padding(14)
         .tileBackground(isActive: isActive, interactive: interactive)
         .accessibilityElement(children: .combine)
@@ -74,7 +74,7 @@ struct MeasurementTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(title, systemImage: systemImage)
-                .font(OspaStyle.tileTitleFont)
+                .font(LidoStyle.tileTitleFont)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .foregroundStyle(.white.opacity(0.85))
@@ -98,7 +98,7 @@ struct MeasurementTile: View {
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.white.opacity(0.7))
         }
-        .frame(maxWidth: .infinity, minHeight: OspaStyle.tileContentHeight, maxHeight: OspaStyle.tileContentHeight, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: LidoStyle.tileContentHeight, maxHeight: LidoStyle.tileContentHeight, alignment: .leading)
         .padding(14)
         .tileBackground(isActive: false)
         .accessibilityElement(children: .ignore)
@@ -171,7 +171,7 @@ private struct TileBackground: ViewModifier {
     @Environment(\.tilesReactToTouches) private var reactsToTouches
 
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: LidoStyle.tileCornerRadius, style: .continuous)
         content
             .background { shape.fill(.white.opacity(isActive ? 0.92 : 0)) }
             .glassEffect(.regular.interactive(interactive && reactsToTouches), in: shape)

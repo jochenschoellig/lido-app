@@ -32,7 +32,7 @@ struct TargetTemperatureView: View {
     var body: some View {
         content
             .cardContentPadding()
-            .frame(height: OspaStyle.cardHeight)
+            .frame(height: LidoStyle.cardHeight)
             #if os(macOS)
             .frame(width: 300)
             #endif
@@ -42,7 +42,7 @@ struct TargetTemperatureView: View {
     }
 
     private var content: some View {
-        VStack(spacing: OspaStyle.cardSpacing) {
+        VStack(spacing: LidoStyle.cardSpacing) {
             CardHeader {
                 Text("Solltemperatur")
             } value: {
@@ -56,14 +56,14 @@ struct TargetTemperatureView: View {
             }
 
             FillSlider(value: draft, range: range, step: step, isEnabled: store.canWrite,
-                       fill: [OspaStyle.water, .orange], label: String(localized: "Solltemperatur"),
+                       fill: [LidoStyle.water, .orange], label: String(localized: "Solltemperatur"),
                        valueText: "\(draft.formatted(digits: 1)) Grad", identifier: "targetTemperature.slider") { newValue in
                 change(to: newValue)
             } onDragging: { dragging in
                 isDragging = dragging
                 if !dragging { scheduleSend() }
             }
-            .frame(width: OspaStyle.cardSliderWidth)
+            .frame(width: LidoStyle.cardSliderWidth)
             .frame(minHeight: 130, maxHeight: .infinity)
 
             HStack(spacing: 52) {
@@ -130,7 +130,7 @@ struct TargetTemperatureView: View {
             Image(systemName: systemImage)
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(atLimit || !store.canWrite ? .tertiary : .primary)
-                .frame(width: OspaStyle.cardControlHeight, height: OspaStyle.cardControlHeight)
+                .frame(width: LidoStyle.cardControlHeight, height: LidoStyle.cardControlHeight)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .contentShape(.circle)
         }

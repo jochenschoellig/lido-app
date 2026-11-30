@@ -175,7 +175,7 @@
 183|Violet
 184|Water te koud voor de BlueClear-installatie
 185|Tijdoverschrijding van de afdekking
-186|Ospa maakt via het lokale netwerk verbinding met je zwembadbesturing.
+186|Lido maakt via het lokale netwerk verbinding met je zwembadbesturing.
 187|Open
 188|Dicht
 189|Gedeeltelijk open

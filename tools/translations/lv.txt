@@ -175,7 +175,7 @@
 183|Violeta
 184|Ūdens BlueClear iekārtai ir pārāk auksts
 185|Pārsega laika pārsniegums
-186|Ospa lokālajā tīklā izveido savienojumu ar jūsu baseina kontrolleri.
+186|Lido lokālajā tīklā izveido savienojumu ar jūsu baseina kontrolleri.
 187|Atvērts
 188|Aizvērts
 189|Daļēji atvērts

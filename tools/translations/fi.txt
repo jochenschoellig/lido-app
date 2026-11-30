@@ -175,7 +175,7 @@
 183|Violetti
 184|Vesi liian kylmää BlueClear-laitteelle
 185|Kannen aikakatkaisu
-186|Ospa muodostaa yhteyden allasohjaimeesi lähiverkossa.
+186|Lido muodostaa yhteyden allasohjaimeesi lähiverkossa.
 187|Auki
 188|Kiinni
 189|Osittain auki

@@ -175,7 +175,7 @@
 183|Fiolett
 184|Vannet er for kaldt for BlueClear-anlegget
 185|Tidsavbrudd for bassengdekket
-186|Ospa kobler til bassengstyringen din på det lokale nettverket.
+186|Lido kobler til bassengstyringen din på det lokale nettverket.
 187|Åpen
 188|Lukket
 189|Delvis åpen

@@ -47,7 +47,7 @@ struct SettingsView: View {
                     // Like Apple's own "Version 26.1 (23B85)": version and build number, plus the commit it was built
                     // from (written by the "Stamp Build Number" build phase).
                     LabeledContent("Version", value: Self.version)
-                    if let commit = Bundle.main.object(forInfoDictionaryKey: "OspaCommit") as? String {
+                    if let commit = Bundle.main.object(forInfoDictionaryKey: "LidoCommit") as? String {
                         LabeledContent {
                             Text(commit).textSelection(.enabled)
                         } label: {

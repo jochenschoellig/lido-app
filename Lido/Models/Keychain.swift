@@ -3,7 +3,7 @@ import Security
 
 /// Stores the optional controller password in the Keychain (never in UserDefaults).
 enum Keychain {
-    private static let service = "local.ospa.app"
+    private static let service = "com.incentivests.lido"
     private static let account = "controllerPassword"
 
     private static var baseQuery: [String: Any] {

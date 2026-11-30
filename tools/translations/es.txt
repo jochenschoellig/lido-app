@@ -175,7 +175,7 @@
 183|Violeta
 184|Agua demasiado fría para el equipo BlueClear
 185|Tiempo de la cubierta excedido
-186|Ospa se conecta a tu controlador de piscina en la red local.
+186|Lido se conecta a tu controlador de piscina en la red local.
 187|Abierta
 188|Cerrada
 189|Parcialmente abierta

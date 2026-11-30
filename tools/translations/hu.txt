@@ -175,7 +175,7 @@
 183|Ibolya
 184|A víz túl hideg a BlueClear-berendezéshez
 185|A takaró időtúllépése
-186|Az Ospa a helyi hálózaton csatlakozik a medencevezérlődhöz.
+186|A Lido a helyi hálózaton csatlakozik a medencevezérlődhöz.
 187|Nyitva
 188|Zárva
 189|Részben nyitva

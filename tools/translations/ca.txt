@@ -175,7 +175,7 @@
 183|Violeta
 184|Aigua massa freda per a l’equip BlueClear
 185|Temps de la coberta excedit
-186|Ospa es connecta al controlador de la piscina a la xarxa local.
+186|Lido es connecta al controlador de la piscina a la xarxa local.
 187|Oberta
 188|Tancada
 189|Parcialment oberta

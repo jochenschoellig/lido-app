@@ -6,7 +6,7 @@ import glob, json, os
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(os.path.dirname(here))
 catalogs = [os.path.join(root, p) for p in
-            ["Ospa/Localizable.xcstrings", "OspaKit/Sources/OspaKit/Localizable.xcstrings", "Ospa/InfoPlist.xcstrings"]]
+            ["Lido/Localizable.xcstrings", "OspaKit/Sources/OspaKit/Localizable.xcstrings", "Lido/InfoPlist.xcstrings"]]
 stale = set()
 for path in catalogs:
     catalog = json.load(open(path, encoding="utf-8"))

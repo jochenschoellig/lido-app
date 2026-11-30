@@ -175,7 +175,7 @@
 183|Violet
 184|Apa este prea rece pentru instalația BlueClear
 185|Timpul acoperirii a fost depășit
-186|Ospa se conectează la controlerul piscinei tale în rețeaua locală.
+186|Lido se conectează la controlerul piscinei tale în rețeaua locală.
 187|Deschisă
 188|Închisă
 189|Parțial deschisă
