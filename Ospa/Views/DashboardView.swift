@@ -6,6 +6,10 @@ struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
     @State private var showsTargetTemperature = false
+    /// While a card is open, the dashboard keeps its layout: when the pump stopped, the winter card replaced the
+    /// water tiles, the tiles moved and the Mac popover attached to the filter pump tile moved with them (user
+    /// report, 2026-11-30). Holds the old `waterValuesValid` until all cards are closed.
+    @State private var heldWaterTilesShown: Bool?
     /// True while the temperature card is on screen, including its closing animation.
     @State private var temperatureCardVisible = false
     /// The tapped temperature tile (or winter card) in global coordinates; the card grows out of it.
@@ -130,6 +134,13 @@ struct DashboardView: View {
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
         // light; overriding only the environment let it switch colors while scrolling (iPhone Duo outer display).
         .preferredColorScheme(.dark)
+        .onChange(of: state.waterValuesValid) { old, _ in
+            if anyCardOpen, heldWaterTilesShown == nil { heldWaterTilesShown = old }
+        }
+        .onChange(of: anyCardOpen) { _, open in
+            guard !open, heldWaterTilesShown != nil else { return }
+            withAnimation(.smooth) { heldWaterTilesShown = nil }
+        }
     }
 
     /// No section headings (user request): water values and controls share one grid of equally sized tiles.
@@ -145,12 +156,12 @@ struct DashboardView: View {
         // No GlassEffectContainer around the tiles: inside one, the glass ignores `scaleEffect`, so a pressed tile
         // shrank its content and bright fill but not its glass (double edge, user report).
         VStack(spacing: OspaStyle.spacing) {
-            if !state.waterValuesValid {
+            if !waterTilesShown {
                 // In winter, this card is the way to the target temperature.
                 temperatureButton(id: "card.waterValuesPaused") { temperatureSource }
             }
             LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
-                if state.waterValuesValid { waterTiles }
+                if waterTilesShown { waterTiles }
                 controlTiles
             }
         }
@@ -184,13 +195,21 @@ struct DashboardView: View {
     /// The tile that opens the target temperature: the temperature tile, or the winter card while the water
     /// values are invalid. Also drawn by the overlay, which grows a copy of it into the card.
     @ViewBuilder private var temperatureSource: some View {
-        if state.waterValuesValid {
+        if waterTilesShown {
             MeasurementTile(title: String(localized: "Temperatur"), value: format(state.waterTemperature, 1), unit: "°C",
                             target: state.targetTemperature.map { $0.formatted(digits: 1) },
                             systemImage: "thermometer.and.liquid.waves")
         } else {
             WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
         }
+    }
+
+    /// The four water tiles, or the winter card instead (see `heldWaterTilesShown`).
+    private var waterTilesShown: Bool { heldWaterTilesShown ?? state.waterValuesValid }
+
+    /// A card is open or still closing; on the Mac also an open popover.
+    private var anyCardOpen: Bool {
+        anyCardVisible || showsTargetTemperature || showsLight || showsCover || showsFilter
     }
 
     private var anyCardVisible: Bool {
@@ -310,7 +329,7 @@ struct DashboardView: View {
                 // When the pump stops, the temperature tile is replaced by the winter card (or the other way round).
                 // The leaving one may report its old frame last, and the card then grew out of the wrong place
                 // (user report, 2026-11-29): only the one that is shown sets the source.
-                if (id == "card.waterValuesPaused") == !state.waterValuesValid { temperatureSourceFrame = frame }
+                if (id == "card.waterValuesPaused") == !waterTilesShown { temperatureSourceFrame = frame }
             }
             #endif
             #if os(macOS)
