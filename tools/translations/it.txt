@@ -175,7 +175,7 @@
 183|Viola
 184|Acqua troppo fredda per l’impianto BlueClear
 185|Tempo della copertura scaduto
-186|Ospa si collega alla centralina della piscina sulla rete locale.
+186|Lido si collega alla centralina della piscina sulla rete locale.
 187|Aperta
 188|Chiusa
 189|Parzialmente aperta

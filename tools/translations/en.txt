@@ -175,7 +175,7 @@
 183|Violet
 184|Water too cold for the BlueClear unit
 185|Cover timeout
-186|Ospa connects to your pool controller on the local network.
+186|Lido connects to your pool controller on the local network.
 187|Open
 188|Closed
 189|Partly open

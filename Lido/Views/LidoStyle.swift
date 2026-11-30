@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Shared colors and metrics. Ospa navy is the brand color from the original web app.
-enum OspaStyle {
+/// Shared colors and metrics. Ospa navy is the brand color of the controller's web app, kept for recognition.
+enum LidoStyle {
     static let navy = Color("OspaNavy")
     static let water = Color(red: 0x1F / 255, green: 0x7A / 255, blue: 0xB8 / 255)
     static let tileCornerRadius: CGFloat = 24
@@ -25,7 +25,7 @@ enum OspaStyle {
 struct PoolBackground: View {
     var body: some View {
         LinearGradient(
-            colors: [OspaStyle.navy, Color(red: 0.10, green: 0.27, blue: 0.47), OspaStyle.water],
+            colors: [LidoStyle.navy, Color(red: 0.10, green: 0.27, blue: 0.47), LidoStyle.water],
             startPoint: .top,
             endPoint: .bottom
         )

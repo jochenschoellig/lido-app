@@ -33,7 +33,7 @@ struct MessagesBanner: View {
             .padding(16)
             .frame(maxWidth: .infinity)
             .glassEffect(.regular.tint(hasFault ? .red.opacity(0.75) : .orange.opacity(0.75)).interactive(),
-                         in: RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous))
+                         in: RoundedRectangle(cornerRadius: LidoStyle.tileCornerRadius, style: .continuous))
         }
         .buttonStyle(.plain)
         .sheet(isPresented: $showsList) {

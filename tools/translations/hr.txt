@@ -175,7 +175,7 @@
 183|Ljubičasta
 184|Voda je prehladna za uređaj BlueClear
 185|Prekoračenje vremena pokrova
-186|Ospa se u lokalnoj mreži povezuje s upravljačem vašeg bazena.
+186|Lido se u lokalnoj mreži povezuje s upravljačem vašeg bazena.
 187|Otvoreno
 188|Zatvoreno
 189|Djelomično otvoreno

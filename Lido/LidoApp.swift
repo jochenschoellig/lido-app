@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct OspaApp: App {
+struct LidoApp: App {
     @State private var store = PoolStore(mode: AppSettings.initialMode)
     @Environment(\.scenePhase) private var scenePhase
 

@@ -16,24 +16,24 @@
 			containerPortal = A100000000000000000000C0 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A10000000000000000000080;
-			remoteInfo = Ospa;
+			remoteInfo = Lido;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A10000000000000000000030 /* Ospa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ospa.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B10000000000000000000030 /* OspaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OspaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000030 /* Lido.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lido.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000030 /* LidoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LidoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A10000000000000000000040 /* Ospa */ = {
+		A10000000000000000000040 /* Lido */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Ospa;
+			path = Lido;
 			sourceTree = "<group>";
 		};
-		B10000000000000000000040 /* OspaUITests */ = {
+		B10000000000000000000040 /* LidoUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = OspaUITests;
+			path = LidoUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -60,8 +60,8 @@
 		A10000000000000000000060 = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000040 /* Ospa */,
-				B10000000000000000000040 /* OspaUITests */,
+				A10000000000000000000040 /* Lido */,
+				B10000000000000000000040 /* LidoUITests */,
 				A10000000000000000000070 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -69,8 +69,8 @@
 		A10000000000000000000070 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000030 /* Ospa.app */,
-				B10000000000000000000030 /* OspaUITests.xctest */,
+				A10000000000000000000030 /* Lido.app */,
+				B10000000000000000000030 /* LidoUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -78,9 +78,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A10000000000000000000080 /* Ospa */ = {
+		A10000000000000000000080 /* Lido */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A100000000000000000000A0 /* Build configuration list for PBXNativeTarget "Ospa" */;
+			buildConfigurationList = A100000000000000000000A0 /* Build configuration list for PBXNativeTarget "Lido" */;
 			buildPhases = (
 				A10000000000000000000090 /* Sources */,
 				A10000000000000000000050 /* Frameworks */,
@@ -92,19 +92,19 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000040 /* Ospa */,
+				A10000000000000000000040 /* Lido */,
 			);
-			name = Ospa;
+			name = Lido;
 			packageProductDependencies = (
 				A10000000000000000000020 /* OspaKit */,
 			);
-			productName = Ospa;
-			productReference = A10000000000000000000030 /* Ospa.app */;
+			productName = Lido;
+			productReference = A10000000000000000000030 /* Lido.app */;
 			productType = "com.apple.product-type.application";
 		};
-		B10000000000000000000080 /* OspaUITests */ = {
+		B10000000000000000000080 /* LidoUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B100000000000000000000A0 /* Build configuration list for PBXNativeTarget "OspaUITests" */;
+			buildConfigurationList = B100000000000000000000A0 /* Build configuration list for PBXNativeTarget "LidoUITests" */;
 			buildPhases = (
 				B10000000000000000000090 /* Sources */,
 				B10000000000000000000050 /* Frameworks */,
@@ -116,11 +116,11 @@
 				B10000000000000000000060 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				B10000000000000000000040 /* OspaUITests */,
+				B10000000000000000000040 /* LidoUITests */,
 			);
-			name = OspaUITests;
-			productName = OspaUITests;
-			productReference = B10000000000000000000030 /* OspaUITests.xctest */;
+			name = LidoUITests;
+			productName = LidoUITests;
+			productReference = B10000000000000000000030 /* LidoUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -138,7 +138,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A100000000000000000000D0 /* Build configuration list for PBXProject "Ospa" */;
+			buildConfigurationList = A100000000000000000000D0 /* Build configuration list for PBXProject "Lido" */;
 			developmentRegion = de;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -180,8 +180,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A10000000000000000000080 /* Ospa */,
-				B10000000000000000000080 /* OspaUITests */,
+				A10000000000000000000080 /* Lido */,
+				B10000000000000000000080 /* LidoUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -221,7 +221,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Build number = commits on HEAD (on main: rises with every merge), plus the short commit for the About section.\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif git -C \"${SRCROOT}\" rev-parse --git-dir >/dev/null 2>&1; then\n  build=$(git -C \"${SRCROOT}\" rev-list --count HEAD)\n  commit=$(git -C \"${SRCROOT}\" rev-parse --short HEAD)\n  git -C \"${SRCROOT}\" diff --quiet HEAD -- || commit=\"${commit}-dirty\"\n  /usr/libexec/PlistBuddy -c \"Set :CFBundleVersion ${build}\" \"$plist\"\n  /usr/libexec/PlistBuddy -c \"Delete :OspaCommit\" \"$plist\" 2>/dev/null || true\n  /usr/libexec/PlistBuddy -c \"Add :OspaCommit string ${commit}\" \"$plist\"\nfi\n";
+			shellScript = "# Build number = commits on HEAD (on main: rises with every merge), plus the short commit for the About section.\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif git -C \"${SRCROOT}\" rev-parse --git-dir >/dev/null 2>&1; then\n  build=$(git -C \"${SRCROOT}\" rev-list --count HEAD)\n  commit=$(git -C \"${SRCROOT}\" rev-parse --short HEAD)\n  git -C \"${SRCROOT}\" diff --quiet HEAD -- || commit=\"${commit}-dirty\"\n  /usr/libexec/PlistBuddy -c \"Set :CFBundleVersion ${build}\" \"$plist\"\n  /usr/libexec/PlistBuddy -c \"Delete :LidoCommit\" \"$plist\" 2>/dev/null || true\n  /usr/libexec/PlistBuddy -c \"Add :LidoCommit string ${commit}\" \"$plist\"\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -246,7 +246,7 @@
 /* Begin PBXTargetDependency section */
 		B10000000000000000000060 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A10000000000000000000080 /* Ospa */;
+			target = A10000000000000000000080 /* Lido */;
 			targetProxy = B10000000000000000000070 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -306,10 +306,10 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Config/Ospa-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Ospa;
+				INFOPLIST_FILE = "Config/Lido-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lido;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Ospa verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Lido verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
@@ -346,10 +346,10 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Config/Ospa-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Ospa;
+				INFOPLIST_FILE = "Config/Lido-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Lido;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Ospa verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Lido verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
@@ -388,7 +388,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Ospa;
+				TEST_TARGET_NAME = Lido;
 			};
 			name = Debug;
 		};
@@ -408,14 +408,14 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Ospa;
+				TEST_TARGET_NAME = Lido;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A100000000000000000000A0 /* Build configuration list for PBXNativeTarget "Ospa" */ = {
+		A100000000000000000000A0 /* Build configuration list for PBXNativeTarget "Lido" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A100000000000000000000F3 /* Debug */,
@@ -424,7 +424,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A100000000000000000000D0 /* Build configuration list for PBXProject "Ospa" */ = {
+		A100000000000000000000D0 /* Build configuration list for PBXProject "Lido" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A100000000000000000000F1 /* Debug */,
@@ -433,7 +433,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		B100000000000000000000A0 /* Build configuration list for PBXNativeTarget "OspaUITests" */ = {
+		B100000000000000000000A0 /* Build configuration list for PBXNativeTarget "LidoUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				B100000000000000000000F3 /* Debug */,

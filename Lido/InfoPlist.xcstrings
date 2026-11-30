@@ -7,7 +7,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa"
+            "value" : "Lido"
           }
         }
       }
@@ -18,157 +18,157 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung."
+            "value" : "Lido verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa connects to your pool controller on the local network."
+            "value" : "Lido connects to your pool controller on the local network."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa se connecte à votre régulateur de piscine sur le réseau local."
+            "value" : "Lido se connecte à votre régulateur de piscine sur le réseau local."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa se conecta a tu controlador de piscina en la red local."
+            "value" : "Lido se conecta a tu controlador de piscina en la red local."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa es connecta al controlador de la piscina a la xarxa local."
+            "value" : "Lido es connecta al controlador de la piscina a la xarxa local."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa si collega alla centralina della piscina sulla rete locale."
+            "value" : "Lido si collega alla centralina della piscina sulla rete locale."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Ospa liga-se ao controlador da piscina na rede local."
+            "value" : "O Lido liga-se ao controlador da piscina na rede local."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa maakt via het lokale netwerk verbinding met je zwembadbesturing."
+            "value" : "Lido maakt via het lokale netwerk verbinding met je zwembadbesturing."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa ansluter till din poolstyrenhet i det lokala nätverket."
+            "value" : "Lido ansluter till din poolstyrenhet i det lokala nätverket."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa opretter forbindelse til din poolstyring på det lokale netværk."
+            "value" : "Lido opretter forbindelse til din poolstyring på det lokale netværk."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa kobler til bassengstyringen din på det lokale nettverket."
+            "value" : "Lido kobler til bassengstyringen din på det lokale nettverket."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa muodostaa yhteyden allasohjaimeesi lähiverkossa."
+            "value" : "Lido muodostaa yhteyden allasohjaimeesi lähiverkossa."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa łączy się ze sterownikiem basenu w sieci lokalnej."
+            "value" : "Lido łączy się ze sterownikiem basenu w sieci lokalnej."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa se v místní síti připojuje k řídicí jednotce vašeho bazénu."
+            "value" : "Lido se v místní síti připojuje k řídicí jednotce vašeho bazénu."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa sa v lokálnej sieti pripája k riadiacej jednotke vášho bazéna."
+            "value" : "Lido sa v lokálnej sieti pripája k riadiacej jednotke vášho bazéna."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Ospa a helyi hálózaton csatlakozik a medencevezérlődhöz."
+            "value" : "A Lido a helyi hálózaton csatlakozik a medencevezérlődhöz."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa se conectează la controlerul piscinei tale în rețeaua locală."
+            "value" : "Lido se conectează la controlerul piscinei tale în rețeaua locală."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa se u lokalnoj mreži povezuje s upravljačem vašeg bazena."
+            "value" : "Lido se u lokalnoj mreži povezuje s upravljačem vašeg bazena."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa se v lokalnem omrežju poveže s krmilnikom vašega bazena."
+            "value" : "Lido se v lokalnem omrežju poveže s krmilnikom vašega bazena."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa се свързва с контролера на басейна ви в локалната мрежа."
+            "value" : "Lido се свързва с контролера на басейна ви в локалната мрежа."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa підключається до контролера вашого басейну в локальній мережі."
+            "value" : "Lido підключається до контролера вашого басейну в локальній мережі."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa подключается к контроллеру вашего бассейна в локальной сети."
+            "value" : "Lido подключается к контроллеру вашего бассейна в локальной сети."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa ühendub kohtvõrgus sinu basseini juhtseadmega."
+            "value" : "Lido ühendub kohtvõrgus sinu basseini juhtseadmega."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa lokālajā tīklā izveido savienojumu ar jūsu baseina kontrolleri."
+            "value" : "Lido lokālajā tīklā izveido savienojumu ar jūsu baseina kontrolleri."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ospa vietiniame tinkle prisijungia prie jūsų baseino valdiklio."
+            "value" : "Lido vietiniame tinkle prisijungia prie jūsų baseino valdiklio."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η Ospa συνδέεται με τον ελεγκτή της πισίνας σας στο τοπικό δίκτυο."
+            "value" : "Το Lido συνδέεται με τον ελεγκτή της πισίνας σας στο τοπικό δίκτυο."
           }
         }
       }

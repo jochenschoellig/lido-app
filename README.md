@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/images/app-icon.png" width="128" alt="Ospa app icon">
+<img src="docs/images/app-icon.png" width="128" alt="Lido app icon">
 
-# Ospa
+# Lido
 
-**Your Ospa pool, as a real app on iPhone, iPad and Mac.**
+**Pool control for Ospa pools, as a real app on iPhone, iPad and Mac.**
 
 A native companion app for the **Ospa‑CompactControl® Web S** pool controller:
 water values, messages, target temperature, filter pump, light and cover, without a browser.
@@ -27,7 +27,7 @@ water values, messages, target temperature, filter pump, light and cover, withou
 </div>
 
 > [!IMPORTANT]
-> **This is an unofficial app.** It is not made, endorsed or supported by Ospa Schwimmbadtechnik.
+> **Lido is an unofficial app.** It is not made, endorsed or supported by Ospa Schwimmbadtechnik.
 > It talks to your controller the same way Ospa's own web app does, on your local network.
 > Ospa and CompactControl are trademarks of their respective owners.
 
@@ -43,7 +43,7 @@ You have a pool with an **Ospa‑CompactControl® Web S**, the controller with a
 on your home network. You want to check the water and switch things **quickly, from the couch or the pool side**,
 on the devices you already use.
 
-Ospa gives you exactly that, as an app that feels like it was made by Apple:
+Lido gives you exactly that, as an app that feels like it was made by Apple:
 
 | | |
 |---|---|
@@ -56,9 +56,9 @@ Ospa gives you exactly that, as an app that feels like it was made by Apple:
 
 ## ✨ Why not just use the web app?
 
-The controller's web app works, but it is a web page on a local IP address. Ospa turns it into an app.
+The controller's web app works, but it is a web page on a local IP address. Lido turns it into an app.
 
-| | Ospa web app (browser) | This app |
+| | Ospa web app (browser) | Lido |
 |---|---|---|
 | **Opening it** | Type or bookmark an IP address; browsers warn that the page is “not secure”[^http] | Tap the app icon. It connects by itself. |
 | **Devices** | A browser tab | Native app for iPhone, iPad and Mac |
@@ -147,7 +147,7 @@ All screenshots use the built‑in demo data.
 <br>
 
 1. Install **Xcode 27.2** or later.
-2. Open `Ospa.xcodeproj` and choose the **Ospa** scheme.
+2. Open `Lido.xcodeproj` and choose the **Lido** scheme.
 3. Pick your iPhone, iPad or **My Mac** and press **Run**.
 
 The controller logic lives in the Swift package `OspaKit`, which you can test on its own:
@@ -186,7 +186,7 @@ cd OspaKit && swift test
 ```mermaid
 flowchart LR
     subgraph home["🏠 Your home network"]
-        app["📱 Ospa app<br/>iPhone · iPad · Mac"]
+        app["📱 Lido<br/>iPhone · iPad · Mac"]
         ctl["🎛️ Ospa-CompactControl® Web S"]
         app <-- "WebSocket · JSON<br/>live updates and commands" --> ctl
     end
@@ -207,9 +207,9 @@ flowchart LR
 
 | Path | What it is |
 |---|---|
-| `Ospa/` | The SwiftUI app for iPhone, iPad and Mac |
+| `Lido/` | The SwiftUI app for iPhone, iPad and Mac |
 | `OspaKit/` | Swift package with the controller protocol, state model and commands, no UI |
-| `OspaUITests/` | UI tests with the demo data |
+| `LidoUITests/` | UI tests with the demo data |
 | `docs/` | Specification and notes on the controller's interface |
 | `tools/` | Helper scripts, e.g. a fake controller for testing commands without touching a real pool |
 

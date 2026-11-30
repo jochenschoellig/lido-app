@@ -175,7 +175,7 @@
 183|Violett
 184|Wasser zu kalt für BlueClear-Anlage
 185|Zeitüberschreitung der Abdeckung
-186|NSLocalNetworkUsageDescription=Ospa verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.
+186|NSLocalNetworkUsageDescription=Lido verbindet sich im lokalen Netzwerk mit deiner Poolsteuerung.
 187|Offen
 188|Geschlossen
 189|Teilweise offen

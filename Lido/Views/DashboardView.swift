@@ -34,7 +34,7 @@ struct DashboardView: View {
     @State private var showedFirstState = false
 
     private var state: PoolState { store.state }
-    private let columns = [GridItem(.adaptive(minimum: OspaStyle.tileMinWidth), spacing: OspaStyle.spacing)]
+    private let columns = [GridItem(.adaptive(minimum: LidoStyle.tileMinWidth), spacing: LidoStyle.spacing)]
 
     var body: some View {
         NavigationStack {
@@ -158,12 +158,12 @@ struct DashboardView: View {
 
         // No GlassEffectContainer around the tiles: inside one, the glass ignores `scaleEffect`, so a pressed tile
         // shrank its content and bright fill but not its glass (double edge, user report).
-        VStack(spacing: OspaStyle.spacing) {
+        VStack(spacing: LidoStyle.spacing) {
             if !waterTilesShown {
                 // In winter, this card is the way to the target temperature.
                 temperatureButton(id: "card.waterValuesPaused") { temperatureSource }
             }
-            LazyVGrid(columns: columns, spacing: OspaStyle.spacing) {
+            LazyVGrid(columns: columns, spacing: LidoStyle.spacing) {
                 if waterTilesShown { waterTiles }
                 controlTiles
             }
@@ -235,7 +235,7 @@ struct DashboardView: View {
     private func filterTileFace(at date: Date) -> some View {
         AccessoryTile(title: String(localized: "Filterpumpe"), status: FilterText.tile(state, at: date),
                       systemImage: state.filterRunning ? "fanblades.fill" : "fanblades.slash.fill",
-                      isActive: state.filterRunning, activeTint: OspaStyle.water,
+                      isActive: state.filterRunning, activeTint: LidoStyle.water,
                       symbolAnimates: state.filterRunning,
                       accessibilityStatus: FilterText.full(state, at: date))
     }
@@ -246,7 +246,7 @@ struct DashboardView: View {
             TimelineView(.everyMinute) { context in
                 filterTileFace(at: context.date)
             }
-            .contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+            .contentShape(.rect(cornerRadius: LidoStyle.tileCornerRadius))
         }
         .buttonStyle(.plain)
         .accessibilityHint("Filterpumpe schalten")
@@ -269,13 +269,13 @@ struct DashboardView: View {
                              status: CoverText.tile(situation),
                              systemImage: closedSymbol ? "window.shade.closed" : "window.shade.open",
                              isActive: !situation.isClosed,
-                             activeTint: situation.isMoving ? .red : OspaStyle.water)
+                             activeTint: situation.isMoving ? .red : LidoStyle.water)
     }
 
     /// Tapping opens `CoverView` (growing out of the tile on iOS, popover on the Mac). Never a direct action.
     private var coverTile: some View {
         Button { showsCover = true } label: {
-            coverTileFace.contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+            coverTileFace.contentShape(.rect(cornerRadius: LidoStyle.tileCornerRadius))
         }
         .buttonStyle(.plain)
         .accessibilityHint("Zeigt die Abdeckung")
@@ -305,7 +305,7 @@ struct DashboardView: View {
     /// (user request, differs from Apple Home where tapping the name opens the controls).
     private var lightTile: some View {
         lightTileFace
-            .contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+            .contentShape(.rect(cornerRadius: LidoStyle.tileCornerRadius))
             .scaleEffect(lightTilePressed ? 0.95 : 1)
             .animation(.snappy(duration: 0.2), value: lightTilePressed)
             .onTapGesture {
@@ -335,7 +335,7 @@ struct DashboardView: View {
     private func temperatureButton(id: String, @ViewBuilder label: () -> some View) -> some View {
         // The whole tile is tappable, not only its text and symbol.
         Button { showsTargetTemperature = true } label: {
-            label().contentShape(.rect(cornerRadius: OspaStyle.tileCornerRadius))
+            label().contentShape(.rect(cornerRadius: LidoStyle.tileCornerRadius))
         }
             .buttonStyle(.plain)
             .accessibilityHint("Solltemperatur ändern")
@@ -439,7 +439,7 @@ private struct StaleBanner: View {
         .foregroundStyle(.white)
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular.tint(.gray.opacity(0.6)), in: RoundedRectangle(cornerRadius: OspaStyle.tileCornerRadius, style: .continuous))
+        .glassEffect(.regular.tint(.gray.opacity(0.6)), in: RoundedRectangle(cornerRadius: LidoStyle.tileCornerRadius, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 

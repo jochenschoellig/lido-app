@@ -1,4 +1,4 @@
-# Fake Ospa controller for testing writes without the real installation.
+# Fake Ospa controller for testing the Lido app's writes without the real installation.
 #
 # Listens on 127.0.0.1:56525/user, accepts any login, sends the captured snapshot and logs every frame
 # it receives. A write like {"m_TempSoll_1": 28.2} is confirmed by broadcasting the new value, as the real

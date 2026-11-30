@@ -33,7 +33,7 @@ struct LightSceneEditor: View {
     }
 
     var body: some View {
-        VStack(spacing: OspaStyle.cardSpacing) {
+        VStack(spacing: LidoStyle.cardSpacing) {
             // Like the other cards: what is edited on top, the values in the big line and the detail line.
             CardHeader {
                 (draft.colorChange ? Text("Szene \(scene + 1) · Tempo") : Text("Szene \(scene + 1) · Farbe"))
@@ -57,7 +57,7 @@ struct LightSceneEditor: View {
                     } onDragging: { dragging in
                         if !dragging { previewNow() }
                     }
-                    .frame(width: OspaStyle.cardSliderWidth)
+                    .frame(width: LidoStyle.cardSliderWidth)
                 } else {
                     HueSlider(hue: hue, isEnabled: store.canWrite) { value in
                         hue = value
@@ -66,7 +66,7 @@ struct LightSceneEditor: View {
                     } onDragging: { dragging in
                         if !dragging { previewNow() }
                     }
-                    .frame(width: OspaStyle.cardSliderWidth)
+                    .frame(width: LidoStyle.cardSliderWidth)
                     FillSlider(value: Double(draft.white), range: 0...255, step: 13, isEnabled: store.canWrite,
                                fill: Self.whiteFill, label: String(localized: "Weiß"),
                                valueText: "\(percent(draft.white))", identifier: "lightScene.white") { value in
@@ -75,7 +75,7 @@ struct LightSceneEditor: View {
                     } onDragging: { dragging in
                         if !dragging { previewNow() }
                     }
-                    .frame(width: OspaStyle.cardSliderWidth)
+                    .frame(width: LidoStyle.cardSliderWidth)
                 }
             }
             .frame(minHeight: 130, maxHeight: .infinity)

@@ -175,7 +175,7 @@
 183|Fioletowy
 184|Woda za zimna dla urządzenia BlueClear
 185|Przekroczenie czasu przykrycia
-186|Ospa łączy się ze sterownikiem basenu w sieci lokalnej.
+186|Lido łączy się ze sterownikiem basenu w sieci lokalnej.
 187|Otwarte
 188|Zamknięte
 189|Częściowo otwarte

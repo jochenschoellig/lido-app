@@ -27,7 +27,7 @@ struct CoverView: View {
             .cardCloseButton(close)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Abdeckung")
-            .frame(height: OspaStyle.cardHeight)
+            .frame(height: LidoStyle.cardHeight)
             #if os(macOS)
             .frame(width: 300)
             #endif
@@ -48,7 +48,7 @@ struct CoverView: View {
     }
 
     private var content: some View {
-        VStack(spacing: OspaStyle.cardSpacing) {
+        VStack(spacing: LidoStyle.cardSpacing) {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 CardHeader {
                     Text("Abdeckung")
@@ -277,7 +277,7 @@ struct HoldToConfirmButton: View {
             .minimumScaleFactor(0.7)
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity)
-            .frame(height: OspaStyle.cardControlHeight)
+            .frame(height: LidoStyle.cardControlHeight)
             .background(alignment: .leading) {
                 GeometryReader { proxy in
                     Rectangle()

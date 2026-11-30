@@ -175,7 +175,7 @@
 183|Vijolična
 184|Voda je prehladna za napravo BlueClear
 185|Prekoračen čas pokrivala
-186|Ospa se v lokalnem omrežju poveže s krmilnikom vašega bazena.
+186|Lido se v lokalnem omrežju poveže s krmilnikom vašega bazena.
 187|Odprto
 188|Zaprto
 189|Delno odprto

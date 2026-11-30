@@ -20,7 +20,7 @@ struct FilterPumpView: View {
             .cardCloseButton(close)
             .accessibilityElement(children: .contain)
             .accessibilityLabel("Filterpumpe")
-            .frame(height: OspaStyle.cardHeight)
+            .frame(height: LidoStyle.cardHeight)
             #if os(macOS)
             .frame(width: 300)
             #endif
@@ -38,7 +38,7 @@ struct FilterPumpView: View {
     }
 
     private var content: some View {
-        VStack(spacing: OspaStyle.cardSpacing) {
+        VStack(spacing: LidoStyle.cardSpacing) {
             TimelineView(.everyMinute) { context in
                 CardHeader {
                     Text("Filterpumpe")

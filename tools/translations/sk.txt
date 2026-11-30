@@ -175,7 +175,7 @@
 183|Fialová
 184|Voda je pre zariadenie BlueClear príliš studená
 185|Prekročenie času zakrytia
-186|Ospa sa v lokálnej sieti pripája k riadiacej jednotke vášho bazéna.
+186|Lido sa v lokálnej sieti pripája k riadiacej jednotke vášho bazéna.
 187|Otvorené
 188|Zatvorené
 189|Čiastočne otvorené

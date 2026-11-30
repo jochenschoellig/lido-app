@@ -7,9 +7,9 @@ import json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(os.path.dirname(here))
 catalogs = {
-    "app": os.path.join(root, "Ospa/Localizable.xcstrings"),
+    "app": os.path.join(root, "Lido/Localizable.xcstrings"),
     "kit": os.path.join(root, "OspaKit/Sources/OspaKit/Localizable.xcstrings"),
-    "plist": os.path.join(root, "Ospa/InfoPlist.xcstrings"),
+    "plist": os.path.join(root, "Lido/InfoPlist.xcstrings"),
 }
 loaded = {name: json.load(open(path)) for name, path in catalogs.items()}
 

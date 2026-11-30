@@ -175,7 +175,7 @@
 183|Violetne
 184|Vesi on BlueClear-seadme jaoks liiga külm
 185|Katte ajaületus
-186|Ospa ühendub kohtvõrgus sinu basseini juhtseadmega.
+186|Lido ühendub kohtvõrgus sinu basseini juhtseadmega.
 187|Avatud
 188|Suletud
 189|Osaliselt avatud

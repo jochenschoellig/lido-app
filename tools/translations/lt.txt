@@ -175,7 +175,7 @@
 183|Violetinė
 184|Vanduo per šaltas BlueClear įrenginiui
 185|Viršytas dangos laikas
-186|Ospa vietiniame tinkle prisijungia prie jūsų baseino valdiklio.
+186|Lido vietiniame tinkle prisijungia prie jūsų baseino valdiklio.
 187|Atidaryta
 188|Uždaryta
 189|Iš dalies atidaryta

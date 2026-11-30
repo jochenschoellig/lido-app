@@ -49,7 +49,7 @@ struct LightView: View {
                 .transition(.move(edge: .trailing))
             }
         }
-        .frame(height: OspaStyle.cardHeight)
+        .frame(height: LidoStyle.cardHeight)
         #if os(macOS)
         .frame(width: 300)
         #endif
@@ -77,7 +77,7 @@ struct LightView: View {
     }
 
     private var content: some View {
-        VStack(spacing: OspaStyle.cardSpacing) {
+        VStack(spacing: LidoStyle.cardSpacing) {
             CardHeader {
                 HStack(spacing: 5) {
                     Text(stateTitle)
@@ -112,7 +112,7 @@ struct LightView: View {
                     }
                 }
             }
-            .frame(width: OspaStyle.cardSliderWidth)
+            .frame(width: LidoStyle.cardSliderWidth)
             .frame(minHeight: 130, maxHeight: .infinity)
 
             // Stays empty without scenes (dimmer only), so the large control ends where it does in every card.
