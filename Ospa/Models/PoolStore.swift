@@ -106,15 +106,15 @@ final class PoolStore {
     /// Off until the user approves controlling the real cover. Until then the cover can only be moved in demo
     /// mode; live, the card only shows the last button pressed.
     static let coverControlLive = false
-    /// How long the cover takes from one end to the other: an estimate (the user expects over a minute), also
-    /// used by the demo mode. UI tests shorten it with the launch argument `-coverTravel <seconds>` (Debug only).
+    /// How long the cover takes from one end to the other: 2 min 30 s in both directions, measured by the user on
+    /// 2026-11-30. Also used by the demo mode. UI tests shorten it with `-coverTravel <seconds>` (Debug only).
     static let coverTravel: Double = {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         if let index = arguments.firstIndex(of: "-coverTravel"), index + 1 < arguments.count,
            let seconds = Double(arguments[index + 1]) { return seconds }
         #endif
-        return 70
+        return 150
     }()
 
     init(mode: Mode) {
