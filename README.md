@@ -111,20 +111,22 @@ All screenshots use the built‑in demo data.
 </details>
 
 <details open>
-<summary><b>iPhone Duo</b>: even the narrow outer display works</summary>
+<summary><b>iPhone Duo</b>: unfolded, and even on the narrow outer display</summary>
 <br>
+<p align="center">
+  <img src="docs/images/duo-inner.png" width="760" alt="Two screens on the unfolded iPhone Duo: the dashboard with a message, and the cover card while closing">
+</p>
 <p align="center">
   <img src="docs/images/duo.png" width="760" alt="Three screens on the outer display of the iPhone Duo: the dashboard, the cover card and the target temperature card">
 </p>
 </details>
 
-<details>
-<summary><b>Mac</b>: a real Mac app with popovers</summary>
+<details open>
+<summary><b>Mac</b>: a real Mac app, controls open as popovers</summary>
 <br>
-
-<!-- Mac screenshots follow. -->
-*Screenshots coming soon.*
-
+<p align="center">
+  <img src="docs/images/mac.png" width="760" alt="Three Mac windows: the dashboard with a message, the cover popover while closing, and the light popover with scenes">
+</p>
 </details>
 
 ## 🚀 Getting started
