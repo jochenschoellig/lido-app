@@ -39,7 +39,8 @@ struct WelcomeView: View {
             .scrollBounceBehavior(.basedOnSize)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 14) {
-                    Text("Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S und gehört nicht zu Ospa.")
+                    Text(verbatim: Self.unbreakableProductName(
+                        String(localized: "Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S und gehört nicht zu Ospa.")))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -75,6 +76,20 @@ struct WelcomeView: View {
             #endif
         }
         .preferredColorScheme(.dark)
+    }
+}
+
+extension WelcomeView {
+    /// Keeps the product name on one line: "Ospa-" at the end of a line and "CompactControl Web S" on the next looked
+    /// broken (user request). Non-breaking hyphen and spaces at display time, so the translations stay as they are.
+    /// The last word stays with the one before, so "Ospa." does not stand alone on the last line.
+    static func unbreakableProductName(_ text: String) -> String {
+        var result = text.replacingOccurrences(of: "Ospa-CompactControl", with: "Ospa\u{2011}CompactControl")
+            .replacingOccurrences(of: "Web S", with: "Web\u{00A0}S")
+        if let lastSpace = result.lastIndex(of: " ") {
+            result.replaceSubrange(lastSpace...lastSpace, with: "\u{00A0}")
+        }
+        return result
     }
 }
 
