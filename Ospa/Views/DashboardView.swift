@@ -225,7 +225,8 @@ struct DashboardView: View {
     }
 
     /// Bright unless closed, red while it probably moves (user request; until the estimated travel time
-    /// `PoolStore.coverTravel` has passed). See `CoverSituation`.
+    /// `PoolStore.coverTravel` has passed). See `CoverSituation`. An unknown state looks like an open cover
+    /// (`window.shade.open`, bright), as the user chose on 2026-11-30.
     private var coverTileFace: some View {
         let situation = CoverSituation(press: store.coverPress, move: store.coverMove, cover: state.cover)
         let closedSymbol: Bool = if case .closing = situation { true } else { situation.isClosed }
