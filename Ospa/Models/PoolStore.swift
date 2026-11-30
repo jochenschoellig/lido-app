@@ -103,9 +103,9 @@ final class PoolStore {
     @ObservationIgnored private var pendingCoverCommand: (action: CoverAction, sent: Date)?
     @ObservationIgnored private var coverMoveTask: Task<Void, Never>?
 
-    /// Off until the user approves controlling the real cover. Until then the cover can only be moved in demo
-    /// mode; live, the card only shows the last button pressed.
-    static let coverControlLive = false
+    /// Approved by the user for the real installation on 2026-11-30, after the travel time was measured. The
+    /// safety concept still applies: warning, hold to confirm, lock without connection or on a cover fault.
+    static let coverControlLive = true
     /// How long the cover takes from one end to the other: 2 min 30 s in both directions, measured by the user on
     /// 2026-11-30. Also used by the demo mode. UI tests shorten it with `-coverTravel <seconds>` (Debug only).
     static let coverTravel: Double = {
