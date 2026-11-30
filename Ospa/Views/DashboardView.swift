@@ -6,10 +6,11 @@ struct DashboardView: View {
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
     @State private var showsTargetTemperature = false
-    /// While a card is open, the dashboard keeps its layout: when the pump stopped, the winter card replaced the
-    /// water tiles, the tiles moved and the Mac popover attached to the filter pump tile moved with them (user
-    /// report, 2026-11-30). Holds the old `waterValuesValid` until all cards are closed.
-    @State private var heldWaterTilesShown: Bool?
+    /// While a card is open, the dashboard keeps its layout: switching the pump changes the chips (heating,
+    /// settling), the winter card and possibly the messages, the tiles moved and the Mac popover attached to the
+    /// filter pump tile moved with them (user report, 2026-11-30). Holds the layout until all cards are closed;
+    /// the tiles' values still update.
+    @State private var heldLayout: DashboardLayout?
     /// True while the temperature card is on screen, including its closing animation.
     @State private var temperatureCardVisible = false
     /// The tapped temperature tile (or winter card) in global coordinates; the card grows out of it.
@@ -134,23 +135,25 @@ struct DashboardView: View {
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
         // light; overriding only the environment let it switch colors while scrolling (iPhone Duo outer display).
         .preferredColorScheme(.dark)
-        .onChange(of: state.waterValuesValid) { old, _ in
-            if anyCardOpen, heldWaterTilesShown == nil { heldWaterTilesShown = old }
-        }
+        // Held from the moment a card opens: holding it only when the layout changed was one frame late, the
+        // tiles moved for that frame and the Mac popover jumped about 200 pt and slid back (measured 2026-11-30).
         .onChange(of: anyCardOpen) { _, open in
-            guard !open, heldWaterTilesShown != nil else { return }
-            withAnimation(.smooth) { heldWaterTilesShown = nil }
+            if open {
+                heldLayout = liveLayout
+            } else if heldLayout != nil {
+                withAnimation(.smooth) { heldLayout = nil }
+            }
         }
     }
 
     /// No section headings (user request): water values and controls share one grid of equally sized tiles.
     @ViewBuilder private var content: some View {
-        if StatusSummary.hasChips(state, settling: store.valuesSettling) {
-            StatusSummary(state: state, settling: store.valuesSettling)
+        if !layout.chips.isEmpty {
+            StatusSummary(chips: layout.chips)
         }
 
-        if !state.activeMessages.isEmpty {
-            MessagesBanner(messages: state.activeMessages)
+        if !layout.messages.isEmpty {
+            MessagesBanner(messages: layout.messages)
         }
 
         // No GlassEffectContainer around the tiles: inside one, the glass ignores `scaleEffect`, so a pressed tile
@@ -204,8 +207,21 @@ struct DashboardView: View {
         }
     }
 
-    /// The four water tiles, or the winter card instead (see `heldWaterTilesShown`).
-    private var waterTilesShown: Bool { heldWaterTilesShown ?? state.waterValuesValid }
+    /// What decides the dashboard's layout, from the current state.
+    private var liveLayout: DashboardLayout {
+        var chips: [StatusSummary.Chip] = []
+        // Only active states, per user request (the filter pump has its own tile).
+        if store.valuesSettling { chips.append(.settling) }
+        if state.freshWaterRefilling { chips.append(.refilling) }
+        if state.heatingOn { chips.append(.heating) }
+        return DashboardLayout(waterTiles: state.waterValuesValid, chips: chips, messages: state.activeMessages)
+    }
+
+    /// The layout shown: held while a card is open (see `heldLayout`).
+    private var layout: DashboardLayout { heldLayout ?? liveLayout }
+
+    /// The four water tiles, or the winter card instead.
+    private var waterTilesShown: Bool { layout.waterTiles }
 
     /// A card is open or still closing; on the Mac also an open popover.
     private var anyCardOpen: Bool {
@@ -365,21 +381,29 @@ struct DashboardView: View {
 }
 
 /// Short summary chips under the title, like the category buttons in the Home app.
-private struct StatusSummary: View {
-    let state: PoolState
-    let settling: Bool
+private struct DashboardLayout: Equatable {
+    var waterTiles: Bool
+    var chips: [StatusSummary.Chip]
+    var messages: [PoolMessage]
+}
 
-    static func hasChips(_ state: PoolState, settling: Bool) -> Bool {
-        settling || state.freshWaterRefilling || state.heatingOn
+private struct StatusSummary: View {
+    enum Chip: Equatable {
+        case settling, refilling, heating
     }
+
+    let chips: [Chip]
 
     var body: some View {
         GlassEffectContainer(spacing: 8) {
             FlowLayout(spacing: 8, lineSpacing: 8) {
-                // Only active states, per user request (the filter pump has its own tile).
-                if settling { chip("Werte stabilisieren sich …", "hourglass") }
-                if state.freshWaterRefilling { chip("Nachspeisung", "spigot.fill") }
-                if state.heatingOn { chip("Heizt", "flame.fill") }
+                ForEach(chips, id: \.self) { chip in
+                    switch chip {
+                    case .settling: self.chip("Werte stabilisieren sich …", "hourglass")
+                    case .refilling: self.chip("Nachspeisung", "spigot.fill")
+                    case .heating: self.chip("Heizt", "flame.fill")
+                    }
+                }
             }
         }
     }
