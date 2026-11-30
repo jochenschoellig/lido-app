@@ -189,7 +189,6 @@
 197|No controller found.
 198|Light and colours, filter pump and cover, controlled directly.
 199|Light, Pump and Cover
-200|Lido is an unofficial app for the Ospa-CompactControl Web S and is not affiliated with Ospa.
 201|Lido checks which device on your Wi-Fi answers like an Ospa controller. Nothing is sent to it.
 202|Only on Your Own Wi-Fi
 203|No cloud and no account: Lido talks directly to your controller.
@@ -202,3 +201,4 @@
 210|Enter Manually
 211|Water Values at a Glance
 212|Welcome to Lido
+213|Lido is an unofficial app for pools with an Ospa-CompactControl Web S and is not affiliated with Ospa.

@@ -189,7 +189,6 @@
 197|Upravljač nije pronađen.
 198|Svjetlo i boje, filtarska pumpa i pokrov izravno upravljani.
 199|Svjetlo, pumpa i pokrov
-200|Lido je neslužbena aplikacija za Ospa-CompactControl Web S i nije povezana s tvrtkom Ospa.
 201|Lido provjerava koji uređaj na tvojoj Wi-Fi mreži odgovara kao Ospa upravljač. Ništa mu se ne šalje.
 202|Samo na vlastitoj Wi-Fi mreži
 203|Bez oblaka i bez računa: Lido izravno komunicira s tvojim upravljačem.
@@ -202,3 +201,4 @@
 210|Unesi ručno
 211|Vrijednosti vode na prvi pogled
 212|Dobro došli u Lido
+213|Lido je neslužbena aplikacija za bazene s Ospa-CompactControl Web S i nije povezana s tvrtkom Ospa.

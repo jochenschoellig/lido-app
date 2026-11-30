@@ -189,7 +189,6 @@
 197|Juhtseadet ei leitud.
 198|Valgus ja värvid, filtripump ja kate otse juhitavad.
 199|Valgus, pump ja kate
-200|Lido on mitteametlik rakendus Ospa-CompactControl Web S jaoks ega ole seotud Ospaga.
 201|Lido kontrollib, milline seade sinu Wi-Fi-võrgus vastab nagu Ospa juhtseade. Sellele ei saadeta midagi.
 202|Ainult sinu enda Wi-Fi-võrgus
 203|Ilma pilve ja kontota: Lido suhtleb otse sinu juhtseadmega.
@@ -202,3 +201,4 @@
 210|Sisesta käsitsi
 211|Vee näitajad ühe pilguga
 212|Tere tulemast Lidosse
+213|Lido on mitteametlik rakendus basseinidele, millel on Ospa-CompactControl Web S, ega ole seotud Ospaga.

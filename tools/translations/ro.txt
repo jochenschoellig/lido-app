@@ -189,7 +189,6 @@
 197|Nu a fost găsit niciun controler.
 198|Lumină și culori, pompă de filtrare și acoperire, controlate direct.
 199|Lumină, pompă și acoperire
-200|Lido este o aplicație neoficială pentru Ospa-CompactControl Web S și nu este afiliată cu Ospa.
 201|Lido verifică ce dispozitiv din rețeaua ta Wi-Fi răspunde ca un controler Ospa. Nu i se trimite nimic.
 202|Doar în rețeaua ta Wi-Fi
 203|Fără cloud și fără cont: Lido comunică direct cu controlerul tău.
@@ -202,3 +201,4 @@
 210|Introdu manual
 211|Valorile apei dintr-o privire
 212|Bun venit în Lido
+213|Lido este o aplicație neoficială pentru piscine cu Ospa-CompactControl Web S și nu este afiliată cu Ospa.

@@ -189,7 +189,6 @@
 197|Aucun régulateur trouvé.
 198|Éclairage et couleurs, pompe de filtration et couverture, pilotés directement.
 199|Éclairage, pompe et couverture
-200|Lido est une app non officielle pour l’Ospa-CompactControl Web S et n’est pas liée à Ospa.
 201|Lido vérifie quel appareil de votre Wi-Fi répond comme un régulateur Ospa. Rien ne lui est envoyé.
 202|Uniquement sur votre Wi-Fi
 203|Sans cloud ni compte : Lido communique directement avec votre régulateur.
@@ -202,3 +201,4 @@
 210|Saisir manuellement
 211|Les valeurs de l’eau en un coup d’œil
 212|Bienvenue dans Lido
+213|Lido est une app non officielle pour les piscines équipées d’un Ospa-CompactControl Web S et n’est pas liée à Ospa.

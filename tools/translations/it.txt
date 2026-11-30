@@ -189,7 +189,6 @@
 197|Nessuna centralina trovata.
 198|Luce e colori, pompa di filtrazione e copertura, comandati direttamente.
 199|Luce, pompa e copertura
-200|Lido è un’app non ufficiale per l’Ospa-CompactControl Web S e non è affiliata a Ospa.
 201|Lido verifica quale dispositivo della tua rete Wi-Fi risponde come una centralina Ospa. Non viene inviato nulla.
 202|Solo nella tua rete Wi-Fi
 203|Senza cloud e senza account: Lido comunica direttamente con la tua centralina.
@@ -202,3 +201,4 @@
 210|Inserisci manualmente
 211|I valori dell’acqua a colpo d’occhio
 212|Ti diamo il benvenuto in Lido
+213|Lido è un’app non ufficiale per piscine con Ospa-CompactControl Web S e non è affiliata a Ospa.

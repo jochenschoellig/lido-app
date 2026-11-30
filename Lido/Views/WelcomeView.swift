@@ -39,7 +39,7 @@ struct WelcomeView: View {
             .scrollBounceBehavior(.basedOnSize)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 14) {
-                    Text("Lido ist eine inoffizielle App für die Ospa-CompactControl Web S und gehört nicht zu Ospa.")
+                    Text("Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S und gehört nicht zu Ospa.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

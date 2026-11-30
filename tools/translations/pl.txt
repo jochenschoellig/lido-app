@@ -189,7 +189,6 @@
 197|Nie znaleziono sterownika.
 198|Światło i kolory, pompa filtrująca i przykrycie sterowane bezpośrednio.
 199|Światło, pompa i przykrycie
-200|Lido to nieoficjalna aplikacja do Ospa-CompactControl Web S, niezwiązana z firmą Ospa.
 201|Lido sprawdza, które urządzenie w Twojej sieci Wi-Fi odpowiada jak sterownik Ospa. Nic nie jest do niego wysyłane.
 202|Tylko we własnej sieci Wi-Fi
 203|Bez chmury i bez konta: Lido komunikuje się bezpośrednio z Twoim sterownikiem.
@@ -202,3 +201,4 @@
 210|Wpisz ręcznie
 211|Parametry wody w jednym miejscu
 212|Witamy w Lido
+213|Lido to nieoficjalna aplikacja do basenów z Ospa-CompactControl Web S, niezwiązana z firmą Ospa.

@@ -189,7 +189,6 @@
 197|Ingen styrenhet hittades.
 198|Ljus och färger, filterpump och täckning, styrs direkt.
 199|Ljus, pump och täckning
-200|Lido är en inofficiell app för Ospa-CompactControl Web S och har ingen koppling till Ospa.
 201|Lido kontrollerar vilken enhet i ditt wifi som svarar som en Ospa-styrenhet. Inget skickas till den.
 202|Bara i ditt eget wifi
 203|Inget moln och inget konto: Lido pratar direkt med din styrenhet.
@@ -202,3 +201,4 @@
 210|Ange manuellt
 211|Vattenvärden i en överblick
 212|Välkommen till Lido
+213|Lido är en inofficiell app för pooler med Ospa-CompactControl Web S och har ingen koppling till Ospa.

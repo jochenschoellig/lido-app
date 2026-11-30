@@ -189,7 +189,6 @@
 197|Ohjainta ei löytynyt.
 198|Valo ja värit, suodatinpumppu ja kansi suoraan ohjattuina.
 199|Valo, pumppu ja kansi
-200|Lido on epävirallinen app Ospa-CompactControl Web S -ohjaimelle, eikä se liity Ospaan.
 201|Lido tarkistaa, mikä Wi-Fi-verkkosi laite vastaa kuten Ospa-ohjain. Sille ei lähetetä mitään.
 202|Vain omassa Wi-Fi-verkossa
 203|Ei pilveä eikä tiliä: Lido viestii suoraan ohjaimesi kanssa.
@@ -202,3 +201,4 @@
 210|Syötä käsin
 211|Veden arvot yhdellä silmäyksellä
 212|Tervetuloa Lidoon
+213|Lido on epävirallinen app altaille, joissa on Ospa-CompactControl Web S, eikä se liity Ospaan.

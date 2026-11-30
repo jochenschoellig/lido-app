@@ -189,7 +189,6 @@
 197|Krmilnika ni bilo mogoče najti.
 198|Luč in barve, filtrirna črpalka in pokrivalo, upravljani neposredno.
 199|Luč, črpalka in pokrivalo
-200|Lido je neuradna aplikacija za Ospa-CompactControl Web S in ni povezana s podjetjem Ospa.
 201|Lido preveri, katera naprava v vašem omrežju Wi-Fi odgovarja kot krmilnik Ospa. Ničesar ji ne pošlje.
 202|Samo v lastnem omrežju Wi-Fi
 203|Brez oblaka in brez računa: Lido komunicira neposredno z vašim krmilnikom.
@@ -202,3 +201,4 @@
 210|Vnesi ročno
 211|Vrednosti vode na prvi pogled
 212|Dobrodošli v aplikaciji Lido
+213|Lido je neuradna aplikacija za bazene z Ospa-CompactControl Web S in ni povezana s podjetjem Ospa.

@@ -189,7 +189,6 @@
 197|No s’ha trobat cap controlador.
 198|Llum i colors, bomba de filtratge i coberta, controlats directament.
 199|Llum, bomba i coberta
-200|Lido és una app no oficial per a l’Ospa-CompactControl Web S i no està vinculada a Ospa.
 201|Lido comprova quin dispositiu de la teva xarxa Wi-Fi respon com un controlador Ospa. No se li envia res.
 202|Només a la teva xarxa Wi-Fi
 203|Sense núvol i sense compte: Lido es comunica directament amb el teu controlador.
@@ -202,3 +201,4 @@
 210|Introduir manualment
 211|Els valors de l’aigua d’un cop d’ull
 212|Et donem la benvinguda a Lido
+213|Lido és una app no oficial per a piscines amb Ospa-CompactControl Web S i no està vinculada a Ospa.

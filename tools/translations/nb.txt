@@ -189,7 +189,6 @@
 197|Fant ingen styring.
 198|Lys og farger, filterpumpe og overdekning styres direkte.
 199|Lys, pumpe og overdekning
-200|Lido er en uoffisiell app for Ospa-CompactControl Web S og er ikke tilknyttet Ospa.
 201|Lido sjekker hvilken enhet på Wi-Fi-en din som svarer som en Ospa-styring. Ingenting sendes til den.
 202|Bare på ditt eget Wi-Fi
 203|Ingen sky og ingen konto: Lido snakker direkte med styringen din.
@@ -202,3 +201,4 @@
 210|Skriv inn manuelt
 211|Vannverdier med ett blikk
 212|Velkommen til Lido
+213|Lido er en uoffisiell app for bassenger med Ospa-CompactControl Web S og er ikke tilknyttet Ospa.
