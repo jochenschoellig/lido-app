@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-30
+
 ### Added
 - The cover shows where it probably is: **Opening**, **Closing**, **Open**, **Closed** or **Partly open**, worked out
   from the presses the app saw and the measured travel time of 2 min 30 s. The app remembers it on each device.
@@ -84,7 +86,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on iPhone, iPad and Mac.
 - “No Measurement” while the pump is off, and “Values are settling …” after it starts.
 
-[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/jochenschoellig/lido-app/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/jochenschoellig/lido-app/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/jochenschoellig/lido-app/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/jochenschoellig/lido-app/compare/v0.3.0...v0.4.0
