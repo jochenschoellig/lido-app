@@ -15,13 +15,20 @@ run() {
     fi
 }
 mkdir -p build/release
+# With an App Store Connect API key the upload does not depend on the Xcode account session (see tools/asc/README.md).
+auth=""
+if [ -f "$HOME/.appstoreconnect/lido.env" ]; then
+    . "$HOME/.appstoreconnect/lido.env"
+    auth="-authenticationKeyPath $HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8 -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+    echo "Using App Store Connect API key $ASC_KEY_ID"
+fi
 for platform in iOS macOS; do
     archive="build/release/Lido-$version-$platform.xcarchive"
     rm -rf "$archive" "build/release/export-$platform"
     run "archive-$platform" xcodebuild archive -project Lido.xcodeproj -scheme Lido -destination "generic/platform=$platform" \
-        -archivePath "$archive" -allowProvisioningUpdates
+        -archivePath "$archive" -allowProvisioningUpdates $auth
     run "upload-$platform" xcodebuild -exportArchive -archivePath "$archive" -exportOptionsPlist tools/ExportOptions.plist \
-        -exportPath "build/release/export-$platform" -allowProvisioningUpdates
+        -exportPath "build/release/export-$platform" -allowProvisioningUpdates $auth
     echo "$platform: uploaded"
 done
-echo "Uploaded $version (build $(git rev-list --count HEAD), $(git rev-parse --short HEAD)). Next: tag v$version and create the GitHub release."
+echo "Uploaded $version (build $(git rev-list --count HEAD), $(git rev-parse --short HEAD)). Next: tag v$version and create the GitHub release. Processing state: swift tools/asc/builds.swift"
