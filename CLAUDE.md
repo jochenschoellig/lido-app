@@ -2,7 +2,7 @@
 
 Native App für iPhone, iPad und Mac zur Steuerung der Ospa-Poolsteuerung des Nutzers (**Ospa-CompactControl® Web S**). Sie ersetzt die Ospa-Web-App, die nur im lokalen Netz per HTTP über eine IP-Adresse erreichbar ist (ohne HTTPS, deshalb warnen alle Browser).
 Seit M7 (2026-11-30) richtet sie sich auch an andere Besitzer dieser Steuerung und soll über TestFlight und den App Store verteilt werden, als inoffizielle App.
-**Name** (Entscheidung des Nutzers, 2026-11-30): **Lido**, bis dahin „Ospa“. Im App Store „Lido – Pool-Steuerung“ (englisch „Lido – Pool Control“) mit dem Untertitel „für Ospa Pools“, unter dem Icon nur „Lido“. Die Marke Ospa nicht in den App-Namen, wie bei anderen unabhängigen Pool-Apps (Recherche 2026-11-30). Bundle-ID `com.incentivests.lido` (Inhaber ist der private Developer-Account, Team `VLE583E3EU`; ein späterer Wechsel zur Incentivests UG per Umstellung oder App-Übertragung ist offen). Das Package `OspaKit`, die API-Doku und die Farbe „OspaNavy“ behalten den Namen Ospa, weil sie die Steuerung bzw. deren Marke beschreiben.
+**Name** (Entscheidung des Nutzers, 2026-11-30): **Lido**, bis dahin „Ospa“. Im App Store „Lido – Pool-Steuerung“ (englisch „Lido – Pool Control“) mit dem Untertitel „für Ospa Pools“, unter dem Icon nur „Lido“. Die Marke Ospa nicht in den App-Namen, wie bei anderen unabhängigen Pool-Apps (Recherche 2026-11-30). Bundle-ID `com.incentivests.lido` (Inhaber ist der private Developer-Account, Team-ID in `Config/Local.xcconfig`; ein späterer Wechsel zur Incentivests UG per Umstellung oder App-Übertragung ist offen). Das Package `OspaKit`, die API-Doku und die Farbe „OspaNavy“ behalten den Namen Ospa, weil sie die Steuerung bzw. deren Marke beschreiben.
 Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messages auf Englisch.
 
 ## Dokumentation
@@ -15,7 +15,7 @@ Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
 
 ## Status
 Fragerunde abgeschlossen (2026-11-24), Anforderungen stehen in `docs/SPEC.md`. **M1**, **M2** und **M3** (Solltemperatur ändern, der erste Schreibbefehl) sind fertig. **M4** (Licht) ist fertig (2026-11-27): an/aus, DMX-Szenen wählen und bearbeiten, live geprüft. **M5** (Abdeckung) ist fertig und live freigegeben (2026-11-30, Fahrzeit 2:30 min gemessen). Die Filterpumpe ist schaltbar (live freigegeben 2026-11-29).
-Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://192.168.1.76:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
+Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`ws://<IP der Steuerung>:56525/user`) mit SHA1-Challenge-Response-Login. Details in `docs/OSPA_API.md`.
 
 ## Tech-Stack
 - Swift 6, **SwiftUI**, Strict Concurrency
@@ -100,7 +100,7 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 ## Umgebung (vom Asket-Projekt übernommen, gleicher Mac)
 - Xcode 27.2 (Swift 6.4.2). Falls `xcodebuild` meldet, dass nur die Command Line Tools aktiv sind: mit `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` ausführen.
 - Simulatoren: iPhone 18 Pro `E21B0FB2-D293-43C1-9DFB-DD20B91DEE96`, iPhone Duo `CDABB50C-61E0-497E-B409-564D49D5B89C`. Die Simulator-Oberfläche öffnet man mit `open -a /Applications/Xcode.app/Contents/Applications/DeviceHub.app`.
-- Gerät des Nutzers: iPhone Duo, UDID `00008160-0001758A36C00036`. Seit 2026-11-30 Mitglied im Apple Developer Program (Team `VLE583E3EU`): Builds per Xcode sind ein Jahr gültig, TestFlight-Builds 90 Tage.
+- Gerät des Nutzers: iPhone Duo (UDID per `xcrun devicectl list devices`, steht bewusst nicht im Repo). Seit 2026-11-30 Mitglied im Apple Developer Program (Team-ID nur lokal in `Config/Local.xcconfig`, nicht im Repo): Builds per Xcode sind ein Jahr gültig, TestFlight-Builds 90 Tage.
 
 ## Versionen und Releases (festgelegt 2026-11-30)
 - **Semantic Versioning** `MAJOR.MINOR.PATCH`: 0.x bis zum App-Store-Start, dann 1.0.0. Neue Funktionen erhöhen MINOR, reine Fehlerbehebungen PATCH. `MARKETING_VERSION` im Projekt ist immer die Version, an der gerade gearbeitet wird (zurzeit 0.8.0).
@@ -111,7 +111,7 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - **Release**: Changelog und `MARKETING_VERSION` per PR in `main`, dann annotierten Tag `vX.Y.Z` auf den Merge und `gh release create vX.Y.Z --title "X.Y.Z" --notes "$(python3 -I tools/changelog_section.py X.Y.Z)"`. Derselbe Text dient als „What to Test“ in TestFlight bzw. als Neuerungen im App Store.
 
 ## Git-Branches
-- Git-Repo mit Remote `origin` = `git@github.com:jochenschoellig/lido-app.git` (privat), Branch `main`. Die Git-Identität ist nur lokal im Repo gesetzt. Mitschnitte der Steuerung (`captures/`) dürfen nur ins Repo, solange es privat ist.
+- Git-Repo mit Remote `origin` = `git@github.com:jochenschoellig/lido-app.git` (privat), Branch `main`. Die Git-Identität ist nur lokal im Repo gesetzt, mit der No-Reply-Adresse von GitHub (seit 2026-11-30; ältere Commits tragen noch die private Adresse). Mitschnitte der Steuerung (`captures/`) bleiben lokal (`.gitignore`, seit 2026-11-30 nicht mehr im Repo, in der Historie bis v0.8.0 noch enthalten). **Nicht ins Repo**: Mitschnitte, IP-/MAC-Adressen der Anlage, UDIDs, die Team-ID (Entscheidung des Nutzers: nur ab jetzt entfernen, die Historie bleibt). **Signierteam**: `Config/Signing.xcconfig` (eingecheckt, Basis der Projekt-Konfiguration) bindet die ignorierte `Config/Local.xcconfig` mit `DEVELOPMENT_TEAM` ein, Vorlage `Config/Local.xcconfig.example`.
 - Pull Requests legt Claude mit `gh pr create` an (`gh` ist als `jochenschoellig` angemeldet).
 - Ein Branch **pro Feature bzw. Aufgabe**, nicht pro Session. Name: `<typ>/<kurze-beschreibung>` (`feature/`, `fix/`, `refactor/`, `docs/`, `chore/`), kleingeschrieben, ohne Meilenstein-Nummern.
 - `main` bleibt immer lauffähig. Neue Arbeit kommt per Pull Request zurück (Squash-Merge), danach wird der Branch gelöscht.

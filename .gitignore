@@ -18,3 +18,9 @@ Package.resolved
 # Local secrets (e.g. controller password)
 .env
 *.local.json
+
+# Own signing team (see Config/Local.xcconfig.example)
+Config/Local.xcconfig
+
+# Recordings of a real controller stay local
+captures/
