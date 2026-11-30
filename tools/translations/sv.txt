@@ -182,3 +182,23 @@
 190|Läge okänt
 191|Okänt
 192|sedan kl. %@
+193|Visa demo
+194|IP-adressen finns i routerns lista över enheter eller i styrenhetens nätverksinställningar.
+195|Sök igen
+196|Hittad på wifi
+197|Ingen styrenhet hittades.
+198|Ljus och färger, filterpump och täckning, styrs direkt.
+199|Ljus, pump och täckning
+200|Lido är en inofficiell app för Ospa-CompactControl Web S och har ingen koppling till Ospa.
+201|Lido kontrollerar vilken enhet i ditt wifi som svarar som en Ospa-styrenhet. Inget skickas till den.
+202|Bara i ditt eget wifi
+203|Inget moln och inget konto: Lido pratar direkt med din styrenhet.
+204|Ospa-styrenhet
+205|Konfigurera styrenhet
+206|Söker i wifi …
+207|Temperatur, pH, klor och redox, plus meddelanden från styrenheten.
+208|Ingen Ospa-styrenhet svarar på den här adressen.
+209|Anslut
+210|Ange manuellt
+211|Vattenvärden i en överblick
+212|Välkommen till Lido

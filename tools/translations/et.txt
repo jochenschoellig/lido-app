@@ -182,3 +182,23 @@
 190|Olek teadmata
 191|Teadmata
 192|alates %@
+193|Vaata demo
+194|IP-aadressi leiad ruuteri seadmete loendist või juhtseadme võrguseadetest.
+195|Otsi uuesti
+196|Leitud Wi-Fi-võrgust
+197|Juhtseadet ei leitud.
+198|Valgus ja värvid, filtripump ja kate otse juhitavad.
+199|Valgus, pump ja kate
+200|Lido on mitteametlik rakendus Ospa-CompactControl Web S jaoks ega ole seotud Ospaga.
+201|Lido kontrollib, milline seade sinu Wi-Fi-võrgus vastab nagu Ospa juhtseade. Sellele ei saadeta midagi.
+202|Ainult sinu enda Wi-Fi-võrgus
+203|Ilma pilve ja kontota: Lido suhtleb otse sinu juhtseadmega.
+204|Ospa juhtseade
+205|Seadista juhtseade
+206|Otsitakse Wi-Fi-võrgust…
+207|Temperatuur, pH, kloor ja redoks ning juhtseadme teated.
+208|Sellel aadressil ei vasta ükski Ospa juhtseade.
+209|Ühenda
+210|Sisesta käsitsi
+211|Vee näitajad ühe pilguga
+212|Tere tulemast Lidosse

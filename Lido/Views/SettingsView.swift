@@ -3,7 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(PoolStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(AppSettings.hostKey) private var host = AppSettings.defaultHost
+    @AppStorage(AppSettings.hostKey) private var host = ""
     @State private var password = Keychain.controllerPassword
     @State private var useDemo = false
     @State private var scenario = PoolStore.DemoScenario.winter
@@ -98,7 +98,7 @@ struct SettingsView: View {
 
     private func applyMode() {
         let trimmed = host.trimmingCharacters(in: .whitespaces)
-        store.setMode(useDemo ? .demo(scenario) : .live(host: trimmed.isEmpty ? AppSettings.defaultHost : trimmed))
+        store.setMode(useDemo ? .demo(scenario) : .live(host: trimmed))
         store.start()
     }
 }

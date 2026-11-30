@@ -39,6 +39,7 @@ All datapoints use German names from the controller firmware (e.g. `TempIst_1_2`
 ## 2. Discovery and transport
 
 - The controller is reached by IP address on the local network. No discovery protocol (mDNS/SSDP) was observed; configure the IP address manually or use a DHCP reservation.
+- A client can still find it without the address: try a TCP connection to port 56525 on every host of the local subnet, and on open ports open the WebSocket and wait a few seconds for the first frame. Only a controller sends the login challenge `{"accessKey": …}` right away, so this identifies it without sending anything; close the connection without answering. On a /24 network this takes a few seconds with about 50 parallel attempts.
 - **Port 80 (HTTP)** serves the static web app (`/`, `/assets/*.js`, `/assets/*.css`, `/manifest.json`, `/icons/*`). The server identifies as `Server: CPU482` and sends files gzip-compressed even when the client did not ask for it (use `curl --compressed`).
 - **Port 56525 (WebSocket)** carries all data. Path: `/user`. A standard RFC 6455 handshake works; the web app sends `Origin: http://<controller-ip>`.
 - Other ports checked on one installation (closed): 443 (HTTPS), 502 (Modbus TCP), 1883 (MQTT). A Modbus TCP interface reportedly exists only with a separate Ospa gateway.

@@ -182,3 +182,23 @@
 190|Būsena nežinoma
 191|Nežinoma
 192|nuo %@
+193|Peržiūrėti demonstraciją
+194|IP adresą rasite maršrutizatoriaus įrenginių sąraše arba valdiklio tinklo nustatymuose.
+195|Ieškoti dar kartą
+196|Rasta „Wi-Fi“ tinkle
+197|Valdiklis nerastas.
+198|Šviesa ir spalvos, filtro siurblys ir uždanga valdomi tiesiogiai.
+199|Šviesa, siurblys ir uždanga
+200|„Lido“ yra neoficiali „Ospa-CompactControl Web S“ programa, nesusijusi su „Ospa“.
+201|„Lido“ tikrina, kuris jūsų „Wi-Fi“ tinklo įrenginys atsako kaip „Ospa“ valdiklis. Jam nieko nesiunčiama.
+202|Tik jūsų „Wi-Fi“ tinkle
+203|Be debesies ir be paskyros: „Lido“ bendrauja tiesiogiai su jūsų valdikliu.
+204|„Ospa“ valdiklis
+205|Nustatyti valdiklį
+206|Ieškoma „Wi-Fi“ tinkle…
+207|Temperatūra, pH, chloras ir redoksas, taip pat valdiklio pranešimai.
+208|Šiuo adresu neatsako joks „Ospa“ valdiklis.
+209|Prisijungti
+210|Įvesti rankiniu būdu
+211|Vandens rodikliai vienu žvilgsniu
+212|Sveiki atvykę į „Lido“

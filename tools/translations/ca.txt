@@ -182,3 +182,23 @@
 190|Estat desconegut
 191|Desconegut
 192|des de les %@
+193|Veure la demo
+194|L’adreça IP apareix a la llista de dispositius del teu router o a la configuració de xarxa del controlador.
+195|Tornar a cercar
+196|Trobat a la xarxa Wi-Fi
+197|No s’ha trobat cap controlador.
+198|Llum i colors, bomba de filtratge i coberta, controlats directament.
+199|Llum, bomba i coberta
+200|Lido és una app no oficial per a l’Ospa-CompactControl Web S i no està vinculada a Ospa.
+201|Lido comprova quin dispositiu de la teva xarxa Wi-Fi respon com un controlador Ospa. No se li envia res.
+202|Només a la teva xarxa Wi-Fi
+203|Sense núvol i sense compte: Lido es comunica directament amb el teu controlador.
+204|Controlador Ospa
+205|Configurar el controlador
+206|Cercant a la xarxa Wi-Fi…
+207|Temperatura, pH, clor i redox, a més dels avisos del controlador.
+208|Cap controlador Ospa respon en aquesta adreça.
+209|Connectar
+210|Introduir manualment
+211|Els valors de l’aigua d’un cop d’ull
+212|Et donem la benvinguda a Lido

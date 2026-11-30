@@ -182,3 +182,23 @@
 190|Stav neznámy
 191|Neznámy
 192|od %@
+193|Zobraziť ukážku
+194|IP adresu nájdete v zozname zariadení routera alebo v nastaveniach siete riadiacej jednotky.
+195|Hľadať znova
+196|Nájdené vo Wi-Fi
+197|Nenašla sa žiadna riadiaca jednotka.
+198|Svetlo a farby, filtračné čerpadlo a zakrytie ovládané priamo.
+199|Svetlo, čerpadlo a zakrytie
+200|Lido je neoficiálna aplikácia pre Ospa-CompactControl Web S a nemá vzťah k firme Ospa.
+201|Lido zisťuje, ktoré zariadenie vo vašej Wi-Fi odpovedá ako riadiaca jednotka Ospa. Nič sa mu neposiela.
+202|Len vo vlastnej Wi-Fi
+203|Bez cloudu a bez účtu: Lido komunikuje priamo s vašou riadiacou jednotkou.
+204|Riadiaca jednotka Ospa
+205|Nastaviť riadiacu jednotku
+206|Hľadá sa vo Wi-Fi…
+207|Teplota, pH, chlór a redox a k tomu hlásenia riadiacej jednotky.
+208|Na tejto adrese neodpovedá žiadna riadiaca jednotka Ospa.
+209|Pripojiť
+210|Zadať ručne
+211|Hodnoty vody na prvý pohľad
+212|Vitajte v Lido

@@ -135,6 +135,9 @@ final class PoolStore {
 
     var hasState: Bool { !state.datapoints.isEmpty }
 
+    /// No controller address yet: the app shows the welcome screen and connects to nothing.
+    var needsSetup: Bool { mode == .live(host: "") }
+
     /// Changes can only be sent while connected (or in demo mode).
     var canWrite: Bool { connection == .connected || connection == .demo }
 
@@ -161,7 +164,7 @@ final class PoolStore {
 
     /// Starts reading the controller. Call when the app becomes active.
     func start() {
-        guard case .live(let host) = mode, clientTask == nil,
+        guard case .live(let host) = mode, !host.isEmpty, clientTask == nil,
               let url = OspaProtocol.url(host: host) else { return }
         let client = OspaClient(url: url, password: Keychain.controllerPassword)
         self.client = client

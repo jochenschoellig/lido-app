@@ -182,3 +182,23 @@
 190|Stare necunoscută
 191|Necunoscut
 192|de la %@
+193|Vezi demo
+194|Adresa IP se află în lista de dispozitive a routerului sau în setările de rețea ale controlerului.
+195|Caută din nou
+196|Găsit în rețeaua Wi-Fi
+197|Nu a fost găsit niciun controler.
+198|Lumină și culori, pompă de filtrare și acoperire, controlate direct.
+199|Lumină, pompă și acoperire
+200|Lido este o aplicație neoficială pentru Ospa-CompactControl Web S și nu este afiliată cu Ospa.
+201|Lido verifică ce dispozitiv din rețeaua ta Wi-Fi răspunde ca un controler Ospa. Nu i se trimite nimic.
+202|Doar în rețeaua ta Wi-Fi
+203|Fără cloud și fără cont: Lido comunică direct cu controlerul tău.
+204|Controler Ospa
+205|Configurează controlerul
+206|Se caută în rețeaua Wi-Fi…
+207|Temperatură, pH, clor și redox, plus mesajele controlerului.
+208|La această adresă nu răspunde niciun controler Ospa.
+209|Conectează
+210|Introdu manual
+211|Valorile apei dintr-o privire
+212|Bun venit în Lido

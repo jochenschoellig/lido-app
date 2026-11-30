@@ -182,3 +182,23 @@
 190|Stato sconosciuto
 191|Sconosciuto
 192|dalle %@
+193|Guarda la demo
+194|L’indirizzo IP si trova nell’elenco dei dispositivi del router o nelle impostazioni di rete della centralina.
+195|Cerca di nuovo
+196|Trovata nella rete Wi-Fi
+197|Nessuna centralina trovata.
+198|Luce e colori, pompa di filtrazione e copertura, comandati direttamente.
+199|Luce, pompa e copertura
+200|Lido è un’app non ufficiale per l’Ospa-CompactControl Web S e non è affiliata a Ospa.
+201|Lido verifica quale dispositivo della tua rete Wi-Fi risponde come una centralina Ospa. Non viene inviato nulla.
+202|Solo nella tua rete Wi-Fi
+203|Senza cloud e senza account: Lido comunica direttamente con la tua centralina.
+204|Centralina Ospa
+205|Configura centralina
+206|Ricerca nella rete Wi-Fi…
+207|Temperatura, pH, cloro e redox, più i messaggi della centralina.
+208|A questo indirizzo non risponde nessuna centralina Ospa.
+209|Connetti
+210|Inserisci manualmente
+211|I valori dell’acqua a colpo d’occhio
+212|Ti diamo il benvenuto in Lido
