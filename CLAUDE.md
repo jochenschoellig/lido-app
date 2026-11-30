@@ -110,7 +110,7 @@ Schnittstelle gefunden: Die Steuerung spricht **JSON über einen WebSocket** (`w
 - **Release**: Changelog und `MARKETING_VERSION` per PR in `main`, dann annotierten Tag `vX.Y.Z` auf den Merge und `gh release create vX.Y.Z --title "X.Y.Z" --notes "$(python3 -I tools/changelog_section.py X.Y.Z)"`. Derselbe Text dient als „What to Test“ in TestFlight bzw. als Neuerungen im App Store.
 
 ## Git-Branches
-- Git-Repo mit Remote `origin` = `git@github.com:jochenschoellig/ospa-app.git` (privat), Branch `main`. Die Git-Identität ist nur lokal im Repo gesetzt. Mitschnitte der Steuerung (`captures/`) dürfen nur ins Repo, solange es privat ist.
+- Git-Repo mit Remote `origin` = `git@github.com:jochenschoellig/lido-app.git` (privat), Branch `main`. Die Git-Identität ist nur lokal im Repo gesetzt. Mitschnitte der Steuerung (`captures/`) dürfen nur ins Repo, solange es privat ist.
 - Pull Requests legt Claude mit `gh pr create` an (`gh` ist als `jochenschoellig` angemeldet).
 - Ein Branch **pro Feature bzw. Aufgabe**, nicht pro Session. Name: `<typ>/<kurze-beschreibung>` (`feature/`, `fix/`, `refactor/`, `docs/`, `chore/`), kleingeschrieben, ohne Meilenstein-Nummern.
 - `main` bleibt immer lauffähig. Neue Arbeit kommt per Pull Request zurück (Squash-Merge), danach wird der Branch gelöscht.
