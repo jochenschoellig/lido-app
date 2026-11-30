@@ -56,7 +56,7 @@
 57|Nepoužité
 58|ešte asi %lld s
 59|Ovládajte len vtedy, keď bazén vidíte. Nebezpečenstvo života, ak sú vo vode ľudia!
-60|Potrebné len vtedy, ak je na riadiacej jednotke nastavené heslo. Ukladá sa do kľúčenky. Aplikácia hodnoty len číta a neposiela žiadne príkazy.
+60|Potrebné len vtedy, ak je na riadiacej jednotke nastavené heslo. Ukladá sa do kľúčenky.
 61|Heslo (voliteľné)
 62|Skontrolujte heslo v nastaveniach · %@
 63|pH

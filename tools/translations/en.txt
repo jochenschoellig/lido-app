@@ -56,7 +56,7 @@
 57|Not applied
 58|about %lld s left
 59|Only operate when you can see the pool. Danger to life if people are in the water!
-60|Only needed if a password is set on the controller. It is stored in the keychain. The app only reads the values and sends no control commands.
+60|Only needed if a password is set on the controller. It is stored in the keychain.
 61|Password (optional)
 62|Check the password in Settings · %@
 63|pH

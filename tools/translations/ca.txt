@@ -56,7 +56,7 @@
 57|No aplicat
 58|falten uns %lld s
 59|Fes-la servir només si veus la piscina. Perill de mort si hi ha persones a l’aigua!
-60|Només cal si el controlador té contrasenya. Es desa al clauer. L’app només llegeix els valors i no envia ordres.
+60|Només cal si el controlador té contrasenya. Es desa al clauer.
 61|Contrasenya (opcional)
 62|Revisa la contrasenya a Configuració · %@
 63|pH

@@ -56,7 +56,7 @@
 57|Nincs alkalmazva
 58|még kb. %lld mp
 59|Csak akkor működtesd, ha látod a medencét. Életveszély, ha emberek vannak a vízben!
-60|Csak akkor szükséges, ha a vezérlőn jelszó van beállítva. A kulcskarikán tárolódik. Az app csak olvassa az értékeket, és nem küld parancsokat.
+60|Csak akkor szükséges, ha a vezérlőn jelszó van beállítva. A kulcskarikán tárolódik.
 61|Jelszó (nem kötelező)
 62|Ellenőrizd a jelszót a beállításokban · %@
 63|pH

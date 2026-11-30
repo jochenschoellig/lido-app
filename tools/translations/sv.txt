@@ -56,7 +56,7 @@
 57|Inte tillämpat
 58|ca %lld s kvar
 59|Använd bara om du ser poolen. Livsfara om det finns personer i vattnet!
-60|Behövs bara om ett lösenord är inställt på styrenheten. Det sparas i nyckelringen. Appen läser bara värdena och skickar inga kommandon.
+60|Behövs bara om ett lösenord är inställt på styrenheten. Det sparas i nyckelringen.
 61|Lösenord (valfritt)
 62|Kontrollera lösenordet i inställningarna · %@
 63|pH

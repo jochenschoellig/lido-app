@@ -56,7 +56,7 @@
 57|Non appliqué
 58|encore env. %lld s
 59|N’actionner que si vous voyez la piscine. Danger de mort si des personnes sont dans l’eau !
-60|Nécessaire seulement si un mot de passe est défini sur le régulateur. Il est enregistré dans le trousseau. L’app lit uniquement les valeurs et n’envoie aucune commande.
+60|Nécessaire seulement si un mot de passe est défini sur le régulateur. Il est enregistré dans le trousseau.
 61|Mot de passe (facultatif)
 62|Vérifiez le mot de passe dans les réglages · %@
 63|pH

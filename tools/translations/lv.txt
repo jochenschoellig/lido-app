@@ -56,7 +56,7 @@
 57|Nav piemērots
 58|vēl apm. %lld s
 59|Lietojiet tikai tad, ja redzat baseinu. Dzīvības briesmas, ja ūdenī ir cilvēki!
-60|Nepieciešama tikai tad, ja kontrollerim ir iestatīta parole. Tā tiek saglabāta atslēgu saišķī. Lietotne tikai nolasa vērtības un nesūta komandas.
+60|Nepieciešama tikai tad, ja kontrollerim ir iestatīta parole. Tā tiek saglabāta atslēgu saišķī.
 61|Parole (neobligāti)
 62|Pārbaudiet paroli iestatījumos · %@
 63|pH

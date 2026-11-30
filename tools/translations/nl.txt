@@ -56,7 +56,7 @@
 57|Niet toegepast
 58|nog ca. %lld s
 59|Alleen bedienen als je het zwembad kunt zien. Levensgevaar als er mensen in het water zijn!
-60|Alleen nodig als er op de besturing een wachtwoord is ingesteld. Het wordt in de sleutelhanger bewaard. De app leest alleen de waarden en verstuurt geen opdrachten.
+60|Alleen nodig als er op de besturing een wachtwoord is ingesteld. Het wordt in de sleutelhanger bewaard.
 61|Wachtwoord (optioneel)
 62|Controleer het wachtwoord in de instellingen · %@
 63|pH

@@ -56,7 +56,7 @@
 57|Nie zastosowano
 58|jeszcze ok. %lld s
 59|Używaj tylko, gdy widzisz basen. Zagrożenie życia, jeśli w wodzie są ludzie!
-60|Potrzebne tylko, jeśli na sterowniku ustawiono hasło. Jest zapisywane w pęku kluczy. Aplikacja tylko odczytuje wartości i nie wysyła poleceń.
+60|Potrzebne tylko, jeśli na sterowniku ustawiono hasło. Jest zapisywane w pęku kluczy.
 61|Hasło (opcjonalne)
 62|Sprawdź hasło w ustawieniach · %@
 63|pH

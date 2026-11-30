@@ -56,7 +56,7 @@
 57|Ei otettu käyttöön
 58|noin %lld s jäljellä
 59|Käytä vain, kun näet altaan. Hengenvaara, jos vedessä on ihmisiä!
-60|Tarvitaan vain, jos ohjaimeen on asetettu salasana. Se tallennetaan avainnippuun. Appi vain lukee arvot eikä lähetä komentoja.
+60|Tarvitaan vain, jos ohjaimeen on asetettu salasana. Se tallennetaan avainnippuun.
 61|Salasana (valinnainen)
 62|Tarkista salasana asetuksista · %@
 63|pH

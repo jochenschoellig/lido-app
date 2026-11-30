@@ -56,7 +56,7 @@
 57|Neaplicat
 58|încă aprox. %lld s
 59|Acționează doar dacă vezi piscina. Pericol de moarte dacă sunt persoane în apă!
-60|Necesară doar dacă pe controler este setată o parolă. Este salvată în portchei. Aplicația doar citește valorile și nu trimite comenzi.
+60|Necesară doar dacă pe controler este setată o parolă. Este salvată în portchei.
 61|Parolă (opțional)
 62|Verifică parola în configurări · %@
 63|pH

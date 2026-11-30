@@ -56,7 +56,7 @@
 57|Nije primijenjeno
 58|još oko %lld s
 59|Upravljajte samo ako vidite bazen. Opasnost po život ako su ljudi u vodi!
-60|Potrebna samo ako je na upravljaču postavljena lozinka. Sprema se u privjesak ključeva. Aplikacija samo čita vrijednosti i ne šalje naredbe.
+60|Potrebna samo ako je na upravljaču postavljena lozinka. Sprema se u privjesak ključeva.
 61|Lozinka (neobavezno)
 62|Provjerite lozinku u postavkama · %@
 63|pH

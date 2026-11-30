@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   from the presses the app saw and the measured travel time of 2 min 30 s. The app remembers it on each device.
 - The cover can be operated on a real installation, with the warning and press and hold.
 - A README with screenshots for iPhone, iPad, iPhone Duo and Mac.
+- Settings show the version with its build number and the commit, e.g. “0.7.0 (20)”.
 
 ### Changed
 - Presses from other devices count like the app's own: pressing the same direction again while the cover moves stops it.
@@ -18,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 - On the Mac, the filter pump popover jumped when the pump was switched.
+- Settings no longer say that the app sends no commands.
 
 ## [0.6.0] - 2026-11-30
 

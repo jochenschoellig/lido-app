@@ -56,7 +56,7 @@
 57|Ikke anvendt
 58|ca. %lld s tilbage
 59|Betjen kun, hvis du kan se poolen. Livsfare, hvis der er personer i vandet!
-60|Kun nødvendig, hvis der er sat en adgangskode på styringen. Den gemmes i nøgleringen. Appen læser kun værdierne og sender ingen kommandoer.
+60|Kun nødvendig, hvis der er sat en adgangskode på styringen. Den gemmes i nøgleringen.
 61|Adgangskode (valgfri)
 62|Kontroller adgangskoden i indstillingerne · %@
 63|pH

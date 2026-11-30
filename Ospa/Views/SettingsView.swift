@@ -25,7 +25,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Steuerung")
                 } footer: {
-                    Text("Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert. Die App liest die Werte nur mit und sendet keine Steuerbefehle.")
+                    Text("Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert.")
                 }
 
                 Section("Demodaten") {
@@ -44,7 +44,16 @@ struct SettingsView: View {
                 }
 
                 Section("Über") {
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–")
+                    // Like Apple's own "Version 26.1 (23B85)": version and build number, plus the commit it was built
+                    // from (written by the "Stamp Build Number" build phase).
+                    LabeledContent("Version", value: Self.version)
+                    if let commit = Bundle.main.object(forInfoDictionaryKey: "OspaCommit") as? String {
+                        LabeledContent {
+                            Text(commit).textSelection(.enabled)
+                        } label: {
+                            Text(verbatim: "Commit")
+                        }
+                    }
                     LabeledContent("Steuerung", value: "Ospa-CompactControl Web S")
                 }
             }
@@ -71,6 +80,14 @@ struct SettingsView: View {
         #if os(macOS)
         .frame(minWidth: 460, minHeight: 420)
         #endif
+    }
+
+    /// "0.7.0 (19)".
+    private static var version: String {
+        let info = Bundle.main.infoDictionary ?? [:]
+        let short = info["CFBundleShortVersionString"] as? String ?? "–"
+        guard let build = info["CFBundleVersion"] as? String else { return short }
+        return "\(short) (\(build))"
     }
 
     private func savePassword() {
