@@ -7,7 +7,6 @@
 7|Vklop.
 8|Vklop. · %@
 9|Vklop. · %lld %%
-10|Ustavljeno
 11|Ustavi
 12|Izklop.
 13|Izklop. · Začetek %@
@@ -64,7 +63,6 @@
 64|Bazen
 65|Redoks
 66|Zapri
-67|Pritisnjeno Zapri
 68|Zapira se …
 69|Znova pošlje isto smer, kar ustavi pokrivalo.
 70|Shrani
@@ -77,7 +75,6 @@
 77|Začetek %@
 78|Krmilnik
 79|Krmilnik ni dosegljiv
-80|Pritisnjeno Stop
 81|Scenarij
 82|Uredi prizor %lld
 83|Prizor %lld · Barva
@@ -87,8 +84,6 @@
 87|Temperatura, pH, klor in redoks se merijo samo, ko filtrirna črpalka deluje.
 88|Hitrost
 89|Tapnite za vklop ali izklop, pridržite za barve
-90|ob %@ · v drugi napravi
-91|ob %@ · v tej aplikaciji
 92|Povezovanje s krmilnikom …
 93|Povezovanje …
 94|Povezovanje … · Stanje %@
@@ -109,11 +104,8 @@
 109|Prikaže pokrivalo
 110|Čas neznan
 111|Dostop zavrnjen
-112|Nazadnje: odpri
-113|Nazadnje: zapri
 114|Nazaj brez shranjevanja
 115|Odpri
-116|Pritisnjeno Odpri
 117|Odpira se …
 118|O aplikaciji
 119|Pokrivalo: prekoračen čas
@@ -184,3 +176,9 @@
 184|Voda je prehladna za napravo BlueClear
 185|Prekoračen čas pokrivala
 186|Ospa se v lokalnem omrežju poveže s krmilnikom vašega bazena.
+187|Odprto
+188|Zaprto
+189|Delno odprto
+190|Stanje neznano
+191|Neznano
+192|od %@

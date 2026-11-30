@@ -40,7 +40,7 @@ final class CoverUITests: XCTestCase {
     func testClosingNeedsHolding() {
         launch("summer")
         openCard()
-        XCTAssertEqual(state, "Öffnen gedrückt")
+        XCTAssertEqual(state, "Offen")
         XCTAssertEqual(element("cover.detail").label, "Zeitpunkt unbekannt")
         XCTAssertTrue(element("cover.open").isEnabled, "the end position is never reported")
 
@@ -49,42 +49,43 @@ final class CoverUITests: XCTestCase {
         close.tap()
         close.press(forDuration: 0.8)
         usleep(1_000_000)
-        XCTAssertEqual(state, "Öffnen gedrückt")
+        XCTAssertEqual(state, "Offen")
 
-        // Holding long enough closes; after the estimated travel time the card shows the press.
+        // Holding long enough closes; after the estimated travel time the cover is closed.
         close.press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Schließt …" }, state)
         XCTAssertTrue(element("cover.stop").exists)
-        XCTAssertTrue(waitUntil(10) { self.state == "Schließen gedrückt" }, state)
-        XCTAssertTrue(element("cover.detail").label.hasSuffix("in dieser App"), element("cover.detail").label)
+        XCTAssertTrue(waitUntil(10) { self.state == "Geschlossen" }, state)
+        XCTAssertTrue(element("cover.detail").label.hasPrefix("seit "), element("cover.detail").label)
     }
 
-    /// Stopping sends the same direction again.
+    /// Stopping sends the same direction again; the cover is then partly open.
     func testStopWorksWithOneTap() {
         launch("winter")
         openCard()
-        XCTAssertEqual(state, "Schließen gedrückt")
+        XCTAssertEqual(state, "Geschlossen")
         element("cover.open").press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Öffnet …" }, state)
 
         let stop = element("cover.stop")
         XCTAssertTrue(stop.waitForExistence(timeout: 2))
         stop.tap()
-        XCTAssertTrue(waitUntil(3) { self.state == "Angehalten" }, state)
+        XCTAssertTrue(waitUntil(3) { self.state == "Teilweise offen" }, state)
         XCTAssertFalse(stop.exists)
         XCTAssertTrue(element("cover.open").isEnabled)
         XCTAssertTrue(element("cover.close").isEnabled)
     }
 
-    /// A press from another device ends this app's movement: the stop button could start the cover again.
-    func testPressFromAnotherDeviceHidesStop() {
-        app.launchArguments = ["-demoScenario", "winter", "-coverTravel", "30", "-coverOtherDevice", "8"] + XCUIApplication.german
+    /// A press from another device counts like one from this app: the same direction while it moves stops it.
+    /// The stop button is only offered for this app's own movement.
+    func testPressFromAnotherDeviceStopsTheMovement() {
+        app.launchArguments = ["-demoScenario", "winter", "-coverTravel", "30", "-coverOtherDevice", "8"]
+            + XCUIApplication.german
         app.launch()
         openCard()
         element("cover.open").press(forDuration: 2.6)
         XCTAssertTrue(waitUntil(3) { self.state == "Öffnet …" }, state)
-        XCTAssertTrue(waitUntil(10) { self.state == "Öffnen gedrückt" }, state)
-        XCTAssertTrue(element("cover.detail").label.hasSuffix("an einem anderen Gerät"), element("cover.detail").label)
+        XCTAssertTrue(waitUntil(10) { self.state == "Teilweise offen" }, state)
         XCTAssertFalse(element("cover.stop").exists)
     }
 }

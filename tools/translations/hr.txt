@@ -7,7 +7,6 @@
 7|Uklj.
 8|Uklj. · %@
 9|Uklj. · %lld %%
-10|Zaustavljeno
 11|Zaustavi
 12|Isklj.
 13|Isklj. · Početak %@
@@ -64,7 +63,6 @@
 64|Bazen
 65|Redoks
 66|Zatvori
-67|Pritisnuto Zatvori
 68|Zatvara se …
 69|Ponovno šalje isti smjer, čime se pokrov zaustavlja.
 70|Spremi
@@ -77,7 +75,6 @@
 77|Početak %@
 78|Upravljač
 79|Upravljač nije dostupan
-80|Pritisnuto Stop
 81|Scenarij
 82|Uredi scenu %lld
 83|Scena %lld · Boja
@@ -87,8 +84,6 @@
 87|Temperatura, pH, klor i redoks mjere se samo dok filtarska pumpa radi.
 88|Brzina
 89|Dodirnite za uključivanje ili isključivanje, držite za boje
-90|u %@ · na drugom uređaju
-91|u %@ · u ovoj aplikaciji
 92|Povezivanje s upravljačem …
 93|Povezivanje …
 94|Povezivanje … · Stanje %@
@@ -109,11 +104,8 @@
 109|Prikazuje pokrov
 110|Vrijeme nepoznato
 111|Pristup odbijen
-112|Zadnje: otvori
-113|Zadnje: zatvori
 114|Natrag bez spremanja
 115|Otvori
-116|Pritisnuto Otvori
 117|Otvara se …
 118|O aplikaciji
 119|Pokrov: prekoračenje vremena
@@ -184,3 +176,9 @@
 184|Voda je prehladna za uređaj BlueClear
 185|Prekoračenje vremena pokrova
 186|Ospa se u lokalnoj mreži povezuje s upravljačem vašeg bazena.
+187|Otvoreno
+188|Zatvoreno
+189|Djelomično otvoreno
+190|Stanje nepoznato
+191|Nepoznato
+192|od %@

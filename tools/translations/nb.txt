@@ -7,7 +7,6 @@
 7|På
 8|På · %@
 9|På · %lld %%
-10|Stoppet
 11|Stopp
 12|Av
 13|Av · Start %@
@@ -64,7 +63,6 @@
 64|Basseng
 65|Redoks
 66|Lukk
-67|Lukk trykket
 68|Lukker …
 69|Sender samme retning på nytt, noe som stopper dekket.
 70|Lagre
@@ -77,7 +75,6 @@
 77|Start %@
 78|Styring
 79|Styringen kan ikke nås
-80|Stopp trykket
 81|Scenario
 82|Rediger scene %lld
 83|Scene %lld · Farge
@@ -87,8 +84,6 @@
 87|Temperatur, pH, klor og redoks måles bare når filterpumpen går.
 88|Hastighet
 89|Trykk for å slå lyset av eller på, hold inne for fargene
-90|kl. %@ · på en annen enhet
-91|kl. %@ · i denne appen
 92|Kobler til styringen …
 93|Kobler til …
 94|Kobler til … · Status %@
@@ -109,11 +104,8 @@
 109|Viser bassengdekket
 110|Tidspunkt ukjent
 111|Ingen tilgang
-112|Sist: åpne
-113|Sist: lukk
 114|Tilbake uten å lagre
 115|Åpne
-116|Åpne trykket
 117|Åpner …
 118|Om
 119|Bassengdekke: tidsavbrudd
@@ -184,3 +176,9 @@
 184|Vannet er for kaldt for BlueClear-anlegget
 185|Tidsavbrudd for bassengdekket
 186|Ospa kobler til bassengstyringen din på det lokale nettverket.
+187|Åpen
+188|Lukket
+189|Delvis åpen
+190|Tilstand ukjent
+191|Ukjent
+192|siden kl. %@

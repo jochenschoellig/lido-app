@@ -25,6 +25,16 @@ struct FilterPumpView: View {
             .frame(width: 300)
             #endif
             .onAppear { store.clearWriteError(.filter) }
+            #if DEBUG
+            .task {
+                // `-switchFilterAfter <s>` switches the pump in demo mode without holding, for recordings.
+                let arguments = ProcessInfo.processInfo.arguments
+                guard case .demo = store.mode, let index = arguments.firstIndex(of: "-switchFilterAfter"),
+                      index + 1 < arguments.count, let seconds = Double(arguments[index + 1]) else { return }
+                try? await Task.sleep(for: .seconds(seconds))
+                store.switchFilter(on: !state.filterRunning)
+            }
+            #endif
     }
 
     private var content: some View {

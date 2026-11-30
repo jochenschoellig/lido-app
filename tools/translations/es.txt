@@ -7,7 +7,6 @@
 7|Encendida
 8|Encendida · %@
 9|Encendida · %lld %%
-10|Detenida
 11|Detener
 12|Apagada
 13|Apagada · Inicio %@
@@ -64,7 +63,6 @@
 64|Piscina
 65|Redox
 66|Cerrar
-67|Cerrar pulsado
 68|Cerrando …
 69|Envía de nuevo la misma dirección, lo que detiene la cubierta.
 70|Guardar
@@ -77,7 +75,6 @@
 77|Inicio %@
 78|Controlador
 79|Controlador no accesible
-80|Parar pulsado
 81|Escenario
 82|Editar escena %lld
 83|Escena %lld · Color
@@ -87,8 +84,6 @@
 87|La temperatura, el pH, el cloro y el redox solo se miden cuando la bomba de filtración está en marcha.
 88|Velocidad
 89|Toca para encender o apagar, mantén pulsado para ver los colores
-90|a las %@ · en otro dispositivo
-91|a las %@ · en esta app
 92|Conectando con el controlador …
 93|Conectando …
 94|Conectando … · Estado %@
@@ -109,11 +104,8 @@
 109|Muestra la cubierta
 110|Hora desconocida
 111|Acceso denegado
-112|Último: abrir
-113|Último: cerrar
 114|Volver sin guardar
 115|Abrir
-116|Abrir pulsado
 117|Abriendo …
 118|Acerca de
 119|Cubierta: tiempo excedido
@@ -184,3 +176,9 @@
 184|Agua demasiado fría para el equipo BlueClear
 185|Tiempo de la cubierta excedido
 186|Ospa se conecta a tu controlador de piscina en la red local.
+187|Abierta
+188|Cerrada
+189|Parcialmente abierta
+190|Estado desconocido
+191|Desconocido
+192|desde las %@

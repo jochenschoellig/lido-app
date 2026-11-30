@@ -7,7 +7,6 @@
 7|På
 8|På · %@
 9|På · %lld %%
-10|Stoppad
 11|Stoppa
 12|Av
 13|Av · Start %@
@@ -64,7 +63,6 @@
 64|Pool
 65|Redox
 66|Stäng
-67|Stäng tryckt
 68|Stängs …
 69|Skickar samma riktning igen, vilket stoppar täckningen.
 70|Spara
@@ -77,7 +75,6 @@
 77|Start %@
 78|Styrenhet
 79|Styrenheten kan inte nås
-80|Stopp tryckt
 81|Scenario
 82|Redigera scen %lld
 83|Scen %lld · Färg
@@ -87,8 +84,6 @@
 87|Temperatur, pH, klor och redox mäts bara när filterpumpen är igång.
 88|Hastighet
 89|Tryck för att tända eller släcka, håll intryckt för färgerna
-90|kl. %@ · på en annan enhet
-91|kl. %@ · i den här appen
 92|Ansluter till styrenheten …
 93|Ansluter …
 94|Ansluter … · Läge %@
@@ -109,11 +104,8 @@
 109|Visar täckningen
 110|Tidpunkt okänd
 111|Åtkomst nekad
-112|Senast: öppna
-113|Senast: stäng
 114|Tillbaka utan att spara
 115|Öppna
-116|Öppna tryckt
 117|Öppnas …
 118|Om
 119|Täckning: tidsgräns överskriden
@@ -184,3 +176,9 @@
 184|Vattnet för kallt för BlueClear-anläggningen
 185|Tidsgräns för täckningen överskriden
 186|Ospa ansluter till din poolstyrenhet i det lokala nätverket.
+187|Öppen
+188|Stängd
+189|Delvis öppen
+190|Läge okänt
+191|Okänt
+192|sedan kl. %@

@@ -7,7 +7,6 @@
 7|Accesa
 8|Accesa · %@
 9|Accesa · %lld %%
-10|Fermata
 11|Ferma
 12|Spenta
 13|Spenta · Avvio %@
@@ -64,7 +63,6 @@
 64|Piscina
 65|Redox
 66|Chiudi
-67|Chiudi premuto
 68|Chiusura …
 69|Invia di nuovo la stessa direzione, così la copertura si ferma.
 70|Salva
@@ -77,7 +75,6 @@
 77|Avvio %@
 78|Centralina
 79|Centralina non raggiungibile
-80|Stop premuto
 81|Scenario
 82|Modifica scena %lld
 83|Scena %lld · Colore
@@ -87,8 +84,6 @@
 87|Temperatura, pH, cloro e redox vengono misurati solo quando la pompa di filtrazione è in funzione.
 88|Velocità
 89|Tocca per accendere o spegnere, tieni premuto per vedere i colori
-90|alle %@ · su un altro dispositivo
-91|alle %@ · in questa app
 92|Connessione alla centralina …
 93|Connessione …
 94|Connessione … · Stato %@
@@ -109,11 +104,8 @@
 109|Mostra la copertura
 110|Ora sconosciuta
 111|Accesso negato
-112|Ultimo: apri
-113|Ultimo: chiudi
 114|Indietro senza salvare
 115|Apri
-116|Apri premuto
 117|Apertura …
 118|Info
 119|Copertura: tempo scaduto
@@ -184,3 +176,9 @@
 184|Acqua troppo fredda per l’impianto BlueClear
 185|Tempo della copertura scaduto
 186|Ospa si collega alla centralina della piscina sulla rete locale.
+187|Aperta
+188|Chiusa
+189|Parzialmente aperta
+190|Stato sconosciuto
+191|Sconosciuto
+192|dalle %@

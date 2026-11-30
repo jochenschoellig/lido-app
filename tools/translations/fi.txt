@@ -7,7 +7,6 @@
 7|Päällä
 8|Päällä · %@
 9|Päällä · %lld %%
-10|Pysäytetty
 11|Pysäytä
 12|Pois
 13|Pois · Käynnistys %@
@@ -64,7 +63,6 @@
 64|Allas
 65|Redox
 66|Sulje
-67|Sulje painettu
 68|Sulkeutuu …
 69|Lähettää saman suunnan uudelleen, jolloin kansi pysähtyy.
 70|Tallenna
@@ -77,7 +75,6 @@
 77|Käynnistys %@
 78|Ohjain
 79|Ohjainta ei tavoiteta
-80|Pysäytys painettu
 81|Skenaario
 82|Muokkaa tilannetta %lld
 83|Tilanne %lld · Väri
@@ -87,8 +84,6 @@
 87|Lämpötila, pH, kloori ja redox mitataan vain, kun suodatinpumppu käy.
 88|Nopeus
 89|Napauta sytyttääksesi tai sammuttaaksesi, pidä painettuna nähdäksesi värit
-90|klo %@ · toisella laitteella
-91|klo %@ · tässä apissa
 92|Yhdistetään ohjaimeen …
 93|Yhdistetään …
 94|Yhdistetään … · Tila %@
@@ -109,11 +104,8 @@
 109|Näyttää kannen
 110|Aika tuntematon
 111|Pääsy estetty
-112|Viimeksi: avaa
-113|Viimeksi: sulje
 114|Takaisin tallentamatta
 115|Avaa
-116|Avaa painettu
 117|Avautuu …
 118|Tietoja
 119|Kansi: aikakatkaisu
@@ -184,3 +176,9 @@
 184|Vesi liian kylmää BlueClear-laitteelle
 185|Kannen aikakatkaisu
 186|Ospa muodostaa yhteyden allasohjaimeesi lähiverkossa.
+187|Auki
+188|Kiinni
+189|Osittain auki
+190|Tila tuntematon
+191|Tuntematon
+192|klo %@ alkaen

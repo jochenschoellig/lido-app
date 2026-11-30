@@ -7,7 +7,6 @@
 7|Aan
 8|Aan · %@
 9|Aan · %lld %%
-10|Gestopt
 11|Stoppen
 12|Uit
 13|Uit · Start %@
@@ -64,7 +63,6 @@
 64|Zwembad
 65|Redox
 66|Sluiten
-67|Sluiten ingedrukt
 68|Sluit …
 69|Stuurt dezelfde richting opnieuw, waardoor de afdekking stopt.
 70|Bewaar
@@ -77,7 +75,6 @@
 77|Start %@
 78|Besturing
 79|Besturing niet bereikbaar
-80|Stop ingedrukt
 81|Scenario
 82|Scène %lld bewerken
 83|Scène %lld · Kleur
@@ -87,8 +84,6 @@
 87|Temperatuur, pH, chloor en redox worden alleen gemeten als de filterpomp draait.
 88|Tempo
 89|Tik om het licht te schakelen, houd ingedrukt voor de kleuren
-90|om %@ · op een ander apparaat
-91|om %@ · in deze app
 92|Verbinden met de besturing …
 93|Verbinden …
 94|Verbinden … · Stand %@
@@ -109,11 +104,8 @@
 109|Toont de afdekking
 110|Tijdstip onbekend
 111|Toegang geweigerd
-112|Laatst: open
-113|Laatst: dicht
 114|Terug zonder bewaren
 115|Openen
-116|Openen ingedrukt
 117|Opent …
 118|Over
 119|Afdekking: tijdoverschrijding
@@ -184,3 +176,9 @@
 184|Water te koud voor de BlueClear-installatie
 185|Tijdoverschrijding van de afdekking
 186|Ospa maakt via het lokale netwerk verbinding met je zwembadbesturing.
+187|Open
+188|Dicht
+189|Gedeeltelijk open
+190|Toestand onbekend
+191|Onbekend
+192|sinds %@

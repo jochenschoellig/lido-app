@@ -7,7 +7,6 @@
 7|Zap.
 8|Zap. · %@
 9|Zap. · %lld %%
-10|Zastaveno
 11|Zastavit
 12|Vyp.
 13|Vyp. · Start %@
@@ -64,7 +63,6 @@
 64|Bazén
 65|Redox
 66|Zavřít
-67|Stisknuto Zavřít
 68|Zavírá se …
 69|Pošle stejný směr znovu, čímž se zakrytí zastaví.
 70|Uložit
@@ -77,7 +75,6 @@
 77|Start %@
 78|Řídicí jednotka
 79|Řídicí jednotka nedostupná
-80|Stisknuto Stop
 81|Scénář
 82|Upravit scénu %lld
 83|Scéna %lld · Barva
@@ -87,8 +84,6 @@
 87|Teplota, pH, chlor a redox se měří jen při běžícím filtračním čerpadle.
 88|Rychlost
 89|Klepnutím zapnete nebo vypnete, podržením zobrazíte barvy
-90|v %@ · na jiném zařízení
-91|v %@ · v této aplikaci
 92|Připojování k řídicí jednotce …
 93|Připojování …
 94|Připojování … · Stav %@
@@ -109,11 +104,8 @@
 109|Zobrazí zakrytí
 110|Čas neznámý
 111|Přístup odepřen
-112|Naposledy: otevřít
-113|Naposledy: zavřít
 114|Zpět bez uložení
 115|Otevřít
-116|Stisknuto Otevřít
 117|Otevírá se …
 118|O aplikaci
 119|Zakrytí: překročení času
@@ -184,3 +176,9 @@
 184|Voda je pro zařízení BlueClear příliš studená
 185|Překročení času zakrytí
 186|Ospa se v místní síti připojuje k řídicí jednotce vašeho bazénu.
+187|Otevřeno
+188|Zavřeno
+189|Částečně otevřeno
+190|Stav neznámý
+191|Neznámý
+192|od %@

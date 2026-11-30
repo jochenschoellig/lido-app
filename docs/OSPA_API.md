@@ -165,4 +165,5 @@ Die Web-App enthält drei Gerätemodelle und wird per Build-Konstante auf eines 
 - Jeder Druck kommt als eigene Nachricht, auch wenn sich der Wert nicht ändert. Bei jeder Anmeldung eines Geräts (hier 11:20, 11:30, 11:34, 11:47, die Web-App) schickt die Steuerung allen den kompletten Zustand, darin auch `AppAbdeckung`, aber zusammen mit `AbdeckungVorhanden`.
 - Laut Nutzer hält ein zweites Drücken derselben Richtung die Abdeckung an. Der Stopp-Befehl der Web-App ändert nur die Knöpfe.
 - Fehlerwerte blieben `false`. Kein anderer Datenpunkt hängt mit der Abdeckung zusammen.
-- Offen: die echte Fahrzeit (Schätzung in der App 70 s) und ob ein Schlüsselschalter am Becken gemeldet wird.
+- Fahrzeit vom Nutzer am 2026-11-30 gemessen: ganz auf und ganz zu dauern je 2 min 30 s (in der App `coverTravel` = 150 s). Der Mitschnitt `captures/2026-11-30_cover_travel.jsonl` (12:14–12:59) enthält keinen Druck auf die Abdeckung, gemessen wurde erst danach.
+- Offen: ob die Fernbedienung oder ein Schlüsselschalter am Becken gemeldet wird.

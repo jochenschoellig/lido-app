@@ -7,7 +7,6 @@
 7|Tændt
 8|Tændt · %@
 9|Tændt · %lld %%
-10|Standset
 11|Stop
 12|Slukket
 13|Slukket · Start %@
@@ -64,7 +63,6 @@
 64|Pool
 65|Redox
 66|Luk
-67|Luk trykket
 68|Lukker …
 69|Sender samme retning igen, hvilket standser overdækningen.
 70|Gem
@@ -77,7 +75,6 @@
 77|Start %@
 78|Styring
 79|Styringen kan ikke nås
-80|Stop trykket
 81|Scenarie
 82|Rediger scene %lld
 83|Scene %lld · Farve
@@ -87,8 +84,6 @@
 87|Temperatur, pH, klor og redox måles kun, når filterpumpen kører.
 88|Hastighed
 89|Tryk for at tænde eller slukke, hold nede for farverne
-90|kl. %@ · på en anden enhed
-91|kl. %@ · i denne app
 92|Opretter forbindelse til styringen …
 93|Opretter forbindelse …
 94|Opretter forbindelse … · Status %@
@@ -109,11 +104,8 @@
 109|Viser overdækningen
 110|Tidspunkt ukendt
 111|Adgang nægtet
-112|Sidst: åbn
-113|Sidst: luk
 114|Tilbage uden at gemme
 115|Åbn
-116|Åbn trykket
 117|Åbner …
 118|Om
 119|Overdækning: tidsgrænse overskredet
@@ -184,3 +176,9 @@
 184|Vandet er for koldt til BlueClear-anlægget
 185|Overdækningens tidsgrænse overskredet
 186|Ospa opretter forbindelse til din poolstyring på det lokale netværk.
+187|Åben
+188|Lukket
+189|Delvist åben
+190|Tilstand ukendt
+191|Ukendt
+192|siden kl. %@

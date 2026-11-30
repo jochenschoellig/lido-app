@@ -7,7 +7,6 @@
 7|On
 8|On · %@
 9|On · %lld %%
-10|Stopped
 11|Stop
 12|Off
 13|Off · Starts %@
@@ -64,7 +63,6 @@
 64|Pool
 65|Redox
 66|Close
-67|Close pressed
 68|Closing …
 69|Sends the direction again, which stops the cover.
 70|Save
@@ -77,7 +75,6 @@
 77|Starts %@
 78|Controller
 79|Controller not reachable
-80|Stop pressed
 81|Scenario
 82|Edit scene %lld
 83|Scene %lld · Color
@@ -87,8 +84,6 @@
 87|Temperature, pH, chlorine and redox are only measured while the filter pump is running.
 88|Speed
 89|Tap to switch the light, press and hold to show the colors
-90|at %@ · on another device
-91|at %@ · in this app
 92|Connecting to the controller …
 93|Connecting …
 94|Connecting … · As of %@
@@ -109,11 +104,8 @@
 109|Shows the cover
 110|Time unknown
 111|Access denied
-112|Last: open
-113|Last: close
 114|Back without saving
 115|Open
-116|Open pressed
 117|Opening …
 118|About
 119|Cover: timeout
@@ -184,3 +176,9 @@
 184|Water too cold for the BlueClear unit
 185|Cover timeout
 186|Ospa connects to your pool controller on the local network.
+187|Open
+188|Closed
+189|Partly open
+190|State unknown
+191|Unknown
+192|since %@

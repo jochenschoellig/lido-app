@@ -7,7 +7,6 @@
 7|Encesa
 8|Encesa · %@
 9|Encesa · %lld %%
-10|Aturada
 11|Aturar
 12|Apagada
 13|Apagada · Inici %@
@@ -64,7 +63,6 @@
 64|Piscina
 65|Redox
 66|Tancar
-67|Tancar premut
 68|Tancant …
 69|Torna a enviar la mateixa direcció, cosa que atura la coberta.
 70|Desa
@@ -77,7 +75,6 @@
 77|Inici %@
 78|Controlador
 79|Controlador inaccessible
-80|Aturar premut
 81|Escenari
 82|Edita l’escena %lld
 83|Escena %lld · Color
@@ -87,8 +84,6 @@
 87|La temperatura, el pH, el clor i el redox només es mesuren quan la bomba de filtració funciona.
 88|Velocitat
 89|Toca per encendre o apagar, mantén premut per veure els colors
-90|a les %@ · en un altre dispositiu
-91|a les %@ · en aquesta app
 92|Connectant amb el controlador …
 93|Connectant …
 94|Connectant … · Estat %@
@@ -109,11 +104,8 @@
 109|Mostra la coberta
 110|Hora desconeguda
 111|Accés denegat
-112|Darrer: obrir
-113|Darrer: tancar
 114|Enrere sense desar
 115|Obrir
-116|Obrir premut
 117|Obrint …
 118|Quant a
 119|Coberta: temps excedit
@@ -184,3 +176,9 @@
 184|Aigua massa freda per a l’equip BlueClear
 185|Temps de la coberta excedit
 186|Ospa es connecta al controlador de la piscina a la xarxa local.
+187|Oberta
+188|Tancada
+189|Parcialment oberta
+190|Estat desconegut
+191|Desconegut
+192|des de les %@
