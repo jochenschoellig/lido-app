@@ -56,7 +56,7 @@
 57|Ni uporabljeno
 58|še približno %lld s
 59|Upravljajte samo, če vidite bazen. Smrtna nevarnost, če so v vodi ljudje!
-60|Potrebno samo, če je na krmilniku nastavljeno geslo. Shrani se v obesek za ključe. Aplikacija vrednosti samo bere in ne pošilja ukazov.
+60|Potrebno samo, če je na krmilniku nastavljeno geslo. Shrani se v obesek za ključe.
 61|Geslo (neobvezno)
 62|Preverite geslo v nastavitvah · %@
 63|pH

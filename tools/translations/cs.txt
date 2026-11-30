@@ -56,7 +56,7 @@
 57|Nepoužito
 58|ještě asi %lld s
 59|Ovládejte jen tehdy, když bazén vidíte. Nebezpečí života, pokud jsou ve vodě lidé!
-60|Potřeba jen tehdy, když je na řídicí jednotce nastavené heslo. Ukládá se do klíčenky. Aplikace hodnoty jen čte a neposílá žádné příkazy.
+60|Potřeba jen tehdy, když je na řídicí jednotce nastavené heslo. Ukládá se do klíčenky.
 61|Heslo (volitelné)
 62|Zkontrolujte heslo v nastavení · %@
 63|pH

@@ -1,0 +1,92 @@
+# Changelog
+
+All notable changes to the Ospa app are listed here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the app uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions before 1.0.0 are previews.
+
+## [Unreleased]
+
+### Added
+- The cover shows where it probably is: **Opening**, **Closing**, **Open**, **Closed** or **Partly open**, worked out
+  from the presses the app saw and the measured travel time of 2 min 30 s. The app remembers it on each device.
+- The cover can be operated on a real installation, with the warning and press and hold.
+- A README with screenshots for iPhone, iPad, iPhone Duo and Mac.
+- Settings show the version with its build number and the commit, e.g. “0.7.0 (20)”.
+
+### Changed
+- Presses from other devices count like the app's own: pressing the same direction again while the cover moves stops it.
+- The dashboard keeps its layout while a card or popover is open and updates it after closing.
+
+### Fixed
+- On the Mac, the filter pump popover jumped when the pump was switched.
+- Settings no longer say that the app sends no commands.
+
+## [0.6.0] - 2026-11-30
+
+### Added
+- The app speaks 26 languages: German, English, French, Spanish, Catalan, Italian, Portuguese, Dutch, Swedish,
+  Danish, Norwegian, Finnish, Polish, Czech, Slovak, Hungarian, Romanian, Croatian, Slovenian, Bulgarian, Ukrainian,
+  Russian, Estonian, Latvian, Lithuanian and Greek, including the controller's messages.
+
+### Changed
+- Numbers, times and dates follow the device's region.
+
+## [0.5.0] - 2026-11-29
+
+### Added
+- **Cover card**: warning, **Close** and **Open** that must be held for 2 seconds, and a **Stop** that sends the same
+  direction again (the web app's stop does not stop the cover). Operating the real cover is still locked.
+- **Filter pump card**: switch the pump temporarily on or off by pressing and holding.
+- All cards share one layout: header with a detail line for messages, a large control and the same button row.
+
+### Changed
+- The connection footer is only shown when the app is not connected.
+- Card buttons are bright like the settings button. Tiles behind an open card no longer react to touches.
+
+### Fixed
+- After the pump stopped, the target temperature card grew out of the wrong place.
+- The stopped fan symbol kept turning.
+
+## [0.4.0] - 2026-11-27
+
+### Added
+- **Light**: tap the tile to switch it, press and hold to open the colors.
+- DMX scenes as color circles; picking one does not switch the light on.
+- Edit a scene's color and white, or its color change speed, with a live preview in the pool.
+- A dimmer for lights without DMX control.
+
+### Changed
+- Tiles no longer show “On” or “Off”; their brightness shows that.
+
+## [0.3.0] - 2026-11-27
+
+### Added
+- **Target temperature**: a card that grows out of the tile, with a large slider and − / + in 0.2 °C steps
+  (3–38 °C). The change is sent after a short pause and confirmed by the controller.
+
+## [0.2.0] - 2026-11-26
+
+### Added
+- Faults and warnings in plain words, with advice, as a banner and a list.
+- Settings for the controller address and an optional password, stored in the keychain.
+- Demo data with three scenarios.
+
+### Changed
+- When the connection is lost, the dashboard turns grey and shows the time of the last update.
+- On the Mac, the window opens in a fixed size.
+
+## [0.1.0] - 2026-11-26
+
+### Added
+- Reads the Ospa‑CompactControl® Web S over its local WebSocket: login, heartbeat and reconnect.
+- Dashboard with tiles for temperature, pH, chlorine and redox, filter pump with its timer program, cover and light,
+  on iPhone, iPad and Mac.
+- “No Measurement” while the pump is off, and “Values are settling …” after it starts.
+
+[Unreleased]: https://github.com/jochenschoellig/ospa-app/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/jochenschoellig/ospa-app/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/jochenschoellig/ospa-app/releases/tag/v0.1.0

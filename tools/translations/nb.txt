@@ -56,7 +56,7 @@
 57|Ikke tatt i bruk
 58|ca. %lld s igjen
 59|Betjen bare hvis du ser bassenget. Livsfare hvis det er personer i vannet!
-60|Trengs bare hvis det er satt et passord på styringen. Det lagres i nøkkelringen. Appen leser bare verdiene og sender ingen kommandoer.
+60|Trengs bare hvis det er satt et passord på styringen. Det lagres i nøkkelringen.
 61|Passord (valgfritt)
 62|Sjekk passordet i innstillingene · %@
 63|pH

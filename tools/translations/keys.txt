@@ -56,7 +56,7 @@
 57|Nicht übernommen
 58|noch ca. %lld s
 59|Nur betätigen, wenn du das Schwimmbecken siehst. Lebensgefahr, wenn sich Personen im Wasser befinden!
-60|Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert. Die App liest die Werte nur mit und sendet keine Steuerbefehle.
+60|Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert.
 61|Passwort (optional)
 62|Passwort in den Einstellungen prüfen · %@
 63|pH

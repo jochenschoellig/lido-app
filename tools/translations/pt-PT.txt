@@ -56,7 +56,7 @@
 57|Não aplicado
 58|faltam cerca de %lld s
 59|Acione apenas se conseguir ver a piscina. Perigo de morte se houver pessoas na água!
-60|Só é necessária se o controlador tiver palavra-passe. É guardada no porta-chaves. A app apenas lê os valores e não envia comandos.
+60|Só é necessária se o controlador tiver palavra-passe. É guardada no porta-chaves.
 61|Palavra-passe (opcional)
 62|Verifique a palavra-passe nas definições · %@
 63|pH

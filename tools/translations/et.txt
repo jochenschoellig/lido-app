@@ -56,7 +56,7 @@
 57|Ei rakendatud
 58|veel umbes %lld s
 59|Kasuta ainult siis, kui näed basseini. Eluohtlik, kui vees on inimesi!
-60|Vajalik ainult siis, kui juhtseadmele on parool määratud. See salvestatakse võtmehoidjasse. Rakendus loeb ainult väärtusi ega saada käske.
+60|Vajalik ainult siis, kui juhtseadmele on parool määratud. See salvestatakse võtmehoidjasse.
 61|Parool (valikuline)
 62|Kontrolli parooli seadetes · %@
 63|pH

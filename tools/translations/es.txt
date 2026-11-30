@@ -56,7 +56,7 @@
 57|No aplicado
 58|faltan unos %lld s
 59|Accionar solo si ves la piscina. ¡Peligro de muerte si hay personas en el agua!
-60|Solo es necesaria si el controlador tiene contraseña. Se guarda en el llavero. La app solo lee los valores y no envía comandos.
+60|Solo es necesaria si el controlador tiene contraseña. Se guarda en el llavero.
 61|Contraseña (opcional)
 62|Revisa la contraseña en Ajustes · %@
 63|pH

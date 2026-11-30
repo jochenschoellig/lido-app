@@ -9927,156 +9927,156 @@
         }
       }
     },
-    "Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert. Die App liest die Werte nur mit und sendet keine Steuerbefehle." : {
+    "Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only needed if a password is set on the controller. It is stored in the keychain. The app only reads the values and sends no control commands."
+            "value" : "Only needed if a password is set on the controller. It is stored in the keychain."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nécessaire seulement si un mot de passe est défini sur le régulateur. Il est enregistré dans le trousseau. L’app lit uniquement les valeurs et n’envoie aucune commande."
+            "value" : "Nécessaire seulement si un mot de passe est défini sur le régulateur. Il est enregistré dans le trousseau."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo es necesaria si el controlador tiene contraseña. Se guarda en el llavero. La app solo lee los valores y no envía comandos."
+            "value" : "Solo es necesaria si el controlador tiene contraseña. Se guarda en el llavero."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Només cal si el controlador té contrasenya. Es desa al clauer. L’app només llegeix els valors i no envia ordres."
+            "value" : "Només cal si el controlador té contrasenya. Es desa al clauer."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necessaria solo se sulla centralina è impostata una password. Viene salvata nel portachiavi. L’app legge solo i valori e non invia comandi."
+            "value" : "Necessaria solo se sulla centralina è impostata una password. Viene salvata nel portachiavi."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só é necessária se o controlador tiver palavra-passe. É guardada no porta-chaves. A app apenas lê os valores e não envia comandos."
+            "value" : "Só é necessária se o controlador tiver palavra-passe. É guardada no porta-chaves."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alleen nodig als er op de besturing een wachtwoord is ingesteld. Het wordt in de sleutelhanger bewaard. De app leest alleen de waarden en verstuurt geen opdrachten."
+            "value" : "Alleen nodig als er op de besturing een wachtwoord is ingesteld. Het wordt in de sleutelhanger bewaard."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behövs bara om ett lösenord är inställt på styrenheten. Det sparas i nyckelringen. Appen läser bara värdena och skickar inga kommandon."
+            "value" : "Behövs bara om ett lösenord är inställt på styrenheten. Det sparas i nyckelringen."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kun nødvendig, hvis der er sat en adgangskode på styringen. Den gemmes i nøgleringen. Appen læser kun værdierne og sender ingen kommandoer."
+            "value" : "Kun nødvendig, hvis der er sat en adgangskode på styringen. Den gemmes i nøgleringen."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trengs bare hvis det er satt et passord på styringen. Det lagres i nøkkelringen. Appen leser bare verdiene og sender ingen kommandoer."
+            "value" : "Trengs bare hvis det er satt et passord på styringen. Det lagres i nøkkelringen."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarvitaan vain, jos ohjaimeen on asetettu salasana. Se tallennetaan avainnippuun. Appi vain lukee arvot eikä lähetä komentoja."
+            "value" : "Tarvitaan vain, jos ohjaimeen on asetettu salasana. Se tallennetaan avainnippuun."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potrzebne tylko, jeśli na sterowniku ustawiono hasło. Jest zapisywane w pęku kluczy. Aplikacja tylko odczytuje wartości i nie wysyła poleceń."
+            "value" : "Potrzebne tylko, jeśli na sterowniku ustawiono hasło. Jest zapisywane w pęku kluczy."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potřeba jen tehdy, když je na řídicí jednotce nastavené heslo. Ukládá se do klíčenky. Aplikace hodnoty jen čte a neposílá žádné příkazy."
+            "value" : "Potřeba jen tehdy, když je na řídicí jednotce nastavené heslo. Ukládá se do klíčenky."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potrebné len vtedy, ak je na riadiacej jednotke nastavené heslo. Ukladá sa do kľúčenky. Aplikácia hodnoty len číta a neposiela žiadne príkazy."
+            "value" : "Potrebné len vtedy, ak je na riadiacej jednotke nastavené heslo. Ukladá sa do kľúčenky."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Csak akkor szükséges, ha a vezérlőn jelszó van beállítva. A kulcskarikán tárolódik. Az app csak olvassa az értékeket, és nem küld parancsokat."
+            "value" : "Csak akkor szükséges, ha a vezérlőn jelszó van beállítva. A kulcskarikán tárolódik."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Necesară doar dacă pe controler este setată o parolă. Este salvată în portchei. Aplicația doar citește valorile și nu trimite comenzi."
+            "value" : "Necesară doar dacă pe controler este setată o parolă. Este salvată în portchei."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potrebna samo ako je na upravljaču postavljena lozinka. Sprema se u privjesak ključeva. Aplikacija samo čita vrijednosti i ne šalje naredbe."
+            "value" : "Potrebna samo ako je na upravljaču postavljena lozinka. Sprema se u privjesak ključeva."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Potrebno samo, če je na krmilniku nastavljeno geslo. Shrani se v obesek za ključe. Aplikacija vrednosti samo bere in ne pošilja ukazov."
+            "value" : "Potrebno samo, če je na krmilniku nastavljeno geslo. Shrani se v obesek za ključe."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Необходима е само ако на контролера е зададена парола. Запазва се в ключодържателя. Приложението само чете стойностите и не изпраща команди."
+            "value" : "Необходима е само ако на контролера е зададена парола. Запазва се в ключодържателя."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Потрібен, лише якщо на контролері встановлено пароль. Він зберігається у зв’язці ключів. Застосунок лише читає значення й не надсилає команд."
+            "value" : "Потрібен, лише якщо на контролері встановлено пароль. Він зберігається у зв’язці ключів."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нужен, только если на контроллере установлен пароль. Он хранится в связке ключей. Приложение только считывает значения и не отправляет команды."
+            "value" : "Нужен, только если на контроллере установлен пароль. Он хранится в связке ключей."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vajalik ainult siis, kui juhtseadmele on parool määratud. See salvestatakse võtmehoidjasse. Rakendus loeb ainult väärtusi ega saada käske."
+            "value" : "Vajalik ainult siis, kui juhtseadmele on parool määratud. See salvestatakse võtmehoidjasse."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nepieciešama tikai tad, ja kontrollerim ir iestatīta parole. Tā tiek saglabāta atslēgu saišķī. Lietotne tikai nolasa vērtības un nesūta komandas."
+            "value" : "Nepieciešama tikai tad, ja kontrollerim ir iestatīta parole. Tā tiek saglabāta atslēgu saišķī."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reikalingas tik tada, jei valdiklyje nustatytas slaptažodis. Jis saugomas raktinėje. Programa tik nuskaito reikšmes ir nesiunčia komandų."
+            "value" : "Reikalingas tik tada, jei valdiklyje nustatytas slaptažodis. Jis saugomas raktinėje."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Χρειάζεται μόνο αν έχει οριστεί κωδικός στον ελεγκτή. Αποθηκεύεται στην κλειδοθήκη. Η εφαρμογή μόνο διαβάζει τις τιμές και δεν στέλνει εντολές."
+            "value" : "Χρειάζεται μόνο αν έχει οριστεί κωδικός στον ελεγκτή. Αποθηκεύεται στην κλειδοθήκη."
           }
         }
       }

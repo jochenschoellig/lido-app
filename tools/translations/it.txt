@@ -56,7 +56,7 @@
 57|Non applicato
 58|ancora circa %lld s
 59|Azionare solo se vedi la piscina. Pericolo di morte se ci sono persone in acqua!
-60|Necessaria solo se sulla centralina è impostata una password. Viene salvata nel portachiavi. L’app legge solo i valori e non invia comandi.
+60|Necessaria solo se sulla centralina è impostata una password. Viene salvata nel portachiavi.
 61|Password (facoltativa)
 62|Controlla la password nelle impostazioni · %@
 63|pH

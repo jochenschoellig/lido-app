@@ -56,7 +56,7 @@
 57|Nepritaikyta
 58|liko apie %lld s
 59|Valdykite tik matydami baseiną. Pavojus gyvybei, jei vandenyje yra žmonių!
-60|Reikalingas tik tada, jei valdiklyje nustatytas slaptažodis. Jis saugomas raktinėje. Programa tik nuskaito reikšmes ir nesiunčia komandų.
+60|Reikalingas tik tada, jei valdiklyje nustatytas slaptažodis. Jis saugomas raktinėje.
 61|Slaptažodis (neprivaloma)
 62|Patikrinkite slaptažodį nustatymuose · %@
 63|pH
