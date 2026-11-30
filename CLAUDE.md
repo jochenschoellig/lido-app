@@ -7,6 +7,7 @@ Kommunikation mit dem Nutzer auf **Deutsch**. Code, Bezeichner und Commit-Messag
 ## Dokumentation
 - `docs/SPEC.md`: Produktvision, Features, Nicht-Ziele, getroffene Entscheidungen
 - `docs/api/ospa-compactcontrol-websocket-api.md`: **öffentliche, englische API-Referenz** der Steuerung (wird später in einem eigenen Projekt veröffentlicht, auch für die Home-Assistant-Integration). Sie enthält keine persönlichen Daten: keine echte IP- oder MAC-Adresse, keine Mitschnitte, Beispiel-IP `192.0.2.10`. Neue Erkenntnisse zur Schnittstelle zuerst hier eintragen.
+- `README.md` (M7, 2026-11-30): englische README für andere Besitzer einer Ospa-CompactControl Web S (Zielgruppe laut Nutzer), inoffiziell gekennzeichnet, Vorteile gegenüber der Web-App, Platzhalter für „Ospa API“ und „Ospa for Home Assistant“, kein Hinweis auf Open Source, solange das Repo privat ist. Bilder in `docs/images/` als Strecke pro Gerät (abgerundete Screenshots auf Ospa-Navy, englische Bildunterschriften), erzeugt mit `swift tools/readme_strip.swift` aus englischen Demo-Screenshots (Simulator mit `-AppleLanguages "(en)"`, Statusleiste per `xcrun simctl status_bar … override --time "9:41"`). Aussagen über die Web-App nur, wenn sie belegt sind (Mitschnitte, Code der Web-App).
 - `docs/OSPA_API.md`: interne deutsche Notizen zu dieser Anlage (Adresse, Mitschnitte, Werkzeuge, Verlauf)
 
 Bei neuen Erkenntnissen oder Entscheidungen diese Dateien aktuell halten.
