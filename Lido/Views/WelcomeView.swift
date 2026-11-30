@@ -17,9 +17,14 @@ struct WelcomeView: View {
                 // visible even in long languages like French.
                 let compact = geometry.size.height < 720
                 ScrollView {
-                    VStack(spacing: compact ? 20 : 32) {
+                    VStack(spacing: compact ? 24 : 32) {
+                        // Low screens: title and features sit in the middle of the free space above the note instead
+                        // of under the top edge with a big gap below them (user request).
+                        if compact { Spacer(minLength: 0) }
+                        // On the low outer display of the iPhone Duo the title is one step smaller, so it stays on one
+                        // line and the page gets room at the top instead (user request: the top gap was far too small).
                         Text("Willkommen bei Lido")
-                            .font(.largeTitle.bold())
+                            .font(compact ? .title.bold() : .largeTitle.bold())
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                         VStack(alignment: .leading, spacing: compact ? 14 : 22) {
@@ -56,7 +61,7 @@ struct WelcomeView: View {
                         }
                     }
                     .padding(.horizontal, 32)
-                    .padding(.top, compact ? 12 : 48)
+                    .padding(.top, compact ? 40 : 48)
                     .padding(.bottom, compact ? 4 : 16)
                     .frame(maxWidth: 520)
                     .frame(maxWidth: .infinity, minHeight: geometry.size.height)
