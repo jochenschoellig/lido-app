@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · ponowna próba
+3|%@, zadana %@
+4|@one=%lld usterka@few=%lld usterki@many=%lld usterek@other=%lld usterki
+5|@one=%lld ostrzeżenie@few=%lld ostrzeżenia@many=%lld ostrzeżeń@other=%lld ostrzeżenia
+6|Przykrycie
+7|Wł.
+8|Wł. · %@
+9|Wł. · %lld %%
+10|Zatrzymane
+11|Zatrzymaj
+12|Wył.
+13|Wył. · Start %@
+14|Wyłącz
+15|Sterowanie zablokowane, tylko podgląd
+16|Wymagany tryb programatora
+17|do %@
+18|Chlor
+19|Dane demonstracyjne
+20|Pokaż dane demonstracyjne
+21|Nie udało się wysłać polecenia.
+22|Sterownik odrzucił hasło.
+23|Sterownik nie potwierdził zmiany.
+24|Włącz
+25|Ustawienia
+26|Kolor
+27|Edytuj kolor
+28|Kolory
+29|Zmiana kolorów
+30|Zmiana kolorów · %@
+31|Gotowe
+32|Pompa filtrująca
+33|Pompa filtrująca wyłączona
+34|Pompa filtrująca pracuje
+35|Pompa pracuje, są komunikaty
+36|Steruj pompą filtrującą
+37|Przytrzymaj. Z VoiceOver: stuknij dwukrotnie.
+38|Grzeje
+39|Jasność
+40|Jasność %lld %%
+41|Adres IP
+42|Brak programu czasowego
+43|Brak pomiaru
+44|Brak połączenia ze sterownikiem
+45|Brak połączenia ze sterownikiem.
+46|Brak połączenia, ponowna próba …
+47|Brak połączenia, ponowna próba … · Stan %@
+48|Chłodniej
+49|Przytrzymaj, aby edytować kolor
+50|Światło
+51|Pracuje
+52|Pracuje do %@
+53|Komunikaty
+54|Tryb
+55|jutro %@
+56|Uzupełnianie wody
+57|Nie zastosowano
+58|jeszcze ok. %lld s
+59|Używaj tylko, gdy widzisz basen. Zagrożenie życia, jeśli w wodzie są ludzie!
+60|Potrzebne tylko, jeśli na sterowniku ustawiono hasło. Jest zapisywane w pęku kluczy. Aplikacja tylko odczytuje wartości i nie wysyła poleceń.
+61|Hasło (opcjonalne)
+62|Sprawdź hasło w ustawieniach · %@
+63|pH
+64|Basen
+65|Redoks
+66|Zamknij
+67|Naciśnięto Zamknij
+68|Zamykanie …
+69|Wysyła ten sam kierunek ponownie, co zatrzymuje przykrycie.
+70|Zapisz
+71|Zadana %@ %@
+72|Temperatura zadana
+73|Temperatura zadana %@ °C
+74|Zmień temperaturę zadaną
+75|Stan %@
+76|Stan nieznany
+77|Start %@
+78|Sterownik
+79|Sterownik nieosiągalny
+80|Naciśnięto Stop
+81|Scenariusz
+82|Edytuj scenę %lld
+83|Scena %lld · Kolor
+84|Scena %lld · Tempo
+85|Scena %lld, %@
+86|Temperatura
+87|Temperatura, pH, chlor i redoks są mierzone tylko wtedy, gdy pracuje pompa filtrująca.
+88|Tempo
+89|Stuknij, aby włączyć lub wyłączyć, przytrzymaj, aby zobaczyć kolory
+90|o %@ · na innym urządzeniu
+91|o %@ · w tej aplikacji
+92|Łączenie ze sterownikiem …
+93|Łączenie …
+94|Łączenie … · Stan %@
+95|Połączono
+96|Wersja
+97|Tymczasowo
+98|Tymczasowo wł.
+99|Tymczasowo wył.
+100|Woda %@ °C
+101|Woda: brak pomiaru
+102|Biały
+103|Biały %@
+104|Wartości się stabilizują …
+105|Wczytywanie …
+106|Wysyłanie …
+107|Zastosowywanie …
+108|Cieplej
+109|Pokazuje przykrycie
+110|Czas nieznany
+111|Odmowa dostępu
+112|Ostatnio: otwórz
+113|Ostatnio: zamknij
+114|Wstecz bez zapisywania
+115|Otwórz
+116|Naciśnięto Otwórz
+117|Otwieranie …
+118|Informacje
+119|Przykrycie: przekroczenie czasu
+120|Test Aqua-Stop 1 nieudany
+121|Test Aqua-Stop 2 nieudany
+122|Skontaktuj się z serwisem.
+123|Uzupełnij środek dozujący.
+124|Niebieski
+125|Urządzenie BlueClear 1: uzupełnij sól
+126|Urządzenie BlueClear 2: uzupełnij sól
+127|Urządzenie BlueClear 3: uzupełnij sól
+128|Urządzenie BlueClear 4: uzupełnij sól
+129|Chlor pusty
+130|Natychmiast sprawdź dozowanie chloru.
+131|Sprawdź regulację chloru.
+132|Za wysoki poziom chloru
+133|Za niski poziom chloru
+134|Zawór Aqua-Stop został zamknięty, ponieważ zmierzono przepływ mimo zamkniętego zaworu świeżej wody. Sprawdź system pod kątem wycieków.
+135|Słaba dezynfekcja. Natychmiast sprawdź dozowanie chloru.
+136|Słaba dezynfekcja. Natychmiast obniż pH i sprawdź dozowanie.
+137|Urządzenie BlueClear zostaje wyłączone.
+138|Pompa filtrująca jest wyłączona.
+139|Regulacja zostaje wyłączona.
+140|Brak przepływu na czujniku
+141|Pompa filtrująca wyłączona z powodu braku przepływu
+142|Płukanie wsteczne filtra przerwane
+143|Żółty
+144|Zielony
+145|Błąd komunikacji przykrycie
+146|Błąd komunikacji moduł analogowy
+147|Błąd komunikacji Aqua-Stop
+148|Błąd komunikacji urządzenie BlueClear 1
+149|Błąd komunikacji urządzenie BlueClear 2
+150|Błąd komunikacji urządzenie BlueClear 3
+151|Błąd komunikacji urządzenie BlueClear 4
+152|Błąd komunikacji sterowanie filtracją
+153|Błąd komunikacji moduł oświetlenia
+154|Ryzyko korozji. Natychmiast podnieś pH i sprawdź dozowanie.
+155|wolne
+156|Wykryto wyciek
+157|Przekroczono maksymalne uzupełnianie świeżej wody
+158|średnie
+159|Pomarańczowy
+160|pH plus pusty
+161|pH minus pusty
+162|Za wysokie pH
+163|Za niskie pH
+164|Różowy
+165|Za wysoki redoks
+166|Za niski redoks
+167|Regulacja niemożliwa. Sprawdź cyrkulację.
+168|Rezerwa chloru
+169|Rezerwa flokulantu
+170|Rezerwa pH plus
+171|Rezerwa pH minus
+172|Czerwony
+173|szybkie
+174|Usterka urządzenia BlueClear 1
+175|Usterka urządzenia BlueClear 2
+176|Usterka urządzenia BlueClear 3
+177|Usterka urządzenia BlueClear 4
+178|Usterka sterowania przykryciem
+179|Usterka pompy filtrującej
+180|Zadziałało zabezpieczenie przed suchobiegiem
+181|Turkusowy
+182|Za słaba cyrkulacja
+183|Fioletowy
+184|Woda za zimna dla urządzenia BlueClear
+185|Przekroczenie czasu przykrycia
+186|Ospa łączy się ze sterownikiem basenu w sieci lokalnej.

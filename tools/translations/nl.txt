@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · nieuwe poging bezig
+3|%@, ingesteld %@
+4|@one=%lld storing@other=%lld storingen
+5|@one=%lld waarschuwing@other=%lld waarschuwingen
+6|Afdekking
+7|Aan
+8|Aan · %@
+9|Aan · %lld %%
+10|Gestopt
+11|Stoppen
+12|Uit
+13|Uit · Start %@
+14|Uitschakelen
+15|Bediening vergrendeld, alleen weergave
+16|Werking via tijdschakelaar vereist
+17|tot %@
+18|Chloor
+19|Demogegevens
+20|Demogegevens tonen
+21|De opdracht kon niet worden verzonden.
+22|De besturing heeft het wachtwoord geweigerd.
+23|De besturing heeft de wijziging niet bevestigd.
+24|Inschakelen
+25|Instellingen
+26|Kleur
+27|Kleur bewerken
+28|Kleuren
+29|Kleurwissel
+30|Kleurwissel · %@
+31|Gereed
+32|Filterpomp
+33|Filterpomp uit
+34|Filterpomp draait
+35|Filterpomp draait met meldingen
+36|Filterpomp schakelen
+37|Ingedrukt houden. Met VoiceOver: dubbeltikken.
+38|Verwarmt
+39|Helderheid
+40|Helderheid %lld %%
+41|IP-adres
+42|Geen tijdprogramma
+43|Geen meting
+44|Geen verbinding met de besturing
+45|Geen verbinding met de besturing.
+46|Geen verbinding, nieuwe poging …
+47|Geen verbinding, nieuwe poging … · Stand %@
+48|Kouder
+49|Ingedrukt houden om de kleur te bewerken
+50|Licht
+51|Draait
+52|Draait tot %@
+53|Meldingen
+54|Modus
+55|morgen %@
+56|Bijvullen
+57|Niet toegepast
+58|nog ca. %lld s
+59|Alleen bedienen als je het zwembad kunt zien. Levensgevaar als er mensen in het water zijn!
+60|Alleen nodig als er op de besturing een wachtwoord is ingesteld. Het wordt in de sleutelhanger bewaard. De app leest alleen de waarden en verstuurt geen opdrachten.
+61|Wachtwoord (optioneel)
+62|Controleer het wachtwoord in de instellingen · %@
+63|pH
+64|Zwembad
+65|Redox
+66|Sluiten
+67|Sluiten ingedrukt
+68|Sluit …
+69|Stuurt dezelfde richting opnieuw, waardoor de afdekking stopt.
+70|Bewaar
+71|Ingesteld %@ %@
+72|Gewenste temperatuur
+73|Gewenste temperatuur %@ °C
+74|Gewenste temperatuur wijzigen
+75|Stand %@
+76|Stand onbekend
+77|Start %@
+78|Besturing
+79|Besturing niet bereikbaar
+80|Stop ingedrukt
+81|Scenario
+82|Scène %lld bewerken
+83|Scène %lld · Kleur
+84|Scène %lld · Tempo
+85|Scène %lld, %@
+86|Temperatuur
+87|Temperatuur, pH, chloor en redox worden alleen gemeten als de filterpomp draait.
+88|Tempo
+89|Tik om het licht te schakelen, houd ingedrukt voor de kleuren
+90|om %@ · op een ander apparaat
+91|om %@ · in deze app
+92|Verbinden met de besturing …
+93|Verbinden …
+94|Verbinden … · Stand %@
+95|Verbonden
+96|Versie
+97|Tijdelijk
+98|Tijdelijk aan
+99|Tijdelijk uit
+100|Water %@ °C
+101|Water: geen meting
+102|Wit
+103|Wit %@
+104|Waarden stabiliseren …
+105|Laden …
+106|Verzenden …
+107|Toepassen …
+108|Warmer
+109|Toont de afdekking
+110|Tijdstip onbekend
+111|Toegang geweigerd
+112|Laatst: open
+113|Laatst: dicht
+114|Terug zonder bewaren
+115|Openen
+116|Openen ingedrukt
+117|Opent …
+118|Over
+119|Afdekking: tijdoverschrijding
+120|Aqua-Stop-test 1 mislukt
+121|Aqua-Stop-test 2 mislukt
+122|Neem contact op met de klantenservice.
+123|Vul het doseermiddel bij.
+124|Blauw
+125|BlueClear-installatie 1: zout bijvullen
+126|BlueClear-installatie 2: zout bijvullen
+127|BlueClear-installatie 3: zout bijvullen
+128|BlueClear-installatie 4: zout bijvullen
+129|Chloor leeg
+130|Controleer onmiddellijk de chloordosering.
+131|Controleer de chloorregeling.
+132|Chloorwaarde te hoog
+133|Chloorwaarde te laag
+134|De Aqua-Stop-klep is gesloten omdat er doorstroming werd gemeten terwijl de verswaterklep dicht was. Controleer het systeem op lekken.
+135|Slechte desinfectie. Controleer onmiddellijk de chloordosering.
+136|Slechte desinfectie. Verlaag onmiddellijk de pH en controleer de dosering.
+137|De BlueClear-installatie wordt uitgeschakeld.
+138|De filterpomp is uit.
+139|De regeling wordt uitgeschakeld.
+140|Te weinig doorstroming bij de sensor
+141|Filterpomp uitgeschakeld wegens te weinig doorstroming
+142|Terugspoelen van het filter afgebroken
+143|Geel
+144|Groen
+145|Communicatiefout afdekking
+146|Communicatiefout analoge module
+147|Communicatiefout Aqua-Stop
+148|Communicatiefout BlueClear-installatie 1
+149|Communicatiefout BlueClear-installatie 2
+150|Communicatiefout BlueClear-installatie 3
+151|Communicatiefout BlueClear-installatie 4
+152|Communicatiefout filterbesturing
+153|Communicatiefout lichtmodule
+154|Gevaar voor corrosie. Verhoog onmiddellijk de pH en controleer de dosering.
+155|langzaam
+156|Lekkage gedetecteerd
+157|Maximale verswaterbijvulling overschreden
+158|gemiddeld
+159|Oranje
+160|pH-plus leeg
+161|pH-min leeg
+162|pH te hoog
+163|pH te laag
+164|Roze
+165|Redoxwaarde te hoog
+166|Redoxwaarde te laag
+167|Regeling niet mogelijk. Controleer de circulatie.
+168|Reserve chloor
+169|Reserve vlokmiddel
+170|Reserve pH-plus
+171|Reserve pH-min
+172|Rood
+173|snel
+174|Storing BlueClear-installatie 1
+175|Storing BlueClear-installatie 2
+176|Storing BlueClear-installatie 3
+177|Storing BlueClear-installatie 4
+178|Storing in de afdekkingsbesturing
+179|Storing filterpomp
+180|Droogloopbeveiliging geactiveerd
+181|Turquoise
+182|Circulatiecapaciteit te laag
+183|Violet
+184|Water te koud voor de BlueClear-installatie
+185|Tijdoverschrijding van de afdekking
+186|Ospa maakt via het lokale netwerk verbinding met je zwembadbesturing.

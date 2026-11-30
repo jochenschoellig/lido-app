@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · yritetään uudelleen
+3|%@, asetusarvo %@
+4|@one=%lld vika@other=%lld vikaa
+5|@one=%lld varoitus@other=%lld varoitusta
+6|Allaskansi
+7|Päällä
+8|Päällä · %@
+9|Päällä · %lld %%
+10|Pysäytetty
+11|Pysäytä
+12|Pois
+13|Pois · Käynnistys %@
+14|Sammuta
+15|Ohjaus lukittu, vain näyttö
+16|Ajastinkäyttö vaaditaan
+17|klo %@ asti
+18|Kloori
+19|Esittelytiedot
+20|Näytä esittelytiedot
+21|Komentoa ei voitu lähettää.
+22|Ohjain hylkäsi salasanan.
+23|Ohjain ei vahvistanut muutosta.
+24|Käynnistä
+25|Asetukset
+26|Väri
+27|Muokkaa väriä
+28|Värit
+29|Värinvaihto
+30|Värinvaihto · %@
+31|Valmis
+32|Suodatinpumppu
+33|Suodatinpumppu pois
+34|Suodatinpumppu käy
+35|Suodatinpumppu käy, ilmoituksia
+36|Ohjaa suodatinpumppua
+37|Pidä painettuna. VoiceOverilla: kaksoisnapauta.
+38|Lämmittää
+39|Kirkkaus
+40|Kirkkaus %lld %%
+41|IP-osoite
+42|Ei aikaohjelmaa
+43|Ei mittausta
+44|Ei yhteyttä ohjaimeen
+45|Ei yhteyttä ohjaimeen.
+46|Ei yhteyttä, yritetään uudelleen …
+47|Ei yhteyttä, yritetään uudelleen … · Tila %@
+48|Viileämpi
+49|Muokkaa väriä pitämällä painettuna
+50|Valo
+51|Käy
+52|Käy klo %@ asti
+53|Ilmoitukset
+54|Tila
+55|huomenna %@
+56|Lisävesi
+57|Ei otettu käyttöön
+58|noin %lld s jäljellä
+59|Käytä vain, kun näet altaan. Hengenvaara, jos vedessä on ihmisiä!
+60|Tarvitaan vain, jos ohjaimeen on asetettu salasana. Se tallennetaan avainnippuun. Appi vain lukee arvot eikä lähetä komentoja.
+61|Salasana (valinnainen)
+62|Tarkista salasana asetuksista · %@
+63|pH
+64|Allas
+65|Redox
+66|Sulje
+67|Sulje painettu
+68|Sulkeutuu …
+69|Lähettää saman suunnan uudelleen, jolloin kansi pysähtyy.
+70|Tallenna
+71|Asetus %@ %@
+72|Tavoitelämpötila
+73|Tavoitelämpötila %@ °C
+74|Muuta tavoitelämpötilaa
+75|Tila %@
+76|Tila tuntematon
+77|Käynnistys %@
+78|Ohjain
+79|Ohjainta ei tavoiteta
+80|Pysäytys painettu
+81|Skenaario
+82|Muokkaa tilannetta %lld
+83|Tilanne %lld · Väri
+84|Tilanne %lld · Nopeus
+85|Tilanne %lld, %@
+86|Lämpötila
+87|Lämpötila, pH, kloori ja redox mitataan vain, kun suodatinpumppu käy.
+88|Nopeus
+89|Napauta sytyttääksesi tai sammuttaaksesi, pidä painettuna nähdäksesi värit
+90|klo %@ · toisella laitteella
+91|klo %@ · tässä apissa
+92|Yhdistetään ohjaimeen …
+93|Yhdistetään …
+94|Yhdistetään … · Tila %@
+95|Yhdistetty
+96|Versio
+97|Tilapäisesti
+98|Tilapäisesti päällä
+99|Tilapäisesti pois
+100|Vesi %@ °C
+101|Vesi: ei mittausta
+102|Valkoinen
+103|Valkoinen %@
+104|Arvot vakiintuvat …
+105|Ladataan …
+106|Lähetetään …
+107|Otetaan käyttöön …
+108|Lämpimämpi
+109|Näyttää kannen
+110|Aika tuntematon
+111|Pääsy estetty
+112|Viimeksi: avaa
+113|Viimeksi: sulje
+114|Takaisin tallentamatta
+115|Avaa
+116|Avaa painettu
+117|Avautuu …
+118|Tietoja
+119|Kansi: aikakatkaisu
+120|Aqua-Stop-testi 1 epäonnistui
+121|Aqua-Stop-testi 2 epäonnistui
+122|Ota yhteyttä asiakaspalveluun.
+123|Lisää annosteluainetta.
+124|Sininen
+125|BlueClear-laite 1: lisää suolaa
+126|BlueClear-laite 2: lisää suolaa
+127|BlueClear-laite 3: lisää suolaa
+128|BlueClear-laite 4: lisää suolaa
+129|Kloori loppu
+130|Tarkista klooriannostelu heti.
+131|Tarkista kloorin säätö.
+132|Klooriarvo liian korkea
+133|Klooriarvo liian matala
+134|Aqua-Stop-venttiili suljettiin, koska virtausta mitattiin, vaikka raikasvesiventtiili oli kiinni. Tarkista järjestelmä vuotojen varalta.
+135|Huono desinfiointi. Tarkista klooriannostelu heti.
+136|Huono desinfiointi. Laske pH heti ja tarkista annostelu.
+137|BlueClear-laite sammutetaan.
+138|Suodatinpumppu on pois.
+139|Säätö kytketään pois.
+140|Liian pieni virtaus anturilla
+141|Suodatinpumppu sammutettu liian pienen virtauksen vuoksi
+142|Suodattimen vastahuuhtelu keskeytyi
+143|Keltainen
+144|Vihreä
+145|Tiedonsiirtovirhe kansi
+146|Tiedonsiirtovirhe analogimoduuli
+147|Tiedonsiirtovirhe Aqua-Stop
+148|Tiedonsiirtovirhe BlueClear-laite 1
+149|Tiedonsiirtovirhe BlueClear-laite 2
+150|Tiedonsiirtovirhe BlueClear-laite 3
+151|Tiedonsiirtovirhe BlueClear-laite 4
+152|Tiedonsiirtovirhe suodatusohjaus
+153|Tiedonsiirtovirhe valomoduuli
+154|Korroosiovaara. Nosta pH heti ja tarkista annostelu.
+155|hidas
+156|Vuoto havaittu
+157|Raikasveden enimmäislisäys ylitetty
+158|keskinopea
+159|Oranssi
+160|pH-plus loppu
+161|pH-miinus loppu
+162|pH liian korkea
+163|pH liian matala
+164|Pinkki
+165|Redox-arvo liian korkea
+166|Redox-arvo liian matala
+167|Säätö ei mahdollinen. Tarkista kierto.
+168|Kloori vähissä
+169|Flokkulantti vähissä
+170|pH-plus vähissä
+171|pH-miinus vähissä
+172|Punainen
+173|nopea
+174|Vika BlueClear-laite 1
+175|Vika BlueClear-laite 2
+176|Vika BlueClear-laite 3
+177|Vika BlueClear-laite 4
+178|Vika kannen ohjauksessa
+179|Suodatinpumpun vika
+180|Kuivakäyntisuoja lauennut
+181|Turkoosi
+182|Kiertoteho liian pieni
+183|Violetti
+184|Vesi liian kylmää BlueClear-laitteelle
+185|Kannen aikakatkaisu
+186|Ospa muodostaa yhteyden allasohjaimeesi lähiverkossa.

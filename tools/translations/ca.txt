@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · tornant-ho a provar
+3|%@, consigna %@
+4|@one=%lld error@other=%lld errors
+5|@one=%lld avís@other=%lld avisos
+6|Coberta
+7|Encesa
+8|Encesa · %@
+9|Encesa · %lld %%
+10|Aturada
+11|Aturar
+12|Apagada
+13|Apagada · Inici %@
+14|Apagar
+15|Control bloquejat, només visualització
+16|Cal el mode de programador
+17|fins a les %@
+18|Clor
+19|Dades de demostració
+20|Mostra les dades de demostració
+21|No s’ha pogut enviar l’ordre.
+22|El controlador ha rebutjat la contrasenya.
+23|El controlador no ha confirmat el canvi.
+24|Encendre
+25|Configuració
+26|Color
+27|Edita el color
+28|Colors
+29|Canvi de color
+30|Canvi de color · %@
+31|Fet
+32|Bomba de filtració
+33|Bomba de filtració apagada
+34|Bomba de filtració en marxa
+35|Bomba en marxa amb missatges
+36|Activa la bomba de filtració
+37|Mantén premut. Amb VoiceOver: fes doble toc.
+38|Escalfant
+39|Brillantor
+40|Brillantor %lld %%
+41|Adreça IP
+42|Sense programa horari
+43|Sense mesura
+44|Sense connexió amb el controlador
+45|Sense connexió amb el controlador.
+46|Sense connexió, tornant-ho a provar …
+47|Sense connexió, tornant-ho a provar … · Estat %@
+48|Més fred
+49|Mantén premut per editar el color
+50|Llum
+51|En marxa
+52|En marxa fins a les %@
+53|Missatges
+54|Mode
+55|demà %@
+56|Reompliment
+57|No aplicat
+58|falten uns %lld s
+59|Fes-la servir només si veus la piscina. Perill de mort si hi ha persones a l’aigua!
+60|Només cal si el controlador té contrasenya. Es desa al clauer. L’app només llegeix els valors i no envia ordres.
+61|Contrasenya (opcional)
+62|Revisa la contrasenya a Configuració · %@
+63|pH
+64|Piscina
+65|Redox
+66|Tancar
+67|Tancar premut
+68|Tancant …
+69|Torna a enviar la mateixa direcció, cosa que atura la coberta.
+70|Desa
+71|Consigna %@ %@
+72|Temperatura desitjada
+73|Temperatura desitjada %@ °C
+74|Canvia la temperatura desitjada
+75|Estat %@
+76|Estat desconegut
+77|Inici %@
+78|Controlador
+79|Controlador inaccessible
+80|Aturar premut
+81|Escenari
+82|Edita l’escena %lld
+83|Escena %lld · Color
+84|Escena %lld · Velocitat
+85|Escena %lld, %@
+86|Temperatura
+87|La temperatura, el pH, el clor i el redox només es mesuren quan la bomba de filtració funciona.
+88|Velocitat
+89|Toca per encendre o apagar, mantén premut per veure els colors
+90|a les %@ · en un altre dispositiu
+91|a les %@ · en aquesta app
+92|Connectant amb el controlador …
+93|Connectant …
+94|Connectant … · Estat %@
+95|Connectat
+96|Versió
+97|Temporalment
+98|Encesa temporalment
+99|Apagada temporalment
+100|Aigua %@ °C
+101|Aigua: sense mesura
+102|Blanc
+103|Blanc %@
+104|Els valors s’estan estabilitzant …
+105|Carregant …
+106|Enviant …
+107|Aplicant …
+108|Més calent
+109|Mostra la coberta
+110|Hora desconeguda
+111|Accés denegat
+112|Darrer: obrir
+113|Darrer: tancar
+114|Enrere sense desar
+115|Obrir
+116|Obrir premut
+117|Obrint …
+118|Quant a
+119|Coberta: temps excedit
+120|Prova Aqua-Stop 1 fallida
+121|Prova Aqua-Stop 2 fallida
+122|Contacta amb el servei tècnic.
+123|Reomple el producte de dosificació.
+124|Blau
+125|Equip BlueClear 1: reomple la sal
+126|Equip BlueClear 2: reomple la sal
+127|Equip BlueClear 3: reomple la sal
+128|Equip BlueClear 4: reomple la sal
+129|Clor buit
+130|Revisa immediatament la dosificació de clor.
+131|Revisa la regulació del clor.
+132|Clor massa alt
+133|Clor massa baix
+134|La vàlvula Aqua-Stop s’ha tancat perquè s’ha mesurat cabal amb la vàlvula d’aigua fresca tancada. Revisa si hi ha fuites.
+135|Desinfecció deficient. Revisa immediatament la dosificació de clor.
+136|Desinfecció deficient. Abaixa el pH immediatament i revisa la dosificació.
+137|L’equip BlueClear s’apaga.
+138|La bomba de filtració està apagada.
+139|La regulació es desactiva.
+140|Manca de cabal al sensor
+141|Bomba de filtració apagada per manca de cabal
+142|Rentat a contracorrent del filtre interromput
+143|Groc
+144|Verd
+145|Error de comunicació coberta
+146|Error de comunicació mòdul analògic
+147|Error de comunicació Aqua-Stop
+148|Error de comunicació equip BlueClear 1
+149|Error de comunicació equip BlueClear 2
+150|Error de comunicació equip BlueClear 3
+151|Error de comunicació equip BlueClear 4
+152|Error de comunicació control de filtració
+153|Error de comunicació mòdul de llum
+154|Risc de corrosió. Puja el pH immediatament i revisa la dosificació.
+155|lenta
+156|Fuita detectada
+157|S’ha superat el reompliment màxim d’aigua fresca
+158|mitjana
+159|Taronja
+160|pH més buit
+161|pH menys buit
+162|pH massa alt
+163|pH massa baix
+164|Rosa
+165|Redox massa alt
+166|Redox massa baix
+167|Regulació impossible. Revisa la circulació.
+168|Reserva de clor
+169|Reserva de floculant
+170|Reserva de pH més
+171|Reserva de pH menys
+172|Vermell
+173|ràpida
+174|Error equip BlueClear 1
+175|Error equip BlueClear 2
+176|Error equip BlueClear 3
+177|Error equip BlueClear 4
+178|Error en el control de la coberta
+179|Error de la bomba de filtració
+180|Protecció contra marxa en sec activada
+181|Turquesa
+182|Cabal de circulació massa baix
+183|Violeta
+184|Aigua massa freda per a l’equip BlueClear
+185|Temps de la coberta excedit
+186|Ospa es connecta al controlador de la piscina a la xarxa local.

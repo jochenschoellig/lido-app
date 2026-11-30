@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · nov poskus poteka
+3|%@, nastavljeno %@
+4|@one=%lld napaka@two=%lld napaki@few=%lld napake@other=%lld napak
+5|@one=%lld opozorilo@two=%lld opozorili@few=%lld opozorila@other=%lld opozoril
+6|Pokrivalo
+7|Vklop.
+8|Vklop. · %@
+9|Vklop. · %lld %%
+10|Ustavljeno
+11|Ustavi
+12|Izklop.
+13|Izklop. · Začetek %@
+14|Izklopi
+15|Upravljanje zaklenjeno, samo prikaz
+16|Potrebno je delovanje po časovniku
+17|do %@
+18|Klor
+19|Predstavitveni podatki
+20|Prikaži predstavitvene podatke
+21|Ukaza ni bilo mogoče poslati.
+22|Krmilnik je zavrnil geslo.
+23|Krmilnik ni potrdil spremembe.
+24|Vklopi
+25|Nastavitve
+26|Barva
+27|Uredi barvo
+28|Barve
+29|Menjava barv
+30|Menjava barv · %@
+31|Končano
+32|Filtrirna črpalka
+33|Filtrirna črpalka izklopljena
+34|Filtrirna črpalka deluje
+35|Črpalka deluje, so sporočila
+36|Upravljaj filtrirno črpalko
+37|Pridržite. Z VoiceOverjem: dvakrat tapnite.
+38|Greje
+39|Svetlost
+40|Svetlost %lld %%
+41|Naslov IP
+42|Ni časovnega programa
+43|Ni meritve
+44|Ni povezave s krmilnikom
+45|Ni povezave s krmilnikom.
+46|Ni povezave, nov poskus …
+47|Ni povezave, nov poskus … · Stanje %@
+48|Hladneje
+49|Pridržite za urejanje barve
+50|Luč
+51|Deluje
+52|Deluje do %@
+53|Sporočila
+54|Način
+55|jutri %@
+56|Dolivanje vode
+57|Ni uporabljeno
+58|še približno %lld s
+59|Upravljajte samo, če vidite bazen. Smrtna nevarnost, če so v vodi ljudje!
+60|Potrebno samo, če je na krmilniku nastavljeno geslo. Shrani se v obesek za ključe. Aplikacija vrednosti samo bere in ne pošilja ukazov.
+61|Geslo (neobvezno)
+62|Preverite geslo v nastavitvah · %@
+63|pH
+64|Bazen
+65|Redoks
+66|Zapri
+67|Pritisnjeno Zapri
+68|Zapira se …
+69|Znova pošlje isto smer, kar ustavi pokrivalo.
+70|Shrani
+71|Nastavljeno %@ %@
+72|Želena temperatura
+73|Želena temperatura %@ °C
+74|Spremeni želeno temperaturo
+75|Stanje %@
+76|Stanje neznano
+77|Začetek %@
+78|Krmilnik
+79|Krmilnik ni dosegljiv
+80|Pritisnjeno Stop
+81|Scenarij
+82|Uredi prizor %lld
+83|Prizor %lld · Barva
+84|Prizor %lld · Hitrost
+85|Prizor %lld, %@
+86|Temperatura
+87|Temperatura, pH, klor in redoks se merijo samo, ko filtrirna črpalka deluje.
+88|Hitrost
+89|Tapnite za vklop ali izklop, pridržite za barve
+90|ob %@ · v drugi napravi
+91|ob %@ · v tej aplikaciji
+92|Povezovanje s krmilnikom …
+93|Povezovanje …
+94|Povezovanje … · Stanje %@
+95|Povezano
+96|Različica
+97|Začasno
+98|Začasno vklopljena
+99|Začasno izklopljena
+100|Voda %@ °C
+101|Voda: ni meritve
+102|Bela
+103|Bela %@
+104|Vrednosti se ustaljujejo …
+105|Nalaganje …
+106|Pošiljanje …
+107|Uporabljanje …
+108|Topleje
+109|Prikaže pokrivalo
+110|Čas neznan
+111|Dostop zavrnjen
+112|Nazadnje: odpri
+113|Nazadnje: zapri
+114|Nazaj brez shranjevanja
+115|Odpri
+116|Pritisnjeno Odpri
+117|Odpira se …
+118|O aplikaciji
+119|Pokrivalo: prekoračen čas
+120|Preizkus Aqua-Stop 1 ni uspel
+121|Preizkus Aqua-Stop 2 ni uspel
+122|Obrnite se na servisno službo.
+123|Dopolnite sredstvo za doziranje.
+124|Modra
+125|Naprava BlueClear 1: dodajte sol
+126|Naprava BlueClear 2: dodajte sol
+127|Naprava BlueClear 3: dodajte sol
+128|Naprava BlueClear 4: dodajte sol
+129|Klor prazen
+130|Takoj preverite doziranje klora.
+131|Preverite regulacijo klora.
+132|Vrednost klora previsoka
+133|Vrednost klora prenizka
+134|Ventil Aqua-Stop se je zaprl, ker je bil izmerjen pretok, čeprav je bil ventil sveže vode zaprt. Preverite sistem glede puščanja.
+135|Slaba dezinfekcija. Takoj preverite doziranje klora.
+136|Slaba dezinfekcija. Takoj znižajte pH in preverite doziranje.
+137|Naprava BlueClear se izklopi.
+138|Filtrirna črpalka je izklopljena.
+139|Regulacija se izklopi.
+140|Premajhen pretok pri senzorju
+141|Filtrirna črpalka izklopljena zaradi premajhnega pretoka
+142|Povratno izpiranje filtra prekinjeno
+143|Rumena
+144|Zelena
+145|Napaka komunikacije pokrivalo
+146|Napaka komunikacije analogni modul
+147|Napaka komunikacije Aqua-Stop
+148|Napaka komunikacije naprava BlueClear 1
+149|Napaka komunikacije naprava BlueClear 2
+150|Napaka komunikacije naprava BlueClear 3
+151|Napaka komunikacije naprava BlueClear 4
+152|Napaka komunikacije krmiljenje filtracije
+153|Napaka komunikacije svetlobni modul
+154|Nevarnost korozije. Takoj zvišajte pH in preverite doziranje.
+155|počasi
+156|Zaznano puščanje
+157|Preseženo največje dolivanje sveže vode
+158|srednje
+159|Oranžna
+160|pH plus prazen
+161|pH minus prazen
+162|pH previsok
+163|pH prenizek
+164|Rožnata
+165|Vrednost redoksa previsoka
+166|Vrednost redoksa prenizka
+167|Regulacija ni mogoča. Preverite kroženje.
+168|Rezerva klora
+169|Rezerva flokulanta
+170|Rezerva pH plus
+171|Rezerva pH minus
+172|Rdeča
+173|hitro
+174|Napaka naprave BlueClear 1
+175|Napaka naprave BlueClear 2
+176|Napaka naprave BlueClear 3
+177|Napaka naprave BlueClear 4
+178|Napaka krmiljenja pokrivala
+179|Napaka filtrirne črpalke
+180|Sprožena zaščita pred suhim tekom
+181|Turkizna
+182|Premajhna zmogljivost kroženja
+183|Vijolična
+184|Voda je prehladna za napravo BlueClear
+185|Prekoračen čas pokrivala
+186|Ospa se v lokalnem omrežju poveže s krmilnikom vašega bazena.

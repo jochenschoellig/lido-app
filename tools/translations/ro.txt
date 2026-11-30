@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · se reîncearcă
+3|%@, setat %@
+4|@one=%lld defecțiune@few=%lld defecțiuni@other=%lld de defecțiuni
+5|@one=%lld avertizare@few=%lld avertizări@other=%lld de avertizări
+6|Acoperire
+7|Pornită
+8|Pornită · %@
+9|Pornită · %lld %%
+10|Oprită
+11|Oprește
+12|Oprită
+13|Oprită · Pornire %@
+14|Oprește
+15|Comandă blocată, doar afișare
+16|Este necesar modul temporizator
+17|până la %@
+18|Clor
+19|Date demo
+20|Afișează date demo
+21|Comanda nu a putut fi trimisă.
+22|Controlerul a respins parola.
+23|Controlerul nu a confirmat modificarea.
+24|Pornește
+25|Configurări
+26|Culoare
+27|Editează culoarea
+28|Culori
+29|Schimbare de culoare
+30|Schimbare de culoare · %@
+31|Gata
+32|Pompă de filtrare
+33|Pompa de filtrare oprită
+34|Pompa de filtrare funcționează
+35|Pompa funcționează, există mesaje
+36|Comandă pompa de filtrare
+37|Ține apăsat. Cu VoiceOver: atinge de două ori.
+38|Încălzește
+39|Luminozitate
+40|Luminozitate %lld %%
+41|Adresă IP
+42|Fără program orar
+43|Nicio măsurare
+44|Nicio conexiune la controler
+45|Nicio conexiune la controler.
+46|Nicio conexiune, se reîncearcă …
+47|Nicio conexiune, se reîncearcă … · Stare %@
+48|Mai rece
+49|Ține apăsat pentru a edita culoarea
+50|Lumină
+51|Funcționează
+52|Funcționează până la %@
+53|Mesaje
+54|Mod
+55|mâine %@
+56|Completare apă
+57|Neaplicat
+58|încă aprox. %lld s
+59|Acționează doar dacă vezi piscina. Pericol de moarte dacă sunt persoane în apă!
+60|Necesară doar dacă pe controler este setată o parolă. Este salvată în portchei. Aplicația doar citește valorile și nu trimite comenzi.
+61|Parolă (opțional)
+62|Verifică parola în configurări · %@
+63|pH
+64|Piscină
+65|Redox
+66|Închide
+67|Închide apăsat
+68|Se închide …
+69|Trimite din nou aceeași direcție, ceea ce oprește acoperirea.
+70|Salvează
+71|Setat %@ %@
+72|Temperatură dorită
+73|Temperatură dorită %@ °C
+74|Modifică temperatura dorită
+75|Stare %@
+76|Stare necunoscută
+77|Pornire %@
+78|Controler
+79|Controlerul nu poate fi accesat
+80|Stop apăsat
+81|Scenariu
+82|Editează scena %lld
+83|Scena %lld · Culoare
+84|Scena %lld · Viteză
+85|Scena %lld, %@
+86|Temperatură
+87|Temperatura, pH-ul, clorul și redoxul sunt măsurate doar când pompa de filtrare funcționează.
+88|Viteză
+89|Atinge pentru a aprinde sau stinge, ține apăsat pentru culori
+90|la %@ · pe alt dispozitiv
+91|la %@ · în această aplicație
+92|Se conectează la controler …
+93|Se conectează …
+94|Se conectează … · Stare %@
+95|Conectat
+96|Versiune
+97|Temporar
+98|Pornită temporar
+99|Oprită temporar
+100|Apă %@ °C
+101|Apă: nicio măsurare
+102|Alb
+103|Alb %@
+104|Valorile se stabilizează …
+105|Se încarcă …
+106|Se trimite …
+107|Se aplică …
+108|Mai cald
+109|Afișează acoperirea
+110|Oră necunoscută
+111|Acces refuzat
+112|Ultima: deschide
+113|Ultima: închide
+114|Înapoi fără salvare
+115|Deschide
+116|Deschide apăsat
+117|Se deschide …
+118|Despre
+119|Acoperire: timp depășit
+120|Testul Aqua-Stop 1 a eșuat
+121|Testul Aqua-Stop 2 a eșuat
+122|Contactează serviciul clienți.
+123|Completează agentul de dozare.
+124|Albastru
+125|Instalația BlueClear 1: completează sarea
+126|Instalația BlueClear 2: completează sarea
+127|Instalația BlueClear 3: completează sarea
+128|Instalația BlueClear 4: completează sarea
+129|Clor epuizat
+130|Verifică imediat dozarea clorului.
+131|Verifică reglarea clorului.
+132|Valoare clor prea mare
+133|Valoare clor prea mică
+134|Supapa Aqua-Stop a fost închisă deoarece s-a măsurat debit deși supapa de apă proaspătă era închisă. Verifică sistemul pentru scurgeri.
+135|Dezinfecție slabă. Verifică imediat dozarea clorului.
+136|Dezinfecție slabă. Scade imediat pH-ul și verifică dozarea.
+137|Instalația BlueClear se oprește.
+138|Pompa de filtrare este oprită.
+139|Reglarea se dezactivează.
+140|Debit insuficient la senzor
+141|Pompa de filtrare oprită din cauza debitului insuficient
+142|Spălarea inversă a filtrului întreruptă
+143|Galben
+144|Verde
+145|Eroare de comunicare acoperire
+146|Eroare de comunicare modul analogic
+147|Eroare de comunicare Aqua-Stop
+148|Eroare de comunicare instalația BlueClear 1
+149|Eroare de comunicare instalația BlueClear 2
+150|Eroare de comunicare instalația BlueClear 3
+151|Eroare de comunicare instalația BlueClear 4
+152|Eroare de comunicare comanda filtrării
+153|Eroare de comunicare modul de lumină
+154|Risc de coroziune. Crește imediat pH-ul și verifică dozarea.
+155|lentă
+156|Scurgere detectată
+157|Completarea maximă cu apă proaspătă a fost depășită
+158|medie
+159|Portocaliu
+160|pH plus epuizat
+161|pH minus epuizat
+162|pH prea mare
+163|pH prea mic
+164|Roz
+165|Valoare redox prea mare
+166|Valoare redox prea mică
+167|Reglarea nu este posibilă. Verifică circulația.
+168|Rezervă clor
+169|Rezervă floculant
+170|Rezervă pH plus
+171|Rezervă pH minus
+172|Roșu
+173|rapidă
+174|Defecțiune instalația BlueClear 1
+175|Defecțiune instalația BlueClear 2
+176|Defecțiune instalația BlueClear 3
+177|Defecțiune instalația BlueClear 4
+178|Defecțiune la comanda acoperirii
+179|Defecțiune pompă de filtrare
+180|Protecția la funcționare uscată a fost declanșată
+181|Turcoaz
+182|Capacitate de circulație prea mică
+183|Violet
+184|Apa este prea rece pentru instalația BlueClear
+185|Timpul acoperirii a fost depășit
+186|Ospa se conectează la controlerul piscinei tale în rețeaua locală.

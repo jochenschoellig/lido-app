@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · nova tentativa em curso
+3|%@, valor definido %@
+4|@one=%lld avaria@other=%lld avarias
+5|@one=%lld aviso@other=%lld avisos
+6|Cobertura
+7|Ligada
+8|Ligada · %@
+9|Ligada · %lld %%
+10|Parada
+11|Parar
+12|Desligada
+13|Desligada · Início %@
+14|Desligar
+15|Comando bloqueado, só visualização
+16|É necessário o modo temporizador
+17|até às %@
+18|Cloro
+19|Dados de demonstração
+20|Mostrar dados de demonstração
+21|Não foi possível enviar o comando.
+22|O controlador rejeitou a palavra-passe.
+23|O controlador não confirmou a alteração.
+24|Ligar
+25|Definições
+26|Cor
+27|Editar cor
+28|Cores
+29|Mudança de cor
+30|Mudança de cor · %@
+31|OK
+32|Bomba de filtração
+33|Bomba de filtração desligada
+34|Bomba de filtração em funcionamento
+35|Bomba em funcionamento com mensagens
+36|Comandar a bomba de filtração
+37|Mantenha premido. Com o VoiceOver: toque duas vezes.
+38|A aquecer
+39|Brilho
+40|Brilho %lld %%
+41|Endereço IP
+42|Sem programa horário
+43|Sem medição
+44|Sem ligação ao controlador
+45|Sem ligação ao controlador.
+46|Sem ligação, nova tentativa …
+47|Sem ligação, nova tentativa … · Estado %@
+48|Mais frio
+49|Mantenha premido para editar a cor
+50|Luz
+51|Em funcionamento
+52|Em funcionamento até às %@
+53|Mensagens
+54|Modo
+55|amanhã %@
+56|Reposição de água
+57|Não aplicado
+58|faltam cerca de %lld s
+59|Acione apenas se conseguir ver a piscina. Perigo de morte se houver pessoas na água!
+60|Só é necessária se o controlador tiver palavra-passe. É guardada no porta-chaves. A app apenas lê os valores e não envia comandos.
+61|Palavra-passe (opcional)
+62|Verifique a palavra-passe nas definições · %@
+63|pH
+64|Piscina
+65|Redox
+66|Fechar
+67|Fechar premido
+68|A fechar …
+69|Envia novamente a mesma direção, o que para a cobertura.
+70|Guardar
+71|Definido %@ %@
+72|Temperatura desejada
+73|Temperatura desejada %@ °C
+74|Alterar a temperatura desejada
+75|Estado %@
+76|Estado desconhecido
+77|Início %@
+78|Controlador
+79|Controlador inacessível
+80|Parar premido
+81|Cenário
+82|Editar cena %lld
+83|Cena %lld · Cor
+84|Cena %lld · Velocidade
+85|Cena %lld, %@
+86|Temperatura
+87|A temperatura, o pH, o cloro e o redox só são medidos quando a bomba de filtração está a funcionar.
+88|Velocidade
+89|Toque para ligar ou desligar, mantenha premido para ver as cores
+90|às %@ · noutro dispositivo
+91|às %@ · nesta app
+92|A ligar ao controlador …
+93|A ligar …
+94|A ligar … · Estado %@
+95|Ligado
+96|Versão
+97|Temporariamente
+98|Ligada temporariamente
+99|Desligada temporariamente
+100|Água %@ °C
+101|Água: sem medição
+102|Branco
+103|Branco %@
+104|Os valores estão a estabilizar …
+105|A carregar …
+106|A enviar …
+107|A aplicar …
+108|Mais quente
+109|Mostra a cobertura
+110|Hora desconhecida
+111|Acesso negado
+112|Último: abrir
+113|Último: fechar
+114|Voltar sem guardar
+115|Abrir
+116|Abrir premido
+117|A abrir …
+118|Acerca
+119|Cobertura: tempo excedido
+120|Teste Aqua-Stop 1 falhou
+121|Teste Aqua-Stop 2 falhou
+122|Contacte o serviço de apoio ao cliente.
+123|Reponha o produto de dosagem.
+124|Azul
+125|Unidade BlueClear 1: repor sal
+126|Unidade BlueClear 2: repor sal
+127|Unidade BlueClear 3: repor sal
+128|Unidade BlueClear 4: repor sal
+129|Cloro vazio
+130|Verifique de imediato a dosagem de cloro.
+131|Verifique a regulação do cloro.
+132|Cloro demasiado alto
+133|Cloro demasiado baixo
+134|A válvula Aqua-Stop foi fechada porque foi medido caudal com a válvula de água fresca fechada. Verifique se o sistema tem fugas.
+135|Desinfeção insuficiente. Verifique de imediato a dosagem de cloro.
+136|Desinfeção insuficiente. Baixe o pH de imediato e verifique a dosagem.
+137|A unidade BlueClear é desligada.
+138|A bomba de filtração está desligada.
+139|A regulação é desativada.
+140|Falta de caudal no sensor
+141|Bomba de filtração desligada por falta de caudal
+142|Contralavagem do filtro interrompida
+143|Amarelo
+144|Verde
+145|Erro de comunicação cobertura
+146|Erro de comunicação módulo analógico
+147|Erro de comunicação Aqua-Stop
+148|Erro de comunicação unidade BlueClear 1
+149|Erro de comunicação unidade BlueClear 2
+150|Erro de comunicação unidade BlueClear 3
+151|Erro de comunicação unidade BlueClear 4
+152|Erro de comunicação controlo de filtração
+153|Erro de comunicação módulo de luz
+154|Risco de corrosão. Suba o pH de imediato e verifique a dosagem.
+155|lenta
+156|Fuga detetada
+157|Reposição máxima de água fresca excedida
+158|média
+159|Laranja
+160|pH mais vazio
+161|pH menos vazio
+162|pH demasiado alto
+163|pH demasiado baixo
+164|Rosa
+165|Redox demasiado alto
+166|Redox demasiado baixo
+167|Regulação impossível. Verifique a circulação.
+168|Reserva de cloro
+169|Reserva de floculante
+170|Reserva de pH mais
+171|Reserva de pH menos
+172|Vermelho
+173|rápida
+174|Avaria unidade BlueClear 1
+175|Avaria unidade BlueClear 2
+176|Avaria unidade BlueClear 3
+177|Avaria unidade BlueClear 4
+178|Avaria no controlo da cobertura
+179|Avaria da bomba de filtração
+180|Proteção contra funcionamento a seco ativada
+181|Turquesa
+182|Caudal de circulação demasiado baixo
+183|Violeta
+184|Água demasiado fria para a unidade BlueClear
+185|Tempo da cobertura excedido
+186|A Ospa liga-se ao controlador da piscina na rede local.

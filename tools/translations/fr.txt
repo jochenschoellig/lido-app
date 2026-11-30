@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · nouvel essai en cours
+3|%@, consigne %@
+4|@one=%lld défaut@other=%lld défauts
+5|@one=%lld avertissement@other=%lld avertissements
+6|Couverture
+7|Allumé
+8|Allumé · %@
+9|Allumé · %lld %%
+10|Arrêtée
+11|Arrêter
+12|Éteint
+13|Éteinte · Démarrage %@
+14|Éteindre
+15|Commande verrouillée, affichage seul
+16|Mode programmateur requis
+17|jusqu’à %@
+18|Chlore
+19|Données de démo
+20|Afficher les données de démo
+21|La commande n’a pas pu être envoyée.
+22|Le régulateur a refusé le mot de passe.
+23|Le régulateur n’a pas confirmé la modification.
+24|Allumer
+25|Réglages
+26|Couleur
+27|Modifier la couleur
+28|Couleurs
+29|Changement de couleur
+30|Changement de couleur · %@
+31|OK
+32|Pompe de filtration
+33|Pompe de filtration arrêtée
+34|Pompe de filtration en marche
+35|Pompe en marche avec messages
+36|Commander la pompe de filtration
+37|Maintenir appuyé. Avec VoiceOver : toucher deux fois.
+38|Chauffe
+39|Luminosité
+40|Luminosité %lld %%
+41|Adresse IP
+42|Aucun programme horaire
+43|Aucune mesure
+44|Pas de connexion au régulateur
+45|Pas de connexion au régulateur.
+46|Pas de connexion, nouvel essai …
+47|Pas de connexion, nouvel essai … · État %@
+48|Plus froid
+49|Maintenir appuyé pour modifier la couleur
+50|Éclairage
+51|En marche
+52|En marche jusqu’à %@
+53|Messages
+54|Mode
+55|demain %@
+56|Appoint d’eau
+57|Non appliqué
+58|encore env. %lld s
+59|N’actionner que si vous voyez la piscine. Danger de mort si des personnes sont dans l’eau !
+60|Nécessaire seulement si un mot de passe est défini sur le régulateur. Il est enregistré dans le trousseau. L’app lit uniquement les valeurs et n’envoie aucune commande.
+61|Mot de passe (facultatif)
+62|Vérifiez le mot de passe dans les réglages · %@
+63|pH
+64|Piscine
+65|Redox
+66|Fermer
+67|Fermeture demandée
+68|Fermeture …
+69|Renvoie la même direction, ce qui arrête la couverture.
+70|Enregistrer
+71|Consigne %@ %@
+72|Température de consigne
+73|Température de consigne %@ °C
+74|Modifier la température de consigne
+75|État %@
+76|État inconnu
+77|Démarrage %@
+78|Régulateur
+79|Régulateur injoignable
+80|Arrêt demandé
+81|Scénario
+82|Modifier la scène %lld
+83|Scène %lld · Couleur
+84|Scène %lld · Vitesse
+85|Scène %lld, %@
+86|Température
+87|La température, le pH, le chlore et le redox ne sont mesurés que lorsque la pompe de filtration tourne.
+88|Vitesse
+89|Toucher pour allumer ou éteindre, maintenir pour afficher les couleurs
+90|à %@ · sur un autre appareil
+91|à %@ · dans cette app
+92|Connexion au régulateur …
+93|Connexion …
+94|Connexion … · État %@
+95|Connecté
+96|Version
+97|Temporairement
+98|Temporairement en marche
+99|Temporairement arrêtée
+100|Eau %@ °C
+101|Eau : aucune mesure
+102|Blanc
+103|Blanc %@
+104|Stabilisation des valeurs …
+105|Chargement …
+106|Envoi …
+107|Application …
+108|Plus chaud
+109|Affiche la couverture
+110|Heure inconnue
+111|Accès refusé
+112|Dernier : ouvrir
+113|Dernier : fermer
+114|Retour sans enregistrer
+115|Ouvrir
+116|Ouverture demandée
+117|Ouverture …
+118|À propos
+119|Couverture : délai dépassé
+120|Test Aqua-Stop 1 échoué
+121|Test Aqua-Stop 2 échoué
+122|Veuillez contacter le service client.
+123|Veuillez recharger le produit de dosage.
+124|Bleu
+125|Unité BlueClear 1 : ajouter du sel
+126|Unité BlueClear 2 : ajouter du sel
+127|Unité BlueClear 3 : ajouter du sel
+128|Unité BlueClear 4 : ajouter du sel
+129|Chlore vide
+130|Vérifiez immédiatement le dosage du chlore.
+131|Vérifiez la régulation du chlore.
+132|Chlore trop élevé
+133|Chlore trop bas
+134|La vanne Aqua-Stop a été fermée car un débit a été mesuré alors que la vanne d’eau fraîche était fermée. Veuillez vérifier l’absence de fuites.
+135|Désinfection insuffisante. Vérifiez immédiatement le dosage du chlore.
+136|Désinfection insuffisante. Abaissez immédiatement le pH et vérifiez le dosage.
+137|L’unité BlueClear est arrêtée.
+138|La pompe de filtration est arrêtée.
+139|La régulation est arrêtée.
+140|Débit insuffisant au capteur
+141|Pompe de filtration arrêtée faute de débit
+142|Contre-lavage du filtre interrompu
+143|Jaune
+144|Vert
+145|Erreur de communication couverture
+146|Erreur de communication module analogique
+147|Erreur de communication Aqua-Stop
+148|Erreur de communication unité BlueClear 1
+149|Erreur de communication unité BlueClear 2
+150|Erreur de communication unité BlueClear 3
+151|Erreur de communication unité BlueClear 4
+152|Erreur de communication commande de filtration
+153|Erreur de communication module d’éclairage
+154|Risque de corrosion. Augmentez immédiatement le pH et vérifiez le dosage.
+155|lente
+156|Fuite détectée
+157|Appoint d’eau fraîche maximal dépassé
+158|moyenne
+159|Orange
+160|pH plus vide
+161|pH moins vide
+162|pH trop élevé
+163|pH trop bas
+164|Rose
+165|Redox trop élevé
+166|Redox trop bas
+167|Régulation impossible. Vérifiez la circulation.
+168|Réserve chlore
+169|Réserve floculant
+170|Réserve pH plus
+171|Réserve pH moins
+172|Rouge
+173|rapide
+174|Défaut unité BlueClear 1
+175|Défaut unité BlueClear 2
+176|Défaut unité BlueClear 3
+177|Défaut unité BlueClear 4
+178|Défaut de la commande de couverture
+179|Défaut pompe de filtration
+180|Protection contre la marche à sec déclenchée
+181|Turquoise
+182|Débit de circulation trop faible
+183|Violet
+184|Eau trop froide pour l’unité BlueClear
+185|Délai de la couverture dépassé
+186|Ospa se connecte à votre régulateur de piscine sur le réseau local.

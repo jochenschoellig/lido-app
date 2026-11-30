@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · proovitakse uuesti
+3|%@, seadeväärtus %@
+4|@one=%lld rike@other=%lld riket
+5|@one=%lld hoiatus@other=%lld hoiatust
+6|Basseinikate
+7|Sees
+8|Sees · %@
+9|Sees · %lld %%
+10|Peatatud
+11|Peata
+12|Väljas
+13|Väljas · Algus %@
+14|Lülita välja
+15|Juhtimine lukus, ainult kuvamine
+16|Vajalik on taimeri režiim
+17|kuni %@
+18|Kloor
+19|Demoandmed
+20|Näita demoandmeid
+21|Käsku ei õnnestunud saata.
+22|Juhtseade lükkas parooli tagasi.
+23|Juhtseade ei kinnitanud muudatust.
+24|Lülita sisse
+25|Seaded
+26|Värv
+27|Muuda värvi
+28|Värvid
+29|Värvivahetus
+30|Värvivahetus · %@
+31|Valmis
+32|Filtripump
+33|Filtripump väljas
+34|Filtripump töötab
+35|Filtripump töötab, on teateid
+36|Juhi filtripumpa
+37|Hoia all. VoiceOveriga: topeltpuuduta.
+38|Soojendab
+39|Heledus
+40|Heledus %lld %%
+41|IP-aadress
+42|Ajaprogrammi pole
+43|Mõõtmist pole
+44|Ühendus juhtseadmega puudub
+45|Ühendus juhtseadmega puudub.
+46|Ühendus puudub, proovitakse uuesti …
+47|Ühendus puudub, proovitakse uuesti … · Seis %@
+48|Jahedam
+49|Hoia all, et värvi muuta
+50|Valgus
+51|Töötab
+52|Töötab kuni %@
+53|Teated
+54|Režiim
+55|homme %@
+56|Vee lisamine
+57|Ei rakendatud
+58|veel umbes %lld s
+59|Kasuta ainult siis, kui näed basseini. Eluohtlik, kui vees on inimesi!
+60|Vajalik ainult siis, kui juhtseadmele on parool määratud. See salvestatakse võtmehoidjasse. Rakendus loeb ainult väärtusi ega saada käske.
+61|Parool (valikuline)
+62|Kontrolli parooli seadetes · %@
+63|pH
+64|Bassein
+65|Redoks
+66|Sulge
+67|Sulge vajutatud
+68|Sulgub …
+69|Saadab sama suuna uuesti, mis peatab katte.
+70|Salvesta
+71|Seade %@ %@
+72|Soovitud temperatuur
+73|Soovitud temperatuur %@ °C
+74|Muuda soovitud temperatuuri
+75|Seis %@
+76|Seis teadmata
+77|Algus %@
+78|Juhtseade
+79|Juhtseade pole kättesaadav
+80|Stopp vajutatud
+81|Stsenaarium
+82|Muuda stseeni %lld
+83|Stseen %lld · Värv
+84|Stseen %lld · Kiirus
+85|Stseen %lld, %@
+86|Temperatuur
+87|Temperatuuri, pH-d, kloori ja redoksi mõõdetakse ainult siis, kui filtripump töötab.
+88|Kiirus
+89|Puuduta valguse lülitamiseks, hoia all värvide nägemiseks
+90|kell %@ · teises seadmes
+91|kell %@ · selles rakenduses
+92|Ühendamine juhtseadmega …
+93|Ühendamine …
+94|Ühendamine … · Seis %@
+95|Ühendatud
+96|Versioon
+97|Ajutiselt
+98|Ajutiselt sees
+99|Ajutiselt väljas
+100|Vesi %@ °C
+101|Vesi: mõõtmist pole
+102|Valge
+103|Valge %@
+104|Väärtused stabiliseeruvad …
+105|Laadimine …
+106|Saatmine …
+107|Rakendamine …
+108|Soojem
+109|Näitab katet
+110|Aeg teadmata
+111|Juurdepääs keelatud
+112|Viimati: ava
+113|Viimati: sulge
+114|Tagasi salvestamata
+115|Ava
+116|Ava vajutatud
+117|Avaneb …
+118|Teave
+119|Kate: ajaületus
+120|Aqua-Stopi test 1 ebaõnnestus
+121|Aqua-Stopi test 2 ebaõnnestus
+122|Võta ühendust klienditeenindusega.
+123|Lisa doseerimisvahendit.
+124|Sinine
+125|BlueClear-seade 1: lisa soola
+126|BlueClear-seade 2: lisa soola
+127|BlueClear-seade 3: lisa soola
+128|BlueClear-seade 4: lisa soola
+129|Kloor otsas
+130|Kontrolli kohe kloori doseerimist.
+131|Kontrolli kloori reguleerimist.
+132|Klooritase liiga kõrge
+133|Klooritase liiga madal
+134|Aqua-Stopi ventiil suleti, sest mõõdeti voolu, kuigi värske vee ventiil oli suletud. Kontrolli süsteemi lekete suhtes.
+135|Halb desinfitseerimine. Kontrolli kohe kloori doseerimist.
+136|Halb desinfitseerimine. Alanda kohe pH-d ja kontrolli doseerimist.
+137|BlueClear-seade lülitatakse välja.
+138|Filtripump on väljas.
+139|Reguleerimine lülitatakse välja.
+140|Liiga väike vool anduri juures
+141|Filtripump lülitati liiga väikese voolu tõttu välja
+142|Filtri tagasipesu katkestati
+143|Kollane
+144|Roheline
+145|Sideviga kate
+146|Sideviga analoogmoodul
+147|Sideviga Aqua-Stop
+148|Sideviga BlueClear-seade 1
+149|Sideviga BlueClear-seade 2
+150|Sideviga BlueClear-seade 3
+151|Sideviga BlueClear-seade 4
+152|Sideviga filtrijuhtimine
+153|Sideviga valgusmoodul
+154|Korrosioonioht. Tõsta kohe pH-d ja kontrolli doseerimist.
+155|aeglane
+156|Leke tuvastatud
+157|Värske vee maksimaalne lisamine ületatud
+158|keskmine
+159|Oranž
+160|pH-pluss otsas
+161|pH-miinus otsas
+162|pH liiga kõrge
+163|pH liiga madal
+164|Roosa
+165|Redoksväärtus liiga kõrge
+166|Redoksväärtus liiga madal
+167|Reguleerimine pole võimalik. Kontrolli tsirkulatsiooni.
+168|Kloori varu
+169|Flokulandi varu
+170|pH-plussi varu
+171|pH-miinuse varu
+172|Punane
+173|kiire
+174|BlueClear-seadme 1 rike
+175|BlueClear-seadme 2 rike
+176|BlueClear-seadme 3 rike
+177|BlueClear-seadme 4 rike
+178|Katte juhtimise rike
+179|Filtripumba rike
+180|Kuivkäigukaitse rakendus
+181|Türkiissinine
+182|Tsirkulatsioon liiga nõrk
+183|Violetne
+184|Vesi on BlueClear-seadme jaoks liiga külm
+185|Katte ajaületus
+186|Ospa ühendub kohtvõrgus sinu basseini juhtseadmega.
