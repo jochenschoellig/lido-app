@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · újrapróbálkozás folyamatban
+3|%@, beállított %@
+4|@one=%lld hiba@other=%lld hiba
+5|@one=%lld figyelmeztetés@other=%lld figyelmeztetés
+6|Medencetakaró
+7|Be
+8|Be · %@
+9|Be · %lld %%
+10|Megállítva
+11|Megállítás
+12|Ki
+13|Ki · Indulás %@
+14|Kikapcsolás
+15|Vezérlés zárolva, csak megjelenítés
+16|Időzítős üzemmód szükséges
+17|%@-ig
+18|Klór
+19|Bemutató adatok
+20|Bemutató adatok megjelenítése
+21|A parancsot nem sikerült elküldeni.
+22|A vezérlő elutasította a jelszót.
+23|A vezérlő nem erősítette meg a módosítást.
+24|Bekapcsolás
+25|Beállítások
+26|Szín
+27|Szín szerkesztése
+28|Színek
+29|Színváltás
+30|Színváltás · %@
+31|Kész
+32|Szűrőszivattyú
+33|Szűrőszivattyú ki
+34|Szűrőszivattyú működik
+35|Szivattyú működik, üzenetek vannak
+36|Szűrőszivattyú kapcsolása
+37|Tartsd lenyomva. VoiceOverrel: koppints duplán.
+38|Fűt
+39|Fényerő
+40|Fényerő %lld %%
+41|IP-cím
+42|Nincs időprogram
+43|Nincs mérés
+44|Nincs kapcsolat a vezérlővel
+45|Nincs kapcsolat a vezérlővel.
+46|Nincs kapcsolat, újrapróbálkozás …
+47|Nincs kapcsolat, újrapróbálkozás … · Állapot %@
+48|Hidegebb
+49|Tartsd lenyomva a szín szerkesztéséhez
+50|Világítás
+51|Működik
+52|Működik %@-ig
+53|Üzenetek
+54|Mód
+55|holnap %@
+56|Utántöltés
+57|Nincs alkalmazva
+58|még kb. %lld mp
+59|Csak akkor működtesd, ha látod a medencét. Életveszély, ha emberek vannak a vízben!
+60|Csak akkor szükséges, ha a vezérlőn jelszó van beállítva. A kulcskarikán tárolódik. Az app csak olvassa az értékeket, és nem küld parancsokat.
+61|Jelszó (nem kötelező)
+62|Ellenőrizd a jelszót a beállításokban · %@
+63|pH
+64|Medence
+65|Redox
+66|Zárás
+67|Zárás megnyomva
+68|Zár …
+69|Újra elküldi ugyanazt az irányt, ami megállítja a takarót.
+70|Mentés
+71|Beállított %@ %@
+72|Kívánt hőmérséklet
+73|Kívánt hőmérséklet %@ °C
+74|Kívánt hőmérséklet módosítása
+75|Állapot %@
+76|Állapot ismeretlen
+77|Indulás %@
+78|Vezérlő
+79|A vezérlő nem érhető el
+80|Leállítás megnyomva
+81|Forgatókönyv
+82|%lld. jelenet szerkesztése
+83|%lld. jelenet · Szín
+84|%lld. jelenet · Sebesség
+85|%lld. jelenet, %@
+86|Hőmérséklet
+87|A hőmérsékletet, a pH-t, a klórt és a redoxot csak akkor méri, ha a szűrőszivattyú működik.
+88|Sebesség
+89|Koppints a fény kapcsolásához, tartsd lenyomva a színekhez
+90|%@-kor · másik eszközön
+91|%@-kor · ebben az appban
+92|Csatlakozás a vezérlőhöz …
+93|Csatlakozás …
+94|Csatlakozás … · Állapot %@
+95|Csatlakozva
+96|Verzió
+97|Ideiglenesen
+98|Ideiglenesen be
+99|Ideiglenesen ki
+100|Víz %@ °C
+101|Víz: nincs mérés
+102|Fehér
+103|Fehér %@
+104|Az értékek stabilizálódnak …
+105|Betöltés …
+106|Küldés …
+107|Alkalmazás …
+108|Melegebb
+109|Megjeleníti a takarót
+110|Időpont ismeretlen
+111|Hozzáférés megtagadva
+112|Utoljára: nyitás
+113|Utoljára: zárás
+114|Vissza mentés nélkül
+115|Nyitás
+116|Nyitás megnyomva
+117|Nyit …
+118|Névjegy
+119|Takaró: időtúllépés
+120|Aqua-Stop-teszt 1 sikertelen
+121|Aqua-Stop-teszt 2 sikertelen
+122|Fordulj az ügyfélszolgálathoz.
+123|Töltsd utána az adagolószert.
+124|Kék
+125|BlueClear-berendezés 1: sót kell utántölteni
+126|BlueClear-berendezés 2: sót kell utántölteni
+127|BlueClear-berendezés 3: sót kell utántölteni
+128|BlueClear-berendezés 4: sót kell utántölteni
+129|Klór kifogyott
+130|Azonnal ellenőrizd a klóradagolást.
+131|Ellenőrizd a klórszabályozást.
+132|Túl magas klórérték
+133|Túl alacsony klórérték
+134|Az Aqua-Stop-szelep elzárt, mert átfolyást mért, pedig a frissvízszelep zárva volt. Ellenőrizd a rendszert szivárgás szempontjából.
+135|Gyenge fertőtlenítés. Azonnal ellenőrizd a klóradagolást.
+136|Gyenge fertőtlenítés. Azonnal csökkentsd a pH-t, és ellenőrizd az adagolást.
+137|A BlueClear-berendezés kikapcsol.
+138|A szűrőszivattyú ki van kapcsolva.
+139|A szabályozás kikapcsol.
+140|Elégtelen átfolyás az érzékelőnél
+141|A szűrőszivattyú elégtelen átfolyás miatt kikapcsolt
+142|A szűrő visszamosatása megszakadt
+143|Sárga
+144|Zöld
+145|Kommunikációs hiba takaró
+146|Kommunikációs hiba analóg modul
+147|Kommunikációs hiba Aqua-Stop
+148|Kommunikációs hiba BlueClear-berendezés 1
+149|Kommunikációs hiba BlueClear-berendezés 2
+150|Kommunikációs hiba BlueClear-berendezés 3
+151|Kommunikációs hiba BlueClear-berendezés 4
+152|Kommunikációs hiba szűrővezérlés
+153|Kommunikációs hiba világítási modul
+154|Korrózióveszély. Azonnal emeld a pH-t, és ellenőrizd az adagolást.
+155|lassú
+156|Szivárgás észlelve
+157|A frissvíz-utántöltés maximuma túllépve
+158|közepes
+159|Narancs
+160|pH-plusz kifogyott
+161|pH-mínusz kifogyott
+162|Túl magas pH
+163|Túl alacsony pH
+164|Rózsaszín
+165|Túl magas redoxérték
+166|Túl alacsony redoxérték
+167|A szabályozás nem lehetséges. Ellenőrizd a keringetést.
+168|Klór tartalék
+169|Pelyhesítő tartalék
+170|pH-plusz tartalék
+171|pH-mínusz tartalék
+172|Piros
+173|gyors
+174|BlueClear-berendezés 1 hibája
+175|BlueClear-berendezés 2 hibája
+176|BlueClear-berendezés 3 hibája
+177|BlueClear-berendezés 4 hibája
+178|A takaróvezérlés hibája
+179|Szűrőszivattyú hiba
+180|Szárazonfutás-védelem kioldott
+181|Türkiz
+182|Túl alacsony keringetési teljesítmény
+183|Ibolya
+184|A víz túl hideg a BlueClear-berendezéshez
+185|A takaró időtúllépése
+186|Az Ospa a helyi hálózaton csatlakozik a medencevezérlődhöz.

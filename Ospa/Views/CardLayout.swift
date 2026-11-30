@@ -82,7 +82,7 @@ struct CardProgressMessage: View {
 /// segmented picker cannot be made that high). Used for "Farbe"/"Farbwechsel" and the filter pump.
 struct CardSegmentedSwitch<Value: Hashable>: View {
     struct Option {
-        let title: String
+        let title: LocalizedStringKey
         let value: Value
         let identifier: String
     }

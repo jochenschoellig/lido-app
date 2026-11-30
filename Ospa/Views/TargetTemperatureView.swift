@@ -56,7 +56,7 @@ struct TargetTemperatureView: View {
             }
 
             FillSlider(value: draft, range: range, step: step, isEnabled: store.canWrite,
-                       fill: [OspaStyle.water, .orange], label: "Solltemperatur",
+                       fill: [OspaStyle.water, .orange], label: String(localized: "Solltemperatur"),
                        valueText: "\(draft.formatted(digits: 1)) Grad", identifier: "targetTemperature.slider") { newValue in
                 change(to: newValue)
             } onDragging: { dragging in
@@ -100,7 +100,7 @@ struct TargetTemperatureView: View {
         } else {
             switch store.targetTemperatureWrite {
             case .sending:
-                CardProgressMessage(text: "Wird übernommen …")
+                CardProgressMessage(text: String(localized: "Wird übernommen …"))
                     .accessibilityIdentifier("targetTemperature.sending")
             case .failed(let message):
                 Label(message, systemImage: "exclamationmark.triangle.fill")
@@ -121,7 +121,7 @@ struct TargetTemperatureView: View {
     }
 
     /// Exactly `cardControlHeight` round: the glass button style would add its own padding.
-    private func stepButton(_ delta: Double, systemImage: String, label: String) -> some View {
+    private func stepButton(_ delta: Double, systemImage: String, label: LocalizedStringKey) -> some View {
         let atLimit = delta < 0 ? draft <= range.lowerBound : draft >= range.upperBound
         return Button {
             change(to: draft + delta)

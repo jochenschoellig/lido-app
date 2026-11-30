@@ -11,7 +11,7 @@ final class LightUITests: XCTestCase {
     }
 
     private func launch(_ scenario: String) {
-        app.launchArguments = ["-demoScenario", scenario]
+        app.launchArguments = ["-demoScenario", scenario] + XCUIApplication.german
         app.launch()
     }
 
@@ -111,7 +111,7 @@ final class LightUITests: XCTestCase {
     /// `TEST_RUNNER_FAKE_CONTROLLER=1 xcodebuild test …` while the fake controller is running.
     func testAgainstTheFakeController() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["FAKE_CONTROLLER"] == "1", "fake controller not running")
-        app.launchArguments = ["-controllerHost", "127.0.0.1"]
+        app.launchArguments = ["-controllerHost", "127.0.0.1"] + XCUIApplication.german
         app.launch()
         XCTAssertTrue(tile.waitForExistence(timeout: 10))
         XCTAssertTrue(waitUntil(5) { self.tile.label.contains("Aus") }, tile.label)  // the captured snapshot

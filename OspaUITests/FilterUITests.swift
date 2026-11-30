@@ -26,7 +26,7 @@ final class FilterUITests: XCTestCase {
     private var state: String { element("filter.state").label }
 
     private func openCard(_ scenario: String) {
-        app.launchArguments = ["-demoScenario", scenario]
+        app.launchArguments = ["-demoScenario", scenario] + XCUIApplication.german
         app.launch()
         let tile = element("tile.filter")
         XCTAssertTrue(tile.waitForExistence(timeout: 5))

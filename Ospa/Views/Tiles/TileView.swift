@@ -58,7 +58,7 @@ struct AccessoryTile: View {
         .padding(14)
         .tileBackground(isActive: isActive, interactive: interactive)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title), \(accessibilityStatus ?? status)")
+        .accessibilityLabel(Text(verbatim: "\(title), \(accessibilityStatus ?? status)"))
     }
 }
 
@@ -94,7 +94,7 @@ struct MeasurementTile: View {
             .minimumScaleFactor(0.6)
             .lineLimit(1)
 
-            Text(target.map { "Soll \($0) \(unit)" } ?? " ")
+            Text(target.map { String(localized: "Soll \($0) \(unit)") } ?? " ")
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.white.opacity(0.7))
         }
@@ -106,9 +106,9 @@ struct MeasurementTile: View {
     }
 
     private var accessibilityText: String {
-        var text = "\(title) \(value) \(unit)"
-        if let target { text += ", Sollwert \(target)" }
-        return text
+        let text = "\(title) \(value) \(unit)"
+        guard let target else { return text }
+        return String(localized: "\(text), Sollwert \(target)")
     }
 }
 

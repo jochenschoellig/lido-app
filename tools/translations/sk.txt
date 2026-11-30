@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · nový pokus prebieha
+3|%@, nastavené %@
+4|@one=%lld porucha@few=%lld poruchy@many=%lld poruchy@other=%lld porúch
+5|@one=%lld upozornenie@few=%lld upozornenia@many=%lld upozornenia@other=%lld upozornení
+6|Zakrytie
+7|Zap.
+8|Zap. · %@
+9|Zap. · %lld %%
+10|Zastavené
+11|Zastaviť
+12|Vyp.
+13|Vyp. · Štart %@
+14|Vypnúť
+15|Ovládanie zamknuté, len zobrazenie
+16|Vyžaduje sa prevádzka podľa časovača
+17|do %@
+18|Chlór
+19|Ukážkové údaje
+20|Zobraziť ukážkové údaje
+21|Príkaz sa nepodarilo odoslať.
+22|Riadiaca jednotka odmietla heslo.
+23|Riadiaca jednotka nepotvrdila zmenu.
+24|Zapnúť
+25|Nastavenia
+26|Farba
+27|Upraviť farbu
+28|Farby
+29|Striedanie farieb
+30|Striedanie farieb · %@
+31|Hotovo
+32|Filtračné čerpadlo
+33|Filtračné čerpadlo vyp.
+34|Filtračné čerpadlo beží
+35|Čerpadlo beží, sú hlásenia
+36|Ovládať filtračné čerpadlo
+37|Podržte. S VoiceOverom: dvakrát ťuknite.
+38|Kúri
+39|Jas
+40|Jas %lld %%
+41|IP adresa
+42|Žiadny časový program
+43|Žiadne meranie
+44|Bez spojenia s riadiacou jednotkou
+45|Bez spojenia s riadiacou jednotkou.
+46|Bez spojenia, nový pokus …
+47|Bez spojenia, nový pokus … · Stav %@
+48|Chladnejšie
+49|Podržaním upravíte farbu
+50|Svetlo
+51|Beží
+52|Beží do %@
+53|Hlásenia
+54|Režim
+55|zajtra %@
+56|Dopĺňanie vody
+57|Nepoužité
+58|ešte asi %lld s
+59|Ovládajte len vtedy, keď bazén vidíte. Nebezpečenstvo života, ak sú vo vode ľudia!
+60|Potrebné len vtedy, ak je na riadiacej jednotke nastavené heslo. Ukladá sa do kľúčenky. Aplikácia hodnoty len číta a neposiela žiadne príkazy.
+61|Heslo (voliteľné)
+62|Skontrolujte heslo v nastaveniach · %@
+63|pH
+64|Bazén
+65|Redox
+66|Zavrieť
+67|Stlačené Zavrieť
+68|Zatvára sa …
+69|Pošle rovnaký smer znova, čím sa zakrytie zastaví.
+70|Uložiť
+71|Nastavené %@ %@
+72|Požadovaná teplota
+73|Požadovaná teplota %@ °C
+74|Zmeniť požadovanú teplotu
+75|Stav %@
+76|Stav neznámy
+77|Štart %@
+78|Riadiaca jednotka
+79|Riadiaca jednotka nedostupná
+80|Stlačené Stop
+81|Scenár
+82|Upraviť scénu %lld
+83|Scéna %lld · Farba
+84|Scéna %lld · Rýchlosť
+85|Scéna %lld, %@
+86|Teplota
+87|Teplota, pH, chlór a redox sa merajú len pri bežiacom filtračnom čerpadle.
+88|Rýchlosť
+89|Ťuknutím zapnete alebo vypnete, podržaním zobrazíte farby
+90|o %@ · na inom zariadení
+91|o %@ · v tejto aplikácii
+92|Pripájanie k riadiacej jednotke …
+93|Pripájanie …
+94|Pripájanie … · Stav %@
+95|Pripojené
+96|Verzia
+97|Dočasne
+98|Dočasne zap.
+99|Dočasne vyp.
+100|Voda %@ °C
+101|Voda: žiadne meranie
+102|Biela
+103|Biela %@
+104|Hodnoty sa ustaľujú …
+105|Načítava sa …
+106|Odosiela sa …
+107|Používa sa …
+108|Teplejšie
+109|Zobrazí zakrytie
+110|Čas neznámy
+111|Prístup zamietnutý
+112|Naposledy: otvoriť
+113|Naposledy: zavrieť
+114|Späť bez uloženia
+115|Otvoriť
+116|Stlačené Otvoriť
+117|Otvára sa …
+118|O aplikácii
+119|Zakrytie: prekročenie času
+120|Test Aqua-Stop 1 zlyhal
+121|Test Aqua-Stop 2 zlyhal
+122|Kontaktujte zákaznícky servis.
+123|Doplňte dávkovací prostriedok.
+124|Modrá
+125|Zariadenie BlueClear 1: doplňte soľ
+126|Zariadenie BlueClear 2: doplňte soľ
+127|Zariadenie BlueClear 3: doplňte soľ
+128|Zariadenie BlueClear 4: doplňte soľ
+129|Chlór prázdny
+130|Ihneď skontrolujte dávkovanie chlóru.
+131|Skontrolujte reguláciu chlóru.
+132|Hodnota chlóru príliš vysoká
+133|Hodnota chlóru príliš nízka
+134|Ventil Aqua-Stop bol zatvorený, pretože sa nameral prietok napriek zatvorenému ventilu čerstvej vody. Skontrolujte systém, či netesní.
+135|Zlá dezinfekcia. Ihneď skontrolujte dávkovanie chlóru.
+136|Zlá dezinfekcia. Ihneď znížte pH a skontrolujte dávkovanie.
+137|Zariadenie BlueClear sa vypne.
+138|Filtračné čerpadlo je vypnuté.
+139|Regulácia sa vypne.
+140|Nedostatočný prietok pri snímači
+141|Filtračné čerpadlo vypnuté pre nedostatočný prietok
+142|Spätný preplach filtra prerušený
+143|Žltá
+144|Zelená
+145|Chyba komunikácie zakrytie
+146|Chyba komunikácie analógový modul
+147|Chyba komunikácie Aqua-Stop
+148|Chyba komunikácie zariadenie BlueClear 1
+149|Chyba komunikácie zariadenie BlueClear 2
+150|Chyba komunikácie zariadenie BlueClear 3
+151|Chyba komunikácie zariadenie BlueClear 4
+152|Chyba komunikácie riadenie filtrácie
+153|Chyba komunikácie svetelný modul
+154|Nebezpečenstvo korózie. Ihneď zvýšte pH a skontrolujte dávkovanie.
+155|pomalá
+156|Zistený únik
+157|Prekročené maximálne dopĺňanie čerstvej vody
+158|stredná
+159|Oranžová
+160|pH plus prázdny
+161|pH mínus prázdny
+162|pH príliš vysoké
+163|pH príliš nízke
+164|Ružová
+165|Hodnota redox príliš vysoká
+166|Hodnota redox príliš nízka
+167|Regulácia nie je možná. Skontrolujte cirkuláciu.
+168|Rezerva chlóru
+169|Rezerva flokulantu
+170|Rezerva pH plus
+171|Rezerva pH mínus
+172|Červená
+173|rýchla
+174|Porucha zariadenia BlueClear 1
+175|Porucha zariadenia BlueClear 2
+176|Porucha zariadenia BlueClear 3
+177|Porucha zariadenia BlueClear 4
+178|Porucha riadenia zakrytia
+179|Porucha filtračného čerpadla
+180|Aktivovaná ochrana proti chodu nasucho
+181|Tyrkysová
+182|Príliš nízky výkon cirkulácie
+183|Fialová
+184|Voda je pre zariadenie BlueClear príliš studená
+185|Prekročenie času zakrytia
+186|Ospa sa v lokálnej sieti pripája k riadiacej jednotke vášho bazéna.

@@ -30,7 +30,8 @@ import Testing
         #expect(!state.lightDimmerAvailable)
         let scenes = state.lightScenes
         #expect(scenes.count == 6)
-        #expect(scenes.map(\.colorName) == ["Weiß", "Weiß", "Gelb", "Weiß", "Grün", "Farbwechsel"])
+        #expect(scenes.map(\.colorName) == ["Weiß", "Weiß", "Gelb", "Weiß", "Grün", "Farbwechsel"]
+            .map { String(localized: String.LocalizationValue($0), bundle: .ospaKit) })
         #expect(scenes[2] == LightScene(number: 2, red: 255, green: 255, blue: 0, white: 0, speed: 0, colorChange: false))
         #expect(scenes[5].colorChange && scenes[5].speed == 177)
     }

@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · försöker igen
+3|%@, börvärde %@
+4|@one=%lld fel@other=%lld fel
+5|@one=%lld varning@other=%lld varningar
+6|Pooltäckning
+7|På
+8|På · %@
+9|På · %lld %%
+10|Stoppad
+11|Stoppa
+12|Av
+13|Av · Start %@
+14|Stäng av
+15|Styrning låst, endast visning
+16|Timerdrift krävs
+17|till %@
+18|Klor
+19|Demodata
+20|Visa demodata
+21|Kommandot kunde inte skickas.
+22|Styrenheten avvisade lösenordet.
+23|Styrenheten bekräftade inte ändringen.
+24|Slå på
+25|Inställningar
+26|Färg
+27|Redigera färg
+28|Färger
+29|Färgväxling
+30|Färgväxling · %@
+31|Klar
+32|Filterpump
+33|Filterpump av
+34|Filterpump igång
+35|Filterpump igång med meddelanden
+36|Styr filterpumpen
+37|Håll intryckt. Med VoiceOver: dubbeltryck.
+38|Värmer
+39|Ljusstyrka
+40|Ljusstyrka %lld %%
+41|IP-adress
+42|Inget tidsprogram
+43|Ingen mätning
+44|Ingen anslutning till styrenheten
+45|Ingen anslutning till styrenheten.
+46|Ingen anslutning, försöker igen …
+47|Ingen anslutning, försöker igen … · Läge %@
+48|Kallare
+49|Håll intryckt för att redigera färgen
+50|Belysning
+51|Igång
+52|Igång till %@
+53|Meddelanden
+54|Läge
+55|i morgon %@
+56|Påfyllning
+57|Inte tillämpat
+58|ca %lld s kvar
+59|Använd bara om du ser poolen. Livsfara om det finns personer i vattnet!
+60|Behövs bara om ett lösenord är inställt på styrenheten. Det sparas i nyckelringen. Appen läser bara värdena och skickar inga kommandon.
+61|Lösenord (valfritt)
+62|Kontrollera lösenordet i inställningarna · %@
+63|pH
+64|Pool
+65|Redox
+66|Stäng
+67|Stäng tryckt
+68|Stängs …
+69|Skickar samma riktning igen, vilket stoppar täckningen.
+70|Spara
+71|Börvärde %@ %@
+72|Önskad temperatur
+73|Önskad temperatur %@ °C
+74|Ändra önskad temperatur
+75|Läge %@
+76|Läge okänt
+77|Start %@
+78|Styrenhet
+79|Styrenheten kan inte nås
+80|Stopp tryckt
+81|Scenario
+82|Redigera scen %lld
+83|Scen %lld · Färg
+84|Scen %lld · Hastighet
+85|Scen %lld, %@
+86|Temperatur
+87|Temperatur, pH, klor och redox mäts bara när filterpumpen är igång.
+88|Hastighet
+89|Tryck för att tända eller släcka, håll intryckt för färgerna
+90|kl. %@ · på en annan enhet
+91|kl. %@ · i den här appen
+92|Ansluter till styrenheten …
+93|Ansluter …
+94|Ansluter … · Läge %@
+95|Ansluten
+96|Version
+97|Tillfälligt
+98|Tillfälligt på
+99|Tillfälligt av
+100|Vatten %@ °C
+101|Vatten: ingen mätning
+102|Vit
+103|Vit %@
+104|Värdena stabiliseras …
+105|Läser in …
+106|Skickar …
+107|Tillämpar …
+108|Varmare
+109|Visar täckningen
+110|Tidpunkt okänd
+111|Åtkomst nekad
+112|Senast: öppna
+113|Senast: stäng
+114|Tillbaka utan att spara
+115|Öppna
+116|Öppna tryckt
+117|Öppnas …
+118|Om
+119|Täckning: tidsgräns överskriden
+120|Aqua-Stop-test 1 misslyckades
+121|Aqua-Stop-test 2 misslyckades
+122|Kontakta kundtjänst.
+123|Fyll på doseringsmedlet.
+124|Blå
+125|BlueClear-anläggning 1: fyll på salt
+126|BlueClear-anläggning 2: fyll på salt
+127|BlueClear-anläggning 3: fyll på salt
+128|BlueClear-anläggning 4: fyll på salt
+129|Klor tomt
+130|Kontrollera klordoseringen omedelbart.
+131|Kontrollera klorregleringen.
+132|Klorvärdet för högt
+133|Klorvärdet för lågt
+134|Aqua-Stop-ventilen stängdes eftersom flöde uppmättes trots stängd färskvattenventil. Kontrollera systemet efter läckor.
+135|Dålig desinfektion. Kontrollera klordoseringen omedelbart.
+136|Dålig desinfektion. Sänk pH omedelbart och kontrollera doseringen.
+137|BlueClear-anläggningen stängs av.
+138|Filterpumpen är av.
+139|Regleringen stängs av.
+140|För lågt flöde vid givaren
+141|Filterpumpen avstängd på grund av för lågt flöde
+142|Filterbackspolning avbruten
+143|Gul
+144|Grön
+145|Kommunikationsfel täckning
+146|Kommunikationsfel analogmodul
+147|Kommunikationsfel Aqua-Stop
+148|Kommunikationsfel BlueClear-anläggning 1
+149|Kommunikationsfel BlueClear-anläggning 2
+150|Kommunikationsfel BlueClear-anläggning 3
+151|Kommunikationsfel BlueClear-anläggning 4
+152|Kommunikationsfel filterstyrning
+153|Kommunikationsfel ljusmodul
+154|Risk för korrosion. Höj pH omedelbart och kontrollera doseringen.
+155|långsam
+156|Läckage upptäckt
+157|Maximal färskvattenpåfyllning överskriden
+158|medel
+159|Orange
+160|pH-plus tomt
+161|pH-minus tomt
+162|pH för högt
+163|pH för lågt
+164|Rosa
+165|Redoxvärdet för högt
+166|Redoxvärdet för lågt
+167|Reglering inte möjlig. Kontrollera cirkulationen.
+168|Reserv klor
+169|Reserv flockningsmedel
+170|Reserv pH-plus
+171|Reserv pH-minus
+172|Röd
+173|snabb
+174|Fel BlueClear-anläggning 1
+175|Fel BlueClear-anläggning 2
+176|Fel BlueClear-anläggning 3
+177|Fel BlueClear-anläggning 4
+178|Fel i täckningens styrning
+179|Fel filterpump
+180|Torrkörningsskydd utlöst
+181|Turkos
+182|För låg cirkulation
+183|Violett
+184|Vattnet för kallt för BlueClear-anläggningen
+185|Tidsgräns för täckningen överskriden
+186|Ospa ansluter till din poolstyrenhet i det lokala nätverket.

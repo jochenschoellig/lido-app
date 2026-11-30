@@ -46,7 +46,9 @@ public struct LightScene: Sendable, Equatable, Identifiable {
 
     public static func speedName(_ speed: Int) -> String {
         let percent = Double(speed) / 255
-        return percent <= 1.0 / 3 ? "langsam" : percent >= 2.0 / 3 ? "schnell" : "mittel"
+        if percent <= 1.0 / 3 { return String(localized: "langsam", bundle: .module) }
+        if percent >= 2.0 / 3 { return String(localized: "schnell", bundle: .module) }
+        return String(localized: "mittel", bundle: .module)
     }
 
     /// The gauge exists with the needle at 0, 33, 50, 67 and 100 %, so this picks the nearest.
@@ -56,28 +58,28 @@ public struct LightScene: Sendable, Equatable, Identifiable {
         return "gauge.with.dots.needle.\(step)percent"
     }
 
-    /// A German color name for labels and VoiceOver, e.g. "Gelb", "Weiß" or "Farbwechsel".
+    /// A localized color name for labels and VoiceOver, e.g. "Gelb", "Weiß" or "Farbwechsel".
     public var colorName: String {
-        if colorChange { return "Farbwechsel" }
+        if colorChange { return String(localized: "Farbwechsel", bundle: .module) }
         let r = Double(red) / 255, g = Double(green) / 255, b = Double(blue) / 255
         let maxValue = max(r, g, b), minValue = min(r, g, b)
-        guard maxValue > 0 else { return "Aus" }
+        guard maxValue > 0 else { return String(localized: "Aus", bundle: .module) }
         let saturation = (maxValue - minValue) / maxValue
-        if saturation < 0.25 { return "Weiß" }
+        if saturation < 0.25 { return String(localized: "Weiß", bundle: .module) }
         var hue: Double
         let delta = maxValue - minValue
         if maxValue == r { hue = (g - b) / delta } else if maxValue == g { hue = 2 + (b - r) / delta } else { hue = 4 + (r - g) / delta }
         hue = (hue * 60).truncatingRemainder(dividingBy: 360)
         if hue < 0 { hue += 360 }
         switch hue {
-        case ..<15, 345...: return "Rot"
-        case ..<40: return "Orange"
-        case ..<70: return "Gelb"
-        case ..<160: return "Grün"
-        case ..<200: return "Türkis"
-        case ..<250: return "Blau"
-        case ..<290: return "Violett"
-        default: return "Pink"
+        case ..<15, 345...: return String(localized: "Rot", bundle: .module)
+        case ..<40: return String(localized: "Orange", bundle: .module)
+        case ..<70: return String(localized: "Gelb", bundle: .module)
+        case ..<160: return String(localized: "Grün", bundle: .module)
+        case ..<200: return String(localized: "Türkis", bundle: .module)
+        case ..<250: return String(localized: "Blau", bundle: .module)
+        case ..<290: return String(localized: "Violett", bundle: .module)
+        default: return String(localized: "Pink", bundle: .module)
         }
     }
 }
@@ -94,4 +96,9 @@ extension PoolState {
     /// Like the web app: the dimmer is only offered for dimmable lights without DMX control. With DMX, the
     /// controller sets `Uws1SchwimmbeckenDimmer` itself (100 for scene 0, 0 for the color scenes).
     public var lightDimmerAvailable: Bool { lightDimmable && !hasDmxLight }
+}
+
+extension Bundle {
+    /// This package's resources (localized texts), also for the tests.
+    static let ospaKit = Bundle.module
 }

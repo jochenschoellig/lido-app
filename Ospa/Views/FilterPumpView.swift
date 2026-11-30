@@ -33,7 +33,7 @@ struct FilterPumpView: View {
                 CardHeader {
                     Text("Filterpumpe")
                 } value: {
-                    Text(state.filterRunning ? "Läuft" : "Aus")
+                    (state.filterRunning ? Text("Läuft") : Text("Aus"))
                         .contentTransition(.interpolate)
                         .animation(.snappy, value: state.filterRunning)
                         .accessibilityIdentifier("filter.state")
@@ -51,7 +51,8 @@ struct FilterPumpView: View {
                 .accessibilityHidden(true)
 
             // A new identity per state, so a running hold never carries over to the opposite command.
-            HoldToConfirmButton(title: state.filterRunning ? "Ausschalten" : "Einschalten", identifier: "filter.switch") {
+            HoldToConfirmButton(title: state.filterRunning ? String(localized: "Ausschalten") : String(localized: "Einschalten"),
+                                identifier: "filter.switch") {
                 store.clearWriteError(.filter)
                 store.switchFilter(on: !state.filterRunning)
             }
@@ -74,7 +75,7 @@ struct FilterPumpView: View {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
         } else if case .sending = store.writeStatus(.filter) {
-            CardProgressMessage(text: "Wird übernommen …")
+            CardProgressMessage(text: String(localized: "Wird übernommen …"))
                 .accessibilityIdentifier("filter.sending")
         } else {
             Text(FilterText.detail(state, at: date))
@@ -85,56 +86,83 @@ struct FilterPumpView: View {
 
 /// The filter pump's texts for the tile, the card and VoiceOver, including the timer program.
 enum FilterText {
-    /// E.g. "Läuft bis 16:00", "Aus · Start 12:00" (also when switched off until the next start), "Vorübergehend an".
-    static func full(_ state: PoolState, at date: Date) -> String {
-        let schedule = state.filterSchedule?.status(at: date)
+    /// What the pump does with respect to the timer program.
+    enum Situation: Equatable {
+        case runningUntil(Date)
+        case running
+        /// Off until the next program start, also after switching it off (the controller resets the override
+        /// there, confirmed on 2026-11-26, so the start is all the user needs: user request, 2026-11-29).
+        case offUntil(Date)
+        case off
+        case temporarilyOn
+        /// Switched off without a program that would start it again.
+        case temporarilyOff
+    }
+
+    static func situation(_ state: PoolState, at date: Date) -> Situation {
+        let schedule = state.filterSchedule
         switch state.filterOverride {
-        case .temporarilyOn: return "Vorübergehend an"
+        case .temporarilyOn: return .temporarilyOn
         case .temporarilyOff:
-            // The controller resets the override at the next program start and starts the pump (confirmed on
-            // 2026-11-26), so the start is all the user needs, no "temporarily" (user request, 2026-11-29).
-            if let start = state.filterSchedule?.nextStart(after: date) {
-                return "Aus · Start \(relativeStart(start, now: date))"
-            }
-            return "Vorübergehend aus"
+            return schedule?.nextStart(after: date).map(Situation.offUntil) ?? .temporarilyOff
         case .none: break
         }
+        let status = schedule?.status(at: date)
         if state.filterRunning {
-            if case .runningUntil(let end)? = schedule { return "Läuft bis \(end.formatted(date: .omitted, time: .shortened))" }
-            return "Läuft"
+            if case .runningUntil(let end)? = status { return .runningUntil(end) }
+            return .running
         }
-        if case .nextStart(let start)? = schedule { return "Aus · Start \(relativeStart(start, now: date))" }
-        return "Aus"
+        if case .nextStart(let start)? = status { return .offUntil(start) }
+        return .off
     }
 
-    /// For the tile, whose brightness already shows on or off (user request): "bis 16:00", "Vorübergehend".
+    /// For VoiceOver, e.g. "Läuft bis 16:00", "Aus · Start 12:00", "Vorübergehend an".
+    static func full(_ state: PoolState, at date: Date) -> String {
+        switch situation(state, at: date) {
+        case .runningUntil(let end): String(localized: "Läuft bis \(time(end))")
+        case .running: String(localized: "Läuft")
+        case .offUntil(let start): String(localized: "Aus · Start \(relativeStart(start, now: date))")
+        case .off: String(localized: "Aus")
+        case .temporarilyOn: String(localized: "Vorübergehend an")
+        case .temporarilyOff: String(localized: "Vorübergehend aus")
+        }
+    }
+
+    /// For the tile, whose brightness already shows on or off (user request): "bis 16:00", "Start 12:00",
+    /// "Vorübergehend".
     static func tile(_ state: PoolState, at date: Date) -> String {
-        let full = full(state, at: date)
-        for prefix in ["Läuft ", "Aus · ", "Vorübergehend aus", "Vorübergehend an"] where full.hasPrefix(prefix) {
-            let rest = String(full.dropFirst(prefix.count))
-            if prefix.hasPrefix("Vorübergehend") { return "Vorübergehend" + rest }
-            return rest
+        switch situation(state, at: date) {
+        case .runningUntil(let end): String(localized: "bis \(time(end))")
+        case .running: String(localized: "Läuft")
+        case .offUntil(let start): String(localized: "Start \(relativeStart(start, now: date))")
+        case .off: String(localized: "Aus")
+        case .temporarilyOn, .temporarilyOff: String(localized: "Vorübergehend")
         }
-        return full
     }
 
-    /// Under "Läuft"/"Aus" in the card: the program, without repeating the state ("bis 16:00", "Start 12:00",
-    /// "Vorübergehend an").
+    /// Under "Läuft"/"Aus" in the card: the program, without repeating the state.
     static func detail(_ state: PoolState, at date: Date) -> String {
-        let full = full(state, at: date)
-        for prefix in ["Läuft ", "Aus · "] where full.hasPrefix(prefix) { return String(full.dropFirst(prefix.count)) }
-        if full == "Läuft" || full == "Aus" { return "Kein Zeitprogramm" }
-        return full
+        switch situation(state, at: date) {
+        case .runningUntil(let end): String(localized: "bis \(time(end))")
+        case .offUntil(let start): String(localized: "Start \(relativeStart(start, now: date))")
+        case .running, .off: String(localized: "Kein Zeitprogramm")
+        case .temporarilyOn: String(localized: "Vorübergehend an")
+        case .temporarilyOff: String(localized: "Vorübergehend aus")
+        }
+    }
+
+    private static func time(_ date: Date) -> String {
+        date.formatted(date: .omitted, time: .shortened)
     }
 
     /// "12:00", "morgen 12:00" or "Mo 12:00".
     static func relativeStart(_ start: Date, now: Date, calendar: Calendar = .current) -> String {
-        let time = start.formatted(date: .omitted, time: .shortened)
+        let time = time(start)
         if calendar.isDate(start, inSameDayAs: now) { return time }
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(start, inSameDayAs: tomorrow) {
-            return "morgen \(time)"
+            return String(localized: "morgen \(time)")
         }
-        return start.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "de_DE"))) + " " + time
+        return start.formatted(.dateTime.weekday(.abbreviated)) + " " + time
     }
 }
 

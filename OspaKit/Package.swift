@@ -3,12 +3,13 @@ import PackageDescription
 
 let package = Package(
     name: "OspaKit",
+    defaultLocalization: "de",
     platforms: [.iOS("27.0"), .macOS("27.0")],
     products: [
         .library(name: "OspaKit", targets: ["OspaKit"])
     ],
     targets: [
-        .target(name: "OspaKit"),
+        .target(name: "OspaKit", resources: [.process("Localizable.xcstrings")]),
         .testTarget(
             name: "OspaKitTests",
             dependencies: ["OspaKit"],

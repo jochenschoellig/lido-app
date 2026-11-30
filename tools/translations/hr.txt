@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · novi pokušaj u tijeku
+3|%@, zadano %@
+4|@one=%lld kvar@few=%lld kvara@other=%lld kvarova
+5|@one=%lld upozorenje@few=%lld upozorenja@other=%lld upozorenja
+6|Pokrov
+7|Uklj.
+8|Uklj. · %@
+9|Uklj. · %lld %%
+10|Zaustavljeno
+11|Zaustavi
+12|Isklj.
+13|Isklj. · Početak %@
+14|Isključi
+15|Upravljanje zaključano, samo prikaz
+16|Potreban je rad prema vremenskom programu
+17|do %@
+18|Klor
+19|Demo podaci
+20|Prikaži demo podatke
+21|Naredba nije poslana.
+22|Upravljač je odbio lozinku.
+23|Upravljač nije potvrdio promjenu.
+24|Uključi
+25|Postavke
+26|Boja
+27|Uredi boju
+28|Boje
+29|Izmjena boja
+30|Izmjena boja · %@
+31|Gotovo
+32|Filtarska pumpa
+33|Filtarska pumpa isključena
+34|Filtarska pumpa radi
+35|Pumpa radi, ima poruka
+36|Upravljaj filtarskom pumpom
+37|Držite pritisnuto. S VoiceOverom: dvaput dodirnite.
+38|Grije
+39|Svjetlina
+40|Svjetlina %lld %%
+41|IP adresa
+42|Nema vremenskog programa
+43|Nema mjerenja
+44|Nema veze s upravljačem
+45|Nema veze s upravljačem.
+46|Nema veze, novi pokušaj …
+47|Nema veze, novi pokušaj … · Stanje %@
+48|Hladnije
+49|Držite pritisnuto za uređivanje boje
+50|Svjetlo
+51|Radi
+52|Radi do %@
+53|Poruke
+54|Način
+55|sutra %@
+56|Dopunjavanje vode
+57|Nije primijenjeno
+58|još oko %lld s
+59|Upravljajte samo ako vidite bazen. Opasnost po život ako su ljudi u vodi!
+60|Potrebna samo ako je na upravljaču postavljena lozinka. Sprema se u privjesak ključeva. Aplikacija samo čita vrijednosti i ne šalje naredbe.
+61|Lozinka (neobavezno)
+62|Provjerite lozinku u postavkama · %@
+63|pH
+64|Bazen
+65|Redoks
+66|Zatvori
+67|Pritisnuto Zatvori
+68|Zatvara se …
+69|Ponovno šalje isti smjer, čime se pokrov zaustavlja.
+70|Spremi
+71|Zadano %@ %@
+72|Željena temperatura
+73|Željena temperatura %@ °C
+74|Promijeni željenu temperaturu
+75|Stanje %@
+76|Stanje nepoznato
+77|Početak %@
+78|Upravljač
+79|Upravljač nije dostupan
+80|Pritisnuto Stop
+81|Scenarij
+82|Uredi scenu %lld
+83|Scena %lld · Boja
+84|Scena %lld · Brzina
+85|Scena %lld, %@
+86|Temperatura
+87|Temperatura, pH, klor i redoks mjere se samo dok filtarska pumpa radi.
+88|Brzina
+89|Dodirnite za uključivanje ili isključivanje, držite za boje
+90|u %@ · na drugom uređaju
+91|u %@ · u ovoj aplikaciji
+92|Povezivanje s upravljačem …
+93|Povezivanje …
+94|Povezivanje … · Stanje %@
+95|Povezano
+96|Verzija
+97|Privremeno
+98|Privremeno uklj.
+99|Privremeno isklj.
+100|Voda %@ °C
+101|Voda: nema mjerenja
+102|Bijela
+103|Bijela %@
+104|Vrijednosti se stabiliziraju …
+105|Učitavanje …
+106|Slanje …
+107|Primjenjivanje …
+108|Toplije
+109|Prikazuje pokrov
+110|Vrijeme nepoznato
+111|Pristup odbijen
+112|Zadnje: otvori
+113|Zadnje: zatvori
+114|Natrag bez spremanja
+115|Otvori
+116|Pritisnuto Otvori
+117|Otvara se …
+118|O aplikaciji
+119|Pokrov: prekoračenje vremena
+120|Test Aqua-Stop 1 nije uspio
+121|Test Aqua-Stop 2 nije uspio
+122|Obratite se korisničkoj službi.
+123|Dopunite sredstvo za doziranje.
+124|Plava
+125|Uređaj BlueClear 1: dopunite sol
+126|Uređaj BlueClear 2: dopunite sol
+127|Uređaj BlueClear 3: dopunite sol
+128|Uređaj BlueClear 4: dopunite sol
+129|Klor prazan
+130|Odmah provjerite doziranje klora.
+131|Provjerite regulaciju klora.
+132|Vrijednost klora previsoka
+133|Vrijednost klora preniska
+134|Ventil Aqua-Stop je zatvoren jer je izmjeren protok iako je ventil svježe vode bio zatvoren. Provjerite sustav zbog curenja.
+135|Loša dezinfekcija. Odmah provjerite doziranje klora.
+136|Loša dezinfekcija. Odmah snizite pH i provjerite doziranje.
+137|Uređaj BlueClear se isključuje.
+138|Filtarska pumpa je isključena.
+139|Regulacija se isključuje.
+140|Nedostatan protok na senzoru
+141|Filtarska pumpa isključena zbog nedostatnog protoka
+142|Povratno ispiranje filtra prekinuto
+143|Žuta
+144|Zelena
+145|Greška komunikacije pokrov
+146|Greška komunikacije analogni modul
+147|Greška komunikacije Aqua-Stop
+148|Greška komunikacije uređaj BlueClear 1
+149|Greška komunikacije uređaj BlueClear 2
+150|Greška komunikacije uređaj BlueClear 3
+151|Greška komunikacije uređaj BlueClear 4
+152|Greška komunikacije upravljanje filtracijom
+153|Greška komunikacije modul svjetla
+154|Opasnost od korozije. Odmah povisite pH i provjerite doziranje.
+155|sporo
+156|Otkriveno curenje
+157|Prekoračeno najveće dopunjavanje svježe vode
+158|srednje
+159|Narančasta
+160|pH plus prazan
+161|pH minus prazan
+162|pH previsok
+163|pH prenizak
+164|Ružičasta
+165|Vrijednost redoksa previsoka
+166|Vrijednost redoksa preniska
+167|Regulacija nije moguća. Provjerite cirkulaciju.
+168|Rezerva klora
+169|Rezerva flokulanta
+170|Rezerva pH plus
+171|Rezerva pH minus
+172|Crvena
+173|brzo
+174|Kvar uređaja BlueClear 1
+175|Kvar uređaja BlueClear 2
+176|Kvar uređaja BlueClear 3
+177|Kvar uređaja BlueClear 4
+178|Kvar upravljanja pokrovom
+179|Kvar filtarske pumpe
+180|Aktivirana zaštita od rada na suho
+181|Tirkizna
+182|Preslaba cirkulacija
+183|Ljubičasta
+184|Voda je prehladna za uređaj BlueClear
+185|Prekoračenje vremena pokrova
+186|Ospa se u lokalnoj mreži povezuje s upravljačem vašeg bazena.

@@ -11,7 +11,7 @@ final class TargetTemperatureUITests: XCTestCase {
     }
 
     private func launch(_ scenario: String) {
-        app.launchArguments = ["-demoScenario", scenario]
+        app.launchArguments = ["-demoScenario", scenario] + XCUIApplication.german
         app.launch()
     }
 

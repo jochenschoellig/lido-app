@@ -36,7 +36,7 @@ struct LightSceneEditor: View {
         VStack(spacing: OspaStyle.cardSpacing) {
             // Like the other cards: what is edited on top, the values in the big line and the detail line.
             CardHeader {
-                Text("Szene \(scene + 1) · \(draft.colorChange ? "Tempo" : "Farbe")")
+                (draft.colorChange ? Text("Szene \(scene + 1) · Tempo") : Text("Szene \(scene + 1) · Farbe"))
             } value: {
                 Text(draft.colorChange ? percent(draft.speed) : settings.colorName)
                     .monospacedDigit()
@@ -48,7 +48,7 @@ struct LightSceneEditor: View {
             HStack(spacing: 24) {
                 if draft.colorChange {
                     FillSlider(value: Double(draft.speed), range: 0...255, step: 13, isEnabled: store.canWrite,
-                               fill: Self.speedFill, label: "Tempo",
+                               fill: Self.speedFill, label: String(localized: "Tempo"),
                                valueText: "\(percent(draft.speed))", identifier: "lightScene.speed",
                                topSymbol: "gauge.with.dots.needle.100percent",
                                bottomSymbol: "gauge.with.dots.needle.0percent") { value in
@@ -68,7 +68,7 @@ struct LightSceneEditor: View {
                     }
                     .frame(width: OspaStyle.cardSliderWidth)
                     FillSlider(value: Double(draft.white), range: 0...255, step: 13, isEnabled: store.canWrite,
-                               fill: Self.whiteFill, label: "Weiß",
+                               fill: Self.whiteFill, label: String(localized: "Weiß"),
                                valueText: "\(percent(draft.white))", identifier: "lightScene.white") { value in
                         draft.white = Int(min(max(value, 0), 255).rounded())
                         changed()
@@ -144,7 +144,7 @@ struct LightSceneEditor: View {
     }
 
     private func percent(_ value: Int) -> String {
-        "\(Int((Double(value) / 255 * 100).rounded())) %"
+        Int((Double(value) / 255 * 100).rounded()).formatted(.percent)
     }
 
     // MARK: - Preview, save, discard
@@ -223,7 +223,7 @@ struct LightSceneEditor: View {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
         } else if case .sending(.loadLightScene) = store.writeStatus(.lightSceneEdit) {
-            CardProgressMessage(text: "Wird geladen …")
+            CardProgressMessage(text: String(localized: "Wird geladen …"))
         } else if draft.colorChange {
             Text(LightScene.speedName(draft.speed))
         } else {

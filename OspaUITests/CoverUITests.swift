@@ -11,7 +11,7 @@ final class CoverUITests: XCTestCase {
     }
 
     private func launch(_ scenario: String) {
-        app.launchArguments = ["-demoScenario", scenario, "-coverTravel", "4"]
+        app.launchArguments = ["-demoScenario", scenario, "-coverTravel", "4"] + XCUIApplication.german
         app.launch()
     }
 
@@ -78,7 +78,7 @@ final class CoverUITests: XCTestCase {
 
     /// A press from another device ends this app's movement: the stop button could start the cover again.
     func testPressFromAnotherDeviceHidesStop() {
-        app.launchArguments = ["-demoScenario", "winter", "-coverTravel", "30", "-coverOtherDevice", "8"]
+        app.launchArguments = ["-demoScenario", "winter", "-coverTravel", "30", "-coverOtherDevice", "8"] + XCUIApplication.german
         app.launch()
         openCard()
         element("cover.open").press(forDuration: 2.6)

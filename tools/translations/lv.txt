@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · notiek atkārtots mēģinājums
+3|%@, iestatītā %@
+4|@zero=%lld kļūmju@one=%lld kļūme@other=%lld kļūmes
+5|@zero=%lld brīdinājumu@one=%lld brīdinājums@other=%lld brīdinājumi
+6|Baseina pārsegs
+7|Ieslēgts
+8|Ieslēgts · %@
+9|Ieslēgts · %lld %%
+10|Apturēts
+11|Apturēt
+12|Izslēgts
+13|Izslēgts · Sākums %@
+14|Izslēgt
+15|Vadība bloķēta, tikai rādīšana
+16|Nepieciešams taimera režīms
+17|līdz %@
+18|Hlors
+19|Demonstrācijas dati
+20|Rādīt demonstrācijas datus
+21|Komandu neizdevās nosūtīt.
+22|Kontrolleris noraidīja paroli.
+23|Kontrolleris neapstiprināja izmaiņas.
+24|Ieslēgt
+25|Iestatījumi
+26|Krāsa
+27|Rediģēt krāsu
+28|Krāsas
+29|Krāsu maiņa
+30|Krāsu maiņa · %@
+31|Gatavs
+32|Filtra sūknis
+33|Filtra sūknis izslēgts
+34|Filtra sūknis darbojas
+35|Sūknis darbojas, ir ziņojumi
+36|Vadīt filtra sūkni
+37|Turiet nospiestu. Ar VoiceOver: pieskarieties divreiz.
+38|Silda
+39|Spilgtums
+40|Spilgtums %lld %%
+41|IP adrese
+42|Nav laika programmas
+43|Nav mērījuma
+44|Nav savienojuma ar kontrolleri
+45|Nav savienojuma ar kontrolleri.
+46|Nav savienojuma, notiek atkārtots mēģinājums …
+47|Nav savienojuma, notiek atkārtots mēģinājums … · Stāvoklis %@
+48|Vēsāk
+49|Turiet nospiestu, lai rediģētu krāsu
+50|Gaisma
+51|Darbojas
+52|Darbojas līdz %@
+53|Ziņojumi
+54|Režīms
+55|rīt %@
+56|Ūdens papildināšana
+57|Nav piemērots
+58|vēl apm. %lld s
+59|Lietojiet tikai tad, ja redzat baseinu. Dzīvības briesmas, ja ūdenī ir cilvēki!
+60|Nepieciešama tikai tad, ja kontrollerim ir iestatīta parole. Tā tiek saglabāta atslēgu saišķī. Lietotne tikai nolasa vērtības un nesūta komandas.
+61|Parole (neobligāti)
+62|Pārbaudiet paroli iestatījumos · %@
+63|pH
+64|Baseins
+65|Redokss
+66|Aizvērt
+67|Nospiests Aizvērt
+68|Aizveras …
+69|Vēlreiz nosūta to pašu virzienu, kas aptur pārsegu.
+70|Saglabāt
+71|Iestatītā %@ %@
+72|Vēlamā temperatūra
+73|Vēlamā temperatūra %@ °C
+74|Mainīt vēlamo temperatūru
+75|Stāvoklis %@
+76|Stāvoklis nezināms
+77|Sākums %@
+78|Kontrolleris
+79|Kontrolleris nav sasniedzams
+80|Nospiests Apturēt
+81|Scenārijs
+82|Rediģēt ainu %lld
+83|Aina %lld · Krāsa
+84|Aina %lld · Ātrums
+85|Aina %lld, %@
+86|Temperatūra
+87|Temperatūra, pH, hlors un redokss tiek mērīti tikai tad, kad darbojas filtra sūknis.
+88|Ātrums
+89|Pieskarieties, lai ieslēgtu vai izslēgtu, turiet, lai redzētu krāsas
+90|plkst. %@ · citā ierīcē
+91|plkst. %@ · šajā lietotnē
+92|Savieno ar kontrolleri …
+93|Savieno …
+94|Savieno … · Stāvoklis %@
+95|Savienots
+96|Versija
+97|Īslaicīgi
+98|Īslaicīgi ieslēgts
+99|Īslaicīgi izslēgts
+100|Ūdens %@ °C
+101|Ūdens: nav mērījuma
+102|Balta
+103|Balta %@
+104|Vērtības stabilizējas …
+105|Ielādē …
+106|Sūta …
+107|Piemēro …
+108|Siltāk
+109|Rāda pārsegu
+110|Laiks nezināms
+111|Piekļuve liegta
+112|Pēdējais: atvērt
+113|Pēdējais: aizvērt
+114|Atpakaļ bez saglabāšanas
+115|Atvērt
+116|Nospiests Atvērt
+117|Atveras …
+118|Par lietotni
+119|Pārsegs: laika pārsniegums
+120|Aqua-Stop tests 1 neizdevās
+121|Aqua-Stop tests 2 neizdevās
+122|Sazinieties ar klientu servisu.
+123|Papildiniet dozēšanas līdzekli.
+124|Zila
+125|BlueClear iekārta 1: papildiniet sāli
+126|BlueClear iekārta 2: papildiniet sāli
+127|BlueClear iekārta 3: papildiniet sāli
+128|BlueClear iekārta 4: papildiniet sāli
+129|Hlors beidzies
+130|Nekavējoties pārbaudiet hlora dozēšanu.
+131|Pārbaudiet hlora regulēšanu.
+132|Hlora līmenis pārāk augsts
+133|Hlora līmenis pārāk zems
+134|Aqua-Stop vārsts tika aizvērts, jo tika izmērīta plūsma, lai gan svaigā ūdens vārsts bija aizvērts. Pārbaudiet, vai sistēmā nav noplūžu.
+135|Vāja dezinfekcija. Nekavējoties pārbaudiet hlora dozēšanu.
+136|Vāja dezinfekcija. Nekavējoties samaziniet pH un pārbaudiet dozēšanu.
+137|BlueClear iekārta tiek izslēgta.
+138|Filtra sūknis ir izslēgts.
+139|Regulēšana tiek izslēgta.
+140|Nepietiekama plūsma pie sensora
+141|Filtra sūknis izslēgts nepietiekamas plūsmas dēļ
+142|Filtra pretskalošana pārtraukta
+143|Dzeltena
+144|Zaļa
+145|Sakaru kļūda: pārsegs
+146|Sakaru kļūda: analogais modulis
+147|Sakaru kļūda: Aqua-Stop
+148|Sakaru kļūda: BlueClear iekārta 1
+149|Sakaru kļūda: BlueClear iekārta 2
+150|Sakaru kļūda: BlueClear iekārta 3
+151|Sakaru kļūda: BlueClear iekārta 4
+152|Sakaru kļūda: filtrācijas vadība
+153|Sakaru kļūda: gaismas modulis
+154|Korozijas risks. Nekavējoties paaugstiniet pH un pārbaudiet dozēšanu.
+155|lēns
+156|Konstatēta noplūde
+157|Pārsniegta maksimālā svaigā ūdens papildināšana
+158|vidējs
+159|Oranža
+160|pH plus beidzies
+161|pH mīnus beidzies
+162|pH pārāk augsts
+163|pH pārāk zems
+164|Rozā
+165|Redoksa vērtība pārāk augsta
+166|Redoksa vērtība pārāk zema
+167|Regulēšana nav iespējama. Pārbaudiet cirkulāciju.
+168|Hlora rezerve
+169|Flokulanta rezerve
+170|pH plus rezerve
+171|pH mīnus rezerve
+172|Sarkana
+173|ātrs
+174|BlueClear iekārtas 1 kļūme
+175|BlueClear iekārtas 2 kļūme
+176|BlueClear iekārtas 3 kļūme
+177|BlueClear iekārtas 4 kļūme
+178|Pārsega vadības kļūme
+179|Filtra sūkņa kļūme
+180|Nostrādāja aizsardzība pret darbību bez ūdens
+181|Tirkīza
+182|Pārāk vāja cirkulācija
+183|Violeta
+184|Ūdens BlueClear iekārtai ir pārāk auksts
+185|Pārsega laika pārsniegums
+186|Ospa lokālajā tīklā izveido savienojumu ar jūsu baseina kontrolleri.

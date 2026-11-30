@@ -1,0 +1,186 @@
+1|%@ °C
+2|%@ · bandoma iš naujo
+3|%@, nustatyta %@
+4|@one=%lld gedimas@few=%lld gedimai@many=%lld gedimo@other=%lld gedimų
+5|@one=%lld įspėjimas@few=%lld įspėjimai@many=%lld įspėjimo@other=%lld įspėjimų
+6|Baseino danga
+7|Įjungta
+8|Įjungta · %@
+9|Įjungta · %lld %%
+10|Sustabdyta
+11|Sustabdyti
+12|Išjungta
+13|Išjungta · Pradžia %@
+14|Išjungti
+15|Valdymas užrakintas, tik rodymas
+16|Būtinas laikmačio režimas
+17|iki %@
+18|Chloras
+19|Demonstraciniai duomenys
+20|Rodyti demonstracinius duomenis
+21|Komandos išsiųsti nepavyko.
+22|Valdiklis atmetė slaptažodį.
+23|Valdiklis nepatvirtino pakeitimo.
+24|Įjungti
+25|Nustatymai
+26|Spalva
+27|Redaguoti spalvą
+28|Spalvos
+29|Spalvų kaita
+30|Spalvų kaita · %@
+31|Atlikta
+32|Filtravimo siurblys
+33|Filtravimo siurblys išjungtas
+34|Filtravimo siurblys veikia
+35|Siurblys veikia, yra pranešimų
+36|Valdyti filtravimo siurblį
+37|Laikykite paspaudę. Su VoiceOver: bakstelėkite dukart.
+38|Šildo
+39|Ryškumas
+40|Ryškumas %lld %%
+41|IP adresas
+42|Nėra laiko programos
+43|Nėra matavimo
+44|Nėra ryšio su valdikliu
+45|Nėra ryšio su valdikliu.
+46|Nėra ryšio, bandoma iš naujo …
+47|Nėra ryšio, bandoma iš naujo … · Būsena %@
+48|Vėsiau
+49|Laikykite paspaudę, kad redaguotumėte spalvą
+50|Šviesa
+51|Veikia
+52|Veikia iki %@
+53|Pranešimai
+54|Režimas
+55|rytoj %@
+56|Vandens papildymas
+57|Nepritaikyta
+58|liko apie %lld s
+59|Valdykite tik matydami baseiną. Pavojus gyvybei, jei vandenyje yra žmonių!
+60|Reikalingas tik tada, jei valdiklyje nustatytas slaptažodis. Jis saugomas raktinėje. Programa tik nuskaito reikšmes ir nesiunčia komandų.
+61|Slaptažodis (neprivaloma)
+62|Patikrinkite slaptažodį nustatymuose · %@
+63|pH
+64|Baseinas
+65|Redoksas
+66|Uždaryti
+67|Paspausta Uždaryti
+68|Uždaroma …
+69|Dar kartą siunčia tą pačią kryptį, todėl danga sustoja.
+70|Išsaugoti
+71|Nustatyta %@ %@
+72|Norima temperatūra
+73|Norima temperatūra %@ °C
+74|Keisti norimą temperatūrą
+75|Būsena %@
+76|Būsena nežinoma
+77|Pradžia %@
+78|Valdiklis
+79|Valdiklis nepasiekiamas
+80|Paspausta Stop
+81|Scenarijus
+82|Redaguoti sceną %lld
+83|Scena %lld · Spalva
+84|Scena %lld · Greitis
+85|Scena %lld, %@
+86|Temperatūra
+87|Temperatūra, pH, chloras ir redoksas matuojami tik tada, kai veikia filtravimo siurblys.
+88|Greitis
+89|Bakstelėkite, kad įjungtumėte ar išjungtumėte, laikykite, kad matytumėte spalvas
+90|%@ · kitame įrenginyje
+91|%@ · šioje programoje
+92|Jungiamasi prie valdiklio …
+93|Jungiamasi …
+94|Jungiamasi … · Būsena %@
+95|Prisijungta
+96|Versija
+97|Laikinai
+98|Laikinai įjungta
+99|Laikinai išjungta
+100|Vanduo %@ °C
+101|Vanduo: nėra matavimo
+102|Balta
+103|Balta %@
+104|Reikšmės stabilizuojasi …
+105|Įkeliama …
+106|Siunčiama …
+107|Taikoma …
+108|Šilčiau
+109|Rodo baseino dangą
+110|Laikas nežinomas
+111|Prieiga atmesta
+112|Paskutinė: atidaryti
+113|Paskutinė: uždaryti
+114|Atgal neišsaugant
+115|Atidaryti
+116|Paspausta Atidaryti
+117|Atidaroma …
+118|Apie
+119|Danga: viršytas laikas
+120|Aqua-Stop 1 testas nepavyko
+121|Aqua-Stop 2 testas nepavyko
+122|Kreipkitės į klientų aptarnavimo tarnybą.
+123|Papildykite dozavimo priemonę.
+124|Mėlyna
+125|BlueClear įrenginys 1: papildykite druskos
+126|BlueClear įrenginys 2: papildykite druskos
+127|BlueClear įrenginys 3: papildykite druskos
+128|BlueClear įrenginys 4: papildykite druskos
+129|Chloro nebėra
+130|Nedelsdami patikrinkite chloro dozavimą.
+131|Patikrinkite chloro reguliavimą.
+132|Chloro per daug
+133|Chloro per mažai
+134|Aqua-Stop vožtuvas uždarytas, nes išmatuotas srautas, nors šviežio vandens vožtuvas buvo uždarytas. Patikrinkite, ar sistemoje nėra nuotėkio.
+135|Prasta dezinfekcija. Nedelsdami patikrinkite chloro dozavimą.
+136|Prasta dezinfekcija. Nedelsdami sumažinkite pH ir patikrinkite dozavimą.
+137|BlueClear įrenginys išjungiamas.
+138|Filtravimo siurblys išjungtas.
+139|Reguliavimas išjungiamas.
+140|Nepakankamas srautas ties jutikliu
+141|Filtravimo siurblys išjungtas dėl nepakankamo srauto
+142|Filtro atbulinis plovimas nutrauktas
+143|Geltona
+144|Žalia
+145|Ryšio klaida: danga
+146|Ryšio klaida: analoginis modulis
+147|Ryšio klaida: Aqua-Stop
+148|Ryšio klaida: BlueClear įrenginys 1
+149|Ryšio klaida: BlueClear įrenginys 2
+150|Ryšio klaida: BlueClear įrenginys 3
+151|Ryšio klaida: BlueClear įrenginys 4
+152|Ryšio klaida: filtravimo valdymas
+153|Ryšio klaida: šviesos modulis
+154|Korozijos pavojus. Nedelsdami padidinkite pH ir patikrinkite dozavimą.
+155|lėtas
+156|Aptiktas nuotėkis
+157|Viršytas didžiausias šviežio vandens papildymas
+158|vidutinis
+159|Oranžinė
+160|pH plius nebėra
+161|pH minus nebėra
+162|Per didelis pH
+163|Per mažas pH
+164|Rožinė
+165|Per didelė redokso reikšmė
+166|Per maža redokso reikšmė
+167|Reguliavimas neįmanomas. Patikrinkite cirkuliaciją.
+168|Chloro atsarga
+169|Flokulianto atsarga
+170|pH plius atsarga
+171|pH minus atsarga
+172|Raudona
+173|greitas
+174|BlueClear įrenginio 1 gedimas
+175|BlueClear įrenginio 2 gedimas
+176|BlueClear įrenginio 3 gedimas
+177|BlueClear įrenginio 4 gedimas
+178|Dangos valdymo gedimas
+179|Filtravimo siurblio gedimas
+180|Suveikė apsauga nuo sauso veikimo
+181|Turkio
+182|Per silpna cirkuliacija
+183|Violetinė
+184|Vanduo per šaltas BlueClear įrenginiui
+185|Viršytas dangos laikas
+186|Ospa vietiniame tinkle prisijungia prie jūsų baseino valdiklio.

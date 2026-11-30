@@ -131,8 +131,8 @@ public struct CoverStatus: Sendable, Equatable {
 extension PoolState {
     /// Why the cover must not be moved, from the controller's own fault messages (safety concept, rule 1).
     public var coverFault: String? {
-        if bool("KomFehlerRolloansteuerung") { return "Störung der Rollladensteuerung" }
-        if bool("AbdeckungZeitueberschreitung") { return "Zeitüberschreitung der Abdeckung" }
+        if bool("KomFehlerRolloansteuerung") { return String(localized: "Störung der Rollladensteuerung", bundle: .module) }
+        if bool("AbdeckungZeitueberschreitung") { return String(localized: "Zeitüberschreitung der Abdeckung", bundle: .module) }
         return nil
     }
 }

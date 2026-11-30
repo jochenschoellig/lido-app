@@ -28,9 +28,9 @@ final class PoolStore {
 
         var title: String {
             switch self {
-            case .winter: "Filterpumpe aus"
-            case .summer: "Filterpumpe läuft"
-            case .messages: "Filterpumpe läuft mit Meldungen"
+            case .winter: String(localized: "Filterpumpe aus")
+            case .summer: String(localized: "Filterpumpe läuft")
+            case .messages: String(localized: "Filterpumpe läuft mit Meldungen")
             }
         }
 
@@ -299,11 +299,11 @@ final class PoolStore {
 
     /// Why the filter pump cannot be switched right now, or nil.
     var filterLockReason: String? {
-        if !canWrite || isStale { return "Keine Verbindung zur Steuerung" }
+        if !canWrite || isStale { return String(localized: "Keine Verbindung zur Steuerung") }
         // Like the web app: temporary on/off only in timer operation.
-        if state.filterMode != 2 { return "Betrieb über Uhr erforderlich" }
+        if state.filterMode != 2 { return String(localized: "Betrieb über Uhr erforderlich") }
         if case .live(let host) = mode, !Self.filterControlLive, host != "127.0.0.1" {
-            return "Bedienung noch gesperrt, nur Anzeige"
+            return String(localized: "Bedienung noch gesperrt, nur Anzeige")
         }
         return nil
     }
@@ -348,9 +348,9 @@ final class PoolStore {
 
     /// Why the cover cannot be moved right now (safety concept, rule 1), or nil.
     var coverLockReason: String? {
-        if !canWrite || isStale { return "Keine Verbindung zur Steuerung" }
+        if !canWrite || isStale { return String(localized: "Keine Verbindung zur Steuerung") }
         if let fault = state.coverFault { return fault }
-        if case .live = mode, !Self.coverControlLive { return "Bedienung noch gesperrt, nur Anzeige" }
+        if case .live = mode, !Self.coverControlLive { return String(localized: "Bedienung noch gesperrt, nur Anzeige") }
         return nil
     }
 
@@ -476,7 +476,7 @@ final class PoolStore {
             }
         case .live:
             guard let client, connection == .connected else {
-                writes[key] = .failed("Keine Verbindung zur Steuerung.")
+                writes[key] = .failed(String(localized: "Keine Verbindung zur Steuerung."))
                 return
             }
             writeTasks[key] = Task { [weak self] in
@@ -484,12 +484,12 @@ final class PoolStore {
                     try await client.send(command)
                 } catch {
                     guard !Task.isCancelled else { return }
-                    self?.writes[key] = .failed("Der Befehl konnte nicht gesendet werden.")
+                    self?.writes[key] = .failed(String(localized: "Der Befehl konnte nicht gesendet werden."))
                     return
                 }
                 try? await Task.sleep(for: PoolStore.writeConfirmationTimeout)
                 guard let self, !Task.isCancelled, self.writes[key] == .sending(command) else { return }
-                self.writes[key] = .failed("Die Steuerung hat die Änderung nicht bestätigt.")
+                self.writes[key] = .failed(String(localized: "Die Steuerung hat die Änderung nicht bestätigt."))
             }
         }
     }
