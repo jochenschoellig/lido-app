@@ -50,7 +50,17 @@ import AppKit
 /// After the app was quit completely, the first window opens in the user's chosen size, even if
 /// macOS restores a different size. Windows reopened while the app keeps running are left alone.
 struct LaunchWindowSize: NSViewRepresentable {
-    static let size = CGSize(width: 449, height: 780)
+    static let size: CGSize = {
+        #if DEBUG
+        // `-windowSize 720x1100` for screenshots, e.g. so a popover fits inside the window.
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-windowSize"), index + 1 < arguments.count {
+            let parts = arguments[index + 1].split(separator: "x").compactMap { Double($0) }
+            if parts.count == 2 { return CGSize(width: parts[0], height: parts[1]) }
+        }
+        #endif
+        return CGSize(width: 449, height: 780)
+    }()
     @MainActor private static var applied = false
 
     func makeNSView(context: Context) -> NSView { WindowObserver() }

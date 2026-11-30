@@ -32,7 +32,7 @@ Native iOS-App für die private Ospa-Poolsteuerung des Nutzers, als Ersatz für 
 - **Home-Assistant-Integration** als separates Projekt. Deshalb `docs/OSPA_API.md` so vollständig und sprachunabhängig halten, dass sie als Grundlage dafür dient.
 
 ## Nicht-Ziele
-- Keine App für andere Ospa-Kunden oder den App Store
+- ~~Keine App für andere Ospa-Kunden oder den App Store~~ Geändert am 2026-11-30 (M7): Die App richtet sich auch an andere Besitzer einer Ospa-CompactControl Web S und soll über TestFlight und später den App Store verteilt werden. Sie bleibt als inoffizielle App gekennzeichnet; der Name wird beim Thema Releases geklärt.
 - Vorerst kein Zugriff aus dem Internet und keine Push-Benachrichtigungen über einen Server
 
 ## Entscheidungen
