@@ -22,7 +22,7 @@ final class WelcomeUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Willkommen bei Lido"].exists)
     }
 
-    func testLeavingTheDemoWithoutAnAddressOpensTheSetup() {
+    func testLeavingTheDemoWithoutAnAddressShowsTheWelcomeScreen() {
         let app = launchWithoutController()
         app.buttons["Demo ansehen"].tap()
         XCTAssertTrue(app.staticTexts["Temperatur"].waitForExistence(timeout: 5))
@@ -31,7 +31,7 @@ final class WelcomeUITests: XCTestCase {
         XCTAssertTrue(demoSwitch.waitForExistence(timeout: 5))
         // The switch itself, not its label, toggles it.
         demoSwitch.switches.firstMatch.exists ? demoSwitch.switches.firstMatch.tap() : demoSwitch.tap()
-        XCTAssertTrue(app.textFields["manualHost"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Willkommen bei Lido"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.switches["Demodaten anzeigen"].exists)
     }
 

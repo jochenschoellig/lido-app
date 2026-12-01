@@ -99,9 +99,8 @@ struct SettingsView: View {
     private func applyMode() {
         let trimmed = host.trimmingCharacters(in: .whitespaces)
         if !useDemo && trimmed.isEmpty {
-            // Leaving the demo (or clearing the address) without a controller: close the settings and go straight to
-            // the setup page with the search (user request).
-            store.opensSetupDirectly = true
+            // Leaving the demo (or clearing the address) without a controller leads back to the welcome screen (user
+            // request, 2026-12-01). Close the settings first, the dashboard they belong to goes away.
             dismiss()
         }
         store.setMode(useDemo ? .demo(scenario) : .live(host: trimmed))
