@@ -185,16 +185,16 @@
 193|Vaata demo
 194|IP-aadressi leiad ruuteri seadmete loendist või juhtseadme võrguseadetest.
 195|Otsi uuesti
-196|Leitud Wi-Fi-võrgust
+196|Leitud kohtvõrgust
 197|Juhtseadet ei leitud.
 198|Valgus ja värvid, filtripump ja kate otse juhitavad.
 199|Valgus, pump ja kate
-201|Lido kontrollib, milline seade sinu Wi-Fi-võrgus vastab nagu Ospa juhtseade. Sellele ei saadeta midagi.
-202|Ainult sinu enda Wi-Fi-võrgus
+201|Lido kontrollib, milline seade sinu kohtvõrgus vastab nagu Ospa juhtseade. Sellele ei saadeta midagi.
+202|Ainult sinu enda võrgus
 203|Ilma pilve ja kontota: Lido suhtleb otse sinu juhtseadmega.
 204|Ospa juhtseade
 205|Seadista juhtseade
-206|Otsitakse Wi-Fi-võrgust…
+206|Otsitakse kohtvõrgust…
 207|Temperatuur, pH, kloor ja redoks ning juhtseadme teated.
 208|Sellel aadressil ei vasta ükski Ospa juhtseade.
 209|Ühenda

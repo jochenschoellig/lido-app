@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
-- A welcome screen on first launch. **Set Up Controller** searches your Wi-Fi for the controller, or you enter its IP address;
+- A welcome screen on first launch. **Set Up Controller** searches your local network for the controller, or you enter its IP address;
   **View Demo** shows the app without a controller.
 
 ### Changed

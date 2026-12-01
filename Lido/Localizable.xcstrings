@@ -7463,156 +7463,156 @@
         }
       }
     },
-    "Im WLAN gefunden" : {
+    "Im lokalen Netzwerk gefunden" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Found on Wi-Fi"
+            "value" : "Found on Local Network"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trouvé sur le Wi-Fi"
+            "value" : "Trouvé sur le réseau local"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encontrado en la red Wi-Fi"
+            "value" : "Encontrado en la red local"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trobat a la xarxa Wi-Fi"
+            "value" : "Trobat a la xarxa local"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trovata nella rete Wi-Fi"
+            "value" : "Trovata nella rete locale"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encontrado na rede Wi-Fi"
+            "value" : "Encontrado na rede local"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gevonden op wifi"
+            "value" : "Gevonden in lokaal netwerk"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hittad på wifi"
+            "value" : "Hittad i lokala nätverket"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fundet på Wi-Fi"
+            "value" : "Fundet på lokalt netværk"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funnet på Wi-Fi"
+            "value" : "Funnet på lokalt nettverk"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Löytyi Wi-Fi-verkosta"
+            "value" : "Löytyi lähiverkosta"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Znaleziono w sieci Wi-Fi"
+            "value" : "Znaleziono w sieci lokalnej"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nalezeno ve Wi-Fi"
+            "value" : "Nalezeno v místní síti"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nájdené vo Wi-Fi"
+            "value" : "Nájdené v lokálnej sieti"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Megtalálva a Wi-Fi-hálózaton"
+            "value" : "Megtalálva a helyi hálózaton"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Găsit în rețeaua Wi-Fi"
+            "value" : "Găsit în rețeaua locală"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronađeno na Wi-Fi mreži"
+            "value" : "Pronađeno u lokalnoj mreži"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Najdeno v omrežju Wi-Fi"
+            "value" : "Najdeno v lokalnem omrežju"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Намерен в Wi-Fi мрежата"
+            "value" : "Намерен в локалната мрежа"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Знайдено в мережі Wi-Fi"
+            "value" : "Знайдено в локальній мережі"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Найдено в сети Wi-Fi"
+            "value" : "Найдено в локальной сети"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leitud Wi-Fi-võrgust"
+            "value" : "Leitud kohtvõrgust"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atrasts Wi-Fi tīklā"
+            "value" : "Atrasts lokālajā tīklā"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rasta „Wi-Fi“ tinkle"
+            "value" : "Rasta vietiniame tinkle"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Βρέθηκε στο Wi-Fi"
+            "value" : "Βρέθηκε στο τοπικό δίκτυο"
           }
         }
       }
@@ -9773,156 +9773,156 @@
         }
       }
     },
-    "Lido prüft, welches Gerät in deinem WLAN wie eine Ospa-Steuerung antwortet. Dabei wird nichts gesendet." : {
+    "Lido prüft, welches Gerät in deinem lokalen Netzwerk wie eine Ospa-Steuerung antwortet. Dabei wird nichts gesendet." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido checks which device on your Wi-Fi answers like an Ospa controller. Nothing is sent to it."
+            "value" : "Lido checks which device on your local network answers like an Ospa controller. Nothing is sent to it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido vérifie quel appareil de votre Wi-Fi répond comme un régulateur Ospa. Rien ne lui est envoyé."
+            "value" : "Lido vérifie quel appareil de votre réseau local répond comme un régulateur Ospa. Rien ne lui est envoyé."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido comprueba qué dispositivo de tu red Wi-Fi responde como un controlador Ospa. No se le envía nada."
+            "value" : "Lido comprueba qué dispositivo de tu red local responde como un controlador Ospa. No se le envía nada."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido comprova quin dispositiu de la teva xarxa Wi-Fi respon com un controlador Ospa. No se li envia res."
+            "value" : "Lido comprova quin dispositiu de la teva xarxa local respon com un controlador Ospa. No se li envia res."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido verifica quale dispositivo della tua rete Wi-Fi risponde come una centralina Ospa. Non viene inviato nulla."
+            "value" : "Lido verifica quale dispositivo della tua rete locale risponde come una centralina Ospa. Non viene inviato nulla."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Lido verifica que dispositivo da sua rede Wi-Fi responde como um controlador Ospa. Nada lhe é enviado."
+            "value" : "O Lido verifica que dispositivo da sua rede local responde como um controlador Ospa. Nada lhe é enviado."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido controleert welk apparaat in je wifi antwoordt als een Ospa-besturing. Er wordt niets naartoe gestuurd."
+            "value" : "Lido controleert welk apparaat in je lokale netwerk antwoordt als een Ospa-besturing. Er wordt niets naartoe gestuurd."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido kontrollerar vilken enhet i ditt wifi som svarar som en Ospa-styrenhet. Inget skickas till den."
+            "value" : "Lido kontrollerar vilken enhet i ditt lokala nätverk som svarar som en Ospa-styrenhet. Inget skickas till den."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido tjekker, hvilken enhed på dit Wi-Fi der svarer som en Ospa-styring. Der sendes intet til den."
+            "value" : "Lido tjekker, hvilken enhed på dit lokale netværk der svarer som en Ospa-styring. Der sendes intet til den."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido sjekker hvilken enhet på Wi-Fi-en din som svarer som en Ospa-styring. Ingenting sendes til den."
+            "value" : "Lido sjekker hvilken enhet på det lokale nettverket ditt som svarer som en Ospa-styring. Ingenting sendes til den."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido tarkistaa, mikä Wi-Fi-verkkosi laite vastaa kuten Ospa-ohjain. Sille ei lähetetä mitään."
+            "value" : "Lido tarkistaa, mikä lähiverkkosi laite vastaa kuten Ospa-ohjain. Sille ei lähetetä mitään."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido sprawdza, które urządzenie w Twojej sieci Wi-Fi odpowiada jak sterownik Ospa. Nic nie jest do niego wysyłane."
+            "value" : "Lido sprawdza, które urządzenie w Twojej sieci lokalnej odpowiada jak sterownik Ospa. Nic nie jest do niego wysyłane."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido zjišťuje, které zařízení ve vaší Wi-Fi odpovídá jako řídicí jednotka Ospa. Nic se mu neposílá."
+            "value" : "Lido zjišťuje, které zařízení ve vaší místní síti odpovídá jako řídicí jednotka Ospa. Nic se mu neposílá."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido zisťuje, ktoré zariadenie vo vašej Wi-Fi odpovedá ako riadiaca jednotka Ospa. Nič sa mu neposiela."
+            "value" : "Lido zisťuje, ktoré zariadenie vo vašej lokálnej sieti odpovedá ako riadiaca jednotka Ospa. Nič sa mu neposiela."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Lido megnézi, melyik eszköz válaszol a Wi-Fi-hálózatodon Ospa-vezérlőként. Semmit nem küld neki."
+            "value" : "A Lido megnézi, melyik eszköz válaszol a helyi hálózatodon Ospa-vezérlőként. Semmit nem küld neki."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido verifică ce dispozitiv din rețeaua ta Wi-Fi răspunde ca un controler Ospa. Nu i se trimite nimic."
+            "value" : "Lido verifică ce dispozitiv din rețeaua ta locală răspunde ca un controler Ospa. Nu i se trimite nimic."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido provjerava koji uređaj na tvojoj Wi-Fi mreži odgovara kao Ospa upravljač. Ništa mu se ne šalje."
+            "value" : "Lido provjerava koji uređaj u tvojoj lokalnoj mreži odgovara kao Ospa upravljač. Ništa mu se ne šalje."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido preveri, katera naprava v vašem omrežju Wi-Fi odgovarja kot krmilnik Ospa. Ničesar ji ne pošlje."
+            "value" : "Lido preveri, katera naprava v vašem lokalnem omrežju odgovarja kot krmilnik Ospa. Ničesar ji ne pošlje."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido проверява кое устройство във вашата Wi-Fi мрежа отговаря като контролер Ospa. Нищо не му се изпраща."
+            "value" : "Lido проверява кое устройство във вашата локална мрежа отговаря като контролер Ospa. Нищо не му се изпраща."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido перевіряє, який пристрій у вашій мережі Wi-Fi відповідає як контролер Ospa. Йому нічого не надсилається."
+            "value" : "Lido перевіряє, який пристрій у вашій локальній мережі відповідає як контролер Ospa. Йому нічого не надсилається."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido проверяет, какое устройство в вашей сети Wi-Fi отвечает как контроллер Ospa. Ему ничего не отправляется."
+            "value" : "Lido проверяет, какое устройство в вашей локальной сети отвечает как контроллер Ospa. Ему ничего не отправляется."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido kontrollib, milline seade sinu Wi-Fi-võrgus vastab nagu Ospa juhtseade. Sellele ei saadeta midagi."
+            "value" : "Lido kontrollib, milline seade sinu kohtvõrgus vastab nagu Ospa juhtseade. Sellele ei saadeta midagi."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido pārbauda, kura ierīce jūsu Wi-Fi tīklā atbild kā Ospa kontrolleris. Tai nekas netiek sūtīts."
+            "value" : "Lido pārbauda, kura ierīce jūsu lokālajā tīklā atbild kā Ospa kontrolleris. Tai nekas netiek sūtīts."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Lido“ tikrina, kuris jūsų „Wi-Fi“ tinklo įrenginys atsako kaip „Ospa“ valdiklis. Jam nieko nesiunčiama."
+            "value" : "„Lido“ tikrina, kuris jūsų vietinio tinklo įrenginys atsako kaip „Ospa“ valdiklis. Jam nieko nesiunčiama."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Lido ελέγχει ποια συσκευή στο Wi-Fi σας απαντά σαν ελεγκτής Ospa. Δεν της αποστέλλεται τίποτα."
+            "value" : "Το Lido ελέγχει ποια συσκευή στο τοπικό σας δίκτυο απαντά σαν ελεγκτής Ospa. Δεν της αποστέλλεται τίποτα."
           }
         }
       }
@@ -11313,156 +11313,156 @@
         }
       }
     },
-    "Nur im eigenen WLAN" : {
+    "Nur im eigenen Netzwerk" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only on Your Own Wi-Fi"
+            "value" : "Only on Your Own Network"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uniquement sur votre Wi-Fi"
+            "value" : "Uniquement sur votre réseau"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo en tu propia red Wi-Fi"
+            "value" : "Solo en tu propia red"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Només a la teva xarxa Wi-Fi"
+            "value" : "Només a la teva xarxa"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo nella tua rete Wi-Fi"
+            "value" : "Solo nella tua rete"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apenas na sua rede Wi-Fi"
+            "value" : "Apenas na sua rede"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alleen in je eigen wifi"
+            "value" : "Alleen in je eigen netwerk"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bara i ditt eget wifi"
+            "value" : "Bara i ditt eget nätverk"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kun på dit eget Wi-Fi"
+            "value" : "Kun på dit eget netværk"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bare på ditt eget Wi-Fi"
+            "value" : "Bare på ditt eget nettverk"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vain omassa Wi-Fi-verkossa"
+            "value" : "Vain omassa verkossa"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tylko we własnej sieci Wi-Fi"
+            "value" : "Tylko we własnej sieci"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jen ve vlastní Wi-Fi"
+            "value" : "Jen ve vlastní síti"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Len vo vlastnej Wi-Fi"
+            "value" : "Len vo vlastnej sieti"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Csak a saját Wi-Fi-hálózaton"
+            "value" : "Csak a saját hálózaton"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doar în rețeaua ta Wi-Fi"
+            "value" : "Doar în rețeaua ta"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samo na vlastitoj Wi-Fi mreži"
+            "value" : "Samo u vlastitoj mreži"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Samo v lastnem omrežju Wi-Fi"
+            "value" : "Samo v lastnem omrežju"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Само във вашата Wi-Fi мрежа"
+            "value" : "Само във вашата мрежа"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Лише у власній мережі Wi-Fi"
+            "value" : "Лише у власній мережі"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Только в собственной сети Wi-Fi"
+            "value" : "Только в собственной сети"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainult sinu enda Wi-Fi-võrgus"
+            "value" : "Ainult sinu enda võrgus"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tikai jūsu Wi-Fi tīklā"
+            "value" : "Tikai jūsu tīklā"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tik jūsų „Wi-Fi“ tinkle"
+            "value" : "Tik jūsų tinkle"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μόνο στο δικό σας Wi-Fi"
+            "value" : "Μόνο στο δικό σας δίκτυο"
           }
         }
       }
@@ -15163,156 +15163,156 @@
         }
       }
     },
-    "Suche im WLAN …" : {
+    "Suche im lokalen Netzwerk …" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Searching Wi-Fi …"
+            "value" : "Searching local network …"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherche sur le Wi-Fi …"
+            "value" : "Recherche sur le réseau local …"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Buscando en la red Wi-Fi…"
+            "value" : "Buscando en la red local…"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cercant a la xarxa Wi-Fi…"
+            "value" : "Cercant a la xarxa local…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ricerca nella rete Wi-Fi…"
+            "value" : "Ricerca nella rete locale…"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A procurar na rede Wi-Fi…"
+            "value" : "A procurar na rede local…"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zoeken in wifi…"
+            "value" : "Zoeken in lokaal netwerk…"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Söker i wifi …"
+            "value" : "Söker i lokala nätverket …"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Søger på Wi-Fi …"
+            "value" : "Søger på lokalt netværk …"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Søker på Wi-Fi …"
+            "value" : "Søker på lokalt nettverk …"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Haetaan Wi-Fi-verkosta…"
+            "value" : "Haetaan lähiverkosta…"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Szukanie w sieci Wi-Fi…"
+            "value" : "Szukanie w sieci lokalnej…"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hledání ve Wi-Fi…"
+            "value" : "Hledání v místní síti…"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hľadá sa vo Wi-Fi…"
+            "value" : "Hľadá sa v lokálnej sieti…"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keresés a Wi-Fi-hálózaton…"
+            "value" : "Keresés a helyi hálózaton…"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se caută în rețeaua Wi-Fi…"
+            "value" : "Se caută în rețeaua locală…"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traženje na Wi-Fi mreži…"
+            "value" : "Traženje u lokalnoj mreži…"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iskanje v omrežju Wi-Fi …"
+            "value" : "Iskanje v lokalnem omrežju …"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Търсене в Wi-Fi мрежата…"
+            "value" : "Търсене в локалната мрежа…"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пошук у мережі Wi-Fi…"
+            "value" : "Пошук у локальній мережі…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поиск в сети Wi-Fi…"
+            "value" : "Поиск в локальной сети…"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otsitakse Wi-Fi-võrgust…"
+            "value" : "Otsitakse kohtvõrgust…"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Meklē Wi-Fi tīklā…"
+            "value" : "Meklē lokālajā tīklā…"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ieškoma „Wi-Fi“ tinkle…"
+            "value" : "Ieškoma vietiniame tinkle…"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αναζήτηση στο Wi-Fi…"
+            "value" : "Αναζήτηση στο τοπικό δίκτυο…"
           }
         }
       }

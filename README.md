@@ -165,7 +165,7 @@ cd OspaKit && swift test
 ### First launch
 
 1. On the welcome screen, choose **Set Up Controller**.
-2. Lido searches your Wi‑Fi for the controller. It only checks which device answers like an Ospa controller and sends
+2. Lido searches your local network for the controller. It only checks which device answers like an Ospa controller and sends
    nothing to it. Pick your controller, or enter its **IP address** by hand. Add the **password** only if one is set;
    it is stored in the keychain.
 3. Done. The dashboard fills with your pool's values.

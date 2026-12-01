@@ -185,16 +185,16 @@
 193|Bemutató megtekintése
 194|Az IP-cím a router eszközlistájában vagy a vezérlő hálózati beállításaiban található.
 195|Keresés újra
-196|Megtalálva a Wi-Fi-hálózaton
+196|Megtalálva a helyi hálózaton
 197|Nem található vezérlő.
 198|Világítás és színek, szűrőszivattyú és takarás közvetlen vezérlése.
 199|Világítás, szivattyú és takarás
-201|A Lido megnézi, melyik eszköz válaszol a Wi-Fi-hálózatodon Ospa-vezérlőként. Semmit nem küld neki.
-202|Csak a saját Wi-Fi-hálózaton
+201|A Lido megnézi, melyik eszköz válaszol a helyi hálózatodon Ospa-vezérlőként. Semmit nem küld neki.
+202|Csak a saját hálózaton
 203|Felhő és fiók nélkül: a Lido közvetlenül a vezérlőddel kommunikál.
 204|Ospa-vezérlő
 205|Vezérlő beállítása
-206|Keresés a Wi-Fi-hálózaton…
+206|Keresés a helyi hálózaton…
 207|Hőmérséklet, pH, klór és redoxpotenciál, valamint a vezérlő üzenetei.
 208|Ezen a címen nem válaszol Ospa-vezérlő.
 209|Csatlakozás

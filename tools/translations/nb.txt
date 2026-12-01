@@ -185,16 +185,16 @@
 193|Se demo
 194|IP-adressen står i ruterens enhetsliste eller i nettverksinnstillingene til styringen.
 195|Søk på nytt
-196|Funnet på Wi-Fi
+196|Funnet på lokalt nettverk
 197|Fant ingen styring.
 198|Lys og farger, filterpumpe og overdekning styres direkte.
 199|Lys, pumpe og overdekning
-201|Lido sjekker hvilken enhet på Wi-Fi-en din som svarer som en Ospa-styring. Ingenting sendes til den.
-202|Bare på ditt eget Wi-Fi
+201|Lido sjekker hvilken enhet på det lokale nettverket ditt som svarer som en Ospa-styring. Ingenting sendes til den.
+202|Bare på ditt eget nettverk
 203|Ingen sky og ingen konto: Lido snakker direkte med styringen din.
 204|Ospa-styring
 205|Konfigurer styring
-206|Søker på Wi-Fi …
+206|Søker på lokalt nettverk …
 207|Temperatur, pH, klor og redoks, pluss meldinger fra styringen.
 208|Ingen Ospa-styring svarer på denne adressen.
 209|Koble til

@@ -185,16 +185,16 @@
 193|Ver demo
 194|La dirección IP aparece en la lista de dispositivos de tu router o en los ajustes de red del controlador.
 195|Buscar de nuevo
-196|Encontrado en la red Wi-Fi
+196|Encontrado en la red local
 197|No se ha encontrado ningún controlador.
 198|Luz y colores, bomba de filtrado y cubierta, controlados directamente.
 199|Luz, bomba y cubierta
-201|Lido comprueba qué dispositivo de tu red Wi-Fi responde como un controlador Ospa. No se le envía nada.
-202|Solo en tu propia red Wi-Fi
+201|Lido comprueba qué dispositivo de tu red local responde como un controlador Ospa. No se le envía nada.
+202|Solo en tu propia red
 203|Sin nube y sin cuenta: Lido se comunica directamente con tu controlador.
 204|Controlador Ospa
 205|Configurar controlador
-206|Buscando en la red Wi-Fi…
+206|Buscando en la red local…
 207|Temperatura, pH, cloro y redox, además de los avisos del controlador.
 208|Ningún controlador Ospa responde en esta dirección.
 209|Conectar

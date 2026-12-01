@@ -32,7 +32,7 @@ struct WelcomeView: View {
                                        detail: Text("Temperatur, pH, Chlor und Redox, dazu Meldungen der Steuerung."))
                             FeatureRow(symbol: "lightbulb.max.fill", title: Text("Licht, Pumpe und Abdeckung"),
                                        detail: Text("Licht und Farben, Filterpumpe und Abdeckung direkt steuern."))
-                            FeatureRow(symbol: "wifi", title: Text("Nur im eigenen WLAN"),
+                            FeatureRow(symbol: "network", title: Text("Nur im eigenen Netzwerk"),
                                        detail: Text("Ohne Cloud und ohne Konto: Lido spricht direkt mit deiner Steuerung."))
                         }
                         Spacer(minLength: 0)
@@ -143,7 +143,7 @@ struct ControllerSetupView: View {
                 if searching {
                     HStack(spacing: 10) {
                         ProgressView().controlSize(.small)
-                        Text("Suche im WLAN …").foregroundStyle(.secondary)
+                        Text("Suche im lokalen Netzwerk …").foregroundStyle(.secondary)
                     }
                 } else {
                     if found.isEmpty {
@@ -152,9 +152,9 @@ struct ControllerSetupView: View {
                     Button("Erneut suchen") { searchRun += 1 }
                 }
             } header: {
-                Text("Im WLAN gefunden")
+                Text("Im lokalen Netzwerk gefunden")
             } footer: {
-                Text("Lido prüft, welches Gerät in deinem WLAN wie eine Ospa-Steuerung antwortet. Dabei wird nichts gesendet.")
+                Text("Lido prüft, welches Gerät in deinem lokalen Netzwerk wie eine Ospa-Steuerung antwortet. Dabei wird nichts gesendet.")
             }
 
             Section {

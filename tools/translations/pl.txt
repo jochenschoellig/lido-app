@@ -185,16 +185,16 @@
 193|Zobacz demo
 194|Adres IP znajdziesz na liście urządzeń routera lub w ustawieniach sieci sterownika.
 195|Szukaj ponownie
-196|Znaleziono w sieci Wi-Fi
+196|Znaleziono w sieci lokalnej
 197|Nie znaleziono sterownika.
 198|Światło i kolory, pompa filtrująca i przykrycie sterowane bezpośrednio.
 199|Światło, pompa i przykrycie
-201|Lido sprawdza, które urządzenie w Twojej sieci Wi-Fi odpowiada jak sterownik Ospa. Nic nie jest do niego wysyłane.
-202|Tylko we własnej sieci Wi-Fi
+201|Lido sprawdza, które urządzenie w Twojej sieci lokalnej odpowiada jak sterownik Ospa. Nic nie jest do niego wysyłane.
+202|Tylko we własnej sieci
 203|Bez chmury i bez konta: Lido komunikuje się bezpośrednio z Twoim sterownikiem.
 204|Sterownik Ospa
 205|Skonfiguruj sterownik
-206|Szukanie w sieci Wi-Fi…
+206|Szukanie w sieci lokalnej…
 207|Temperatura, pH, chlor i redoks oraz komunikaty sterownika.
 208|Pod tym adresem nie odpowiada żaden sterownik Ospa.
 209|Połącz

@@ -185,16 +185,16 @@
 193|Vezi demo
 194|Adresa IP se află în lista de dispozitive a routerului sau în setările de rețea ale controlerului.
 195|Caută din nou
-196|Găsit în rețeaua Wi-Fi
+196|Găsit în rețeaua locală
 197|Nu a fost găsit niciun controler.
 198|Lumină și culori, pompă de filtrare și acoperire, controlate direct.
 199|Lumină, pompă și acoperire
-201|Lido verifică ce dispozitiv din rețeaua ta Wi-Fi răspunde ca un controler Ospa. Nu i se trimite nimic.
-202|Doar în rețeaua ta Wi-Fi
+201|Lido verifică ce dispozitiv din rețeaua ta locală răspunde ca un controler Ospa. Nu i se trimite nimic.
+202|Doar în rețeaua ta
 203|Fără cloud și fără cont: Lido comunică direct cu controlerul tău.
 204|Controler Ospa
 205|Configurează controlerul
-206|Se caută în rețeaua Wi-Fi…
+206|Se caută în rețeaua locală…
 207|Temperatură, pH, clor și redox, plus mesajele controlerului.
 208|La această adresă nu răspunde niciun controler Ospa.
 209|Conectează
