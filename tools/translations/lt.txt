@@ -205,3 +205,5 @@
 214|Pagalba
 215|Privatumo politika
 216|Šaltinio kodas „GitHub“
+217|Judėjimo trukmė
+218|Tiek laiko baseino danga juda nuo visiškai atidarytos iki visiškai uždarytos padėties. „Lido“ pagal tai rodo, ar ji tikriausiai dar juda. Geriausia vieną kartą išmatuoti chronometru.

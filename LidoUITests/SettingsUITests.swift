@@ -26,4 +26,40 @@ final class SettingsUITests: XCTestCase {
             XCTAssertTrue(link.waitForExistence(timeout: 5), "\(title) missing: \(app.debugDescription)")
         }
     }
+
+    func testCoverTravelTimeCanBeSetInSeconds() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoScenario", "summer"] + XCUIApplication.german
+        app.launch()
+        app.buttons["Einstellungen"].tap()
+        let field = app.textFields["coverTravel"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        if let directory = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] {
+            try XCUIScreen.main.screenshot().pngRepresentation
+                .write(to: URL(fileURLWithPath: directory).appendingPathComponent("settings-cover-travel.png"))
+        }
+        // A previous run may have left another value; start from the default.
+        set(field, to: "150", in: app)
+        XCTAssertEqual(field.value as? String, "150")
+
+        set(field, to: "90", in: app)
+        XCTAssertEqual(field.value as? String, "90")
+        // Too short is raised to the minimum of 10 s.
+        set(field, to: "3", in: app)
+        XCTAssertEqual(field.value as? String, "10")
+
+        // Back to the default, so later runs start from 150 s again.
+        set(field, to: "150", in: app)
+        XCTAssertEqual(field.value as? String, "150")
+    }
+
+    private func set(_ field: XCUIElement, to value: String, in app: XCUIApplication) {
+        // Select the whole number with a double tap and type over it.
+        field.tap()
+        field.doubleTap()
+        field.typeText(value)
+        // End typing with "Fertig" above the number pad.
+        app.buttons["keyboardDone"].tap()
+        sleep(1)
+    }
 }

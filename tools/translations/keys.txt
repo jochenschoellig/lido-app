@@ -205,3 +205,5 @@
 214|Support
 215|Datenschutzerklärung
 216|Quellcode auf GitHub
+217|Fahrzeit
+218|So lange fährt die Abdeckung von ganz offen bis ganz geschlossen. Lido zeigt damit, ob sie vermutlich noch fährt. Am besten einmal mit der Stoppuhr messen.

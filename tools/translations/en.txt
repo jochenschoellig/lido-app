@@ -205,3 +205,5 @@
 214|Support
 215|Privacy Policy
 216|Source Code on GitHub
+217|Travel Time
+218|How long the cover takes from fully open to fully closed. Lido uses it to show whether the cover is probably still moving. Best measure it once with a stopwatch.

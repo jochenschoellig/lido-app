@@ -4,6 +4,11 @@ struct SettingsView: View {
     @Environment(PoolStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AppSettings.hostKey) private var host = ""
+    @AppStorage(AppSettings.coverTravelKey) private var coverTravel = AppSettings.defaultCoverTravel
+    /// The travel time while it is being typed; applied (and limited to 10–600 s) only when the field loses focus or
+    /// the settings close, otherwise typing "90" would turn the "9" into 10 right away.
+    @State private var travelDraft = AppSettings.defaultCoverTravel
+    @FocusState private var travelFocused: Bool
     @State private var password = Keychain.controllerPassword
     @State private var useDemo = false
     @State private var scenario = PoolStore.DemoScenario.winter
@@ -28,6 +33,34 @@ struct SettingsView: View {
                     Text("Steuerung")
                 } footer: {
                     Text("Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert.")
+                }
+
+                // Only where there is a cover: the controller reports one, or the demo shows one.
+                if store.state.hasCover {
+                    Section {
+                        LabeledContent("Fahrzeit") {
+                            HStack(spacing: 4) {
+                                TextField("Fahrzeit", value: $travelDraft, format: .number)
+                                    .focused($travelFocused)
+                                    .onSubmit(applyCoverTravel)
+                                    .labelsHidden()
+                                    .multilineTextAlignment(.trailing)
+                                    #if os(iOS)
+                                    .keyboardType(.numberPad)
+                                    #else
+                                    .frame(width: 64)
+                                    #endif
+                                    .accessibilityIdentifier("coverTravel")
+                                Text(verbatim: "s").foregroundStyle(.secondary)
+                            }
+                        }
+                    } header: {
+                        Text("Abdeckung")
+                    } footer: {
+                        Text("So lange fährt die Abdeckung von ganz offen bis ganz geschlossen. Lido zeigt damit, ob sie vermutlich noch fährt. Am besten einmal mit der Stoppuhr messen.")
+                    }
+                    .onAppear { travelDraft = coverTravel }
+                    .onChange(of: travelFocused) { if !travelFocused { applyCoverTravel() } }
                 }
 
                 Section("Demodaten") {
@@ -66,9 +99,20 @@ struct SettingsView: View {
             .formStyle(.grouped)
             .navigationTitle("Einstellungen")
             .toolbar {
+                #if os(iOS)
+                // The number pad has no return key: "Fertig" above it ends typing the travel time.
+                ToolbarItemGroup(placement: .keyboard) {
+                    if travelFocused {
+                        Spacer()
+                        Button("Fertig") { travelFocused = false }
+                            .accessibilityIdentifier("keyboardDone")
+                    }
+                }
+                #endif
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fertig") {
                         savePassword()
+                        applyCoverTravel()
                         applyMode(closing: true)
                         dismiss()
                     }
@@ -81,7 +125,10 @@ struct SettingsView: View {
                 }
             }
             // Closed without "Fertig" (swiped down, Escape): apply what is set now.
-            .onDisappear { applyMode(closing: true) }
+            .onDisappear {
+                applyCoverTravel()
+                applyMode(closing: true)
+            }
             .onChange(of: useDemo) { applyMode() }
             .onChange(of: scenario) { applyMode() }
         }
@@ -102,6 +149,16 @@ struct SettingsView: View {
         guard password != Keychain.controllerPassword else { return }
         Keychain.setControllerPassword(password)
         store.restart()
+    }
+
+    /// Stores the typed travel time, limited to the allowed range, and lets the store recalculate the cover.
+    private func applyCoverTravel() {
+        let range = AppSettings.coverTravelRange
+        let seconds = min(max(travelDraft, range.lowerBound), range.upperBound)
+        travelDraft = seconds
+        guard seconds != coverTravel else { return }
+        coverTravel = seconds
+        store.coverTravelChanged()
     }
 
     /// `closing` is true when the settings close (Fertig, swiping down, Escape).

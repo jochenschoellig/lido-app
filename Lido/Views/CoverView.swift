@@ -114,7 +114,7 @@ struct CoverView: View {
     }
 
     private var situation: CoverSituation {
-        CoverSituation(press: store.coverPress, move: store.coverMove, cover: cover)
+        CoverSituation(press: store.coverPress, move: store.coverMove, cover: cover, travel: store.coverTravelSeconds)
     }
 
     /// Closed, or the direction of the movement.

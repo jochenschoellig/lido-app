@@ -205,3 +205,5 @@
 214|Supporto
 215|Informativa sulla privacy
 216|Codice sorgente su GitHub
+217|Tempo di corsa
+218|Il tempo che la copertura impiega da completamente aperta a completamente chiusa. Lido lo usa per indicare se probabilmente è ancora in movimento. È meglio misurarlo una volta con un cronometro.
