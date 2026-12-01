@@ -259,7 +259,7 @@ Ukrainian, Russian, Estonian, Latvian, Lithuanian and Greek.
 
 ## 📄 License
 
-Lido is released under the [MIT License](LICENSE). The license covers the code; it grants no rights to the names
+Lido is released under the [MIT License](LICENSE.md). The license covers the code; it grants no rights to the names
 Ospa or CompactControl.
 
 ---
