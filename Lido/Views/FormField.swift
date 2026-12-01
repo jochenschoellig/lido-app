@@ -18,3 +18,38 @@ extension View {
         #endif
     }
 }
+
+/// Forms on the pool background (setup page) look like on the Mac on iPhone and iPad too (user request, 2026-12-01):
+/// translucent rows instead of opaque grey ones, white bold section titles, buttons as subtle capsules. The Mac draws
+/// its grouped form like that by itself.
+extension View {
+    /// For a `Section` on the pool background: the rows let the background shine through.
+    func poolFormSection() -> some View {
+        #if os(iOS)
+        listRowBackground(Color.white.opacity(0.08))
+        #else
+        self
+        #endif
+    }
+
+    /// For the header text of such a section: white and bold, not small, grey and in capitals.
+    func poolFormHeader() -> some View {
+        #if os(iOS)
+        font(.headline)
+            .foregroundStyle(.primary)
+            .textCase(nil)
+        #else
+        self
+        #endif
+    }
+
+    /// For buttons in such a form: a subtle capsule with white text, like the Mac's bordered buttons.
+    func poolFormButton() -> some View {
+        #if os(iOS)
+        buttonStyle(.bordered)
+            .tint(.white)
+        #else
+        self
+        #endif
+    }
+}

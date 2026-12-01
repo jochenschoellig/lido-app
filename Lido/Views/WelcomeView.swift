@@ -150,12 +150,14 @@ struct ControllerSetupView: View {
                         Text("Keine Steuerung gefunden.").foregroundStyle(.secondary)
                     }
                     Button("Erneut suchen") { searchRun += 1 }
+                        .poolFormButton()
                 }
             } header: {
-                Text("Im lokalen Netzwerk gefunden")
+                Text("Im lokalen Netzwerk gefunden").poolFormHeader()
             } footer: {
                 Text("Lido prüft, welches Gerät in deinem lokalen Netzwerk wie eine Ospa-Steuerung antwortet. Dabei wird nichts gesendet.")
             }
+            .poolFormSection()
 
             Section {
                 TextField("IP-Adresse", text: $manualHost, prompt: Text(verbatim: "192.168.1.50"))
@@ -175,15 +177,17 @@ struct ControllerSetupView: View {
                     }
                 }
                 .disabled(trimmedManualHost.isEmpty || checking)
+                .poolFormButton()
                 if manualError {
                     Label("Unter dieser Adresse antwortet keine Ospa-Steuerung.", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                 }
             } header: {
-                Text("Von Hand eingeben")
+                Text("Von Hand eingeben").poolFormHeader()
             } footer: {
                 Text("Die IP-Adresse steht in der Geräteliste deines Routers oder in den Netzwerkeinstellungen der Steuerung.")
             }
+            .poolFormSection()
 
             Section {
                 SecureField("Passwort (optional)", text: $password, prompt: Text(verbatim: ""))
@@ -192,6 +196,7 @@ struct ControllerSetupView: View {
             } footer: {
                 Text("Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert.")
             }
+            .poolFormSection()
         }
         .formStyle(.grouped)
         .scrollContentBackground(.hidden)
