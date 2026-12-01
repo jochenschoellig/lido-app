@@ -2,15 +2,8 @@
   "sourceLanguage" : "de",
   "strings" : {
     "CFBundleDisplayName" : {
-      "shouldTranslate" : false,
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lido"
-          }
-        }
-      }
+      "comment" : "Same in every language; not translated so that \"Lido Alpha\" keeps its own name.",
+      "shouldTranslate" : false
     },
     "NSLocalNetworkUsageDescription" : {
       "comment" : "Permission prompt for the local network",
