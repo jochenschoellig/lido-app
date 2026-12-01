@@ -71,7 +71,7 @@ is in the water. The app is provided “as is”, without warranty.
 ## Contact
 
 - Bugs and ideas: [GitHub Issues](https://github.com/jochenschoellig/lido-app/issues)
-- Email: [EMAIL]
+- Email: [jochen.schoellig+lido@gmail.com](mailto:jochen.schoellig+lido@gmail.com)
 
 ---
 
@@ -148,4 +148,4 @@ niemand im Wasser ist. Die App wird ohne Gewähr bereitgestellt.
 ## Kontakt
 
 - Fehler und Ideen: [GitHub Issues](https://github.com/jochenschoellig/lido-app/issues)
-- E-Mail: [E-MAIL]
+- E-Mail: [jochen.schoellig+lido@gmail.com](mailto:jochen.schoellig+lido@gmail.com)

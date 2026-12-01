@@ -52,7 +52,7 @@ If the app ever starts to process data, this page will be updated before that ve
 
 Jochen Schöllig<br>
 [ADDRESS]<br>
-[EMAIL]
+[jochen.schoellig+lido@gmail.com](mailto:jochen.schoellig+lido@gmail.com)
 
 ---
 
@@ -111,4 +111,4 @@ Sollte die App jemals Daten verarbeiten, wird diese Seite vor der Veröffentlich
 
 Jochen Schöllig<br>
 [ANSCHRIFT]<br>
-[E-MAIL]
+[jochen.schoellig+lido@gmail.com](mailto:jochen.schoellig+lido@gmail.com)
