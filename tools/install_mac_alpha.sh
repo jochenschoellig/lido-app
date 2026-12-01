@@ -19,9 +19,10 @@ was_running=0
 if pgrep -f "$app/Contents/MacOS/Lido" >/dev/null; then
     was_running=1
     osascript -e 'quit app id "com.incentivests.lido.alpha"'
-    sleep 1
+    # Wait until it has really exited, otherwise starting the new copy can fail ("Launch failed").
+    for _ in 1 2 3 4 5 6 7 8 9 10; do pgrep -f "$app/Contents/MacOS/Lido" >/dev/null || break; sleep 0.5; done
 fi
 rm -rf "$app"
 ditto build/Alpha.noindex/Build/Products/Debug/Lido.app "$app"
 echo "Installed $app ($(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"), commit $(plutil -extract LidoCommit raw "$app/Contents/Info.plist"))"
-if [ "$was_running" = 1 ]; then open "$app"; fi
+if [ "$was_running" = 1 ]; then open "$app" 2>/dev/null || { sleep 2; open "$app"; }; fi
