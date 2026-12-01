@@ -1,4 +1,4 @@
-# Lido – Privacy Policy
+# Privacy Policy
 
 *Last updated: 1 December 2026* · [Deutsch](#datenschutzerklärung)
 
