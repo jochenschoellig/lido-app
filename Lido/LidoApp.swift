@@ -45,6 +45,10 @@ private struct RootView: View {
 /// Persisted settings and launch arguments.
 enum AppSettings {
     static let hostKey = "controllerHost"
+    /// Travel time of the cover in seconds (Settings › Cover), see `PoolStore.coverTravel`.
+    static let coverTravelKey = "coverTravel"
+    static let defaultCoverTravel = 150
+    static let coverTravelRange = 10...600
 
     /// The controller's address from the settings, empty until it was set up (welcome screen).
     static var storedHost: String {

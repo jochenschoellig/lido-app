@@ -205,3 +205,5 @@
 214|Pomoc techniczna
 215|Polityka prywatności
 216|Kod źródłowy w serwisie GitHub
+217|Czas przejazdu
+218|Tyle trwa przesunięcie przykrycia od całkowicie otwartego do całkowicie zamkniętego. Lido pokazuje na tej podstawie, czy prawdopodobnie jeszcze się porusza. Najlepiej zmierz to raz stoperem.

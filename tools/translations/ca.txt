@@ -205,3 +205,5 @@
 214|Assistència
 215|Política de privadesa
 216|Codi font a GitHub
+217|Temps de recorregut
+218|El que triga la coberta a passar de totalment oberta a totalment tancada. Lido ho fa servir per indicar si probablement encara es mou. El millor és mesurar-ho una vegada amb un cronòmetre.

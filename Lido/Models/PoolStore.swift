@@ -106,16 +106,13 @@ final class PoolStore {
     /// Approved by the user for the real installation on 2026-11-30, after the travel time was measured. The
     /// safety concept still applies: warning, hold to confirm, lock without connection or on a cover fault.
     static let coverControlLive = true
-    /// How long the cover takes from one end to the other: 2 min 30 s in both directions, measured by the user on
-    /// 2026-11-30. Also used by the demo mode. UI tests shorten it with `-coverTravel <seconds>` (Debug only).
-    static let coverTravel: Double = {
-        #if DEBUG
-        let arguments = ProcessInfo.processInfo.arguments
-        if let index = arguments.firstIndex(of: "-coverTravel"), index + 1 < arguments.count,
-           let seconds = Double(arguments[index + 1]) { return seconds }
-        #endif
-        return 150
-    }()
+    /// How long the cover takes from one end to the other, in seconds. Set by the user in Settings (since 0.10.0),
+    /// default 150 s as measured on the user's installation on 2026-11-30 (both directions). Also used by the demo
+    /// mode. UI tests shorten it with the launch argument `-coverTravel <seconds>`, which sets the same default.
+    static var coverTravel: Double {
+        let seconds = UserDefaults.standard.double(forKey: AppSettings.coverTravelKey)
+        return seconds > 0 ? seconds : Double(AppSettings.defaultCoverTravel)
+    }
 
     init(mode: Mode) {
         self.mode = mode
@@ -421,6 +418,16 @@ final class PoolStore {
         guard let action = CoverAction(button) else { return }
         let stops = coverMove?.action == action
         coverPress = CoverPress(action: action, date: now, fromThisApp: fromThisApp, stopped: stops)
+    }
+
+    /// The travel time as last read, observed by the views, so that "Open since …" and the tile update right away
+    /// when it is changed in Settings.
+    private(set) var coverTravelSeconds = PoolStore.coverTravel
+
+    /// The travel time was changed in Settings: recalculate a movement in progress and the shown situation.
+    func coverTravelChanged() {
+        coverTravelSeconds = Self.coverTravel
+        updateCoverMove()
     }
 
     /// Derives the movement from the last press and the travel time, and ends it when the time is up.

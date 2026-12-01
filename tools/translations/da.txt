@@ -205,3 +205,5 @@
 214|Support
 215|Privatlivspolitik
 216|Kildekode på GitHub
+217|Køretid
+218|Så lang tid tager overdækningen fra helt åben til helt lukket. Lido viser med den, om den sandsynligvis stadig kører. Mål den helst én gang med et stopur.

@@ -5153,6 +5153,160 @@
         }
       }
     },
+    "Fahrzeit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel Time"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée de course"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo de recorrido"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps de recorregut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo di corsa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo de percurso"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looptijd"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Körtid"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køretid"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kjøretid"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoaika"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czas przejazdu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doba jízdy"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čas jazdy"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Futási idő"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durată de deplasare"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vrijeme vožnje"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čas vožnje"
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Време за движение"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Час руху"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время хода"
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sõiduaeg"
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kustības laiks"
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judėjimo trukmė"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρόνος κίνησης"
+          }
+        }
+      }
+    },
     "Farbe" : {
       "localizations" : {
         "en" : {
@@ -13927,6 +14081,160 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Αποθήκευση"
+          }
+        }
+      }
+    },
+    "So lange fährt die Abdeckung von ganz offen bis ganz geschlossen. Lido zeigt damit, ob sie vermutlich noch fährt. Am besten einmal mit der Stoppuhr messen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How long the cover takes from fully open to fully closed. Lido uses it to show whether the cover is probably still moving. Best measure it once with a stopwatch."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temps nécessaire à la couverture pour passer de complètement ouverte à complètement fermée. Lido l’utilise pour indiquer si elle est probablement encore en mouvement. Le mieux est de la mesurer une fois avec un chronomètre."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que tarda la cubierta en pasar de totalmente abierta a totalmente cerrada. Lido lo usa para indicar si probablemente sigue moviéndose. Lo mejor es medirlo una vez con un cronómetro."
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El que triga la coberta a passar de totalment oberta a totalment tancada. Lido ho fa servir per indicar si probablement encara es mou. El millor és mesurar-ho una vegada amb un cronòmetre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tempo che la copertura impiega da completamente aperta a completamente chiusa. Lido lo usa per indicare se probabilmente è ancora in movimento. È meglio misurarlo una volta con un cronometro."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O tempo que a cobertura demora de totalmente aberta a totalmente fechada. O Lido usa-o para indicar se provavelmente ainda está em movimento. O melhor é medi-lo uma vez com um cronómetro."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zo lang doet de afdekking erover van helemaal open tot helemaal dicht. Lido toont daarmee of ze waarschijnlijk nog beweegt. Meet het het best één keer met een stopwatch."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Så lång tid tar pooltäckningen från helt öppen till helt stängd. Lido visar med den om täckningen troligen fortfarande rör sig. Mät den helst en gång med ett tidtagarur."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Så lang tid tager overdækningen fra helt åben til helt lukket. Lido viser med den, om den sandsynligvis stadig kører. Mål den helst én gang med et stopur."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Så lang tid bruker bassengdekket fra helt åpent til helt lukket. Lido viser med den om dekket sannsynligvis fortsatt beveger seg. Mål den helst én gang med stoppeklokke."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näin kauan allaskannella kestää täysin avoimesta täysin suljettuun. Lido näyttää sen avulla, liikkuuko kansi luultavasti vielä. Mittaa se mieluiten kerran sekuntikellolla."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyle trwa przesunięcie przykrycia od całkowicie otwartego do całkowicie zamkniętego. Lido pokazuje na tej podstawie, czy prawdopodobnie jeszcze się porusza. Najlepiej zmierz to raz stoperem."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak dlouho trvá zakrytí cesta z úplně otevřené do úplně zavřené polohy. Lido podle toho ukazuje, zda se pravděpodobně ještě pohybuje. Nejlépe ji jednou změřte stopkami."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tak dlho trvá zakrytiu cesta z úplne otvorenej do úplne zatvorenej polohy. Lido podľa toho ukazuje, či sa pravdepodobne ešte pohybuje. Najlepšie ho raz zmerajte stopkami."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ennyi idő alatt jut el a medencetakaró a teljesen nyitott állásból a teljesen zártba. A Lido ez alapján mutatja, hogy valószínűleg mozog-e még. A legjobb egyszer stopperrel megmérni."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cât durează acoperirea de la complet deschisă la complet închisă. Lido o folosește pentru a arăta dacă probabil încă se mișcă. Cel mai bine măsoar-o o dată cu un cronometru."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toliko traje kretanje pokrova od potpuno otvorenog do potpuno zatvorenog. Lido prema tome prikazuje kreće li se vjerojatno još. Najbolje to jednom izmjeri štopericom."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toliko časa potrebuje pokrivalo od popolnoma odprtega do popolnoma zaprtega. Lido po tem prikaže, ali se verjetno še premika. Najbolje ga enkrat izmerite s štoparico."
+          }
+        },
+        "bg" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Толкова време е нужно на покривалото от напълно отворено до напълно затворено. Lido го използва, за да покаже дали вероятно още се движи. Най-добре го измерете веднъж с хронометър."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стільки часу потрібно накриттю, щоб перейти з повністю відкритого стану в повністю закритий. Lido за цим показує, чи воно, ймовірно, ще рухається. Найкраще один раз виміряти секундоміром."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столько времени покрытию нужно, чтобы перейти из полностью открытого положения в полностью закрытое. Lido по нему показывает, движется ли оно, вероятно, ещё. Лучше один раз измерить секундомером."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nii kaua kulub basseinikattel täiesti avatud asendist täiesti suletud asendisse. Lido näitab selle põhjal, kas kate tõenäoliselt veel liigub. Kõige parem on see üks kord stopperiga mõõta."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik ilgi baseina pārsegs pārvietojas no pilnībā atvērta līdz pilnībā aizvērtam stāvoklim. Lido pēc tā rāda, vai tas, visticamāk, vēl kustas. Vislabāk vienreiz to izmērīt ar hronometru."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiek laiko baseino danga juda nuo visiškai atidarytos iki visiškai uždarytos padėties. „Lido“ pagal tai rodo, ar ji tikriausiai dar juda. Geriausia vieną kartą išmatuoti chronometru."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τόσο χρόνο χρειάζεται το κάλυμμα από εντελώς ανοιχτό σε εντελώς κλειστό. Το Lido τον χρησιμοποιεί για να δείχνει αν μάλλον κινείται ακόμη. Καλύτερα μετρήστε τον μία φορά με χρονόμετρο."
           }
         }
       }

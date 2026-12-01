@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- The cover's travel time can be set in Settings, in seconds (default 150 s). Lido uses it to show whether the
+  cover is probably still moving.
+
 ## [0.9.0] - 2026-12-01
 
 ### Added

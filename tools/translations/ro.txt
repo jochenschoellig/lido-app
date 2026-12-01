@@ -205,3 +205,5 @@
 214|Asistență
 215|Politica de confidențialitate
 216|Cod sursă pe GitHub
+217|Durată de deplasare
+218|Cât durează acoperirea de la complet deschisă la complet închisă. Lido o folosește pentru a arăta dacă probabil încă se mișcă. Cel mai bine măsoar-o o dată cu un cronometru.

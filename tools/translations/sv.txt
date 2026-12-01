@@ -205,3 +205,5 @@
 214|Support
 215|Integritetspolicy
 216|Källkod på GitHub
+217|Körtid
+218|Så lång tid tar pooltäckningen från helt öppen till helt stängd. Lido visar med den om täckningen troligen fortfarande rör sig. Mät den helst en gång med ett tidtagarur.

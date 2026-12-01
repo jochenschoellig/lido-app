@@ -205,3 +205,5 @@
 214|Tugi
 215|Privaatsuspoliitika
 216|Lähtekood GitHubis
+217|Sõiduaeg
+218|Nii kaua kulub basseinikattel täiesti avatud asendist täiesti suletud asendisse. Lido näitab selle põhjal, kas kate tõenäoliselt veel liigub. Kõige parem on see üks kord stopperiga mõõta.
