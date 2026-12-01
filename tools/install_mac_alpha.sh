@@ -24,5 +24,8 @@ if pgrep -f "$app/Contents/MacOS/Lido" >/dev/null; then
 fi
 rm -rf "$app"
 ditto build/Alpha.noindex/Build/Products/Debug/Lido.app "$app"
+# Finder and Dock cache app icons; touching and re-registering the bundle makes them show a changed icon.
+touch "$app"
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
 echo "Installed $app ($(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist"), commit $(plutil -extract LidoCommit raw "$app/Contents/Info.plist"))"
 if [ "$was_running" = 1 ]; then open "$app" 2>/dev/null || { sleep 2; open "$app"; }; fi
