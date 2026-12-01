@@ -79,7 +79,7 @@ func draw(_ text: String, size: Double, weight: NSFont.Weight, color c: NSColor,
 var top = draw("Lido", size: 104, weight: .bold, color: .white, x: margin - 4, top: 210, kern: -1.5)
 top = draw("Pool control for the", size: 32, weight: .semibold, color: NSColor.white.withAlphaComponent(0.92), x: margin, top: top + 6)
 top = draw("Ospa CompactControl Web S", size: 32, weight: .semibold, color: NSColor.white.withAlphaComponent(0.92), x: margin, top: top + 2)
-_ = draw("iPhone · iPad · Mac   ·   Unofficial · Open source", size: 21, weight: .medium,
+_ = draw("iPhone / iPad / Mac · Unofficial · Open source", size: 21, weight: .medium,
          color: color(0xBFD9F2), x: margin, top: top + 22)
 
 NSGraphicsContext.restoreGraphicsState()
