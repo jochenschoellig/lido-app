@@ -16,13 +16,15 @@ water values, messages, target temperature, filter pump, light and cover, withou
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI%20%2B%20Liquid%20Glass-1F7AB8)
 ![Languages](https://img.shields.io/badge/languages-26-1F7AB8)
 ![Status](https://img.shields.io/badge/status-pre--release-orange)
+![License: MIT](https://img.shields.io/badge/license-MIT-17274F)
 
 [Who it is for](#-who-it-is-for) •
 [Why not the web app?](#-why-not-just-use-the-web-app) •
 [Screenshots](#-screenshots) •
 [Getting started](#-getting-started) •
 [How it works](#-how-it-works) •
-[Roadmap](#-roadmap)
+[Roadmap](#-roadmap) •
+[License](#-license)
 
 </div>
 
@@ -133,7 +135,7 @@ All screenshots use the built‑in demo data.
 
 ### Requirements
 
-- An **Ospa‑CompactControl® Web S** on your home network, with its IP address (the one you open in the browser)
+- An **Ospa‑CompactControl® Web S** on your home network. Lido finds it; you only need its IP address if the search does not.
 - iPhone or iPad with **iOS / iPadOS 27**, or a Mac with **macOS 27**
 - The controller's password, only if one is set
 
@@ -147,8 +149,10 @@ All screenshots use the built‑in demo data.
 <br>
 
 1. Install **Xcode 27.2** or later.
-2. Open `Lido.xcodeproj` and choose the **Lido** scheme.
-3. Pick your iPhone, iPad or **My Mac** and press **Run**.
+2. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and enter your Apple Developer team ID.
+   The file is ignored by git.
+3. Open `Lido.xcodeproj` and choose the **Lido** scheme.
+4. Pick your iPhone, iPad or **My Mac** and press **Run**.
 
 The controller logic lives in the Swift package `OspaKit`, which you can test on its own:
 
@@ -160,12 +164,14 @@ cd OspaKit && swift test
 
 ### First launch
 
-1. Open **Settings** (the gear at the top right).
-2. Enter your controller's **IP address** and, if needed, its **password**. The password is stored in the keychain.
+1. On the welcome screen, choose **Set Up Controller**.
+2. Lido searches your Wi‑Fi for the controller. It only checks which device answers like an Ospa controller and sends
+   nothing to it. Pick your controller, or enter its **IP address** by hand. Add the **password** only if one is set;
+   it is stored in the keychain.
 3. Done. The dashboard fills with your pool's values.
 
 > [!TIP]
-> No controller at hand? Turn on **Show Demo Data** in Settings to try everything, with three scenarios:
+> No controller at hand? Choose **View Demo** on the welcome screen, or turn on **Show Demo Data** in Settings, to try everything with three scenarios:
 > pump off, pump running, and pump running with messages. Nothing is sent to a controller in demo mode.
 
 ## 🔒 Safety
@@ -250,7 +256,11 @@ Ukrainian, Russian, Estonian, Latvian, Lithuanian and Greek.
 - [ ] Control Center, Siri and Shortcuts, Action button (never for the cover)
 - [ ] Access from outside the home network, for example over a VPN, with the cover locked while away
 - [ ] More settings, such as the pH and chlorine or redox targets
-- [ ] An app icon of its own
+
+## 📄 License
+
+Lido is released under the [MIT License](LICENSE). The license covers the code; it grants no rights to the names
+Ospa or CompactControl.
 
 ---
 
