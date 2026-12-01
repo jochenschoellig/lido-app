@@ -1,6 +1,6 @@
 # Support
 
-[Deutsch](#hilfe)
+*Last updated: 1 December 2026* · [Deutsch](#hilfe)
 
 Lido is an unofficial app for pools with an Ospa CompactControl Web S, for iPhone, iPad and Mac. It is not
 affiliated with Ospa: for questions about the controller itself, please contact your pool builder or Ospa.
@@ -17,7 +17,7 @@ No controller at hand? Choose **View Demo** to try the app with sample data.
 ## Frequently asked questions
 
 <details markdown="1">
-<summary>The search does not find my controller.</summary>
+<summary><b>The search does not find my controller.</b></summary>
 
 Check that your device is on the same network as the controller, not on a guest network, and that
 Lido may access the local network (Settings › Privacy & Security › Local Network). Then tap **Search Again**. If it
@@ -27,7 +27,7 @@ controller's network settings.
 </details>
 
 <details markdown="1">
-<summary>Lido says “No connection to the controller”.</summary>
+<summary><b>Lido says “No connection to the controller”.</b></summary>
 
 The app only works in your home network. Check that your device is connected to it and whether the controller is switched on and
 reachable, for example with its web app in the browser.
@@ -35,14 +35,14 @@ reachable, for example with its web app in the browser.
 </details>
 
 <details markdown="1">
-<summary>Lido says “Access denied”.</summary>
+<summary><b>Lido says “Access denied”.</b></summary>
 
 The controller has a password. Enter it in Lido's settings.
 
 </details>
 
 <details markdown="1">
-<summary>Why does Lido not show the exact position of the cover?</summary>
+<summary><b>Why does Lido not show the exact position of the cover?</b></summary>
 
 The controller does not report it. Lido shows where the cover probably is, based on the last button press and the
 travel time. Always check the pool before and while operating the cover.
@@ -50,14 +50,14 @@ travel time. Always check the pool before and while operating the cover.
 </details>
 
 <details markdown="1">
-<summary>Does Lido work away from home?</summary>
+<summary><b>Does Lido work away from home?</b></summary>
 
 Not yet. The app talks directly to the controller in your local network.
 
 </details>
 
 <details markdown="1">
-<summary>Does Lido collect data?</summary>
+<summary><b>Does Lido collect data?</b></summary>
 
 No. See the [privacy policy](privacy.md).
 
@@ -77,6 +77,8 @@ is in the water. The app is provided “as is”, without warranty.
 
 # Hilfe
 
+*Stand: 1. Dezember 2026*
+
 Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S, für iPhone, iPad und Mac. Sie gehört nicht zu
 Ospa: Fragen zur Steuerung selbst beantworten dein Poolbauer oder Ospa.
 
@@ -94,7 +96,7 @@ Keine Steuerung zur Hand? Mit **Demo ansehen** lässt sich die App mit Beispield
 ## Häufige Fragen
 
 <details markdown="1">
-<summary>Die Suche findet meine Steuerung nicht.</summary>
+<summary><b>Die Suche findet meine Steuerung nicht.</b></summary>
 
 Prüfe, ob dein Gerät im selben Netzwerk ist wie die Steuerung, nicht in einem Gastnetz, und ob Lido auf das lokale
 Netzwerk zugreifen darf (Einstellungen › Datenschutz & Sicherheit › Lokales Netzwerk). Tippe dann auf
@@ -104,7 +106,7 @@ Routers oder in den Netzwerkeinstellungen der Steuerung.
 </details>
 
 <details markdown="1">
-<summary>Lido meldet „Keine Verbindung zur Steuerung“.</summary>
+<summary><b>Lido meldet „Keine Verbindung zur Steuerung“.</b></summary>
 
 Die App funktioniert nur im eigenen Netzwerk. Prüfe, ob dein Gerät damit verbunden ist und ob die Steuerung eingeschaltet und
 erreichbar ist, zum Beispiel über ihre Web-App im Browser.
@@ -112,14 +114,14 @@ erreichbar ist, zum Beispiel über ihre Web-App im Browser.
 </details>
 
 <details markdown="1">
-<summary>Lido meldet „Zugriff verweigert“.</summary>
+<summary><b>Lido meldet „Zugriff verweigert“.</b></summary>
 
 An der Steuerung ist ein Passwort gesetzt. Trage es in den Einstellungen von Lido ein.
 
 </details>
 
 <details markdown="1">
-<summary>Warum zeigt Lido nicht die genaue Position der Abdeckung?</summary>
+<summary><b>Warum zeigt Lido nicht die genaue Position der Abdeckung?</b></summary>
 
 Die Steuerung meldet sie nicht. Lido zeigt, wo die Abdeckung vermutlich ist, anhand des letzten Tastendrucks und der
 Fahrzeit. Prüfe den Pool vor und während des Fahrens immer selbst.
@@ -127,14 +129,14 @@ Fahrzeit. Prüfe den Pool vor und während des Fahrens immer selbst.
 </details>
 
 <details markdown="1">
-<summary>Funktioniert Lido auch unterwegs?</summary>
+<summary><b>Funktioniert Lido auch unterwegs?</b></summary>
 
 Noch nicht. Die App spricht direkt mit der Steuerung in deinem lokalen Netzwerk.
 
 </details>
 
 <details markdown="1">
-<summary>Erhebt Lido Daten?</summary>
+<summary><b>Erhebt Lido Daten?</b></summary>
 
 Nein. Siehe die [Datenschutzerklärung](privacy.md#datenschutzerklärung).
 
