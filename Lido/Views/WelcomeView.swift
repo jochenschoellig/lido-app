@@ -70,19 +70,10 @@ struct WelcomeView: View {
             }
             .background(PoolBackground())
             .navigationDestination(isPresented: $showsSetup) { ControllerSetupView() }
-            .onAppear {
-                var opensSetup = store.opensSetupDirectly
-                #if DEBUG
-                // Screenshots without XCUITest: `-openSetup` opens the setup page right away.
-                opensSetup = opensSetup || UserDefaults.standard.bool(forKey: "openSetup")
-                #endif
-                guard opensSetup else { return }
-                store.opensSetupDirectly = false
-                // Already there when the screen appears, without a push animation.
-                var transaction = Transaction()
-                transaction.disablesAnimations = true
-                withTransaction(transaction) { showsSetup = true }
-            }
+            #if DEBUG
+            // Screenshots without XCUITest: `-openSetup` opens the setup page right away.
+            .onAppear { if UserDefaults.standard.bool(forKey: "openSetup") { showsSetup = true } }
+            #endif
             #if os(iOS)
             .toolbarVisibility(.hidden, for: .navigationBar)
             #endif
