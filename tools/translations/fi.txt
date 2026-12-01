@@ -182,3 +182,23 @@
 190|Tila tuntematon
 191|Tuntematon
 192|klo %@ alkaen
+193|Katso esittely
+194|IP-osoite löytyy reitittimen laiteluettelosta tai ohjaimen verkkoasetuksista.
+195|Hae uudelleen
+196|Löytyi Wi-Fi-verkosta
+197|Ohjainta ei löytynyt.
+198|Valo ja värit, suodatinpumppu ja kansi suoraan ohjattuina.
+199|Valo, pumppu ja kansi
+201|Lido tarkistaa, mikä Wi-Fi-verkkosi laite vastaa kuten Ospa-ohjain. Sille ei lähetetä mitään.
+202|Vain omassa Wi-Fi-verkossa
+203|Ei pilveä eikä tiliä: Lido viestii suoraan ohjaimesi kanssa.
+204|Ospa-ohjain
+205|Määritä ohjain
+206|Haetaan Wi-Fi-verkosta…
+207|Lämpötila, pH, kloori ja redox sekä ohjaimen ilmoitukset.
+208|Tässä osoitteessa ei vastaa Ospa-ohjainta.
+209|Yhdistä
+210|Syötä käsin
+211|Veden arvot yhdellä silmäyksellä
+212|Tervetuloa Lidoon
+213|Lido on epävirallinen app altaille, joissa on Ospa CompactControl Web S, eikä se liity Ospaan.

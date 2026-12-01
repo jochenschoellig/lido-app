@@ -3,7 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(PoolStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(AppSettings.hostKey) private var host = AppSettings.defaultHost
+    @AppStorage(AppSettings.hostKey) private var host = ""
     @State private var password = Keychain.controllerPassword
     @State private var useDemo = false
     @State private var scenario = PoolStore.DemoScenario.winter
@@ -18,7 +18,7 @@ struct SettingsView: View {
                         .keyboardType(.numbersAndPunctuation)
                         .textInputAutocapitalization(.never)
                         #endif
-                        .onSubmit(applyMode)
+                        .onSubmit { applyMode() }
                     SecureField("Passwort (optional)", text: $password)
                         .textContentType(.password)
                         .onSubmit(savePassword)
@@ -63,7 +63,7 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fertig") {
                         savePassword()
-                        applyMode()
+                        applyMode(closing: true)
                         dismiss()
                     }
                 }
@@ -74,6 +74,8 @@ struct SettingsView: View {
                     scenario = current
                 }
             }
+            // Closed without "Fertig" (swiped down, Escape): apply what is set now.
+            .onDisappear { applyMode(closing: true) }
             .onChange(of: useDemo) { applyMode() }
             .onChange(of: scenario) { applyMode() }
         }
@@ -96,9 +98,14 @@ struct SettingsView: View {
         store.restart()
     }
 
-    private func applyMode() {
+    /// `closing` is true when the settings close (Fertig, swiping down, Escape).
+    private func applyMode(closing: Bool = false) {
         let trimmed = host.trimmingCharacters(in: .whitespaces)
-        store.setMode(useDemo ? .demo(scenario) : .live(host: trimmed.isEmpty ? AppSettings.defaultHost : trimmed))
+        let mode: PoolStore.Mode = useDemo ? .demo(scenario) : .live(host: trimmed)
+        // Without an address the welcome screen replaces the dashboard. That happens only once the settings are
+        // closed, not while they are open, e.g. right when the demo is switched off (user request, 2026-12-01).
+        if mode == .live(host: ""), !closing { return }
+        store.setMode(mode)
         store.start()
     }
 }

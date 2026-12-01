@@ -182,3 +182,23 @@
 190|Toestand onbekend
 191|Onbekend
 192|sinds %@
+193|Bekijk demo
+194|Het IP-adres staat in de apparatenlijst van je router of in de netwerkinstellingen van de besturing.
+195|Opnieuw zoeken
+196|Gevonden op wifi
+197|Geen besturing gevonden.
+198|Licht en kleuren, filterpomp en afdekking direct bedienen.
+199|Licht, pomp en afdekking
+201|Lido controleert welk apparaat in je wifi antwoordt als een Ospa-besturing. Er wordt niets naartoe gestuurd.
+202|Alleen in je eigen wifi
+203|Geen cloud en geen account: Lido praat rechtstreeks met je besturing.
+204|Ospa-besturing
+205|Besturing instellen
+206|Zoeken in wifi…
+207|Temperatuur, pH, chloor en redox, plus meldingen van de besturing.
+208|Op dit adres antwoordt geen Ospa-besturing.
+209|Verbind
+210|Handmatig invoeren
+211|Waterwaarden in één oogopslag
+212|Welkom bij Lido
+213|Lido is een onofficiële app voor zwembaden met een Ospa CompactControl Web S en is niet verbonden aan Ospa.

@@ -182,3 +182,23 @@
 190|Stāvoklis nezināms
 191|Nezināms
 192|kopš %@
+193|Skatīt demonstrāciju
+194|IP adrese ir maršrutētāja ierīču sarakstā vai kontrollera tīkla iestatījumos.
+195|Meklēt vēlreiz
+196|Atrasts Wi-Fi tīklā
+197|Kontrolleris netika atrasts.
+198|Gaisma un krāsas, filtra sūknis un pārsegs – vadāmi tieši.
+199|Gaisma, sūknis un pārsegs
+201|Lido pārbauda, kura ierīce jūsu Wi-Fi tīklā atbild kā Ospa kontrolleris. Tai nekas netiek sūtīts.
+202|Tikai jūsu Wi-Fi tīklā
+203|Bez mākoņa un bez konta: Lido sazinās tieši ar jūsu kontrolleri.
+204|Ospa kontrolleris
+205|Iestatīt kontrolleri
+206|Meklē Wi-Fi tīklā…
+207|Temperatūra, pH, hlors un redokss, kā arī kontrollera ziņojumi.
+208|Šajā adresē neatbild neviens Ospa kontrolleris.
+209|Savienot
+210|Ievadīt manuāli
+211|Ūdens rādītāji vienā skatienā
+212|Laipni lūdzam Lido
+213|Lido ir neoficiāla lietotne baseiniem ar Ospa CompactControl Web S un nav saistīta ar Ospa.

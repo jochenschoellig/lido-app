@@ -7,7 +7,7 @@ struct LidoApp: App {
 
     var body: some Scene {
         WindowGroup {
-            DashboardView()
+            RootView()
                 .environment(store)
                 #if os(macOS)
                 .background(LaunchWindowSize())
@@ -29,10 +29,27 @@ struct LidoApp: App {
     }
 }
 
+/// Without a controller address the app shows the welcome screen, otherwise the dashboard.
+private struct RootView: View {
+    @Environment(PoolStore.self) private var store
+
+    var body: some View {
+        if store.needsSetup {
+            WelcomeView()
+        } else {
+            DashboardView()
+        }
+    }
+}
+
 /// Persisted settings and launch arguments.
 enum AppSettings {
     static let hostKey = "controllerHost"
-    static let defaultHost = "192.168.1.76"
+
+    /// The controller's address from the settings, empty until it was set up (welcome screen).
+    static var storedHost: String {
+        (UserDefaults.standard.string(forKey: hostKey) ?? "").trimmingCharacters(in: .whitespaces)
+    }
 
     /// `-demoScenario summer|messages|winter` starts in demo mode, otherwise the app reads the controller.
     static var initialMode: PoolStore.Mode {
@@ -40,7 +57,7 @@ enum AppSettings {
            let scenario = PoolStore.DemoScenario(rawValue: raw) {
             return .demo(scenario)
         }
-        return .live(host: UserDefaults.standard.string(forKey: hostKey) ?? defaultHost)
+        return .live(host: storedHost)
     }
 }
 

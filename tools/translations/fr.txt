@@ -182,3 +182,23 @@
 190|État inconnu
 191|Inconnu
 192|depuis %@
+193|Voir la démo
+194|L’adresse IP figure dans la liste des appareils de votre routeur ou dans les réglages réseau du régulateur.
+195|Rechercher à nouveau
+196|Trouvé sur le Wi-Fi
+197|Aucun régulateur trouvé.
+198|Éclairage et couleurs, pompe de filtration et couverture, pilotés directement.
+199|Éclairage, pompe et couverture
+201|Lido vérifie quel appareil de votre Wi-Fi répond comme un régulateur Ospa. Rien ne lui est envoyé.
+202|Uniquement sur votre Wi-Fi
+203|Sans cloud ni compte : Lido communique directement avec votre régulateur.
+204|Régulateur Ospa
+205|Configurer le régulateur
+206|Recherche sur le Wi-Fi …
+207|Température, pH, chlore et redox, ainsi que les messages du régulateur.
+208|Aucun régulateur Ospa ne répond à cette adresse.
+209|Se connecter
+210|Saisir manuellement
+211|Les valeurs de l’eau en un coup d’œil
+212|Bienvenue dans Lido
+213|Lido est une app non officielle pour les piscines équipées d’un Ospa CompactControl Web S et n’est pas liée à Ospa.

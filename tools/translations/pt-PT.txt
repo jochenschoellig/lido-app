@@ -182,3 +182,23 @@
 190|Estado desconhecido
 191|Desconhecido
 192|desde as %@
+193|Ver demonstração
+194|O endereço IP está na lista de dispositivos do router ou nas definições de rede do controlador.
+195|Procurar novamente
+196|Encontrado na rede Wi-Fi
+197|Nenhum controlador encontrado.
+198|Luz e cores, bomba de filtração e cobertura, controladas diretamente.
+199|Luz, bomba e cobertura
+201|O Lido verifica que dispositivo da sua rede Wi-Fi responde como um controlador Ospa. Nada lhe é enviado.
+202|Apenas na sua rede Wi-Fi
+203|Sem nuvem e sem conta: o Lido comunica diretamente com o seu controlador.
+204|Controlador Ospa
+205|Configurar controlador
+206|A procurar na rede Wi-Fi…
+207|Temperatura, pH, cloro e redox, além das mensagens do controlador.
+208|Nenhum controlador Ospa responde neste endereço.
+209|Ligar
+210|Introduzir manualmente
+211|Os valores da água num relance
+212|Bem-vindo ao Lido
+213|O Lido é uma app não oficial para piscinas com Ospa CompactControl Web S e não está associado à Ospa.

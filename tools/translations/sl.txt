@@ -182,3 +182,23 @@
 190|Stanje neznano
 191|Neznano
 192|od %@
+193|Ogled predstavitve
+194|Naslov IP najdete na seznamu naprav usmerjevalnika ali v omrežnih nastavitvah krmilnika.
+195|Išči znova
+196|Najdeno v omrežju Wi-Fi
+197|Krmilnika ni bilo mogoče najti.
+198|Luč in barve, filtrirna črpalka in pokrivalo, upravljani neposredno.
+199|Luč, črpalka in pokrivalo
+201|Lido preveri, katera naprava v vašem omrežju Wi-Fi odgovarja kot krmilnik Ospa. Ničesar ji ne pošlje.
+202|Samo v lastnem omrežju Wi-Fi
+203|Brez oblaka in brez računa: Lido komunicira neposredno z vašim krmilnikom.
+204|Krmilnik Ospa
+205|Nastavi krmilnik
+206|Iskanje v omrežju Wi-Fi …
+207|Temperatura, pH, klor in redoks ter sporočila krmilnika.
+208|Na tem naslovu se ne odziva noben krmilnik Ospa.
+209|Poveži
+210|Vnesi ročno
+211|Vrednosti vode na prvi pogled
+212|Dobrodošli v aplikaciji Lido
+213|Lido je neuradna aplikacija za bazene z Ospa CompactControl Web S in ni povezana s podjetjem Ospa.
