@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-01
+
 ### Added
 - The cover's travel time can be set in Settings, in seconds (default 150 s). Lido uses it to show whether the
   cover is probably still moving.
@@ -106,7 +108,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on iPhone, iPad and Mac.
 - “No Measurement” while the pump is off, and “Values are settling …” after it starts.
 
-[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/jochenschoellig/lido-app/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/jochenschoellig/lido-app/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jochenschoellig/lido-app/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/jochenschoellig/lido-app/compare/v0.6.0...v0.7.0
