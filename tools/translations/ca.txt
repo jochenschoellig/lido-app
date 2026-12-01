@@ -202,3 +202,6 @@
 211|Els valors de l’aigua d’un cop d’ull
 212|Et donem la benvinguda a Lido
 213|Lido és una app no oficial per a piscines amb Ospa CompactControl Web S i no està vinculada a Ospa.
+214|Assistència
+215|Política de privadesa
+216|Codi font a GitHub

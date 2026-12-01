@@ -202,3 +202,6 @@
 211|Parametry wody w jednym miejscu
 212|Witamy w Lido
 213|Lido to nieoficjalna aplikacja do basenów z Ospa CompactControl Web S, niezwiązana z firmą Ospa.
+214|Pomoc techniczna
+215|Polityka prywatności
+216|Kod źródłowy w serwisie GitHub

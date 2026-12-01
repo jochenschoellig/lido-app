@@ -202,3 +202,6 @@
 211|Vrednosti vode na prvi pogled
 212|Dobrodošli v aplikaciji Lido
 213|Lido je neuradna aplikacija za bazene z Ospa CompactControl Web S in ni povezana s podjetjem Ospa.
+214|Podpora
+215|Pravilnik o zasebnosti
+216|Izvorna koda na GitHubu

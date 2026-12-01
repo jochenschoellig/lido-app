@@ -202,3 +202,6 @@
 211|Valorile apei dintr-o privire
 212|Bun venit în Lido
 213|Lido este o aplicație neoficială pentru piscine cu Ospa CompactControl Web S și nu este afiliată cu Ospa.
+214|Asistență
+215|Politica de confidențialitate
+216|Cod sursă pe GitHub
