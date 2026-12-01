@@ -1,6 +1,11 @@
+---
+title: Privacy Policy
+permalink: /privacy/
+---
+
 # Privacy Policy
 
-*Last updated: 1 December 2026* · [Deutsch](#datenschutzerklärung)
+*Last updated: 1 December 2026* · [Deutsch](#deutsch)
 
 Lido is an unofficial app for pools with an Ospa CompactControl Web S. It is made by an individual developer and is
 not affiliated with Ospa.
@@ -57,6 +62,8 @@ Germany<br>
 [jochen.schoellig+lido@gmail.com](mailto:jochen.schoellig+lido@gmail.com)
 
 ---
+
+<a id="deutsch"></a>
 
 # Datenschutzerklärung
 
