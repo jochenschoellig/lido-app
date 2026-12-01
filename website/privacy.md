@@ -51,7 +51,9 @@ If the app ever starts to process data, this page will be updated before that ve
 ## Contact
 
 Jochen Schöllig<br>
-[ADDRESS]<br>
+Bahnhofstr. 51<br>
+71397 Leutenbach<br>
+Germany<br>
 [jochen.schoellig+lido@gmail.com](mailto:jochen.schoellig+lido@gmail.com)
 
 ---
@@ -110,5 +112,6 @@ Sollte die App jemals Daten verarbeiten, wird diese Seite vor der Veröffentlich
 ## Kontakt und Verantwortlicher
 
 Jochen Schöllig<br>
-[ANSCHRIFT]<br>
+Bahnhofstr. 51<br>
+71397 Leutenbach<br>
 [jochen.schoellig+lido@gmail.com](mailto:jochen.schoellig+lido@gmail.com)
