@@ -54,7 +54,11 @@ struct SettingsView: View {
                             Text(verbatim: "Commit")
                         }
                     }
-                    LabeledContent("Steuerung", value: "Ospa-CompactControl Web S")
+                    LabeledContent("Steuerung", value: "Ospa CompactControl Web S")
+                    // Apple wants the privacy policy reachable inside the app, not only in App Store Connect.
+                    SettingsLink(title: Text("Support"), url: Website.support)
+                    SettingsLink(title: Text("Datenschutzerklärung"), url: Website.privacy)
+                    SettingsLink(title: Text("Quellcode auf GitHub"), url: Website.sourceCode)
                 }
             }
             .formStyle(.grouped)
@@ -107,5 +111,38 @@ struct SettingsView: View {
         if mode == .live(host: ""), !closing { return }
         store.setMode(mode)
         store.start()
+    }
+}
+
+/// Pages of the website (GitHub Pages, folder `website/`) and the repository.
+enum Website {
+    static let support = page("support/")
+    static let privacy = page("privacy/")
+    static let sourceCode = URL(string: "https://github.com/jochenschoellig/lido-app")!
+
+    /// The pages are in English with a German version below; German users land on that one.
+    private static func page(_ path: String) -> URL {
+        let german = Locale.preferredLanguages.first?.hasPrefix("de") == true
+        return URL(string: "https://jochenschoellig.github.io/lido-app/" + path + (german ? "#deutsch" : ""))!
+    }
+}
+
+/// A row that opens a web page: title in the accent color and an arrow, like links in Apple's own settings.
+private struct SettingsLink: View {
+    let title: Text
+    let url: URL
+
+    var body: some View {
+        Link(destination: url) {
+            HStack {
+                title
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
     }
 }

@@ -202,3 +202,6 @@
 211|Waterwaarden in één oogopslag
 212|Welkom bij Lido
 213|Lido is een onofficiële app voor zwembaden met een Ospa CompactControl Web S en is niet verbonden aan Ospa.
+214|Ondersteuning
+215|Privacybeleid
+216|Broncode op GitHub

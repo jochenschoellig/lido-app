@@ -202,3 +202,6 @@
 211|Vandens rodikliai vienu žvilgsniu
 212|Sveiki atvykę į „Lido“
 213|„Lido“ yra neoficiali programa baseinams su „Ospa CompactControl Web S“, nesusijusi su „Ospa“.
+214|Pagalba
+215|Privatumo politika
+216|Šaltinio kodas „GitHub“
