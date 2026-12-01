@@ -79,6 +79,13 @@
       "translucency": {
         "enabled": true,
         "value": 0.2
+      },
+      "position": {
+        "scale": 0.92,
+        "translation-in-points": [
+          0,
+          110
+        ]
       }
     }
   ],
