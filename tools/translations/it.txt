@@ -185,16 +185,16 @@
 193|Guarda la demo
 194|L’indirizzo IP si trova nell’elenco dei dispositivi del router o nelle impostazioni di rete della centralina.
 195|Cerca di nuovo
-196|Trovata nella rete Wi-Fi
+196|Trovata nella rete locale
 197|Nessuna centralina trovata.
 198|Luce e colori, pompa di filtrazione e copertura, comandati direttamente.
 199|Luce, pompa e copertura
-201|Lido verifica quale dispositivo della tua rete Wi-Fi risponde come una centralina Ospa. Non viene inviato nulla.
-202|Solo nella tua rete Wi-Fi
+201|Lido verifica quale dispositivo della tua rete locale risponde come una centralina Ospa. Non viene inviato nulla.
+202|Solo nella tua rete
 203|Senza cloud e senza account: Lido comunica direttamente con la tua centralina.
 204|Centralina Ospa
 205|Configura centralina
-206|Ricerca nella rete Wi-Fi…
+206|Ricerca nella rete locale…
 207|Temperatura, pH, cloro e redox, più i messaggi della centralina.
 208|A questo indirizzo non risponde nessuna centralina Ospa.
 209|Connetti

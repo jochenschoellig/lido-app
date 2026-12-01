@@ -185,16 +185,16 @@
 193|Skatīt demonstrāciju
 194|IP adrese ir maršrutētāja ierīču sarakstā vai kontrollera tīkla iestatījumos.
 195|Meklēt vēlreiz
-196|Atrasts Wi-Fi tīklā
+196|Atrasts lokālajā tīklā
 197|Kontrolleris netika atrasts.
 198|Gaisma un krāsas, filtra sūknis un pārsegs – vadāmi tieši.
 199|Gaisma, sūknis un pārsegs
-201|Lido pārbauda, kura ierīce jūsu Wi-Fi tīklā atbild kā Ospa kontrolleris. Tai nekas netiek sūtīts.
-202|Tikai jūsu Wi-Fi tīklā
+201|Lido pārbauda, kura ierīce jūsu lokālajā tīklā atbild kā Ospa kontrolleris. Tai nekas netiek sūtīts.
+202|Tikai jūsu tīklā
 203|Bez mākoņa un bez konta: Lido sazinās tieši ar jūsu kontrolleri.
 204|Ospa kontrolleris
 205|Iestatīt kontrolleri
-206|Meklē Wi-Fi tīklā…
+206|Meklē lokālajā tīklā…
 207|Temperatūra, pH, hlors un redokss, kā arī kontrollera ziņojumi.
 208|Šajā adresē neatbild neviens Ospa kontrolleris.
 209|Savienot
