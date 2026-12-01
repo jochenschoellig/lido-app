@@ -14,3 +14,6 @@ Set up once:
 3. `sh tools/asc/install_key.sh ~/Downloads/AuthKey_<ID>.p8 <issuer ID>`
 
 Revoke the key in App Store Connect if the Mac is lost or the file leaks.
+
+Any other request: `swift tools/asc/api.swift GET|POST|PATCH|DELETE /v1/path [body.json]` prints the JSON answer
+(for many calls, compile it once: copy it to `main.swift` and run `swiftc -O main.swift -o build/asc-api`).
