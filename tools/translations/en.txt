@@ -185,16 +185,16 @@
 193|View Demo
 194|The IP address is listed in your router’s device list or in the controller’s network settings.
 195|Search Again
-196|Found on Wi-Fi
+196|Found on Local Network
 197|No controller found.
 198|Light and colours, filter pump and cover, controlled directly.
 199|Light, Pump and Cover
-201|Lido checks which device on your Wi-Fi answers like an Ospa controller. Nothing is sent to it.
-202|Only on Your Own Wi-Fi
+201|Lido checks which device on your local network answers like an Ospa controller. Nothing is sent to it.
+202|Only on Your Own Network
 203|No cloud and no account: Lido talks directly to your controller.
 204|Ospa Controller
 205|Set Up Controller
-206|Searching Wi-Fi …
+206|Searching local network …
 207|Temperature, pH, chlorine and redox, plus messages from the controller.
 208|No Ospa controller answers at this address.
 209|Connect

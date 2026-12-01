@@ -185,16 +185,16 @@
 193|Peržiūrėti demonstraciją
 194|IP adresą rasite maršrutizatoriaus įrenginių sąraše arba valdiklio tinklo nustatymuose.
 195|Ieškoti dar kartą
-196|Rasta „Wi-Fi“ tinkle
+196|Rasta vietiniame tinkle
 197|Valdiklis nerastas.
 198|Šviesa ir spalvos, filtro siurblys ir uždanga valdomi tiesiogiai.
 199|Šviesa, siurblys ir uždanga
-201|„Lido“ tikrina, kuris jūsų „Wi-Fi“ tinklo įrenginys atsako kaip „Ospa“ valdiklis. Jam nieko nesiunčiama.
-202|Tik jūsų „Wi-Fi“ tinkle
+201|„Lido“ tikrina, kuris jūsų vietinio tinklo įrenginys atsako kaip „Ospa“ valdiklis. Jam nieko nesiunčiama.
+202|Tik jūsų tinkle
 203|Be debesies ir be paskyros: „Lido“ bendrauja tiesiogiai su jūsų valdikliu.
 204|„Ospa“ valdiklis
 205|Nustatyti valdiklį
-206|Ieškoma „Wi-Fi“ tinkle…
+206|Ieškoma vietiniame tinkle…
 207|Temperatūra, pH, chloras ir redoksas, taip pat valdiklio pranešimai.
 208|Šiuo adresu neatsako joks „Ospa“ valdiklis.
 209|Prisijungti

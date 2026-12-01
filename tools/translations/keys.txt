@@ -185,16 +185,16 @@
 193|Demo ansehen
 194|Die IP-Adresse steht in der Geräteliste deines Routers oder in den Netzwerkeinstellungen der Steuerung.
 195|Erneut suchen
-196|Im WLAN gefunden
+196|Im lokalen Netzwerk gefunden
 197|Keine Steuerung gefunden.
 198|Licht und Farben, Filterpumpe und Abdeckung direkt steuern.
 199|Licht, Pumpe und Abdeckung
-201|Lido prüft, welches Gerät in deinem WLAN wie eine Ospa-Steuerung antwortet. Dabei wird nichts gesendet.
-202|Nur im eigenen WLAN
+201|Lido prüft, welches Gerät in deinem lokalen Netzwerk wie eine Ospa-Steuerung antwortet. Dabei wird nichts gesendet.
+202|Nur im eigenen Netzwerk
 203|Ohne Cloud und ohne Konto: Lido spricht direkt mit deiner Steuerung.
 204|Ospa-Steuerung
 205|Steuerung einrichten
-206|Suche im WLAN …
+206|Suche im lokalen Netzwerk …
 207|Temperatur, pH, Chlor und Redox, dazu Meldungen der Steuerung.
 208|Unter dieser Adresse antwortet keine Ospa-Steuerung.
 209|Verbinden

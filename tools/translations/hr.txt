@@ -185,16 +185,16 @@
 193|Prikaži demo
 194|IP adresa nalazi se na popisu uređaja usmjerivača ili u mrežnim postavkama upravljača.
 195|Traži ponovno
-196|Pronađeno na Wi-Fi mreži
+196|Pronađeno u lokalnoj mreži
 197|Upravljač nije pronađen.
 198|Svjetlo i boje, filtarska pumpa i pokrov izravno upravljani.
 199|Svjetlo, pumpa i pokrov
-201|Lido provjerava koji uređaj na tvojoj Wi-Fi mreži odgovara kao Ospa upravljač. Ništa mu se ne šalje.
-202|Samo na vlastitoj Wi-Fi mreži
+201|Lido provjerava koji uređaj u tvojoj lokalnoj mreži odgovara kao Ospa upravljač. Ništa mu se ne šalje.
+202|Samo u vlastitoj mreži
 203|Bez oblaka i bez računa: Lido izravno komunicira s tvojim upravljačem.
 204|Ospa upravljač
 205|Postavi upravljač
-206|Traženje na Wi-Fi mreži…
+206|Traženje u lokalnoj mreži…
 207|Temperatura, pH, klor i redoks te poruke upravljača.
 208|Na ovoj adresi ne odgovara nijedan Ospa upravljač.
 209|Poveži
