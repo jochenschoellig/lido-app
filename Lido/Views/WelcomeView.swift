@@ -167,6 +167,7 @@ struct ControllerSetupView: View {
                     .onSubmit(checkManualHost)
                     .accessibilityIdentifier("manualHost")
                     .onChange(of: manualHost) { manualError = false }
+                    .formFieldLabel("IP-Adresse")
                 Button(action: checkManualHost) {
                     HStack(spacing: 10) {
                         Text("Verbinden")
@@ -185,8 +186,9 @@ struct ControllerSetupView: View {
             }
 
             Section {
-                SecureField("Passwort (optional)", text: $password)
+                SecureField("Passwort (optional)", text: $password, prompt: Text(verbatim: ""))
                     .textContentType(.password)
+                    .formFieldLabel("Passwort (optional)")
             } footer: {
                 Text("Nur nötig, wenn an der Steuerung ein Passwort gesetzt ist. Es wird in der Keychain gespeichert.")
             }

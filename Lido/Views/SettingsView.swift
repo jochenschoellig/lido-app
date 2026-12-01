@@ -12,16 +12,18 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("IP-Adresse", text: $host)
+                    TextField("IP-Adresse", text: $host, prompt: Text(verbatim: "192.168.1.50"))
                         .autocorrectionDisabled()
                         #if os(iOS)
                         .keyboardType(.numbersAndPunctuation)
                         .textInputAutocapitalization(.never)
                         #endif
                         .onSubmit { applyMode() }
-                    SecureField("Passwort (optional)", text: $password)
+                        .formFieldLabel("IP-Adresse")
+                    SecureField("Passwort (optional)", text: $password, prompt: Text(verbatim: ""))
                         .textContentType(.password)
                         .onSubmit(savePassword)
+                        .formFieldLabel("Passwort (optional)")
                 } header: {
                     Text("Steuerung")
                 } footer: {
