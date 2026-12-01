@@ -45,6 +45,14 @@ if you agreed to it on your device, crash reports and usage statistics. This is 
 [Apple's privacy policy](https://www.apple.com/legal/privacy/); the developer only sees anonymous, aggregated figures
 provided by Apple.
 
+## This website
+
+This website is hosted on GitHub Pages by GitHub, Inc. (USA). When you open it, GitHub processes the technical data
+needed to deliver and protect it, such as your IP address, the page requested and the time, and may process them in the
+USA. The legal basis is our legitimate interest in delivering the website securely and reliably
+(Art. 6(1)(f) GDPR). See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+The website itself uses no cookies, no analytics, no tracking and no external fonts or scripts.
+
 ## Children
 
 The app collects no data from anyone, including children.
@@ -107,6 +115,15 @@ Die App wird über Apples App Store und TestFlight verteilt. Apple kann dabei Da
 auf deinem Gerät zugestimmt hast, Absturzberichte und Nutzungsstatistiken. Dafür gilt
 [Apples Datenschutzrichtlinie](https://www.apple.com/de/legal/privacy/); der Entwickler sieht nur anonyme,
 zusammengefasste Zahlen von Apple.
+
+## Diese Website
+
+Diese Website wird bei GitHub Pages von GitHub, Inc. (USA) gehostet. Wenn du sie aufrufst, verarbeitet GitHub die
+technischen Daten, die zum Ausliefern und Absichern nötig sind, etwa deine IP-Adresse, die aufgerufene Seite und die
+Uhrzeit, und kann sie in den USA verarbeiten. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und
+zuverlässigen Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der
+[Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+Die Website selbst verwendet keine Cookies, keine Analyse, kein Tracking und keine externen Schriften oder Skripte.
 
 ## Kinder
 
