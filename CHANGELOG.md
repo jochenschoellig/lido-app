@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-01
+
 ### Added
 - A welcome screen on first launch. **Set Up Controller** searches your local network for the controller, or you enter its IP address;
   **View Demo** shows the app without a controller.
@@ -13,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 - The app no longer starts with a preset controller address.
+- On iPhone and iPad, the setup page and the address and password fields look like on the Mac.
 
 ## [0.8.0] - 2026-11-30
 
@@ -99,7 +102,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on iPhone, iPad and Mac.
 - “No Measurement” while the pump is off, and “Values are settling …” after it starts.
 
-[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/jochenschoellig/lido-app/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/jochenschoellig/lido-app/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/jochenschoellig/lido-app/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/jochenschoellig/lido-app/compare/v0.5.0...v0.6.0
