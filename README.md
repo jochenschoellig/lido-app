@@ -262,10 +262,4 @@ Ukrainian, Russian, Estonian, Latvian, Lithuanian and Greek.
 Lido is released under the [MIT License](LICENSE.md). The license covers the code; it grants no rights to the names
 Ospa or CompactControl.
 
----
-
-<div align="center">
-<sub>Not affiliated with Ospa Schwimmbadtechnik. Ospa and CompactControl are trademarks of their respective owners.</sub>
-</div>
-
 [^http]: The controller serves its web app over plain HTTP on your local network. Browsers mark such pages as not secure.
