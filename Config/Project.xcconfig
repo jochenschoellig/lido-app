@@ -1,0 +1,13 @@
+// Base configuration of the project.
+
+// Signing team for all targets. The team ID is not in the repo: copy Local.xcconfig.example to
+// Local.xcconfig (ignored by git) and enter your own team ID from developer.apple.com › Membership.
+DEVELOPMENT_TEAM =
+
+// App variant. "Lido" by default; tools/install_mac_alpha.sh overrides these three for "Lido Alpha", the Mac build
+// with the latest changes for testing next to the TestFlight version (own bundle ID, settings and icon).
+LIDO_BUNDLE_ID = com.incentivests.lido
+LIDO_DISPLAY_NAME = Lido
+LIDO_APP_ICON = AppIcon
+
+#include? "Local.xcconfig"
