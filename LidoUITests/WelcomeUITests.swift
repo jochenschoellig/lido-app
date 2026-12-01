@@ -22,6 +22,19 @@ final class WelcomeUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Willkommen bei Lido"].exists)
     }
 
+    func testLeavingTheDemoWithoutAnAddressOpensTheSetup() {
+        let app = launchWithoutController()
+        app.buttons["Demo ansehen"].tap()
+        XCTAssertTrue(app.staticTexts["Temperatur"].waitForExistence(timeout: 5))
+        app.buttons["Einstellungen"].tap()
+        let demoSwitch = app.switches["Demodaten anzeigen"]
+        XCTAssertTrue(demoSwitch.waitForExistence(timeout: 5))
+        // The switch itself, not its label, toggles it.
+        demoSwitch.switches.firstMatch.exists ? demoSwitch.switches.firstMatch.tap() : demoSwitch.tap()
+        XCTAssertTrue(app.textFields["manualHost"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.switches["Demodaten anzeigen"].exists)
+    }
+
     func testSetupSearchesAndChecksAManualAddress() {
         let app = launchWithoutController()
         app.buttons["Steuerung einrichten"].tap()

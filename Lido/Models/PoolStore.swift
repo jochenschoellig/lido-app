@@ -137,6 +137,9 @@ final class PoolStore {
 
     /// No controller address yet: the app shows the welcome screen and connects to nothing.
     var needsSetup: Bool { mode == .live(host: "") }
+    /// Set when the user leaves the demo without a controller address: the welcome screen then opens the setup page
+    /// right away (they want to connect their controller), and resets it.
+    var opensSetupDirectly = false
 
     /// Changes can only be sent while connected (or in demo mode).
     var canWrite: Bool { connection == .connected || connection == .demo }
