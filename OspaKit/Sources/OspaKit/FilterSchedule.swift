@@ -2,7 +2,7 @@ import Foundation
 
 /// The filter pump timer program from the `FilterLaufzeiten` datapoint.
 ///
-/// Layout (see `docs/api/ospa-compactcontrol-websocket-api.md`): three windows of
+/// Layout (see docs/datapoints.md in ospa-compactcontrol-api): three windows of
 /// `[start, end, weekdayMask]` with times in seconds since midnight, followed by one trailing value.
 public struct FilterSchedule: Sendable, Equatable {
     public struct Window: Sendable, Equatable {

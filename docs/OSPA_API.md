@@ -1,6 +1,6 @@
 # Ospa – Schnittstelle der Poolsteuerung (interne Notizen)
 
-> **Die vollständige, öffentliche Referenz steht auf Englisch in [`docs/api/ospa-compactcontrol-websocket-api.md`](api/ospa-compactcontrol-websocket-api.md).** Sie ist ohne persönliche Daten geschrieben und für die Veröffentlichung in einem eigenen Projekt gedacht. Neue Erkenntnisse kommen zuerst dorthin. Diese Datei sammelt nur, was diese Anlage betrifft: Mitschnitte, Werkzeuge und den Verlauf der Untersuchung. Die Mitschnitte (`captures/…`) liegen nur lokal und sind seit 2026-11-30 nicht mehr im Repo (`.gitignore`).
+> **Die vollständige, öffentliche Referenz steht auf Englisch im eigenen Repo [ospa-compactcontrol-api](https://github.com/jochenschoellig/ospa-compactcontrol-api)** (lokal `~/Developer/Ospa API`). Neue Erkenntnisse zur Schnittstelle kommen zuerst dorthin. Diese Datei sammelt nur, was diese Anlage betrifft: Mitschnitte, Werkzeuge und den Verlauf der Untersuchung. Die Mitschnitte (`captures/…`) liegen nur lokal und sind seit 2026-11-30 nicht mehr im Repo (`.gitignore`).
 
 
 Hier steht alles, was wir über die Schnittstelle der Ospa-Steuerung herausgefunden haben. Eine offizielle API-Doku ist nicht bekannt. Die Angaben stammen aus dem Reverse Engineering der Web-App (Stand 2026-11-24).
