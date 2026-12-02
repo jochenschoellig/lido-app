@@ -205,6 +205,7 @@ flowchart LR
   reconnects on its own.
 - **A closed list of commands.** The app can only send the commands it was built for: target temperature, light,
   light scenes, filter pump and cover.
+- **Documented.** The controller's interface is described in [its own repository](https://github.com/jochenschoellig/ospa-compactcontrol-api).
 - **Native.** SwiftUI with Liquid Glass, one code base for iPhone, iPad and Mac, Swift 6 with strict concurrency.
 
 <details>
@@ -232,9 +233,9 @@ Ukrainian, Russian, Estonian, Latvian, Lithuanian and Greek.
 
 ## 🔗 Related projects
 
-| Project | What it will be | Status |
+| Project | What it is | Status |
 |---|---|---|
-| **Ospa API** | A documentation of the controller's local WebSocket API, so others can build on it | *Coming soon* |
+| [**Ospa-CompactControl Web S – Local API**](https://github.com/jochenschoellig/ospa-compactcontrol-api) | Documentation of the controller's local WebSocket API, with a spec, a Python client and a simulator, so others can build on it | Available |
 | **Ospa for Home Assistant** | An integration that brings the controller into Home Assistant | *Coming soon* |
 
 ## 🗺 Roadmap

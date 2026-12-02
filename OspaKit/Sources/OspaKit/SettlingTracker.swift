@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Right after a pump start the controller already reports `WasserwerteGueltig = true`, but the
 /// probes still measure the water that stood in the equipment room. On 2026-11-26 the temperature
-/// fell from 21.0 °C to about 5 °C within a few minutes (see `docs/api/…`).
+/// fell from 21.0 °C to about 5 °C within a few minutes (see docs/behavior.md in ospa-compactcontrol-api).
 ///
 /// Rule (requested by the user): the values are settled once, within the last `window`, every
 /// value only moved inside a small corridor. Settling starts only when a pump start is observed
