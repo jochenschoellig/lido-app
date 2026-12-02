@@ -218,7 +218,7 @@ flowchart LR
 | `OspaKit/` | Swift package with the controller protocol, state model and commands, no UI |
 | `LidoUITests/` | UI tests with the demo data |
 | `docs/` | Specification and notes on the controller's interface |
-| `tools/` | Helper scripts, e.g. a fake controller for testing commands without touching a real pool |
+| `tools/` | Helper scripts, e.g. `simulator.sh`, which starts the [API repository's](https://github.com/jochenschoellig/ospa-compactcontrol-api) simulated controller for testing commands without touching a real pool |
 
 </details>
 
