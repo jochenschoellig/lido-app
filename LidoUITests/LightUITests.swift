@@ -107,10 +107,10 @@ final class LightUITests: XCTestCase {
         XCTAssertEqual(element("light.state").label, "Aus")
     }
 
-    /// Against `tools/fake_controller.py` instead of demo data, so the real write path runs. Only with
-    /// `TEST_RUNNER_FAKE_CONTROLLER=1 xcodebuild test …` while the fake controller is running.
-    func testAgainstTheFakeController() throws {
-        try XCTSkipUnless(ProcessInfo.processInfo.environment["FAKE_CONTROLLER"] == "1", "fake controller not running")
+    /// Against the simulated controller of the API repository (`sh tools/simulator.sh`) instead of demo data, so
+    /// the real write path runs. Only with `TEST_RUNNER_SIMULATOR=1 xcodebuild test …` while it is running.
+    func testAgainstTheSimulator() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SIMULATOR"] == "1", "simulator not running")
         app.launchArguments = ["-controllerHost", "127.0.0.1"] + XCUIApplication.german
         app.launch()
         XCTAssertTrue(tile.waitForExistence(timeout: 10))
