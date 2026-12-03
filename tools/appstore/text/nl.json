@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Je zwembad.\nIn je hand.",
+      "Waterwaarden, licht, pomp en\nafdekking – alles in één app."
+    ],
+    "2-light": [
+      "Licht in\nelke kleur",
+      "Kies scènes en meng je eigen kleuren."
+    ],
+    "3-temperature": [
+      "Warmte met\néén tik",
+      "Stel de gewenste temperatuur in –\nde verwarming doet de rest."
+    ],
+    "4-cover": [
+      "Afdekking\nmet zekerheid",
+      "Ingedrukt houden in plaats van per ongeluk tikken."
+    ],
+    "5-messages": [
+      "Meldingen die\nje begrijpt",
+      "Storingen en waarschuwingen in duidelijke taal."
+    ],
+    "6-filter": [
+      "Filterpomp\nonder controle",
+      "Het programma in één oogopslag,\naan of uit wanneer nodig."
+    ],
+    "7-local": [
+      "Geen cloud.\nGeen account.",
+      "Lido praat rechtstreeks met je besturing."
+    ]
+  },
+  "cover_mac": "Ingedrukt houden in plaats van per ongeluk klikken.",
+  "features": [
+    [
+      "Alleen in je thuisnetwerk",
+      "Geen servers ertussen,\ngeen gegevens op internet."
+    ],
+    [
+      "Geen account, geen abonnement",
+      "Openen, besturing vinden, klaar."
+    ],
+    [
+      "Wachtwoord in de sleutelhanger",
+      "Veilig bewaard op je apparaat."
+    ],
+    [
+      "Open source",
+      "De broncode staat open op GitHub."
+    ],
+    [
+      "iPhone, iPad en Mac",
+      "Eén app voor al je apparaten."
+    ],
+    [
+      "26 talen",
+      "Van Nederlands tot Grieks."
+    ]
+  ]
+}

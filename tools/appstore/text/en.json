@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Your pool.\nIn your hand.",
+      "Water values, light, pump and\ncover – all in one app."
+    ],
+    "2-light": [
+      "Light in\nevery colour",
+      "Pick scenes and mix your own colours."
+    ],
+    "3-temperature": [
+      "Warmth at\nyour fingertip",
+      "Set the target temperature –\nthe heating does the rest."
+    ],
+    "4-cover": [
+      "A cover you\ncan trust",
+      "Press and hold instead of tapping by mistake."
+    ],
+    "5-messages": [
+      "Messages that\nmake sense",
+      "Faults and warnings in plain words."
+    ],
+    "6-filter": [
+      "Filter pump\nunder control",
+      "Schedule at a glance,\non or off when needed."
+    ],
+    "7-local": [
+      "No cloud.\nNo account.",
+      "Lido talks directly to your controller."
+    ]
+  },
+  "cover_mac": "Press and hold instead of clicking by mistake.",
+  "features": [
+    [
+      "Home network only",
+      "No servers in between,\nno data on the internet."
+    ],
+    [
+      "No account, no subscription",
+      "Open, find your controller, done."
+    ],
+    [
+      "Password in the Keychain",
+      "Stored securely on your device."
+    ],
+    [
+      "Open source",
+      "The source code is open on GitHub."
+    ],
+    [
+      "iPhone, iPad and Mac",
+      "One app for all your devices."
+    ],
+    [
+      "26 languages",
+      "From English to Greek."
+    ]
+  ]
+}

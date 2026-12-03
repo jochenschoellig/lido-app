@@ -110,7 +110,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [0.1.0] - 2026-11-26
 
 ### Added
-- Reads the Ospa‑CompactControl® Web S over its local WebSocket: login, heartbeat and reconnect.
+- Reads the Ospa-CompactControl Web S over its local WebSocket: login, heartbeat and reconnect.
 - Dashboard with tiles for temperature, pH, chlorine and redox, filter pump with its timer program, cover and light,
   on iPhone, iPad and Mac.
 - “No Measurement” while the pump is off, and “Values are settling …” after it starts.

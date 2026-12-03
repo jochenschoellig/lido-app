@@ -19,43 +19,45 @@ struct AccessoryTile: View {
     var statusSymbol: String? = nil
     /// Spoken instead of `status`, when the visible text leaves out something (light: "An"/"Aus").
     var accessibilityStatus: String? = nil
+    @Environment(\.tileScale) private var scale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 10 * scale) {
             ZStack {
                 Circle()
                     .fill(isActive ? (activeFill ?? AnyShapeStyle(activeTint)) : AnyShapeStyle(.white.opacity(0.18)))
                     // A thin edge, so light colors (white scenes) stay visible on the bright tile.
                     .overlay { Circle().strokeBorder(.black.opacity(isActive ? 0.08 : 0), lineWidth: 1) }
                 Image(systemName: systemImage)
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.system(size: 18 * scale, weight: .semibold))
                     .foregroundStyle(isActive ? activeSymbolColor : .white)
                     .symbolEffect(.rotate, options: .repeat(.continuous), isActive: symbolAnimates)
                     // A new view when the animation stops: otherwise the stopped fan kept turning after the symbol
                     // changed to the slashed one (seen on 2026-11-29).
                     .id(symbolAnimates)
             }
-            .frame(width: 38, height: 38)
+            .frame(width: 38 * scale, height: 38 * scale)
 
             Spacer(minLength: 0)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(LidoStyle.tileTitleFont)
+                    .font(LidoStyle.tileTitleFont(scale: scale))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 HStack(spacing: 4) {
                     Text(status)
                     if let statusSymbol { Image(systemName: statusSymbol).imageScale(.small) }
                 }
-                    .font(.subheadline)
+                    .font(LidoStyle.tileFont(.subheadline, size: 15, scale: scale))
                     .foregroundStyle(isActive ? Color.black.opacity(0.55) : .white.opacity(0.7))
                     .lineLimit(2)
             }
         }
         .foregroundStyle(isActive ? Color.black.opacity(0.85) : .white)
-        .frame(maxWidth: .infinity, minHeight: LidoStyle.tileContentHeight, maxHeight: LidoStyle.tileContentHeight, alignment: .leading)
-        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: LidoStyle.tileContentHeight * scale, maxHeight: LidoStyle.tileContentHeight * scale,
+               alignment: .leading)
+        .padding(14 * scale)
         .tileBackground(isActive: isActive, interactive: interactive)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: "\(title), \(accessibilityStatus ?? status)"))
@@ -70,11 +72,12 @@ struct MeasurementTile: View {
     let unit: String
     let target: String?
     let systemImage: String
+    @Environment(\.tileScale) private var scale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 6 * scale) {
             Label(title, systemImage: systemImage)
-                .font(LidoStyle.tileTitleFont)
+                .font(LidoStyle.tileTitleFont(scale: scale))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .foregroundStyle(.white.opacity(0.85))
@@ -83,11 +86,11 @@ struct MeasurementTile: View {
 
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(value)
-                    .font(.system(size: 40, weight: .semibold, design: .rounded))
+                    .font(.system(size: 40 * scale, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .contentTransition(.numericText())
                 Text(unit)
-                    .font(.title3.weight(.medium))
+                    .font(LidoStyle.tileFont(.title3.weight(.medium), size: 20, weight: .medium, scale: scale))
                     .foregroundStyle(.white.opacity(0.7))
             }
             .foregroundStyle(.white)
@@ -95,11 +98,12 @@ struct MeasurementTile: View {
             .lineLimit(1)
 
             Text(target.map { String(localized: "Soll \($0) \(unit)") } ?? " ")
-                .font(.footnote.weight(.medium))
+                .font(LidoStyle.tileFont(.footnote.weight(.medium), size: 13, weight: .medium, scale: scale))
                 .foregroundStyle(.white.opacity(0.7))
         }
-        .frame(maxWidth: .infinity, minHeight: LidoStyle.tileContentHeight, maxHeight: LidoStyle.tileContentHeight, alignment: .leading)
-        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: LidoStyle.tileContentHeight * scale, maxHeight: LidoStyle.tileContentHeight * scale,
+               alignment: .leading)
+        .padding(14 * scale)
         .tileBackground(isActive: false)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
@@ -116,25 +120,26 @@ struct MeasurementTile: View {
 /// (filter pump off, e.g. all winter). Chosen by the user from three proposals on 2026-11-25.
 struct WaterValuesPausedCard: View {
     let targetTemperature: String?
+    @Environment(\.tileScale) private var scale
 
     var body: some View {
-        HStack(alignment: .center, spacing: 16) {
+        HStack(alignment: .center, spacing: 16 * scale) {
             // Same circle as the inactive accessory tiles, symbol in yellow as a gentle notice (user request).
             Image(systemName: "fanblades.slash.fill")
-                .font(.system(size: 26, weight: .semibold))
+                .font(.system(size: 26 * scale, weight: .semibold))
                 .foregroundStyle(.yellow)
-                .frame(width: 56, height: 56)
+                .frame(width: 56 * scale, height: 56 * scale)
                 .background(.white.opacity(0.18), in: Circle())
             VStack(alignment: .leading, spacing: 4) {
                 Text("Keine Messung")
-                    .font(.headline)
+                    .font(LidoStyle.tileFont(.headline, size: 17, weight: .semibold, scale: scale))
                 Text("Temperatur, pH, Chlor und Redox werden nur gemessen, wenn die Filterpumpe läuft.")
-                    .font(.subheadline)
+                    .font(LidoStyle.tileFont(.subheadline, size: 15, scale: scale))
                     .foregroundStyle(.white.opacity(0.7))
                     .fixedSize(horizontal: false, vertical: true)
                 if let targetTemperature {
                     Text("Solltemperatur \(targetTemperature) °C")
-                        .font(.footnote.weight(.medium))
+                        .font(LidoStyle.tileFont(.footnote.weight(.medium), size: 13, weight: .medium, scale: scale))
                         .foregroundStyle(.white.opacity(0.6))
                         .padding(.top, 2)
                 }
@@ -142,7 +147,7 @@ struct WaterValuesPausedCard: View {
             Spacer(minLength: 0)
         }
         .foregroundStyle(.white)
-        .padding(16)
+        .padding(16 * scale)
         .frame(maxWidth: .infinity, alignment: .leading)
         .tileBackground(isActive: false)
         .accessibilityElement(children: .combine)
@@ -169,9 +174,10 @@ private struct TileBackground: ViewModifier {
     let isActive: Bool
     let interactive: Bool
     @Environment(\.tilesReactToTouches) private var reactsToTouches
+    @Environment(\.tileScale) private var scale
 
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: LidoStyle.tileCornerRadius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: LidoStyle.tileCornerRadius * scale, style: .continuous)
         content
             .background { shape.fill(.white.opacity(isActive ? 0.92 : 0)) }
             .glassEffect(.regular.interactive(interactive && reactsToTouches), in: shape)

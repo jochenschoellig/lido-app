@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Twój basen.\nW Twojej dłoni.",
+      "Parametry wody, światło, pompa\ni przykrycie – wszystko w jednej aplikacji."
+    ],
+    "2-light": [
+      "Światło\nw każdym kolorze",
+      "Wybieraj sceny i mieszaj własne kolory."
+    ],
+    "3-temperature": [
+      "Ciepło\njednym dotknięciem",
+      "Ustaw temperaturę zadaną –\nogrzewanie zajmie się resztą."
+    ],
+    "4-cover": [
+      "Przykrycie\nbezpiecznie",
+      "Przytrzymaj zamiast przypadkiem dotknąć."
+    ],
+    "5-messages": [
+      "Komunikaty,\nktóre rozumiesz",
+      "Awarie i ostrzeżenia prostymi słowami."
+    ],
+    "6-filter": [
+      "Pompa filtrująca\npod kontrolą",
+      "Harmonogram na pierwszy rzut oka,\nwłącz lub wyłącz w razie potrzeby."
+    ],
+    "7-local": [
+      "Bez chmury.\nBez konta.",
+      "Lido łączy się bezpośrednio ze sterownikiem."
+    ]
+  },
+  "cover_mac": "Przytrzymaj zamiast przypadkiem kliknąć.",
+  "features": [
+    [
+      "Tylko w sieci domowej",
+      "Bez serwerów pośrednich,\nbez danych w internecie."
+    ],
+    [
+      "Bez konta i subskrypcji",
+      "Otwórz, znajdź sterownik, gotowe."
+    ],
+    [
+      "Hasło w pęku kluczy",
+      "Bezpiecznie zapisane na urządzeniu."
+    ],
+    [
+      "Open source",
+      "Kod źródłowy jest otwarty na GitHubie."
+    ],
+    [
+      "iPhone, iPad i Mac",
+      "Jedna aplikacja na wszystkie urządzenia."
+    ],
+    [
+      "26 języków",
+      "Od polskiego po grecki."
+    ]
+  ]
+}

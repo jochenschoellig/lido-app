@@ -89,7 +89,7 @@ struct SettingsView: View {
                             Text(verbatim: "Commit")
                         }
                     }
-                    LabeledContent("Steuerung", value: "Ospa CompactControl Web S")
+                    LabeledContent("Steuerung", value: "Ospa-CompactControl Web S")
                     // Apple wants the privacy policy reachable inside the app, not only in App Store Connect.
                     SettingsLink(title: Text("Support"), url: Website.support)
                     SettingsLink(title: Text("Datenschutzerklärung"), url: Website.privacy)

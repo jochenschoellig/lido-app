@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Tavs baseins.\nTavā rokā.",
+      "Ūdens rādītāji, gaisma, sūknis\nun pārsegs – viss vienā lietotnē."
+    ],
+    "2-light": [
+      "Gaisma\njebkurā krāsā",
+      "Izvēlies ainas un jauc savas krāsas."
+    ],
+    "3-temperature": [
+      "Siltums\nar vienu pieskārienu",
+      "Iestati vēlamo temperatūru –\npārējo paveiks apsilde."
+    ],
+    "4-cover": [
+      "Pārsegs\ndrošībā",
+      "Turi nospiestu, nevis pieskaries nejauši."
+    ],
+    "5-messages": [
+      "Saprotami\nziņojumi",
+      "Kļūmes un brīdinājumi skaidros vārdos."
+    ],
+    "6-filter": [
+      "Filtra sūknis\nkontrolē",
+      "Grafiks vienā skatienā,\nieslēgt vai izslēgt pēc vajadzības."
+    ],
+    "7-local": [
+      "Bez mākoņa.\nBez konta.",
+      "Lido sazinās tieši ar tavu kontrolleri."
+    ]
+  },
+  "cover_mac": "Turi nospiestu, nevis noklikšķini nejauši.",
+  "features": [
+    [
+      "Tikai mājas tīklā",
+      "Nekādu serveru pa vidu,\nnekādu datu internetā."
+    ],
+    [
+      "Bez konta un abonementa",
+      "Atver, atrodi kontrolleri, gatavs."
+    ],
+    [
+      "Parole droši glabāta",
+      "Šifrēta tavā ierīcē."
+    ],
+    [
+      "Atvērtais kods",
+      "Pirmkods ir atvērts GitHub."
+    ],
+    [
+      "iPhone, iPad un Mac",
+      "Viena lietotne visām tavām ierīcēm."
+    ],
+    [
+      "26 valodas",
+      "No latviešu līdz grieķu valodai."
+    ]
+  ]
+}

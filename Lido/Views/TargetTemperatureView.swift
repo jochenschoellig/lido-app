@@ -174,6 +174,7 @@ extension View {
     func targetTemperaturePopover(isPresented: Binding<Bool>, initial: Double) -> some View {
         popover(isPresented: isPresented, arrowEdge: .bottom) {
             TargetTemperatureView(initial: initial) { isPresented.wrappedValue = false }
+                .cardPopoverBackground()
         }
     }
     #else

@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Váš bazén.\nVo vašej ruke.",
+      "Hodnoty vody, svetlo, čerpadlo\na zakrytie – všetko v jednej aplikácii."
+    ],
+    "2-light": [
+      "Svetlo\nv každej farbe",
+      "Vyberte scény a namiešajte si vlastné farby."
+    ],
+    "3-temperature": [
+      "Teplo\njedným ťuknutím",
+      "Nastavte požadovanú teplotu –\nohrev sa postará o zvyšok."
+    ],
+    "4-cover": [
+      "Zakrytie\nbezpečne",
+      "Podržať namiesto náhodného ťuknutia."
+    ],
+    "5-messages": [
+      "Hlásenia,\nktorým rozumiete",
+      "Poruchy a varovania zrozumiteľne."
+    ],
+    "6-filter": [
+      "Filtračné čerpadlo\npod kontrolou",
+      "Časový program na prvý pohľad,\nzapnúť či vypnúť podľa potreby."
+    ],
+    "7-local": [
+      "Bez cloudu.\nBez účtu.",
+      "Lido komunikuje priamo s vašou riadiacou jednotkou."
+    ]
+  },
+  "cover_mac": "Podržať namiesto náhodného kliknutia.",
+  "features": [
+    [
+      "Len v domácej sieti",
+      "Žiadne servery medzi tým,\nžiadne dáta na internete."
+    ],
+    [
+      "Bez účtu, bez predplatného",
+      "Otvoriť, nájsť jednotku, hotovo."
+    ],
+    [
+      "Heslo v Kľúčenke",
+      "Bezpečne uložené vo vašom zariadení."
+    ],
+    [
+      "Open source",
+      "Zdrojový kód je otvorený na GitHube."
+    ],
+    [
+      "iPhone, iPad a Mac",
+      "Jedna aplikácia pre všetky zariadenia."
+    ],
+    [
+      "26 jazykov",
+      "Od slovenčiny po gréčtinu."
+    ]
+  ]
+}

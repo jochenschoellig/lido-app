@@ -6,7 +6,7 @@
 
 **Pool control for Ospa pools, as a real app on iPhone, iPad and Mac.**
 
-A native companion app for the **Ospa‑CompactControl® Web S** pool controller:
+A native companion app for the **Ospa-CompactControl Web S** pool controller:
 water values, messages, target temperature, filter pump, light and cover, without a browser.
 
 ![iOS 27](https://img.shields.io/badge/iOS-27-17274F?logo=apple&logoColor=white)
@@ -41,7 +41,7 @@ water values, messages, target temperature, filter pump, light and cover, withou
 
 ## 🏊 Who it is for
 
-You have a pool with an **Ospa‑CompactControl® Web S**, the controller with a small web app that you open in a browser
+You have a pool with an **Ospa-CompactControl Web S**, the controller with a small web app that you open in a browser
 on your home network. You want to check the water and switch things **quickly, from the couch or the pool side**,
 on the devices you already use.
 
@@ -135,7 +135,7 @@ All screenshots use the built‑in demo data.
 
 ### Requirements
 
-- An **Ospa‑CompactControl® Web S** on your home network. Lido finds it; you only need its IP address if the search does not.
+- An **Ospa-CompactControl Web S** on your home network. Lido finds it; you only need its IP address if the search does not.
 - iPhone or iPad with **iOS / iPadOS 27**, or a Mac with **macOS 27**
 - The controller's password, only if one is set
 
@@ -193,7 +193,7 @@ cd OspaKit && swift test
 flowchart LR
     subgraph home["🏠 Your home network"]
         app["📱 Lido<br/>iPhone · iPad · Mac"]
-        ctl["🎛️ Ospa-CompactControl® Web S"]
+        ctl["🎛️ Ospa-CompactControl Web S"]
         app <-- "WebSocket · JSON<br/>live updates and commands" --> ctl
     end
     ctl --- equipment["🌀 Filter pump · 💡 Light<br/>🪟 Cover · 🔥 Heating"]

@@ -224,7 +224,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Build number = commits on HEAD (on main: rises with every merge), plus the short commit for the About section.\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif git -C \"${SRCROOT}\" rev-parse --git-dir >/dev/null 2>&1; then\n  build=$(git -C \"${SRCROOT}\" rev-list --count HEAD)\n  commit=$(git -C \"${SRCROOT}\" rev-parse --short HEAD)\n  git -C \"${SRCROOT}\" diff --quiet HEAD -- || commit=\"${commit}-dirty\"\n  /usr/libexec/PlistBuddy -c \"Set :CFBundleVersion ${build}\" \"$plist\"\n  /usr/libexec/PlistBuddy -c \"Delete :LidoCommit\" \"$plist\" 2>/dev/null || true\n  /usr/libexec/PlistBuddy -c \"Add :LidoCommit string ${commit}\" \"$plist\"\nfi\n";
+			shellScript = "# Build number = commits on HEAD (on main: rises with every merge), plus the short commit for the About section.\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif git -C \"${SRCROOT}\" rev-parse --git-dir >/dev/null 2>&1; then\n  build=$(git -C \"${SRCROOT}\" rev-list --count HEAD)\n  commit=$(git -C \"${SRCROOT}\" rev-parse --short HEAD)\n  git -C \"${SRCROOT}\" diff --quiet HEAD -- || commit=\"${commit}-dirty\"\n  /usr/libexec/PlistBuddy -c \"Set :CFBundleVersion ${build}${LIDO_BUILD_SUFFIX}\" \"$plist\"\n  /usr/libexec/PlistBuddy -c \"Delete :LidoCommit\" \"$plist\" 2>/dev/null || true\n  /usr/libexec/PlistBuddy -c \"Add :LidoCommit string ${commit}\" \"$plist\"\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */

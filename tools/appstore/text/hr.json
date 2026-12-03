@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Tvoj bazen.\nU tvojoj ruci.",
+      "Vrijednosti vode, svjetlo, pumpa\ni pokrov – sve u jednoj aplikaciji."
+    ],
+    "2-light": [
+      "Svjetlo\nu svakoj boji",
+      "Odaberi scene i miješaj vlastite boje."
+    ],
+    "3-temperature": [
+      "Toplina\njednim dodirom",
+      "Postavi željenu temperaturu –\ngrijanje radi ostalo."
+    ],
+    "4-cover": [
+      "Pokrov\nu sigurnosti",
+      "Drži pritisnuto umjesto slučajnog dodira."
+    ],
+    "5-messages": [
+      "Poruke koje\nrazumiješ",
+      "Kvarovi i upozorenja jasnim riječima."
+    ],
+    "6-filter": [
+      "Filtarska pumpa\npod kontrolom",
+      "Raspored na prvi pogled,\nuključi ili isključi po potrebi."
+    ],
+    "7-local": [
+      "Bez oblaka.\nBez računa.",
+      "Lido razgovara izravno s tvojim upravljačem."
+    ]
+  },
+  "cover_mac": "Drži pritisnuto umjesto slučajnog klika.",
+  "features": [
+    [
+      "Samo u kućnoj mreži",
+      "Bez poslužitelja između,\nbez podataka na internetu."
+    ],
+    [
+      "Bez računa i pretplate",
+      "Otvori, pronađi upravljač, gotovo."
+    ],
+    [
+      "Lozinka sigurno pohranjena",
+      "Šifrirano spremljena na tvom uređaju."
+    ],
+    [
+      "Otvoreni kod",
+      "Izvorni kod je otvoren na GitHubu."
+    ],
+    [
+      "iPhone, iPad i Mac",
+      "Jedna aplikacija za sve tvoje uređaje."
+    ],
+    [
+      "26 jezika",
+      "Od hrvatskog do grčkog."
+    ]
+  ]
+}

@@ -37,7 +37,7 @@ struct WelcomeView: View {
                         }
                         Spacer(minLength: 0)
                         VStack(spacing: compact ? 10 : 14) {
-                            Text("Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S und gehört nicht zu Ospa.")
+                            Text("Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S und gehört nicht zu Ospa.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.center)

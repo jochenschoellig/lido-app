@@ -182,6 +182,7 @@ extension View {
     func filterPopover(isPresented: Binding<Bool>) -> some View {
         popover(isPresented: isPresented, arrowEdge: .bottom) {
             FilterPumpView { isPresented.wrappedValue = false }
+                .cardPopoverBackground()
         }
     }
     #endif

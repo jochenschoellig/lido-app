@@ -201,7 +201,7 @@
 210|Introducir manualmente
 211|Los valores del agua de un vistazo
 212|Te damos la bienvenida a Lido
-213|Lido es una app no oficial para piscinas con Ospa CompactControl Web S y no está vinculada a Ospa.
+213|Lido es una app no oficial para piscinas con Ospa-CompactControl Web S y no está vinculada a Ospa.
 214|Soporte
 215|Política de privacidad
 216|Código fuente en GitHub

@@ -3,6 +3,13 @@ import OspaKit
 
 /// Main screen: status summary (filter, refill, heating, messages), messages banner and tiles for water and controls.
 struct DashboardView: View {
+    /// Debug only: `-hideFooter YES` hides the footer ("Demodaten") for App Store screenshots.
+    #if DEBUG
+    private static let hidesFooter = UserDefaults.standard.bool(forKey: "hideFooter")
+    #else
+    private static let hidesFooter = false
+    #endif
+
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
     @State private var showsTargetTemperature = false
@@ -34,7 +41,33 @@ struct DashboardView: View {
     @State private var showedFirstState = false
 
     private var state: PoolState { store.state }
-    private let columns = [GridItem(.adaptive(minimum: LidoStyle.tileMinWidth), spacing: LidoStyle.spacing)]
+    #if os(iOS)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    #endif
+
+    /// Columns of the tile grid and the tile size (user request, 2026-12-03): in landscape four tiles per row, so
+    /// the four water values fill one row; in portrait at most three. Narrow screens get fewer (iPhone two, the
+    /// smallest Mac window one), never narrower than `tileMinWidth`. The tiles grow with the column width on
+    /// iPhone and iPad (not with compact height, e.g. an iPhone in landscape); on the Mac the titles must not be
+    /// larger than the window title, so they stay at their size there.
+    private var tileGrid: (columns: Int, scale: CGFloat) {
+        let spacing = LidoStyle.spacing
+        let available = min(tileArea.width, LidoStyle.dashboardMaxWidth) - 2 * LidoStyle.dashboardPadding
+        guard available > 0 else { return (2, 1) }
+        let maxColumns = tileArea.width > tileArea.height ? 4 : 3
+        let columns = min(maxColumns, max(1, Int((available + spacing) / (LidoStyle.tileMinWidth + spacing))))
+        #if os(iOS)
+        guard verticalSizeClass == .regular else { return (columns, 1) }
+        let columnWidth = (available - CGFloat(columns - 1) * spacing) / CGFloat(columns)
+        return (columns, min(max(columnWidth / LidoStyle.tileReferenceWidth, 1), LidoStyle.maxTileScale))
+        #else
+        return (columns, 1)
+        #endif
+    }
+    private var tileScale: CGFloat { tileGrid.scale }
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: LidoStyle.spacing * tileScale), count: tileGrid.columns)
+    }
 
     var body: some View {
         NavigationStack {
@@ -54,18 +87,18 @@ struct DashboardView: View {
                         ConnectionPlaceholder(connection: store.connection)
                     }
                     // While connected the tiles say enough (user request): no footer.
-                    if store.connection != .connected {
+                    if store.connection != .connected, !Self.hidesFooter {
                         ConnectionFooter(connection: store.connection, lastUpdate: store.lastUpdate)
                     }
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, LidoStyle.dashboardPadding)
                 #if os(macOS)
                 .padding(.top, 20)
                 #else
                 .padding(.top, 12)
                 #endif
                 .padding(.bottom, 32)
-                .frame(maxWidth: 1100)
+                .frame(maxWidth: LidoStyle.dashboardMaxWidth)
                 .frame(maxWidth: .infinity)
                 // Behind the open temperature card, nothing else can be tapped until it has fully closed.
                 .allowsHitTesting(!anyCardVisible)
@@ -99,6 +132,11 @@ struct DashboardView: View {
         .task {
             // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
             let arguments = CommandLine.arguments
+            #if os(macOS)
+            // App Store screenshots: an active window (tinted glass, colored traffic lights). Activating later from
+            // outside would close the popover.
+            if arguments.contains("-activate") { NSApp.activate(ignoringOtherApps: true) }
+            #endif
             guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight")
                     || arguments.contains("-openCover") || arguments.contains("-openFilter") else { return }
             try? await Task.sleep(for: .seconds(1.5))
@@ -106,6 +144,12 @@ struct DashboardView: View {
             else if arguments.contains("-openCover") { showsCover = true }
             else if arguments.contains("-openFilter") { showsFilter = true }
             else { showsTargetTemperature = true }
+            #if os(macOS)
+            if arguments.contains("-activate") {
+                try? await Task.sleep(for: .seconds(1))
+                NSApp.activate(ignoringOtherApps: true)
+            }
+            #endif
         }
         #endif
         #if os(iOS)
@@ -135,6 +179,8 @@ struct DashboardView: View {
         // The background is always dark. Setting the scheme for the whole hierarchy keeps the status bar
         // light; overriding only the environment let it switch colors while scrolling (iPhone Duo outer display).
         .preferredColorScheme(.dark)
+        // Outermost, so the tile copies that the cards grow out of have the same size as the tiles.
+        .environment(\.tileScale, tileScale)
         // Held from the moment a card opens: holding it only when the layout changed was one frame late, the
         // tiles moved for that frame and the Mac popover jumped about 200 pt and slid back (measured 2026-11-30).
         .onChange(of: anyCardOpen) { _, open in
@@ -158,15 +204,16 @@ struct DashboardView: View {
 
         // No GlassEffectContainer around the tiles: inside one, the glass ignores `scaleEffect`, so a pressed tile
         // shrank its content and bright fill but not its glass (double edge, user report).
-        VStack(spacing: LidoStyle.spacing) {
+        VStack(spacing: LidoStyle.spacing * tileScale) {
             if !waterTilesShown {
                 // In winter, this card is the way to the target temperature.
                 temperatureButton(id: "card.waterValuesPaused") { temperatureSource }
             }
-            LazyVGrid(columns: columns, spacing: LidoStyle.spacing) {
-                if waterTilesShown { waterTiles }
-                controlTiles
+            // Two grids with the same columns: the control tiles always start a new row (user request).
+            if waterTilesShown {
+                LazyVGrid(columns: columns, spacing: LidoStyle.spacing * tileScale) { waterTiles }
             }
+            LazyVGrid(columns: columns, spacing: LidoStyle.spacing * tileScale) { controlTiles }
         }
     }
 

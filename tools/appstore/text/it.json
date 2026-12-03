@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "La tua piscina.\nIn mano.",
+      "Valori dell’acqua, luce, pompa e\ncopertura: tutto in un’app."
+    ],
+    "2-light": [
+      "Luce di\nogni colore",
+      "Scegli le scene e crea i tuoi colori."
+    ],
+    "3-temperature": [
+      "Il calore giusto\ncon un tocco",
+      "Imposta la temperatura:\nil riscaldamento fa il resto."
+    ],
+    "4-cover": [
+      "Copertura\nin sicurezza",
+      "Tieni premuto invece di toccare per sbaglio."
+    ],
+    "5-messages": [
+      "Messaggi\nchiari",
+      "Guasti e avvisi in parole semplici."
+    ],
+    "6-filter": [
+      "Pompa filtro\nsotto controllo",
+      "Il programma a colpo d’occhio,\naccesa o spenta quando serve."
+    ],
+    "7-local": [
+      "Senza cloud.\nSenza account.",
+      "Lido parla direttamente con la tua centralina."
+    ]
+  },
+  "cover_mac": "Tieni premuto invece di fare clic per sbaglio.",
+  "features": [
+    [
+      "Solo nella rete di casa",
+      "Nessun server in mezzo,\nnessun dato su Internet."
+    ],
+    [
+      "Nessun account, nessun abbonamento",
+      "Apri, trova la centralina, fatto."
+    ],
+    [
+      "Password nel Portachiavi",
+      "Conservata al sicuro sul tuo dispositivo."
+    ],
+    [
+      "Open source",
+      "Il codice sorgente è aperto su GitHub."
+    ],
+    [
+      "iPhone, iPad e Mac",
+      "Un’app per tutti i tuoi dispositivi."
+    ],
+    [
+      "26 lingue",
+      "Dall’italiano al greco."
+    ]
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "A sua piscina.\nNa sua mão.",
+      "Valores da água, luz, bomba e\ncobertura – tudo numa app."
+    ],
+    "2-light": [
+      "Luz de\ntodas as cores",
+      "Escolha cenas e misture as suas cores."
+    ],
+    "3-temperature": [
+      "Calor com\num toque",
+      "Defina a temperatura desejada –\no aquecimento faz o resto."
+    ],
+    "4-cover": [
+      "Cobertura\ncom segurança",
+      "Manter premido em vez de tocar por engano."
+    ],
+    "5-messages": [
+      "Mensagens que\nse entendem",
+      "Avarias e avisos em palavras claras."
+    ],
+    "6-filter": [
+      "A bomba\nsob controlo",
+      "O programa num relance,\nligada ou desligada quando precisar."
+    ],
+    "7-local": [
+      "Sem nuvem.\nSem conta.",
+      "A Lido fala diretamente com o seu controlador."
+    ]
+  },
+  "cover_mac": "Manter premido em vez de clicar por engano.",
+  "features": [
+    [
+      "Só na rede de casa",
+      "Sem servidores pelo meio,\nsem dados na internet."
+    ],
+    [
+      "Sem conta nem subscrição",
+      "Abrir, encontrar o controlador, pronto."
+    ],
+    [
+      "Palavra-passe no Porta-chaves",
+      "Guardada em segurança no seu dispositivo."
+    ],
+    [
+      "Código aberto",
+      "O código-fonte está aberto no GitHub."
+    ],
+    [
+      "iPhone, iPad e Mac",
+      "Uma app para todos os seus dispositivos."
+    ],
+    [
+      "26 idiomas",
+      "Do português ao grego."
+    ]
+  ]
+}

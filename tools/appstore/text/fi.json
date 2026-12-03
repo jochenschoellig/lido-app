@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Uima-altaasi.\nKädessäsi.",
+      "Vesiarvot, valo, pumppu ja\nallaskansi – kaikki yhdessä apissa."
+    ],
+    "2-light": [
+      "Valoa\njoka värissä",
+      "Valitse tilanteet ja sekoita omat värisi."
+    ],
+    "3-temperature": [
+      "Lämpöä\nnapautuksella",
+      "Aseta tavoitelämpötila –\nlämmitys hoitaa loput."
+    ],
+    "4-cover": [
+      "Allaskansi\nturvallisesti",
+      "Pidä painettuna, ettei mitään käynnisty vahingossa."
+    ],
+    "5-messages": [
+      "Ilmoitukset\nselkokielellä",
+      "Viat ja varoitukset selkeästi."
+    ],
+    "6-filter": [
+      "Suodatinpumppu\nhallinnassa",
+      "Aikaohjelma yhdellä silmäyksellä,\npäälle tai pois tarpeen mukaan."
+    ],
+    "7-local": [
+      "Ei pilveä.\nEi tiliä.",
+      "Lido keskustelee suoraan ohjaimesi kanssa."
+    ]
+  },
+  "cover_mac": "Pidä painettuna, ettei mitään käynnisty vahingossa.",
+  "features": [
+    [
+      "Vain kotiverkossa",
+      "Ei palvelimia välissä,\nei tietoja internetissä."
+    ],
+    [
+      "Ei tiliä, ei tilausta",
+      "Avaa, löydä ohjain, valmis."
+    ],
+    [
+      "Salasana avainnipussa",
+      "Tallessa turvallisesti laitteellasi."
+    ],
+    [
+      "Avoin lähdekoodi",
+      "Lähdekoodi on avoimesti GitHubissa."
+    ],
+    [
+      "iPhone, iPad ja Mac",
+      "Yksi appi kaikille laitteillesi."
+    ],
+    [
+      "26 kieltä",
+      "Suomesta kreikkaan."
+    ]
+  ]
+}

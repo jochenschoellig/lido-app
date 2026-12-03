@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Votre piscine.\nEn main.",
+      "Qualité de l’eau, éclairage, pompe\net couverture – dans une seule app."
+    ],
+    "2-light": [
+      "Un éclairage\nmulticolore",
+      "Choisissez des scènes et créez vos couleurs."
+    ],
+    "3-temperature": [
+      "La bonne chaleur\ndu bout du doigt",
+      "Réglez la consigne –\nle chauffage fait le reste."
+    ],
+    "4-cover": [
+      "Une couverture\nen toute sécurité",
+      "Maintenir appuyé plutôt que toucher par erreur."
+    ],
+    "5-messages": [
+      "Des messages\nclairs",
+      "Pannes et avertissements expliqués simplement."
+    ],
+    "6-filter": [
+      "La filtration\nsous contrôle",
+      "Le programme en un coup d’œil,\nmarche ou arrêt au besoin."
+    ],
+    "7-local": [
+      "Sans cloud.\nSans compte.",
+      "Lido parle directement à votre régulateur."
+    ]
+  },
+  "cover_mac": "Maintenir appuyé plutôt que cliquer par erreur.",
+  "features": [
+    [
+      "Uniquement en local",
+      "Aucun serveur intermédiaire,\naucune donnée sur Internet."
+    ],
+    [
+      "Ni compte, ni abonnement",
+      "Ouvrir, trouver le régulateur, terminé."
+    ],
+    [
+      "Mot de passe dans le trousseau",
+      "Stocké en sécurité sur votre appareil."
+    ],
+    [
+      "Open source",
+      "Le code source est ouvert sur GitHub."
+    ],
+    [
+      "iPhone, iPad et Mac",
+      "Une app pour tous vos appareils."
+    ],
+    [
+      "26 langues",
+      "Du français au grec."
+    ]
+  ]
+}

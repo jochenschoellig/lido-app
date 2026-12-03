@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Piscina ta.\nÎn mâna ta.",
+      "Valorile apei, lumină, pompă și\nacoperire – totul într-o aplicație."
+    ],
+    "2-light": [
+      "Lumină\nîn orice culoare",
+      "Alege scene și creează-ți propriile culori."
+    ],
+    "3-temperature": [
+      "Căldură\ncu o atingere",
+      "Setează temperatura dorită –\nîncălzirea face restul."
+    ],
+    "4-cover": [
+      "Acoperire\nîn siguranță",
+      "Ține apăsat în loc să atingi din greșeală."
+    ],
+    "5-messages": [
+      "Mesaje\ncare se înțeleg",
+      "Defecțiuni și avertizări pe înțeles."
+    ],
+    "6-filter": [
+      "Pompa de filtrare\nsub control",
+      "Programul dintr-o privire,\npornită sau oprită la nevoie."
+    ],
+    "7-local": [
+      "Fără cloud.\nFără cont.",
+      "Lido vorbește direct cu controlerul tău."
+    ]
+  },
+  "cover_mac": "Ține apăsat în loc să faci clic din greșeală.",
+  "features": [
+    [
+      "Doar în rețeaua de acasă",
+      "Fără servere intermediare,\nfără date pe internet."
+    ],
+    [
+      "Fără cont, fără abonament",
+      "Deschizi, găsești controlerul, gata."
+    ],
+    [
+      "Parolă păstrată în siguranță",
+      "Stocată criptat pe dispozitivul tău."
+    ],
+    [
+      "Open source",
+      "Codul sursă este deschis pe GitHub."
+    ],
+    [
+      "iPhone, iPad și Mac",
+      "O aplicație pentru toate dispozitivele."
+    ],
+    [
+      "26 de limbi",
+      "De la română la greacă."
+    ]
+  ]
+}
