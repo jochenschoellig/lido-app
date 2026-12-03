@@ -69,13 +69,13 @@ for lang in ${LANGS:-$ALL_LANGS}; do
         # active (colored traffic lights, tinted glass). -ApplePersistenceIgnoreState: after being killed, the app
         # would otherwise restore "no window".
         for attempt in 1 2 3 4 5; do
-            eval "\"$MAC_APP\" -AppleLanguages \"($lang)\" -AppleLocale $(locale $lang) $COMMON $args \
+            eval "exec \"$MAC_APP\" -AppleLanguages \"($lang)\" -AppleLocale $(locale $lang) $COMMON $args \
                 -activate YES -windowSize 1180x1020 -ApplePersistenceIgnoreState YES" >/dev/null 2>&1 &
             pid=$!
             sleep 10
-            window=$(swift "$HELPER" id)
+            window=$(swift "$HELPER" id $pid)
             [ -n "$window" ] && screencapture -x -o -l "$window" "$OUT/mac-$lang-$scene.png" || true
-            kill $pid 2>/dev/null; sleep 2
+            kill $pid 2>/dev/null; wait $pid 2>/dev/null; sleep 1
             [ "$(swift "$HELPER" active "$OUT/mac-$lang-$scene.png" 2>/dev/null)" = active ] && break
         done
         echo "$OUT/mac-$lang-$scene.png"
