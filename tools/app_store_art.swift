@@ -21,14 +21,18 @@ struct Slide: Decodable {
     let layout: String?
     let callout: Callout?
 }
-struct Spec: Decodable { let width: Double; let height: Double; let icon: String?; let slides: [Slide] }
+struct Spec: Decodable { let width: Double; let height: Double; let icon: String?; let device: String?; let slides: [Slide] }
 
 let args = CommandLine.arguments
 let spec = try! JSONDecoder().decode(Spec.self, from: Data(contentsOf: URL(fileURLWithPath: args[1])))
 let outFolder = URL(fileURLWithPath: args[2])
 try? FileManager.default.createDirectory(at: outFolder, withIntermediateDirectories: true)
 let (W, H) = (spec.width, spec.height)
-let u = W / 1320 // all measures are designed for the 6.9" iPhone canvas
+/// "iphone" (default) or "ipad": the iPad is drawn large and runs off the bottom edge, because the dashboard
+/// leaves the lower part of its screen empty in portrait.
+let isPad = spec.device == "ipad"
+// All measures are designed for the 6.9" iPhone canvas; on the iPad text is relatively smaller (wider canvas).
+let u = isPad ? 1.25 : W / 1320
 
 func color(_ hex: UInt32, _ alpha: Double = 1) -> NSColor {
     NSColor(srgbRed: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255, alpha: alpha)
@@ -104,7 +108,7 @@ func shadow(_ alpha: Double, blur: Double, y: Double) {
 func phone(_ image: NSImage, x: Double, top: Double, width w: Double) -> NSRect {
     let h = w * image.size.height / image.size.width
     let screen = rect(x: x, top: top, w: w, h: h)
-    let radius = w * 0.125, border = 22 * u
+    let radius = w * (isPad ? 0.04 : 0.125), border = 22 * u
     NSGraphicsContext.saveGraphicsState()
     shadow(0.5, blur: 90 * u, y: 40 * u)
     ink.setFill()
@@ -146,7 +150,9 @@ func callout(_ image: NSImage, _ c: Callout, screen: NSRect) {
 
 /// A list of benefits with SF Symbols in glass rows, for slides without a screenshot.
 func features(_ items: [Feature], top start: Double) {
-    let rowHeight = 250 * u, gap = 36 * u, x = 90 * u, w = W - 180 * u
+    // Rows shrink if all of them would not fit above the bottom margin (the iPad canvas is relatively lower).
+    let gap = 36 * u, x = 90 * u, w = W - 180 * u
+    let rowHeight = min(250 * u, (H - start - 110 * u) / Double(items.count) - gap)
     var top = start
     for item in items {
         let row = rect(x: x, top: top, w: w, h: rowHeight)
@@ -210,11 +216,11 @@ for slide in spec.slides {
         features(items, top: top + 130 * u)
     } else if let path = slide.screenshot {
         guard let shot = NSImage(contentsOfFile: path) else { fatalError("missing \(path)") }
-        let phoneTop = max(top + 90 * u, 760 * u)
+        let phoneTop = max(top + 90 * u, (isPad ? 640 : 760) * u)
         // The hero phone may run off the bottom edge; all others fit with a margin below (user request).
         let bottomMargin = 110 * u, border = 22 * u
         let fitWidth = (H - phoneTop - bottomMargin - border) * shot.size.width / shot.size.height
-        let phoneWidth = slide.layout == "hero" ? 960 * u : min(960 * u, fitWidth)
+        let phoneWidth = isPad ? W - 2 * 130 * u : slide.layout == "hero" ? 960 * u : min(960 * u, fitWidth)
         let screen = phone(shot, x: (W - phoneWidth) / 2, top: phoneTop, width: phoneWidth)
         if let c = slide.callout { callout(shot, c, screen: screen) }
     }
