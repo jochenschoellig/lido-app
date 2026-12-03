@@ -347,6 +347,7 @@ extension View {
     func coverPopover(isPresented: Binding<Bool>) -> some View {
         popover(isPresented: isPresented, arrowEdge: .bottom) {
             CoverView { isPresented.wrappedValue = false }
+                .cardPopoverBackground()
         }
     }
     #endif

@@ -272,6 +272,7 @@ extension View {
     func lightPopover(isPresented: Binding<Bool>, initialDimmer: Int) -> some View {
         popover(isPresented: isPresented, arrowEdge: .bottom) {
             LightView(initialDimmer: initialDimmer) { isPresented.wrappedValue = false }
+                .cardPopoverBackground()
         }
     }
     #endif

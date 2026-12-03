@@ -132,6 +132,11 @@ struct DashboardView: View {
         .task {
             // Screenshots where XCUITest cannot tap (iPhone Duo outer display): open the temperature card on launch.
             let arguments = CommandLine.arguments
+            #if os(macOS)
+            // App Store screenshots: an active window (tinted glass, colored traffic lights). Activating later from
+            // outside would close the popover.
+            if arguments.contains("-activate") { NSApp.activate(ignoringOtherApps: true) }
+            #endif
             guard arguments.contains("-openTargetTemperature") || arguments.contains("-openLight")
                     || arguments.contains("-openCover") || arguments.contains("-openFilter") else { return }
             try? await Task.sleep(for: .seconds(1.5))
@@ -139,6 +144,12 @@ struct DashboardView: View {
             else if arguments.contains("-openCover") { showsCover = true }
             else if arguments.contains("-openFilter") { showsFilter = true }
             else { showsTargetTemperature = true }
+            #if os(macOS)
+            if arguments.contains("-activate") {
+                try? await Task.sleep(for: .seconds(1))
+                NSApp.activate(ignoringOtherApps: true)
+            }
+            #endif
         }
         #endif
         #if os(iOS)

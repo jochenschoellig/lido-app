@@ -28,11 +28,12 @@ let spec = try! JSONDecoder().decode(Spec.self, from: Data(contentsOf: URL(fileU
 let outFolder = URL(fileURLWithPath: args[2])
 try? FileManager.default.createDirectory(at: outFolder, withIntermediateDirectories: true)
 let (W, H) = (spec.width, spec.height)
-/// "iphone" (default) or "ipad": the iPad is drawn large and runs off the bottom edge, because the dashboard
-/// leaves the lower part of its screen empty in portrait.
-let isPad = spec.device == "ipad"
+/// "iphone" (default), "ipad" or "mac". The iPad is drawn large and runs off the bottom edge, because the dashboard
+/// leaves the lower part of its screen empty in portrait. The Mac (landscape canvas) shows the captured window
+/// below the text, without a bezel and without the icon; its benefits are laid out in two columns.
+let isPad = spec.device == "ipad", isMac = spec.device == "mac"
 // All measures are designed for the 6.9" iPhone canvas; on the iPad text is relatively smaller (wider canvas).
-let u = isPad ? 1.25 : W / 1320
+let u = isPad ? 1.25 : isMac ? 1.05 : W / 1320
 
 func color(_ hex: UInt32, _ alpha: Double = 1) -> NSColor {
     NSColor(srgbRed: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255, alpha: alpha)
@@ -82,9 +83,10 @@ func check(_ slide: String, _ what: String, _ string: String, lines: Int, allowe
 }
 
 func text(_ string: String, size: Double, weight: NSFont.Weight, color c: NSColor, top: Double, maxWidth: Double,
-          kern: Double = 0, lineHeight: Double = 1.05, slide: String = "", rule: (String, ClosedRange<Int>)? = nil) -> Double {
+          kern: Double = 0, lineHeight: Double = 1.05, slide: String = "", rule: (String, ClosedRange<Int>)? = nil,
+          left: Double? = nil, measureOnly: Bool = false) -> Double {
     let style = NSMutableParagraphStyle()
-    style.alignment = .center
+    style.alignment = left == nil ? .center : .left
     style.lineHeightMultiple = lineHeight
     style.lineBreakMode = .byWordWrapping
     let attributed = NSAttributedString(string: string, attributes: [
@@ -92,7 +94,8 @@ func text(_ string: String, size: Double, weight: NSFont.Weight, color c: NSColo
     ])
     if let (what, allowed) = rule { check(slide, what, string, lines: lineCount(attributed, maxWidth: maxWidth), allowed: allowed) }
     let bounds = attributed.boundingRect(with: NSSize(width: maxWidth, height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading])
-    attributed.draw(with: rect(x: (W - maxWidth) / 2, top: top, w: maxWidth, h: ceil(bounds.height)), options: [.usesLineFragmentOrigin, .usesFontLeading])
+    if measureOnly { return top + ceil(bounds.height) }
+    attributed.draw(with: rect(x: left ?? (W - maxWidth) / 2, top: top, w: maxWidth, h: ceil(bounds.height)), options: [.usesLineFragmentOrigin, .usesFontLeading])
     return top + ceil(bounds.height)
 }
 
@@ -126,6 +129,47 @@ func phone(_ image: NSImage, x: Double, top: Double, width w: Double) -> NSRect 
     return screen
 }
 
+/// The Mac window as captured (rounded corners, transparent outside), with a shadow, at the right edge and
+/// vertically centered. Returns its left edge.
+func window(_ image: NSImage) -> Double {
+    let h = H - 2 * 150 * u, w = h * image.size.width / image.size.height
+    let x = W - 110 * u - w
+    NSGraphicsContext.saveGraphicsState()
+    shadow(0.55, blur: 80 * u, y: 30 * u)
+    image.draw(in: rect(x: x, top: (H - h) / 2, w: w, h: h))
+    NSGraphicsContext.restoreGraphicsState()
+    return x
+}
+
+/// Mac slides with a window: icon (hero only), headline and subline left-aligned in the column left of the
+/// window, vertically centered.
+func macSide(_ slide: Slide, _ shot: NSImage) {
+    let windowX = window(shot)
+    let left = 120 * u, width = windowX - left - 90 * u
+    let iconSize = 200 * u, hasIcon = slide.layout == "hero"
+    func layout(draw: Bool, from top: Double) -> Double {
+        var y = top
+        if hasIcon, let iconPath = spec.icon, let icon = NSImage(contentsOfFile: iconPath) {
+            if draw {
+                NSGraphicsContext.saveGraphicsState()
+                shadow(0.4, blur: 50 * u, y: 20 * u)
+                icon.draw(in: rect(x: left - 12 * u, top: y, w: iconSize, h: iconSize))
+                NSGraphicsContext.restoreGraphicsState()
+            }
+            y += iconSize + 50 * u
+        }
+        y = text(slide.headline, size: 94 * u, weight: .bold, color: .white, top: y, maxWidth: width, kern: -2 * u,
+                 lineHeight: 0.98, slide: slide.name, rule: ("headline", 2...2), left: left, measureOnly: !draw)
+        if let subline = slide.subline {
+            y = text(subline, size: 46 * u, weight: .medium, color: color(0xCFE3F7), top: y + 34 * u, maxWidth: width,
+                     lineHeight: 1.12, slide: slide.name, rule: ("subline", 1...2), left: left, measureOnly: !draw)
+        }
+        return y
+    }
+    let height = layout(draw: false, from: 0)
+    _ = layout(draw: true, from: (H - height) / 2)
+}
+
 /// An enlarged piece of the screenshot that floats above the phone.
 func callout(_ image: NSImage, _ c: Callout, screen: NSRect) {
     let cw = c.crop[2] * screen.width * c.scale, ch = c.crop[3] * screen.height * c.scale
@@ -151,10 +195,12 @@ func callout(_ image: NSImage, _ c: Callout, screen: NSRect) {
 /// A list of benefits with SF Symbols in glass rows, for slides without a screenshot.
 func features(_ items: [Feature], top start: Double) {
     // Rows shrink if all of them would not fit above the bottom margin (the iPad canvas is relatively lower).
-    let gap = 36 * u, x = 90 * u, w = W - 180 * u
-    let rowHeight = min(250 * u, (H - start - 110 * u) / Double(items.count) - gap)
-    var top = start
-    for item in items {
+    let columns = isMac ? 2 : 1, rows = (items.count + columns - 1) / columns
+    let gap = 36 * u, margin = (isMac ? 200 : 90) * u
+    let w = (W - 2 * margin - Double(columns - 1) * gap) / Double(columns)
+    let rowHeight = min(250 * u, (H - start - 110 * u) / Double(rows) - gap)
+    for (index, item) in items.enumerated() {
+        let x = margin + Double(index % columns) * (w + gap), top = start + Double(index / columns) * (rowHeight + gap)
         let row = rect(x: x, top: top, w: w, h: rowHeight)
         NSGraphicsContext.saveGraphicsState()
         shadow(0.3, blur: 50 * u, y: 20 * u)
@@ -183,7 +229,6 @@ func features(_ items: [Feature], top start: Double) {
         let textTop = top + (rowHeight - th - dh - 10 * u) / 2
         title.draw(with: rect(x: textX, top: textTop, w: textW, h: th), options: [.usesLineFragmentOrigin])
         detail.draw(with: rect(x: textX, top: textTop + th + 10 * u, w: textW, h: dh), options: [.usesLineFragmentOrigin])
-        top += rowHeight + gap
     }
 }
 
@@ -198,13 +243,23 @@ for slide in spec.slides {
     background()
 
     var top = 190 * u
-    if slide.layout == "hero", let iconPath = spec.icon, let icon = NSImage(contentsOfFile: iconPath) {
+    if isMac { top = 120 * u }
+    if slide.layout == "hero", !isMac, let iconPath = spec.icon, let icon = NSImage(contentsOfFile: iconPath) {
         let size = 230 * u
         NSGraphicsContext.saveGraphicsState()
         shadow(0.4, blur: 50 * u, y: 20 * u)
         icon.draw(in: rect(x: (W - size) / 2, top: 150 * u, w: size, h: size))
         NSGraphicsContext.restoreGraphicsState()
         top = 150 * u + size + 50 * u
+    }
+    if isMac, slide.features == nil, let path = slide.screenshot {
+        guard let shot = NSImage(contentsOfFile: path) else { fatalError("missing \(path)") }
+        macSide(slide, shot)
+        NSGraphicsContext.restoreGraphicsState()
+        let url = outFolder.appendingPathComponent("\(slide.name).png")
+        try! NSBitmapImageRep(cgImage: cg.makeImage()!).representation(using: .png, properties: [:])!.write(to: url)
+        print(url.path)
+        continue
     }
     top = text(slide.headline, size: 118 * u, weight: .bold, color: .white, top: top, maxWidth: W - 140 * u, kern: -2 * u, lineHeight: 0.98,
                slide: slide.name, rule: ("headline", 2...2))

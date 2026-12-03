@@ -24,6 +24,14 @@ extension View {
             .padding([.horizontal, .bottom], LidoStyle.cardPadding)
     }
 
+    #if os(macOS)
+    /// Mac popovers: slightly navy like the cards on iOS, so a bright tile behind does not shine through and wash
+    /// out the text (filter pump tile under the temperature popover, 2026-12-03).
+    func cardPopoverBackground() -> some View {
+        background(LidoStyle.navy.opacity(0.55))
+    }
+    #endif
+
     /// The bottom row of a card, always `cardControlHeight` high, also when it is empty.
     func cardControlRow() -> some View {
         frame(maxWidth: .infinity)

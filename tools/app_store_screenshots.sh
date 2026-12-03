@@ -1,9 +1,10 @@
 #!/bin/sh
-# Raw App Store screenshots from the demo data: iPhone 6.9" and iPad 13", German and English.
-# Usage: [KINDS="iphone ipad"] [LANGS="de en"] sh tools/app_store_screenshots.sh [output folder]
+# Raw App Store screenshots from the demo data: iPhone 6.9", iPad 13" and Mac, German and English.
+# Usage: [KINDS="iphone ipad mac"] [LANGS="de en"] sh tools/app_store_screenshots.sh [output folder]
 # (default build/appstore/raw)
 # Debug-only launch arguments hide the demo footer and pick the light scene.
-# Needs a Debug build for the simulator in build/DerivedData.noindex.
+# Needs Debug builds for the simulator and the Mac in build/DerivedData.noindex. The Mac needs the screen recording
+# permission for the terminal; the window opens at 1180 x 1020 pt, so the popovers fit inside.
 set -eu
 cd "$(dirname "$0")/.."
 OUT="${1:-build/appstore/raw}"
@@ -44,4 +45,26 @@ for entry in "iphone:iPhone 18 Pro Max" "ipad:iPad Pro 13-inch (M5)"; do
     done
     xcrun simctl terminate "$id" "$BUNDLE" 2>/dev/null || true
     xcrun simctl shutdown "$id"
+done
+
+case " ${KINDS:-iphone ipad mac} " in *" mac "*) ;; *) exit 0 ;; esac
+MAC_APP=build/DerivedData.noindex/Build/Products/Debug/Lido.app/Contents/MacOS/Lido
+HELPER=tools/appstore/mac_window.swift
+for lang in ${LANGS:-de en}; do
+    echo "$SCENES" | grep -v welcome | while IFS='|' read -r scene args; do
+        # The app activates itself (-activate, Debug only); that sometimes fails, so retry until the window is
+        # active (colored traffic lights, tinted glass). -ApplePersistenceIgnoreState: after being killed, the app
+        # would otherwise restore "no window".
+        for attempt in 1 2 3 4 5; do
+            eval "\"$MAC_APP\" -AppleLanguages \"($lang)\" -AppleLocale $([ $lang = de ] && echo de_DE || echo en_GB) $COMMON $args \
+                -activate YES -windowSize 1180x1020 -ApplePersistenceIgnoreState YES" >/dev/null 2>&1 &
+            pid=$!
+            sleep 10
+            window=$(swift "$HELPER" id)
+            [ -n "$window" ] && screencapture -x -o -l "$window" "$OUT/mac-$lang-$scene.png"
+            kill $pid 2>/dev/null; sleep 2
+            [ "$(swift "$HELPER" active "$OUT/mac-$lang-$scene.png" 2>/dev/null)" = active ] && break
+        done
+        echo "$OUT/mac-$lang-$scene.png"
+    done
 done
