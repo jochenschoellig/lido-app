@@ -1,7 +1,7 @@
-// Uploads the App Store texts from tools/appstore/metadata/<lang>.json: the subtitle (and the support and privacy
+// Uploads the App Store texts from tools/appstore/metadata/<lang>.json: name and subtitle (and the support and privacy
 // URLs) to the app information, description, keywords and promotional text to the iOS and macOS versions in
 // preparation. Same languages and locales as tools/asc/upload_screenshots.swift; missing localizations are created.
-// The English name "Lido – Pool Control" also goes to en-GB. Needs ~/.appstoreconnect/lido.env and the key.
+// The app name too, per language. Needs ~/.appstoreconnect/lido.env and the key.
 // Usage: swift tools/asc/upload_metadata.swift [lang …]   (default: all)
 import CryptoKit
 import Foundation
@@ -101,10 +101,10 @@ for (lang, ascLocales) in locales where wanted.isEmpty || wanted.contains(lang) 
           let text = (try? JSONSerialization.jsonObject(with: data)) as? [String: String] else { fail("Cannot read \(file)") }
     let anchor = lang == "de" ? "#deutsch" : ""
     for locale in ascLocales {
-        var infoAttributes: JSON = ["subtitle": text["subtitle"]!, "privacyPolicyUrl": "\(website)/privacy/\(anchor)"]
-        if lang == "en" { infoAttributes["name"] = "Lido – Pool Control" }
+        let infoAttributes: JSON = ["name": text["name"]!, "subtitle": text["subtitle"]!,
+                                    "privacyPolicyUrl": "\(website)/privacy/\(anchor)"]
         let infoLocalization = await localization("/v1/appInfos/\(id(info))/appInfoLocalizations", "appInfoLocalizations",
-                                                  ("appInfo", id(info)), locale, ["name": "Lido – Pool Control"])
+                                                  ("appInfo", id(info)), locale, ["name": text["name"]!])
         await api("PATCH", "/v1/appInfoLocalizations/\(infoLocalization)", ["data": [
             "type": "appInfoLocalizations", "id": infoLocalization, "attributes": infoAttributes]])
         for version in versions {
