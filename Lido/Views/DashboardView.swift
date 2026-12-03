@@ -3,6 +3,13 @@ import OspaKit
 
 /// Main screen: status summary (filter, refill, heating, messages), messages banner and tiles for water and controls.
 struct DashboardView: View {
+    /// Debug only: `-hideFooter YES` hides the footer ("Demodaten") for App Store screenshots.
+    #if DEBUG
+    private static let hidesFooter = UserDefaults.standard.bool(forKey: "hideFooter")
+    #else
+    private static let hidesFooter = false
+    #endif
+
     @Environment(PoolStore.self) private var store
     @State private var showsSettings = false
     @State private var showsTargetTemperature = false
@@ -54,7 +61,7 @@ struct DashboardView: View {
                         ConnectionPlaceholder(connection: store.connection)
                     }
                     // While connected the tiles say enough (user request): no footer.
-                    if store.connection != .connected {
+                    if store.connection != .connected, !Self.hidesFooter {
                         ConnectionFooter(connection: store.connection, lastUpdate: store.lastUpdate)
                     }
                 }

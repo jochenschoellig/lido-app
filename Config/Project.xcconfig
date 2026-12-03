@@ -4,10 +4,14 @@
 // Local.xcconfig (ignored by git) and enter your own team ID from developer.apple.com › Membership.
 DEVELOPMENT_TEAM =
 
-// App variant. "Lido" by default; tools/install_mac_alpha.sh overrides these three for "Lido Alpha", the Mac build
-// with the latest changes for testing next to the TestFlight version (own bundle ID, settings and icon).
+// App variant. "Lido" by default. The scripts override these:
+// - tools/install_mac_alpha.sh and install_iphone_alpha.sh: "Lido Alpha" for direct installs with the latest changes
+//   (own bundle ID, settings and icon AppIconAlpha), next to the TestFlight version.
+// - tools/upload_release.sh: icon AppIconBeta for TestFlight; with --app-store the plain AppIcon and the build
+//   number suffix ".1", because the App Store build is a separate upload of the same commit.
 LIDO_BUNDLE_ID = com.incentivests.lido
 LIDO_DISPLAY_NAME = Lido
 LIDO_APP_ICON = AppIcon
+LIDO_BUILD_SUFFIX =
 
 #include? "Local.xcconfig"

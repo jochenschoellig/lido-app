@@ -35,11 +35,17 @@ final class PoolStore {
         }
 
         var state: PoolState {
-            switch self {
+            var state: PoolState = switch self {
             case .winter: .sampleWinter
             case .summer: .sampleSummer
             case .messages: .sampleWithMessages
             }
+            #if DEBUG
+            // App Store screenshots: `-demoLightScene <n>` selects a light scene (1-based like the controller).
+            let scene = UserDefaults.standard.integer(forKey: "demoLightScene")
+            if scene > 0 { state.apply(OspaCommand.selectLightScene(scene).simulatedReply(in: state)) }
+            #endif
+            return state
         }
     }
 
