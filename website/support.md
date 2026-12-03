@@ -5,12 +5,14 @@ permalink: /support/
 
 # Support
 
-*Last updated: 1 December 2026* · [Deutsch](#deutsch)
+*Last updated: 3 December 2026* · [Deutsch](#deutsch)
 
 Lido is an unofficial app for pools with an Ospa CompactControl Web S, for iPhone, iPad and Mac. It is not
 affiliated with Ospa: for questions about the controller itself, please contact your pool builder or Ospa.
 
 ## Getting started
+
+Lido is in public beta: [join it on TestFlight](https://testflight.apple.com/join/v3J7WR2r) for iPhone, iPad and Mac.
 
 1. Make sure your iPhone, iPad or Mac is in the **same local network** as the controller. Your device can use Wi‑Fi
    while the controller is connected by cable.
@@ -84,12 +86,14 @@ is in the water. The app is provided “as is”, without warranty.
 
 # Hilfe
 
-*Stand: 1. Dezember 2026*
+*Stand: 3. Dezember 2026*
 
 Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S, für iPhone, iPad und Mac. Sie gehört nicht zu
 Ospa: Fragen zur Steuerung selbst beantworten dein Poolbauer oder Ospa.
 
 ## Erste Schritte
+
+Lido ist in der öffentlichen Beta: [über TestFlight mitmachen](https://testflight.apple.com/join/v3J7WR2r), für iPhone, iPad und Mac.
 
 1. Dein iPhone, iPad oder Mac muss im **selben lokalen Netzwerk** sein wie die Steuerung. Dein Gerät kann dabei im
    WLAN sein, während die Steuerung per Kabel angeschlossen ist.

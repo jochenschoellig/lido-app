@@ -141,8 +141,8 @@ All screenshots use the built‑in demo data.
 
 ### Install
 
-> [!NOTE]
-> **TestFlight and the App Store are coming.** Until then, the app can be built from source with Xcode.
+**[Join the beta on TestFlight](https://testflight.apple.com/join/v3J7WR2r)** for iPhone, iPad and Mac. Open the link on your device; it installs
+[TestFlight](https://apps.apple.com/app/testflight/id899247664) first if needed. The App Store release follows.
 
 <details>
 <summary><b>Build from source</b></summary>
@@ -252,7 +252,8 @@ Ukrainian, Russian, Estonian, Latvian, Lithuanian and Greek.
 
 **Next**
 
-- [ ] TestFlight beta and App Store release
+- [x] Public beta on TestFlight
+- [ ] App Store release
 - [ ] Widgets for the Home Screen and Lock Screen
 - [ ] Control Center, Siri and Shortcuts, Action button (never for the cover)
 - [ ] Access from outside the home network, for example over a VPN, with the cover locked while away
