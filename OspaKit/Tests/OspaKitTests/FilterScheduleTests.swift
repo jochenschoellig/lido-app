@@ -34,6 +34,24 @@ import Testing
         #expect(captured.status(at: date(25, 21, 46), calendar: calendar) == .nextStart(date(26, 12)))
     }
 
+    @Test func weekdayBitsStartWithMondayInBitSeven() {
+        let monday = FilterSchedule.Window(start: 46800, end: 86400, weekdayMask: 128)
+        let friday = FilterSchedule.Window(start: 3600, end: 7200, weekdayMask: 8)
+        #expect((1...7).filter { monday.applies(onISOWeekday: $0) } == [1])
+        #expect((1...7).filter { friday.applies(onISOWeekday: $0) } == [5])
+        let everyDay = FilterSchedule.Window(start: 0, end: 3600, weekdayMask: 254)
+        #expect((1...7).allSatisfy { everyDay.applies(onISOWeekday: $0) })
+    }
+
+    /// Single-day windows set on the controller's display on 2026-12-03: Monday 13:00-24:00, Friday 01:00-02:00.
+    @Test func singleDayWindowsFindTheRightDay() {
+        let program = FilterSchedule(raw: [43200, 57600, 254, 46800, 86400, 128, 3600, 7200, 8, 2])!
+        // Thursday 26 November, 21:00: the next start is Friday 01:00, not a daily window.
+        #expect(program.status(at: date(26, 21), calendar: calendar) == .nextStart(date(27, 1)))
+        // Monday 23 November, 17:00: the Monday window runs until midnight.
+        #expect(program.status(at: date(23, 17), calendar: calendar) == .runningUntil(date(24, 0)))
+    }
+
     @Test func noEnabledWindowMeansNoProgram() {
         let empty = FilterSchedule(raw: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2])!
         #expect(empty.status(at: date(25, 12), calendar: calendar) == .noProgram)
