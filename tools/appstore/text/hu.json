@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "A medencéd.\nA kezedben.",
+      "Vízértékek, világítás, szivattyú és\ntakaró – mind egy appban."
+    ],
+    "2-light": [
+      "Fény\nminden színben",
+      "Válassz jeleneteket, keverd ki a saját színeidet."
+    ],
+    "3-temperature": [
+      "Kellemes meleg\negy érintéssel",
+      "Állítsd be a kívánt hőmérsékletet –\na fűtés elvégzi a többit."
+    ],
+    "4-cover": [
+      "Medencetakaró\nbiztonságosan",
+      "Nyomva tartás véletlen érintés helyett."
+    ],
+    "5-messages": [
+      "Érthető\nüzenetek",
+      "Hibák és figyelmeztetések világosan."
+    ],
+    "6-filter": [
+      "Szűrőszivattyú\nkézben tartva",
+      "Az időprogram egy pillantással,\nszükség esetén be- vagy kikapcsolva."
+    ],
+    "7-local": [
+      "Nincs felhő.\nNincs fiók.",
+      "A Lido közvetlenül a vezérlőddel beszél."
+    ]
+  },
+  "cover_mac": "Nyomva tartás véletlen kattintás helyett.",
+  "features": [
+    [
+      "Csak az otthoni hálózaton",
+      "Nincs köztes szerver,\nnincs adat az interneten."
+    ],
+    [
+      "Nincs fiók, nincs előfizetés",
+      "Megnyitás, vezérlő megkeresése, kész."
+    ],
+    [
+      "Jelszó a kulcskarikán",
+      "Biztonságosan tárolva az eszközödön."
+    ],
+    [
+      "Nyílt forráskód",
+      "A forráskód nyitott a GitHubon."
+    ],
+    [
+      "iPhone, iPad és Mac",
+      "Egy app minden eszközödre."
+    ],
+    [
+      "26 nyelv",
+      "A magyartól a görögig."
+    ]
+  ]
+}

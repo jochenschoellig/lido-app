@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Sinu bassein.\nSinu käes.",
+      "Veenäidud, valgus, pump ja\nbasseinikate – kõik ühes äpis."
+    ],
+    "2-light": [
+      "Valgus\nigas värvis",
+      "Vali stseene ja sega oma värve."
+    ],
+    "3-temperature": [
+      "Soojus\nühe puudutusega",
+      "Määra soovitud temperatuur –\nküte teeb ülejäänu."
+    ],
+    "4-cover": [
+      "Basseinikate\nturvaliselt",
+      "Hoia all, mitte ei puuduta kogemata."
+    ],
+    "5-messages": [
+      "Arusaadavad\nteated",
+      "Rikked ja hoiatused selgelt öeldud."
+    ],
+    "6-filter": [
+      "Filtripump\nkontrolli all",
+      "Ajakava ühe pilguga,\nvajadusel sisse või välja."
+    ],
+    "7-local": [
+      "Pilveta.\nKontota.",
+      "Lido suhtleb otse sinu juhtseadmega."
+    ]
+  },
+  "cover_mac": "Hoia all, mitte ei klõpsa kogemata.",
+  "features": [
+    [
+      "Ainult koduvõrgus",
+      "Vahel pole servereid,\nandmeid pole internetis."
+    ],
+    [
+      "Kontot ega tellimust pole",
+      "Ava, leia juhtseade, valmis."
+    ],
+    [
+      "Parool turvaliselt hoitud",
+      "Krüpteeritult sinu seadmes."
+    ],
+    [
+      "Avatud lähtekood",
+      "Lähtekood on avatud GitHubis."
+    ],
+    [
+      "iPhone, iPad ja Mac",
+      "Üks äpp kõigile sinu seadmetele."
+    ],
+    [
+      "26 keelt",
+      "Eesti keelest kreeka keeleni."
+    ]
+  ]
+}

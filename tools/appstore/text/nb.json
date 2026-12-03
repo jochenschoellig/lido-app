@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Bassenget ditt.\nI hånden din.",
+      "Vannverdier, lys, pumpe og\nbassengdekke – alt i én app."
+    ],
+    "2-light": [
+      "Lys i\nalle farger",
+      "Velg scener og bland dine egne farger."
+    ],
+    "3-temperature": [
+      "Varme med\nett trykk",
+      "Still inn ønsket temperatur –\nvarmen gjør resten."
+    ],
+    "4-cover": [
+      "Bassengdekke\nmed sikkerhet",
+      "Hold inne i stedet for å trykke ved et uhell."
+    ],
+    "5-messages": [
+      "Meldinger\ndu forstår",
+      "Feil og advarsler i klare ord."
+    ],
+    "6-filter": [
+      "Filterpumpen\nunder kontroll",
+      "Programmet med ett blikk,\npå eller av ved behov."
+    ],
+    "7-local": [
+      "Ingen sky.\nIngen konto.",
+      "Lido snakker direkte med styringen din."
+    ]
+  },
+  "cover_mac": "Hold inne i stedet for å klikke ved et uhell.",
+  "features": [
+    [
+      "Bare på hjemmenettet",
+      "Ingen servere imellom,\ningen data på internett."
+    ],
+    [
+      "Ingen konto, intet abonnement",
+      "Åpne, finn styringen, ferdig."
+    ],
+    [
+      "Passord i nøkkelringen",
+      "Lagret trygt på enheten din."
+    ],
+    [
+      "Åpen kildekode",
+      "Kildekoden er åpen på GitHub."
+    ],
+    [
+      "iPhone, iPad og Mac",
+      "Én app for alle enhetene dine."
+    ],
+    [
+      "26 språk",
+      "Fra norsk til gresk."
+    ]
+  ]
+}

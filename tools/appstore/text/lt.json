@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Tavo baseinas.\nTavo rankoje.",
+      "Vandens rodikliai, šviesa, siurblys\nir danga – viskas vienoje programėlėje."
+    ],
+    "2-light": [
+      "Šviesa\nbet kokia spalva",
+      "Rinkis scenas ir maišyk savo spalvas."
+    ],
+    "3-temperature": [
+      "Šiluma\nvienu prisilietimu",
+      "Nustatyk norimą temperatūrą –\nšildymas padarys likusį darbą."
+    ],
+    "4-cover": [
+      "Baseino danga\nsaugiai",
+      "Laikyk nuspaudęs, užuot netyčia palietęs."
+    ],
+    "5-messages": [
+      "Suprantami\npranešimai",
+      "Gedimai ir įspėjimai aiškiais žodžiais."
+    ],
+    "6-filter": [
+      "Filtravimo siurblys\nvaldomas",
+      "Grafikas vienu žvilgsniu,\nįjungti ar išjungti prireikus."
+    ],
+    "7-local": [
+      "Be debesies.\nBe paskyros.",
+      "Lido bendrauja tiesiai su tavo valdikliu."
+    ]
+  },
+  "cover_mac": "Laikyk nuspaudęs, užuot netyčia spustelėjęs.",
+  "features": [
+    [
+      "Tik namų tinkle",
+      "Jokių serverių tarp,\njokių duomenų internete."
+    ],
+    [
+      "Be paskyros ir prenumeratos",
+      "Atidaryk, rask valdiklį, baigta."
+    ],
+    [
+      "Slaptažodis saugiai laikomas",
+      "Šifruotas tavo įrenginyje."
+    ],
+    [
+      "Atvirasis kodas",
+      "Išeities kodas atviras GitHub."
+    ],
+    [
+      "iPhone, iPad ir Mac",
+      "Viena programėlė visiems įrenginiams."
+    ],
+    [
+      "26 kalbos",
+      "Nuo lietuvių iki graikų."
+    ]
+  ]
+}

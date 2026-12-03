@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "Din pool.\nI din hand.",
+      "Vattenvärden, belysning, pump och\ntäckning – allt i en app."
+    ],
+    "2-light": [
+      "Ljus i\nalla färger",
+      "Välj scener och blanda egna färger."
+    ],
+    "3-temperature": [
+      "Värme med\nett tryck",
+      "Ställ in önskad temperatur –\nvärmen sköter resten."
+    ],
+    "4-cover": [
+      "Täckning\nmed säkerhet",
+      "Håll ned i stället för att trycka av misstag."
+    ],
+    "5-messages": [
+      "Meddelanden\nsom går att förstå",
+      "Fel och varningar med tydliga ord."
+    ],
+    "6-filter": [
+      "Filterpumpen\nunder kontroll",
+      "Schemat i en blick,\npå eller av vid behov."
+    ],
+    "7-local": [
+      "Inget moln.\nInget konto.",
+      "Lido pratar direkt med din styrenhet."
+    ]
+  },
+  "cover_mac": "Håll ned i stället för att klicka av misstag.",
+  "features": [
+    [
+      "Bara i hemnätverket",
+      "Inga servrar emellan,\ningen data på internet."
+    ],
+    [
+      "Inget konto, ingen prenumeration",
+      "Öppna, hitta styrenheten, klart."
+    ],
+    [
+      "Lösenord i nyckelringen",
+      "Sparat säkert på din enhet."
+    ],
+    [
+      "Öppen källkod",
+      "Källkoden är öppen på GitHub."
+    ],
+    [
+      "iPhone, iPad och Mac",
+      "En app för alla dina enheter."
+    ],
+    [
+      "26 språk",
+      "Från svenska till grekiska."
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slides": {
+    "1-hero": ["Dein Pool.\nIn deiner Hand.", "Wasserwerte, Licht, Pumpe und\nAbdeckung – alles in einer App."],
+    "2-light": ["Licht in\njeder Farbe", "Szenen wählen und eigene Farben mischen."],
+    "3-temperature": ["Wohlfühlwärme\nper Fingertipp", "Solltemperatur einstellen –\ndie Heizung erledigt den Rest."],
+    "4-cover": ["Abdeckung\nmit Sicherheit", "Gedrückt halten statt versehentlich tippen."],
+    "5-messages": ["Meldungen, die\nman versteht", "Störungen und Warnungen in klaren Worten."],
+    "6-filter": ["Filterpumpe\nim Griff", "Zeitprogramm im Blick,\nbei Bedarf an oder aus."],
+    "7-local": ["Ohne Cloud.\nOhne Konto.", "Lido spricht direkt mit deiner Steuerung."]
+  },
+  "cover_mac": "Gedrückt halten statt versehentlich klicken.",
+  "features": [
+    ["Nur im Heimnetz", "Keine Server dazwischen,\nkeine Daten im Internet."],
+    ["Kein Konto, kein Abo", "Öffnen, Steuerung finden, fertig."],
+    ["Passwort in der Keychain", "Sicher auf deinem Gerät gespeichert."],
+    ["Open Source", "Der Quellcode ist offen auf GitHub."],
+    ["iPhone, iPad und Mac", "Eine App für alle deine Geräte."],
+    ["26 Sprachen", "Von Deutsch bis Griechisch."]
+  ]
+}

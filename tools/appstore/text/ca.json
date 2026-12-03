@@ -1,0 +1,59 @@
+{
+  "slides": {
+    "1-hero": [
+      "La teva piscina.\nA la teva mà.",
+      "Valors de l’aigua, llum, bomba i\ncoberta, tot en una app."
+    ],
+    "2-light": [
+      "Llum de\ntots els colors",
+      "Tria escenes i barreja els teus colors."
+    ],
+    "3-temperature": [
+      "Escalfor amb\nun toc",
+      "Ajusta la temperatura desitjada:\nla calefacció fa la resta."
+    ],
+    "4-cover": [
+      "Coberta\namb seguretat",
+      "Mantenir premut en lloc de tocar per error."
+    ],
+    "5-messages": [
+      "Missatges que\ns’entenen",
+      "Avaries i avisos en paraules clares."
+    ],
+    "6-filter": [
+      "La bomba\nsota control",
+      "El programa d’un cop d’ull,\nengegada o aturada quan cal."
+    ],
+    "7-local": [
+      "Sense núvol.\nSense compte.",
+      "Lido parla directament amb el teu controlador."
+    ]
+  },
+  "cover_mac": "Mantenir premut en lloc de fer clic per error.",
+  "features": [
+    [
+      "Només a la xarxa local",
+      "Sense servidors pel mig,\nsense dades a internet."
+    ],
+    [
+      "Sense compte ni subscripció",
+      "Obrir, trobar el controlador, fet."
+    ],
+    [
+      "Contrasenya al clauer",
+      "Desada de manera segura al dispositiu."
+    ],
+    [
+      "Codi obert",
+      "El codi font és obert a GitHub."
+    ],
+    [
+      "iPhone, iPad i Mac",
+      "Una app per a tots els teus dispositius."
+    ],
+    [
+      "26 idiomes",
+      "Del català al grec."
+    ]
+  ]
+}

@@ -26,7 +26,7 @@ struct Spec: Decodable { let width: Double; let height: Double; let icon: String
 let args = CommandLine.arguments
 let spec = try! JSONDecoder().decode(Spec.self, from: Data(contentsOf: URL(fileURLWithPath: args[1])))
 let outFolder = URL(fileURLWithPath: args[2])
-try? FileManager.default.createDirectory(at: outFolder, withIntermediateDirectories: true)
+if args[2] != "--check" { try? FileManager.default.createDirectory(at: outFolder, withIntermediateDirectories: true) }
 let (W, H) = (spec.width, spec.height)
 /// "iphone" (default), "ipad" or "mac". The iPad is drawn large and runs off the bottom edge, because the dashboard
 /// leaves the lower part of its screen empty in portrait. The Mac (landscape canvas) shows the captured window
@@ -82,6 +82,47 @@ func check(_ slide: String, _ what: String, _ string: String, lines: Int, allowe
     exit(1)
 }
 
+func lines(_ string: String, size: Double, weight: NSFont.Weight, kern: Double, maxWidth: Double) -> Int {
+    lineCount(NSAttributedString(string: string, attributes: [.font: NSFont.systemFont(ofSize: size, weight: weight), .kern: kern]),
+              maxWidth: maxWidth)
+}
+
+/// Text sizes shrink per language, equally on all slides, until every headline fits in two lines and every subline
+/// in at most two (long words in some languages); never below 70 %.
+var headlineFit = 1.0, sublineFit = 1.0
+func fail(_ message: String) -> Never {
+    FileHandle.standardError.write(Data("\(CommandLine.arguments[1]): \(message)\n".utf8))
+    exit(1)
+}
+
+func fitTextSizes() {
+    // All Mac windows have the same size; without screenshots (--check) the window's aspect ratio is assumed.
+    let macShot = spec.slides.compactMap { $0.screenshot }.first.flatMap { NSImage(contentsOfFile: $0) }
+        ?? NSImage(size: NSSize(width: 2360, height: 2040))
+    func widths(_ slide: Slide) -> (headline: Double, subline: Double, headlineSize: Double, sublineSize: Double) {
+        if isMac, slide.features == nil, slide.screenshot != nil {
+            let w = macColumnWidth(macShot)
+            return (w, w, 94 * u, 46 * u)
+        }
+        return (W - 140 * u, W - 200 * u, 118 * u, 50 * u)
+    }
+    func fits(_ f: Double, headline: Bool) -> Bool {
+        spec.slides.allSatisfy { slide in
+            let m = widths(slide)
+            if headline {
+                return lines(slide.headline, size: m.headlineSize * f, weight: .bold, kern: -2 * u, maxWidth: m.headline) == 2
+            }
+            guard let subline = slide.subline else { return true }
+            return lines(subline, size: m.sublineSize * f, weight: .medium, kern: 0, maxWidth: m.subline) <= 2
+        }
+    }
+    let steps = Array(stride(from: 1.0, through: 0.7, by: -0.02))
+    guard let h = steps.first(where: { fits($0, headline: true) }) else { fail("headlines do not fit in two lines at 70 %") }
+    guard let s = steps.first(where: { fits($0, headline: false) }) else { fail("sublines do not fit in two lines at 70 %") }
+    (headlineFit, sublineFit) = (h, s)
+    if headlineFit < 1 || sublineFit < 1 { print("text sizes: headline \(headlineFit), subline \(sublineFit)") }
+}
+
 func text(_ string: String, size: Double, weight: NSFont.Weight, color c: NSColor, top: Double, maxWidth: Double,
           kern: Double = 0, lineHeight: Double = 1.05, slide: String = "", rule: (String, ClosedRange<Int>)? = nil,
           left: Double? = nil, measureOnly: Bool = false) -> Double {
@@ -126,14 +167,24 @@ func phone(_ image: NSImage, x: Double, top: Double, width w: Double) -> NSRect 
     NSBezierPath(roundedRect: screen, xRadius: radius, yRadius: radius).addClip()
     image.draw(in: screen)
     NSGraphicsContext.restoreGraphicsState()
+    // The Dynamic Island on every iPhone, like on the real device; the simulator captures it only sometimes.
+    if !isPad {
+        let island = rect(x: screen.midX - screen.width * 0.1085, top: H - screen.maxY + screen.height * 0.0143,
+                          w: screen.width * 0.217, h: screen.height * 0.0390)
+        ink.setFill()
+        NSBezierPath(roundedRect: island, xRadius: island.height / 2, yRadius: island.height / 2).fill()
+    }
     return screen
 }
 
 /// The Mac window as captured (rounded corners, transparent outside), with a shadow, at the right edge and
 /// vertically centered. Returns its left edge.
+func windowX(_ image: NSImage) -> Double { W - 110 * u - (H - 2 * 150 * u) * image.size.width / image.size.height }
+func macColumnWidth(_ image: NSImage) -> Double { windowX(image) - 120 * u - 90 * u }
+
 func window(_ image: NSImage) -> Double {
     let h = H - 2 * 150 * u, w = h * image.size.width / image.size.height
-    let x = W - 110 * u - w
+    let x = windowX(image)
     NSGraphicsContext.saveGraphicsState()
     shadow(0.55, blur: 80 * u, y: 30 * u)
     image.draw(in: rect(x: x, top: (H - h) / 2, w: w, h: h))
@@ -144,8 +195,8 @@ func window(_ image: NSImage) -> Double {
 /// Mac slides with a window: icon (hero only), headline and subline left-aligned in the column left of the
 /// window, vertically centered.
 func macSide(_ slide: Slide, _ shot: NSImage) {
-    let windowX = window(shot)
-    let left = 120 * u, width = windowX - left - 90 * u
+    _ = window(shot)
+    let left = 120 * u, width = macColumnWidth(shot)
     let iconSize = 200 * u, hasIcon = slide.layout == "hero"
     func layout(draw: Bool, from top: Double) -> Double {
         var y = top
@@ -158,10 +209,10 @@ func macSide(_ slide: Slide, _ shot: NSImage) {
             }
             y += iconSize + 50 * u
         }
-        y = text(slide.headline, size: 94 * u, weight: .bold, color: .white, top: y, maxWidth: width, kern: -2 * u,
+        y = text(slide.headline, size: 94 * u * headlineFit, weight: .bold, color: .white, top: y, maxWidth: width, kern: -2 * u,
                  lineHeight: 0.98, slide: slide.name, rule: ("headline", 2...2), left: left, measureOnly: !draw)
         if let subline = slide.subline {
-            y = text(subline, size: 46 * u, weight: .medium, color: color(0xCFE3F7), top: y + 34 * u, maxWidth: width,
+            y = text(subline, size: 46 * u * sublineFit, weight: .medium, color: color(0xCFE3F7), top: y + 34 * u, maxWidth: width,
                      lineHeight: 1.12, slide: slide.name, rule: ("subline", 1...2), left: left, measureOnly: !draw)
         }
         return y
@@ -232,6 +283,9 @@ func features(_ items: [Feature], top start: Double) {
     }
 }
 
+fitTextSizes()
+// --check: only fit the text sizes (and fail if impossible), render nothing.
+if args[2] == "--check" { print("\(args[1]): headline \(headlineFit), subline \(sublineFit)"); exit(0) }
 for slide in spec.slides {
     // RGB without alpha: App Store Connect wants flattened images.
     let cg = CGContext(data: nil, width: Int(W), height: Int(H), bitsPerComponent: 8, bytesPerRow: 0,
@@ -261,10 +315,10 @@ for slide in spec.slides {
         print(url.path)
         continue
     }
-    top = text(slide.headline, size: 118 * u, weight: .bold, color: .white, top: top, maxWidth: W - 140 * u, kern: -2 * u, lineHeight: 0.98,
+    top = text(slide.headline, size: 118 * u * headlineFit, weight: .bold, color: .white, top: top, maxWidth: W - 140 * u, kern: -2 * u, lineHeight: 0.98,
                slide: slide.name, rule: ("headline", 2...2))
     if let subline = slide.subline {
-        top = text(subline, size: 50 * u, weight: .medium, color: color(0xCFE3F7), top: top + 34 * u, maxWidth: W - 200 * u, lineHeight: 1.12,
+        top = text(subline, size: 50 * u * sublineFit, weight: .medium, color: color(0xCFE3F7), top: top + 34 * u, maxWidth: W - 200 * u, lineHeight: 1.12,
                    slide: slide.name, rule: ("subline", 1...2))
     }
     if let items = slide.features {
