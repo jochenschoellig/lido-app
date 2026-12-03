@@ -24,9 +24,13 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
     @State private var expanded = false
     /// From the start of the closing animation until the overlay is gone.
     @State private var closing = false
+    /// The card's size before scaling.
     @State private var cardSize = CGSize.zero
+    @Environment(\.tileScale) private var tileScale
 
     private static var cardCornerRadius: CGFloat { 36 }
+    /// Least distance between the card and the screen's edges.
+    private static var screenMargin: CGFloat { 12 }
     // Measured from a screen recording of Apple Home: the card flies back into the tile in about 0.25 s without
     // overshoot, its content still visible, blurring and fading on the way; the tile's own content appears only
     // shortly before landing.
@@ -39,16 +43,23 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
             let tile = sourceFrame.offsetBy(dx: -container.minX, dy: -container.minY)
             let safe = area.isEmpty ? CGRect(origin: .zero, size: container.size)
                 : area.offsetBy(dx: -container.minX, dy: -container.minY)
+            // The card grows with the tiles (iPad, 2026-12-03) and shrinks where the screen is too low for it
+            // (an iPhone in landscape), so its X and its buttons always stay on screen.
+            let scale = cardSize.height > 0
+                ? min(tileScale, (container.height - 2 * Self.screenMargin) / cardSize.height,
+                      (safe.width - 2 * Self.screenMargin) / cardSize.width)
+                : 1
+            let size = CGSize(width: cardSize.width * scale, height: cardSize.height * scale)
             // Centered in the tiles' area; if the card is taller, it may reach into the title bar, never further.
-            let centeredY = safe.midY - cardSize.height / 2
-            let target = CGRect(x: safe.midX - cardSize.width / 2,
-                                y: cardSize.height <= safe.height ? centeredY
-                                    : max(min(centeredY, safe.maxY - cardSize.height), (container.height - cardSize.height) / 2),
-                                width: cardSize.width, height: cardSize.height)
+            let centeredY = safe.midY - size.height / 2
+            let target = CGRect(x: safe.midX - size.width / 2,
+                                y: size.height <= safe.height ? centeredY
+                                    : max(min(centeredY, safe.maxY - size.height), (container.height - size.height) / 2),
+                                width: size.width, height: size.height)
             let shape = expanded && cardSize != .zero ? target : tile
-            let tileScale = tile.width > 0 ? shape.width / tile.width : 1
+            let sourceScale = tile.width > 0 ? shape.width / tile.width : 1
             let cardScale = cardSize.width > 0 ? shape.width / cardSize.width : 1
-            let shapeCornerRadius = expanded ? Self.cardCornerRadius : LidoStyle.tileCornerRadius
+            let shapeCornerRadius = expanded ? Self.cardCornerRadius * scale : LidoStyle.tileCornerRadius
 
             if isVisible {
                 ZStack {
@@ -78,7 +89,7 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                         .animation(expanded ? .easeOut(duration: 0.12) : nil) {
                             $0.blur(radius: expanded ? 6 : 0).opacity(expanded || closing ? 0 : 1)
                         }
-                        .scaleEffect(tileScale)
+                        .scaleEffect(sourceScale)
                         .position(x: shape.midX, y: shape.midY)
 
                     // The card's content, scaled to the glass's width and cut off at its edge, like in Apple Home.
@@ -93,7 +104,7 @@ struct TileZoomOverlay<Source: View, Card: View>: View {
                             .animation(expanded ? .easeOut(duration: 0.24).delay(0.04) : .easeIn(duration: 0.24)) {
                                 $0.blur(radius: expanded ? 0 : 8).opacity(expanded ? 1 : 0)
                             }
-                            .scaleEffect(expanded ? 1 : cardScale)
+                            .scaleEffect(cardScale)
                             .offset(x: (expanded ? target.midX : tile.midX) - container.width / 2,
                                     y: (expanded ? target.midY : tile.midY) - container.height / 2)
                     }

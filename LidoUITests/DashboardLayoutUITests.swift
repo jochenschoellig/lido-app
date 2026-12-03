@@ -38,6 +38,23 @@ final class DashboardLayoutUITests: XCTestCase {
         }
     }
 
+    /// Only with `TEST_RUNNER_SCREENSHOT_DIR`: the temperature card in portrait and landscape, to review its size.
+    func testCardScreenshots() throws {
+        guard let directory = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else { throw XCTSkip("no SCREENSHOT_DIR") }
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoScenario", "summer", "-hideFooter", "YES", "-openTargetTemperature", "YES"]
+            + XCUIApplication.german
+        XCUIDevice.shared.orientation = .portrait
+        app.launch()
+        for orientation in [UIDeviceOrientation.portrait, .landscapeLeft] {
+            XCUIDevice.shared.orientation = orientation
+            sleep(3)
+            let name = orientation == .portrait ? "card-portrait" : "card-landscape"
+            let file = "\(UIDevice.current.name)-\(name).png".replacingOccurrences(of: " ", with: "_")
+            try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: directory).appendingPathComponent(file))
+        }
+    }
+
     private func tile(_ title: String, in app: XCUIApplication) -> XCUIElement {
         let element = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
         XCTAssertTrue(element.waitForExistence(timeout: 5), "\(title) missing")
