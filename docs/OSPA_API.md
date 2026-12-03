@@ -6,7 +6,7 @@
 Hier steht alles, was wir über die Schnittstelle der Ospa-Steuerung herausgefunden haben. Eine offizielle API-Doku ist nicht bekannt. Die Angaben stammen aus dem Reverse Engineering der Web-App (Stand 2026-11-24).
 
 ## Gerät
-- Modell: **Ospa-CompactControl® Web S** (Angabe des Nutzers)
+- Modell: **Ospa-CompactControl Web S** (Angabe des Nutzers)
 - Adresse im LAN: feste IP-Adresse im Heimnetz (steht in den Einstellungen der App, nicht im Repo). Mac und Steuerung liegen im selben Netz.
 - HTTP-Server meldet sich als `Server: CPU482` und liefert die Dateien gzip-komprimiert aus (`Content-Encoding: gzip`, auch ohne `Accept-Encoding`, deshalb `curl --compressed`)
 - Web-App „Ospa Webapp“ v2.0.0 („CCS“), Build vom 2023-03-08. Gebaut mit Quasar/Vue 3, Pinia und `vue-native-websocket-vue3`. Die Rechtsangaben in „Über“ nennen die Ospa Schwimmbadtechnik aus Mutlangen (Registergericht Ulm).

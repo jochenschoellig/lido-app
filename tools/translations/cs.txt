@@ -201,7 +201,7 @@
 210|Zadat ručně
 211|Hodnoty vody na první pohled
 212|Vítá vás Lido
-213|Lido je neoficiální aplikace pro bazény s Ospa CompactControl Web S a nemá vztah k firmě Ospa.
+213|Lido je neoficiální aplikace pro bazény s Ospa-CompactControl Web S a nemá vztah k firmě Ospa.
 214|Podpora
 215|Zásady ochrany osobních údajů
 216|Zdrojový kód na GitHubu

@@ -7,7 +7,7 @@ permalink: /support/
 
 *Last updated: 3 December 2026* · [Deutsch](#deutsch)
 
-Lido is an unofficial app for pools with an Ospa CompactControl Web S, for iPhone, iPad and Mac. It is not
+Lido is an unofficial app for pools with an Ospa-CompactControl Web S, for iPhone, iPad and Mac. It is not
 affiliated with Ospa: for questions about the controller itself, please contact your pool builder or Ospa.
 
 ## Getting started
@@ -88,7 +88,7 @@ is in the water. The app is provided “as is”, without warranty.
 
 *Stand: 3. Dezember 2026*
 
-Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S, für iPhone, iPad und Mac. Sie gehört nicht zu
+Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S, für iPhone, iPad und Mac. Sie gehört nicht zu
 Ospa: Fragen zur Steuerung selbst beantworten dein Poolbauer oder Ospa.
 
 ## Erste Schritte

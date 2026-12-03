@@ -201,7 +201,7 @@
 210|Ange manuellt
 211|Vattenvärden i en överblick
 212|Välkommen till Lido
-213|Lido är en inofficiell app för pooler med Ospa CompactControl Web S och har ingen koppling till Ospa.
+213|Lido är en inofficiell app för pooler med Ospa-CompactControl Web S och har ingen koppling till Ospa.
 214|Support
 215|Integritetspolicy
 216|Källkod på GitHub

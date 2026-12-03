@@ -7,7 +7,7 @@ permalink: /privacy/
 
 *Last updated: 1 December 2026* · [Deutsch](#deutsch)
 
-Lido is an unofficial app for pools with an Ospa CompactControl Web S. It is made by an individual developer and is
+Lido is an unofficial app for pools with an Ospa-CompactControl Web S. It is made by an individual developer and is
 not affiliated with Ospa.
 
 ## In short
@@ -77,7 +77,7 @@ Germany<br>
 
 *Stand: 1. Dezember 2026*
 
-Lido ist eine inoffizielle App für Pools mit Ospa CompactControl Web S. Sie wird von einem privaten Entwickler
+Lido ist eine inoffizielle App für Pools mit Ospa-CompactControl Web S. Sie wird von einem privaten Entwickler
 entwickelt und gehört nicht zu Ospa.
 
 ## Kurz gesagt

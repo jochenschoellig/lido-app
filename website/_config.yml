@@ -1,7 +1,7 @@
 # GitHub Pages site of Lido: https://jochenschoellig.github.io/lido-app/
 # Built from this folder by .github/workflows/pages.yml.
 title: Lido
-description: Unofficial app for pools with an Ospa CompactControl Web S, for iPhone, iPad and Mac.
+description: Unofficial app for pools with an Ospa-CompactControl Web S, for iPhone, iPad and Mac.
 url: https://jochenschoellig.github.io
 baseurl: /lido-app
 lang: en
