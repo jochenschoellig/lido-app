@@ -10,16 +10,17 @@ public struct FilterSchedule: Sendable, Equatable {
         public let start: Int
         /// Seconds since midnight, 86400 means midnight at the end of the day.
         public let end: Int
-        /// Weekday bit mask. Bits 1...7 set (254) means every day. A mask of 0 disables the window.
+        /// Weekday bit mask: bit 7 is Monday ... bit 1 is Sunday, bit 0 is unused. 254 means every day,
+        /// a mask of 0 disables the window.
         public let weekdayMask: Int
 
         public var isEnabled: Bool { weekdayMask != 0 && end > start }
 
         /// Whether the window applies on the given ISO weekday (1 = Monday ... 7 = Sunday).
         ///
-        /// Assumption: bit 1 is Monday and bit 7 is Sunday. Only the "every day" mask (254) is confirmed.
+        /// Monday is the highest bit (128), Sunday bit 1 (2). Confirmed on the controller's display.
         public func applies(onISOWeekday weekday: Int) -> Bool {
-            weekdayMask & (1 << weekday) != 0
+            weekdayMask & (1 << (8 - weekday)) != 0
         }
     }
 
