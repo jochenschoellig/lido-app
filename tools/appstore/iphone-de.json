@@ -12,7 +12,7 @@
     },
     {
       "name": "2-light",
-      "headline": "Licht in jeder Farbe",
+      "headline": "Licht in\njeder Farbe",
       "subline": "Szenen wählen und eigene Farben mischen.",
       "screenshot": "build/appstore/raw/iphone-de-2-light.png"
     },
@@ -36,7 +36,7 @@
     },
     {
       "name": "6-filter",
-      "headline": "Filterpumpe im Griff",
+      "headline": "Filterpumpe\nim Griff",
       "subline": "Zeitprogramm im Blick,\nbei Bedarf an oder aus.",
       "screenshot": "build/appstore/raw/iphone-de-5-filter.png"
     },

@@ -6,6 +6,7 @@
 //                    "layout": "hero" | "phone" | "features",
 //                    "features": [{"symbol": "lock.fill", "title": "…", "detail": "…"}],
 //                    "callout": {"crop": [x, y, w, h], "scale": 1.3, "center": [x, y]}}]}
+// Headlines must take exactly two lines, sublines at most two (use \n); the script stops otherwise.
 // Crop is in fractions of the screenshot, the callout centre in fractions of the canvas (from the top left).
 import AppKit
 
@@ -61,8 +62,23 @@ func background() {
 }
 
 /// Draws centred, wrapped text; returns the bottom (from the top).
+/// Number of lines `string` takes in `maxWidth`, measured against the height of a single line.
+func lineCount(_ attributed: NSAttributedString, maxWidth: Double) -> Int {
+    let single = NSAttributedString(string: "Xg", attributes: attributed.attributes(at: 0, effectiveRange: nil))
+        .boundingRect(with: NSSize(width: 10_000, height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading]).height
+    let all = attributed.boundingRect(with: NSSize(width: maxWidth, height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading]).height
+    return Int((all / single).rounded())
+}
+
+/// Every slide in every language: headline exactly two lines, subline at most two (user rule, 2026-12-03).
+func check(_ slide: String, _ what: String, _ string: String, lines: Int, allowed: ClosedRange<Int>) {
+    guard !allowed.contains(lines) else { return }
+    FileHandle.standardError.write(Data("\(slide): \(what) has \(lines) lines, allowed \(allowed): \(string.debugDescription)\n".utf8))
+    exit(1)
+}
+
 func text(_ string: String, size: Double, weight: NSFont.Weight, color c: NSColor, top: Double, maxWidth: Double,
-          kern: Double = 0, lineHeight: Double = 1.05) -> Double {
+          kern: Double = 0, lineHeight: Double = 1.05, slide: String = "", rule: (String, ClosedRange<Int>)? = nil) -> Double {
     let style = NSMutableParagraphStyle()
     style.alignment = .center
     style.lineHeightMultiple = lineHeight
@@ -70,6 +86,7 @@ func text(_ string: String, size: Double, weight: NSFont.Weight, color c: NSColo
     let attributed = NSAttributedString(string: string, attributes: [
         .font: NSFont.systemFont(ofSize: size, weight: weight), .foregroundColor: c, .kern: kern, .paragraphStyle: style,
     ])
+    if let (what, allowed) = rule { check(slide, what, string, lines: lineCount(attributed, maxWidth: maxWidth), allowed: allowed) }
     let bounds = attributed.boundingRect(with: NSSize(width: maxWidth, height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading])
     attributed.draw(with: rect(x: (W - maxWidth) / 2, top: top, w: maxWidth, h: ceil(bounds.height)), options: [.usesLineFragmentOrigin, .usesFontLeading])
     return top + ceil(bounds.height)
@@ -183,9 +200,11 @@ for slide in spec.slides {
         NSGraphicsContext.restoreGraphicsState()
         top = 150 * u + size + 50 * u
     }
-    top = text(slide.headline, size: 118 * u, weight: .bold, color: .white, top: top, maxWidth: W - 140 * u, kern: -2 * u, lineHeight: 0.98)
+    top = text(slide.headline, size: 118 * u, weight: .bold, color: .white, top: top, maxWidth: W - 140 * u, kern: -2 * u, lineHeight: 0.98,
+               slide: slide.name, rule: ("headline", 2...2))
     if let subline = slide.subline {
-        top = text(subline, size: 50 * u, weight: .medium, color: color(0xCFE3F7), top: top + 34 * u, maxWidth: W - 200 * u, lineHeight: 1.12)
+        top = text(subline, size: 50 * u, weight: .medium, color: color(0xCFE3F7), top: top + 34 * u, maxWidth: W - 200 * u, lineHeight: 1.12,
+                   slide: slide.name, rule: ("subline", 1...2))
     }
     if let items = slide.features {
         features(items, top: top + 130 * u)
