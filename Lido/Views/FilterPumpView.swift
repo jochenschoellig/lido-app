@@ -107,9 +107,18 @@ enum FilterText {
         case temporarilyOn
         /// Switched off without a program that would start it again.
         case temporarilyOff
+        /// Set to "Ein" on the controller's display: runs regardless of the program.
+        case continuous
+        /// Set to "Aus" on the controller's display: the program does not start it.
+        case offAtDisplay
     }
 
     static func situation(_ state: PoolState, at date: Date) -> Situation {
+        switch state.filterMode {
+        case .on: return .continuous
+        case .off: return .offAtDisplay
+        case .program, nil: break
+        }
         let schedule = state.filterSchedule
         switch state.filterOverride {
         case .temporarilyOn: return .temporarilyOn
@@ -135,6 +144,8 @@ enum FilterText {
         case .off: String(localized: "Aus")
         case .temporarilyOn: String(localized: "Vorübergehend an")
         case .temporarilyOff: String(localized: "Vorübergehend aus")
+        case .continuous: state.filterRunning ? String(localized: "Läuft · Dauerbetrieb") : String(localized: "Dauerbetrieb")
+        case .offAtDisplay: String(localized: "Am Display ausgeschaltet")
         }
     }
 
@@ -147,6 +158,8 @@ enum FilterText {
         case .offUntil(let start): String(localized: "Start \(relativeStart(start, now: date))")
         case .off: String(localized: "Aus")
         case .temporarilyOn, .temporarilyOff: String(localized: "Vorübergehend")
+        case .continuous: String(localized: "Dauerbetrieb")
+        case .offAtDisplay: String(localized: "Am Display aus")
         }
     }
 
@@ -158,6 +171,8 @@ enum FilterText {
         case .running, .off: String(localized: "Kein Zeitprogramm")
         case .temporarilyOn: String(localized: "Vorübergehend an")
         case .temporarilyOff: String(localized: "Vorübergehend aus")
+        case .continuous: String(localized: "Dauerbetrieb")
+        case .offAtDisplay: String(localized: "Am Display ausgeschaltet")
         }
     }
 

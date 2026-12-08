@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Two demo scenarios in Settings: the filter pump in continuous operation, and switched off at the display.
+
+### Fixed
+- The filter pump shows the mode set on the controller's display. With **Ein** it says "Continuous", with **Aus**
+  "Switched off at the display", instead of times from the timer program that does not apply then. The card also
+  names the mode as the reason why the pump cannot be switched.
+
 ## [0.10.1] - 2026-12-03
 
 ### Fixed
