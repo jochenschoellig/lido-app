@@ -59,4 +59,33 @@ final class FilterUITests: XCTestCase {
         XCTAssertTrue(waitUntil(4) { self.state == "Läuft" }, state)
         XCTAssertEqual(element("filter.detail").label, "Vorübergehend an")
     }
+
+    /// "Ein" set on the controller's display: the tile says so instead of the timer program, and the card names it
+    /// as the reason why the pump cannot be switched.
+    func testContinuousModeFromTheDisplay() {
+        app.launchArguments = ["-demoScenario", "continuous"] + XCUIApplication.german
+        app.launch()
+        let tile = element("tile.filter")
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        XCTAssertEqual(tile.label, "Filterpumpe, Läuft · Dauerbetrieb")
+        tile.tap()
+        XCTAssertTrue(element("filter.state").waitForExistence(timeout: 3))
+        XCTAssertEqual(state, "Läuft")
+        XCTAssertEqual(element("filter.lock").label, "Am Display auf Dauerbetrieb gestellt")
+        XCTAssertFalse(element("filter.switch").isEnabled)
+    }
+
+    /// "Aus" set on the controller's display: no "Start 12:00", because the program will not start the pump.
+    func testOffModeFromTheDisplay() {
+        app.launchArguments = ["-demoScenario", "offAtDisplay"] + XCUIApplication.german
+        app.launch()
+        let tile = element("tile.filter")
+        XCTAssertTrue(tile.waitForExistence(timeout: 5))
+        XCTAssertEqual(tile.label, "Filterpumpe, Am Display ausgeschaltet")
+        tile.tap()
+        XCTAssertTrue(element("filter.state").waitForExistence(timeout: 3))
+        XCTAssertEqual(state, "Aus")
+        XCTAssertEqual(element("filter.lock").label, "Am Display ausgeschaltet")
+        XCTAssertFalse(element("filter.switch").isEnabled)
+    }
 }

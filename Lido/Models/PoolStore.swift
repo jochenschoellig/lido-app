@@ -22,7 +22,7 @@ final class PoolStore {
     }
 
     enum DemoScenario: String, CaseIterable, Identifiable {
-        case winter, summer, messages
+        case winter, summer, messages, continuous, offAtDisplay
 
         var id: Self { self }
 
@@ -31,6 +31,8 @@ final class PoolStore {
             case .winter: String(localized: "Filterpumpe aus")
             case .summer: String(localized: "Filterpumpe läuft")
             case .messages: String(localized: "Filterpumpe läuft mit Meldungen")
+            case .continuous: String(localized: "Filterpumpe im Dauerbetrieb")
+            case .offAtDisplay: String(localized: "Filterpumpe am Display ausgeschaltet")
             }
         }
 
@@ -39,6 +41,8 @@ final class PoolStore {
             case .winter: .sampleWinter
             case .summer: .sampleSummer
             case .messages: .sampleWithMessages
+            case .continuous: .sampleContinuous
+            case .offAtDisplay: .sampleOffAtDisplay
             }
             #if DEBUG
             // App Store screenshots: `-demoLightScene <n>` selects a light scene (1-based like the controller).
@@ -313,8 +317,13 @@ final class PoolStore {
     /// Why the filter pump cannot be switched right now, or nil.
     var filterLockReason: String? {
         if !canWrite || isStale { return String(localized: "Keine Verbindung zur Steuerung") }
-        // Like the web app: temporary on/off only in timer operation.
-        if state.filterMode != 2 { return String(localized: "Betrieb über Uhr erforderlich") }
+        // Like the web app: temporary on/off only in timer operation. Say why, if the display set another mode.
+        switch state.filterMode {
+        case .program: break
+        case .on: return String(localized: "Am Display auf Dauerbetrieb gestellt")
+        case .off: return String(localized: "Am Display ausgeschaltet")
+        case nil: return String(localized: "Betrieb über Uhr erforderlich")
+        }
         if case .live(let host) = mode, !Self.filterControlLive, host != "127.0.0.1" {
             return String(localized: "Bedienung noch gesperrt, nur Anzeige")
         }

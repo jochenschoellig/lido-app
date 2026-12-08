@@ -111,6 +111,18 @@ extension PoolState {
         datapoints["FilterLaufzeiten"]?.arrayValue.flatMap(FilterSchedule.init(raw:))
     }
 
-    /// `FilterBetriebsart`. The web app only allows temporary on/off in mode 2 ("timer").
-    public var filterMode: Int? { datapoints["FilterBetriebsart"]?.intValue }
+    /// `FilterBetriebsart`, set on the controller's display; nil for a value the API documentation does not know.
+    public var filterMode: FilterMode? { datapoints["FilterBetriebsart"]?.intValue.flatMap(FilterMode.init(rawValue:)) }
+}
+
+/// The filter mode set on the controller's display (`FilterBetriebsart`). Recorded on 2026-12-08 while switching
+/// it on the display (API documentation, docs/behavior.md, "Filter mode"). The web app only allows temporary on/off
+/// in `.program`; changing to `.off` resets the override.
+public enum FilterMode: Int, Sendable {
+    /// "Ein": the pump runs continuously, also outside the program's windows.
+    case on = 0
+    /// "Aus": the pump is off.
+    case off = 1
+    /// "Uhrzeit": the timer program.
+    case program = 2
 }
