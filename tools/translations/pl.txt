@@ -207,3 +207,5 @@
 216|Kod źródłowy w serwisie GitHub
 217|Czas przejazdu
 218|Tyle trwa przesunięcie przykrycia od całkowicie otwartego do całkowicie zamkniętego. Lido pokazuje na tej podstawie, czy prawdopodobnie jeszcze się porusza. Najlepiej zmierz to raz stoperem.
+219|Płukanie wsteczne
+220|Podczas płukania wstecznego filtra sterownik nie mierzy.

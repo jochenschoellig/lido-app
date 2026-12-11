@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A chip shows a running filter backwash. The controller does not report it; Lido recognizes it from the water
+  values turning invalid while the filter pump keeps running. Instead of “No measurement … only while the filter
+  pump runs”, the card then says that the controller does not measure during the backwash, and the values that
+  follow no longer count as settling.
+
 ## [0.10.1] - 2026-12-03
 
 ### Fixed

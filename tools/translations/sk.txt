@@ -207,3 +207,5 @@
 216|Zdrojový kód na GitHube
 217|Čas jazdy
 218|Tak dlho trvá zakrytiu cesta z úplne otvorenej do úplne zatvorenej polohy. Lido podľa toho ukazuje, či sa pravdepodobne ešte pohybuje. Najlepšie ho raz zmerajte stopkami.
+219|Spätné preplachovanie
+220|Počas spätného preplachovania filtra riadiaca jednotka nemeria.
