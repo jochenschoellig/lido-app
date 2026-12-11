@@ -38,6 +38,19 @@ final class DashboardLayoutUITests: XCTestCase {
         }
     }
 
+    /// A running filter backwash (recognized, see `BackwashTracker`): a chip on top, and the card instead of the
+    /// water tiles says why nothing is measured although the pump runs.
+    func testBackwashShowsAChipAndExplainsThePausedValues() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoScenario", "summer", "-demoBackwash", "YES"] + XCUIApplication.german
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Rückspülung"].waitForExistence(timeout: 5), "backwash chip missing")
+        let explanation = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Während der Rückspülung")).firstMatch
+        XCTAssertTrue(explanation.exists, "backwash explanation missing")
+        XCTAssertFalse(app.staticTexts["Werte stabilisieren sich …"].exists)
+    }
+
     /// Only with `TEST_RUNNER_SCREENSHOT_DIR`: the temperature card in portrait and landscape, to review its size.
     func testCardScreenshots() throws {
         guard let directory = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else { throw XCTSkip("no SCREENSHOT_DIR") }

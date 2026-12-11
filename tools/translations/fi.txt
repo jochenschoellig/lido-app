@@ -207,3 +207,5 @@
 216|Lähdekoodi GitHubissa
 217|Ajoaika
 218|Näin kauan allaskannella kestää täysin avoimesta täysin suljettuun. Lido näyttää sen avulla, liikkuuko kansi luultavasti vielä. Mittaa se mieluiten kerran sekuntikellolla.
+219|Vastahuuhtelu
+220|Ohjain ei mittaa suodattimen vastahuuhtelun aikana.

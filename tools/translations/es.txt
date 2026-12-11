@@ -207,3 +207,5 @@
 216|Código fuente en GitHub
 217|Tiempo de recorrido
 218|Lo que tarda la cubierta en pasar de totalmente abierta a totalmente cerrada. Lido lo usa para indicar si probablemente sigue moviéndose. Lo mejor es medirlo una vez con un cronómetro.
+219|Contralavado
+220|El controlador no mide durante el contralavado del filtro.
