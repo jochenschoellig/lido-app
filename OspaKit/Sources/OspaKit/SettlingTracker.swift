@@ -9,7 +9,8 @@ import Foundation
 /// Rule (requested by the user): the values are settled once, within the last `window`, every
 /// value only moved inside a small corridor. Settling starts only when a pump start is observed
 /// (invalid → valid). It is latched: once settled, later jumps (e.g. chlorine dosing) do not bring
-/// the hint back until the pump stops and starts again.
+/// the hint back until the pump stops and starts again. Valid values after a filter backwash
+/// (`BackwashTracker`) are no pump start: they continue where they were.
 public struct SettlingTracker: Sendable {
     public struct Corridor: Sendable {
         public var temperature = 0.1
@@ -31,6 +32,8 @@ public struct SettlingTracker: Sendable {
     private var settlingSince: Date?
     /// Whether the last observed state had invalid water values. `nil` before the first observation.
     private var lastWasInvalid: Bool?
+    /// Fed by `observe`; tells whether a filter backwash runs.
+    public private(set) var backwash = BackwashTracker()
 
     public init(window: TimeInterval = 30, corridor: Corridor = Corridor()) {
         self.window = window
@@ -38,13 +41,15 @@ public struct SettlingTracker: Sendable {
     }
 
     public mutating func observe(_ state: PoolState, at date: Date) {
+        let afterBackwash = backwash.running
+        backwash.observe(state)
         guard state.waterValuesValid else {
             samples = []
             settlingSince = nil
             lastWasInvalid = true
             return
         }
-        if lastWasInvalid == true {
+        if lastWasInvalid == true, !afterBackwash {
             // Pump start observed: values become valid but are not settled yet.
             settlingSince = date
             samples = []

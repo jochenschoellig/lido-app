@@ -118,14 +118,16 @@ struct MeasurementTile: View {
 
 /// Replaces the four measurement tiles while the controller reports the water values as invalid
 /// (filter pump off, e.g. all winter). Chosen by the user from three proposals on 2026-11-25.
+/// During a filter backwash the pump runs but the controller does not measure; the card says so.
 struct WaterValuesPausedCard: View {
     let targetTemperature: String?
+    var backwash = false
     @Environment(\.tileScale) private var scale
 
     var body: some View {
         HStack(alignment: .center, spacing: 16 * scale) {
             // Same circle as the inactive accessory tiles, symbol in yellow as a gentle notice (user request).
-            Image(systemName: "fanblades.slash.fill")
+            Image(systemName: backwash ? "arrow.triangle.2.circlepath" : "fanblades.slash.fill")
                 .font(.system(size: 26 * scale, weight: .semibold))
                 .foregroundStyle(.yellow)
                 .frame(width: 56 * scale, height: 56 * scale)
@@ -133,7 +135,13 @@ struct WaterValuesPausedCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Keine Messung")
                     .font(LidoStyle.tileFont(.headline, size: 17, weight: .semibold, scale: scale))
-                Text("Temperatur, pH, Chlor und Redox werden nur gemessen, wenn die Filterpumpe läuft.")
+                Group {
+                    if backwash {
+                        Text("Während der Rückspülung des Filters misst die Steuerung nicht.")
+                    } else {
+                        Text("Temperatur, pH, Chlor und Redox werden nur gemessen, wenn die Filterpumpe läuft.")
+                    }
+                }
                     .font(LidoStyle.tileFont(.subheadline, size: 15, scale: scale))
                     .foregroundStyle(.white.opacity(0.7))
                     .fixedSize(horizontal: false, vertical: true)

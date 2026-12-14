@@ -207,3 +207,5 @@
 216|Izvorna koda na GitHubu
 217|Čas vožnje
 218|Toliko časa potrebuje pokrivalo od popolnoma odprtega do popolnoma zaprtega. Lido po tem prikaže, ali se verjetno še premika. Najbolje ga enkrat izmerite s štoparico.
+219|Povratno izpiranje
+220|Med povratnim izpiranjem filtra krmilnik ne meri.

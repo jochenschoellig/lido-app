@@ -207,3 +207,5 @@
 216|Zdrojový kód na GitHubu
 217|Doba jízdy
 218|Tak dlouho trvá zakrytí cesta z úplně otevřené do úplně zavřené polohy. Lido podle toho ukazuje, zda se pravděpodobně ještě pohybuje. Nejlépe ji jednou změřte stopkami.
+219|Zpětný proplach
+220|Během zpětného proplachu filtru řídicí jednotka neměří.

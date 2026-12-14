@@ -207,3 +207,5 @@
 216|Kildekode på GitHub
 217|Kjøretid
 218|Så lang tid bruker bassengdekket fra helt åpent til helt lukket. Lido viser med den om dekket sannsynligvis fortsatt beveger seg. Mål den helst én gang med stoppeklokke.
+219|Tilbakespyling
+220|Styringen måler ikke mens filteret tilbakespyles.

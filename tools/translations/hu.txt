@@ -207,3 +207,5 @@
 216|Forráskód a GitHubon
 217|Futási idő
 218|Ennyi idő alatt jut el a medencetakaró a teljesen nyitott állásból a teljesen zártba. A Lido ez alapján mutatja, hogy valószínűleg mozog-e még. A legjobb egyszer stopperrel megmérni.
+219|Visszaöblítés
+220|A szűrő visszaöblítése alatt a vezérlő nem mér.
