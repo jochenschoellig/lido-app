@@ -87,6 +87,8 @@ final class PoolStore {
     private(set) var mode: Mode
     /// True while the water values are still settling after a pump start (see `SettlingTracker`).
     private(set) var valuesSettling = false
+    /// True while a filter backwash runs, recognized from the water values (see `BackwashTracker`).
+    private(set) var backwashRunning = false
     /// True when a state is shown but the connection has been lost for longer than `staleDelay`.
     private(set) var isStale = false
     private(set) var writes: [WriteKey: WriteStatus] = [:]
@@ -130,6 +132,7 @@ final class PoolStore {
             state = scenario.state
             connection = .demo
             lastUpdate = .now
+            applyDemoBackwash()
         }
         coverPressesSeen = state.coverPressReports
         coverPress = loadCoverPress()
@@ -162,6 +165,7 @@ final class PoolStore {
             state = scenario.state
             lastUpdate = .now
             connection = .demo
+            applyDemoBackwash()
         }
     }
 
@@ -205,6 +209,18 @@ final class PoolStore {
         settlingTask = nil
         settlingTracker = SettlingTracker()
         valuesSettling = false
+        backwashRunning = false
+    }
+
+    /// `-demoBackwash YES` (debug only) shows a running filter backwash in the demo: the pump runs, the water values
+    /// are invalid. For screenshots and UI tests.
+    private func applyDemoBackwash() {
+        backwashRunning = false
+        #if DEBUG
+        guard UserDefaults.standard.bool(forKey: "demoBackwash"), state.filterRunning else { return }
+        state.apply(["m_WasserwerteGueltig": .bool(false)])
+        backwashRunning = true
+        #endif
     }
 
     private func handle(_ event: OspaClient.Event) {
@@ -223,6 +239,7 @@ final class PoolStore {
             connection = .connected
             confirmWritesIfReported(newState)
             settlingTracker.observe(newState, at: .now)
+            backwashRunning = settlingTracker.backwash.running
             updateSettling()
         case .accessDenied:
             connection = .accessDenied

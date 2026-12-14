@@ -207,3 +207,5 @@
 216|Pirmkods vietnē GitHub
 217|Kustības laiks
 218|Tik ilgi baseina pārsegs pārvietojas no pilnībā atvērta līdz pilnībā aizvērtam stāvoklim. Lido pēc tā rāda, vai tas, visticamāk, vēl kustas. Vislabāk vienreiz to izmērīt ar hronometru.
+219|Pretskalošana
+220|Filtra pretskalošanas laikā kontrolieris nemēra.

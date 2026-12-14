@@ -250,7 +250,8 @@ struct DashboardView: View {
                             target: state.targetTemperature.map { $0.formatted(digits: 1) },
                             systemImage: "thermometer.and.liquid.waves")
         } else {
-            WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) })
+            WaterValuesPausedCard(targetTemperature: state.targetTemperature.map { $0.formatted(digits: 1) },
+                                  backwash: layout.chips.contains(.backwash))
         }
     }
 
@@ -258,6 +259,7 @@ struct DashboardView: View {
     private var liveLayout: DashboardLayout {
         var chips: [StatusSummary.Chip] = []
         // Only active states, per user request (the filter pump has its own tile).
+        if store.backwashRunning { chips.append(.backwash) }
         if store.valuesSettling { chips.append(.settling) }
         if state.freshWaterRefilling { chips.append(.refilling) }
         if state.heatingOn { chips.append(.heating) }
@@ -436,7 +438,7 @@ private struct DashboardLayout: Equatable {
 
 private struct StatusSummary: View {
     enum Chip: Equatable {
-        case settling, refilling, heating
+        case backwash, settling, refilling, heating
     }
 
     let chips: [Chip]
@@ -446,6 +448,7 @@ private struct StatusSummary: View {
             FlowLayout(spacing: 8, lineSpacing: 8) {
                 ForEach(chips, id: \.self) { chip in
                     switch chip {
+                    case .backwash: self.chip("Rückspülung", "arrow.triangle.2.circlepath")
                     case .settling: self.chip("Werte stabilisieren sich …", "hourglass")
                     case .refilling: self.chip("Nachspeisung", "spigot.fill")
                     case .heating: self.chip("Heizt", "flame.fill")

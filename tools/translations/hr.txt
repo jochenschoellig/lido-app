@@ -207,3 +207,5 @@
 216|Izvorni kod na GitHubu
 217|Vrijeme vožnje
 218|Toliko traje kretanje pokrova od potpuno otvorenog do potpuno zatvorenog. Lido prema tome prikazuje kreće li se vjerojatno još. Najbolje to jednom izmjeri štopericom.
+219|Povratno ispiranje
+220|Tijekom povratnog ispiranja filtra upravljačka jedinica ne mjeri.

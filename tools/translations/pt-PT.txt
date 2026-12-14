@@ -207,3 +207,5 @@
 216|Código-fonte no GitHub
 217|Tempo de percurso
 218|O tempo que a cobertura demora de totalmente aberta a totalmente fechada. O Lido usa-o para indicar se provavelmente ainda está em movimento. O melhor é medi-lo uma vez com um cronómetro.
+219|Contralavagem
+220|O controlador não mede durante a contralavagem do filtro.

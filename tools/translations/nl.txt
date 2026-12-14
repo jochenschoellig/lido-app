@@ -207,3 +207,5 @@
 216|Broncode op GitHub
 217|Looptijd
 218|Zo lang doet de afdekking erover van helemaal open tot helemaal dicht. Lido toont daarmee of ze waarschijnlijk nog beweegt. Meet het het best één keer met een stopwatch.
+219|Terugspoelen
+220|Tijdens het terugspoelen van het filter meet de besturing niet.
