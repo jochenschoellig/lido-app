@@ -55,7 +55,7 @@ enum AppSettings {
         (UserDefaults.standard.string(forKey: hostKey) ?? "").trimmingCharacters(in: .whitespaces)
     }
 
-    /// `-demoScenario summer|messages|winter` starts in demo mode, otherwise the app reads the controller.
+    /// `-demoScenario summer|messages|winter|continuous|offAtDisplay` starts in demo mode, otherwise the app reads the controller.
     static var initialMode: PoolStore.Mode {
         if let raw = UserDefaults.standard.string(forKey: "demoScenario"),
            let scenario = PoolStore.DemoScenario(rawValue: raw) {

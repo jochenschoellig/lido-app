@@ -62,4 +62,15 @@ import Testing
         state.apply(["m_FilterLaufzeiten": .array([43200, 57600, 254, 46800, 86400, 0, 0, 0, 0, 2])])
         #expect(state.filterSchedule == captured)
     }
+
+    @Test func filterModesFromTheDisplay() {
+        var state = PoolState()
+        #expect(state.filterMode == nil)
+        for (raw, mode) in [(0.0, FilterMode.on), (1, .off), (2, .program)] {
+            state.apply(["m_FilterBetriebsart": .number(raw)])
+            #expect(state.filterMode == mode)
+        }
+        state.apply(["m_FilterBetriebsart": .number(7)])
+        #expect(state.filterMode == nil)
+    }
 }

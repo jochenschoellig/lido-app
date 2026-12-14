@@ -46,6 +46,26 @@ extension PoolState {
         return state
     }()
 
+    /// Filter mode "Ein" set on the controller's display: the pump runs regardless of the timer program
+    /// (`FilterBetriebsart` 0, recorded on 2026-12-08). Winter values otherwise.
+    public static let sampleContinuous: PoolState = {
+        var state = sampleWinter
+        state.apply([
+            "m_FilterBetriebsart": .number(0), "m_FilteranlageBetrieb": .bool(true), "m_SbEin": .bool(true),
+            "m_WasserwerteGueltig": .bool(true), "m_TempIst_1_2": .number(4.4), "m_pHIst": .number(7.21),
+            "m_RedoxIst": .number(725), "m_ChlorIst": .number(0.69),
+        ])
+        return state
+    }()
+
+    /// Filter mode "Aus" set on the controller's display: the timer program does not start the pump
+    /// (`FilterBetriebsart` 1, recorded on 2026-12-08).
+    public static let sampleOffAtDisplay: PoolState = {
+        var state = sampleWinter
+        state.apply(["m_FilterBetriebsart": .number(1)])
+        return state
+    }()
+
     /// Fictional state with one fault and one warning.
     public static let sampleWithMessages: PoolState = {
         var state = sampleSummer
