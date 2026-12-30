@@ -209,3 +209,6 @@
 218|Temps nécessaire à la couverture pour passer de complètement ouverte à complètement fermée. Lido l’utilise pour indiquer si elle est probablement encore en mouvement. Le mieux est de la mesurer une fois avec un chronomètre.
 219|Contre-lavage
 220|Le contrôleur ne mesure pas pendant le contre-lavage du filtre.
+221|Revenir au programme
+222|Arrêt permanent
+223|Pompe de filtration en arrêt permanent

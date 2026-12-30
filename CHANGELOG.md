@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- When the filter pump is set to **Ein** (continuous) or **Aus** on the controller's display, the card offers
+  **Back to Timer Program** instead of a locked button. Hold it like the other switches; afterwards the pump
+  follows the timer program again and can be switched temporarily as before. Also in the demo.
+
+### Changed
+- With **Aus** set on the display, the filter pump says "Permanently off" instead of "Switched off at the display",
+  because the mode no longer has to come from the display.
+
 ## [0.11.0] - 2026-12-14
 
 ### Added

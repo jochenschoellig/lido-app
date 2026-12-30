@@ -209,3 +209,6 @@
 218|Toliko časa potrebuje pokrivalo od popolnoma odprtega do popolnoma zaprtega. Lido po tem prikaže, ali se verjetno še premika. Najbolje ga enkrat izmerite s štoparico.
 219|Povratno izpiranje
 220|Med povratnim izpiranjem filtra krmilnik ne meri.
+221|Na časovni program
+222|Trajno izklop.
+223|Filtrirna črpalka trajno izklopljena

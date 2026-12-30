@@ -209,3 +209,6 @@
 218|Il tempo che la copertura impiega da completamente aperta a completamente chiusa. Lido lo usa per indicare se probabilmente è ancora in movimento. È meglio misurarlo una volta con un cronometro.
 219|Controlavaggio
 220|Durante il controlavaggio del filtro il controller non misura.
+221|Al programma orario
+222|Sempre spenta
+223|Pompa di filtrazione sempre spenta

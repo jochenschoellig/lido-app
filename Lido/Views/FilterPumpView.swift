@@ -5,6 +5,9 @@ import OspaKit
 /// must be held like the cover's buttons (`HoldToConfirmButton`), so the pump is never switched by accident.
 /// It sends the web app's "temporarily on/off" (`FilterpumpeVoruebergehendSchalten` 1/2), which the controller
 /// resets at the next program start; the button does not say "temporarily", the detail line does.
+/// In the other filter modes ("Ein"/"Aus" on the display, or set by an app) the temporary switch does not work;
+/// the button then sets the timer program again (`FilterBetriebsart` 2, API reference 0.6.0; user decision
+/// 2026-12-30: only back to the program, not into the other modes).
 /// Laid out like the other cards (`CardLayout`): the state and the program on top, the fan in the middle.
 struct FilterPumpView: View {
     @Environment(PoolStore.self) private var store
@@ -60,7 +63,21 @@ struct FilterPumpView: View {
                 .frame(maxHeight: .infinity)
                 .accessibilityHidden(true)
 
-            // A new identity per state, so a running hold never carries over to the opposite command.
+            controlButton
+                .cardControlRow()
+        }
+    }
+
+    // A new identity per action, so a running hold never carries over to the opposite command.
+    @ViewBuilder private var controlButton: some View {
+        if let mode = state.filterMode, mode != .program {
+            HoldToConfirmButton(title: String(localized: "Zum Zeitprogramm"), identifier: "filter.mode.program") {
+                store.clearWriteError(.filter)
+                store.setFilterMode(.program)
+            }
+            .id("program")
+            .disabled(store.filterModeLockReason != nil || isSending)
+        } else {
             HoldToConfirmButton(title: state.filterRunning ? String(localized: "Ausschalten") : String(localized: "Einschalten"),
                                 identifier: "filter.switch") {
                 store.clearWriteError(.filter)
@@ -68,7 +85,6 @@ struct FilterPumpView: View {
             }
             .id(state.filterRunning)
             .disabled(store.filterLockReason != nil || isSending)
-            .cardControlRow()
         }
     }
 
@@ -78,7 +94,7 @@ struct FilterPumpView: View {
 
     /// The program (e.g. "bis 16:00", "Start 12:00"); a lock or a message replaces it.
     @ViewBuilder private func detail(at date: Date) -> some View {
-        if let reason = store.filterLockReason {
+        if let reason = store.filterModeLockReason {
             Label(reason, systemImage: "lock.fill")
                 .accessibilityIdentifier("filter.lock")
         } else if let error = store.filterWriteError {
@@ -107,16 +123,16 @@ enum FilterText {
         case temporarilyOn
         /// Switched off without a program that would start it again.
         case temporarilyOff
-        /// Set to "Ein" on the controller's display: runs regardless of the program.
+        /// Filter mode "Ein" (display or app): runs regardless of the program.
         case continuous
-        /// Set to "Aus" on the controller's display: the program does not start it.
-        case offAtDisplay
+        /// Filter mode "Aus" (display or app): the program does not start it.
+        case permanentlyOff
     }
 
     static func situation(_ state: PoolState, at date: Date) -> Situation {
         switch state.filterMode {
         case .on: return .continuous
-        case .off: return .offAtDisplay
+        case .off: return .permanentlyOff
         case .program, nil: break
         }
         let schedule = state.filterSchedule
@@ -145,7 +161,7 @@ enum FilterText {
         case .temporarilyOn: String(localized: "Vorübergehend an")
         case .temporarilyOff: String(localized: "Vorübergehend aus")
         case .continuous: state.filterRunning ? String(localized: "Läuft · Dauerbetrieb") : String(localized: "Dauerbetrieb")
-        case .offAtDisplay: String(localized: "Am Display ausgeschaltet")
+        case .permanentlyOff: String(localized: "Dauerhaft aus")
         }
     }
 
@@ -159,7 +175,7 @@ enum FilterText {
         case .off: String(localized: "Aus")
         case .temporarilyOn, .temporarilyOff: String(localized: "Vorübergehend")
         case .continuous: String(localized: "Dauerbetrieb")
-        case .offAtDisplay: String(localized: "Am Display aus")
+        case .permanentlyOff: String(localized: "Dauerhaft aus")
         }
     }
 
@@ -172,7 +188,7 @@ enum FilterText {
         case .temporarilyOn: String(localized: "Vorübergehend an")
         case .temporarilyOff: String(localized: "Vorübergehend aus")
         case .continuous: String(localized: "Dauerbetrieb")
-        case .offAtDisplay: String(localized: "Am Display ausgeschaltet")
+        case .permanentlyOff: String(localized: "Dauerhaft aus")
         }
     }
 
