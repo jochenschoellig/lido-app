@@ -11,6 +11,19 @@ struct FilterPumpView: View {
 
     let close: () -> Void
 
+    @State private var selectedMode: FilterMode
+
+    init(initialMode: FilterMode?, close: @escaping () -> Void) {
+        self.close = close
+        var selected = initialMode ?? .program
+        #if DEBUG
+        // Screenshots of the draft: `-filterDraftSelect <0|1|2>` preselects a mode in the switch.
+        if let raw = UserDefaults.standard.string(forKey: "filterDraftSelect").flatMap(Int.init),
+           let mode = FilterMode(rawValue: raw) { selected = mode }
+        #endif
+        _selectedMode = State(initialValue: selected)
+    }
+
     private var state: PoolState { store.state }
 
     var body: some View {
@@ -60,7 +73,54 @@ struct FilterPumpView: View {
                 .frame(maxHeight: .infinity)
                 .accessibilityHidden(true)
 
-            // A new identity per state, so a running hold never carries over to the opposite command.
+            #if DEBUG
+            if Self.draft == 2 {
+                CardSegmentedSwitch(selection: $selectedMode, options: [
+                    .init(title: "Programm", value: .program, identifier: "filter.mode.program"),
+                    .init(title: "Dauerbetrieb", value: .on, identifier: "filter.mode.on"),
+                    .init(title: "Aus", value: .off, identifier: "filter.mode.off"),
+                ])
+                .disabled(store.filterModeLockReason != nil || isSending)
+            }
+            #endif
+
+            controlButton
+                .cardControlRow()
+        }
+        .onChange(of: state.filterMode) { selectedMode = state.filterMode ?? .program }
+        .onChange(of: store.filterWriteError) { selectedMode = state.filterMode ?? .program }
+    }
+
+    #if DEBUG
+    /// Draft for the user (2026-12-30): `-filterDraft 2` shows all three modes in the card, otherwise only
+    /// "Zum Zeitprogramm" when the display set another mode.
+    static var draft: Int { UserDefaults.standard.integer(forKey: "filterDraft") }
+    #else
+    static var draft: Int { 1 }
+    #endif
+
+    /// Selected in the mode switch (draft 2), sent only by holding the button below.
+    private var pendingMode: FilterMode? {
+        Self.draft == 2 && selectedMode != state.filterMode ? selectedMode : nil
+    }
+
+    // A new identity per action, so a running hold never carries over to the opposite command.
+    @ViewBuilder private var controlButton: some View {
+        if let pendingMode {
+            HoldToConfirmButton(title: Self.confirmTitle(pendingMode), identifier: "filter.mode.confirm") {
+                store.clearWriteError(.filter)
+                store.setFilterMode(pendingMode)
+            }
+            .id("mode-\(pendingMode.rawValue)")
+            .disabled(store.filterModeLockReason != nil || isSending)
+        } else if Self.draft != 2, let mode = state.filterMode, mode != .program {
+            HoldToConfirmButton(title: String(localized: "Zum Zeitprogramm"), identifier: "filter.mode.program") {
+                store.clearWriteError(.filter)
+                store.setFilterMode(.program)
+            }
+            .id("program")
+            .disabled(store.filterModeLockReason != nil || isSending)
+        } else {
             HoldToConfirmButton(title: state.filterRunning ? String(localized: "Ausschalten") : String(localized: "Einschalten"),
                                 identifier: "filter.switch") {
                 store.clearWriteError(.filter)
@@ -68,7 +128,14 @@ struct FilterPumpView: View {
             }
             .id(state.filterRunning)
             .disabled(store.filterLockReason != nil || isSending)
-            .cardControlRow()
+        }
+    }
+
+    private static func confirmTitle(_ mode: FilterMode) -> String {
+        switch mode {
+        case .program: String(localized: "Zeitprogramm einstellen")
+        case .on: String(localized: "Dauerbetrieb einstellen")
+        case .off: String(localized: "Dauerhaft ausschalten")
         }
     }
 
@@ -78,9 +145,12 @@ struct FilterPumpView: View {
 
     /// The program (e.g. "bis 16:00", "Start 12:00"); a lock or a message replaces it.
     @ViewBuilder private func detail(at date: Date) -> some View {
-        if let reason = store.filterLockReason {
+        if let reason = store.filterModeLockReason {
             Label(reason, systemImage: "lock.fill")
                 .accessibilityIdentifier("filter.lock")
+        } else if pendingMode == .off, case .idle = store.writeStatus(.filter) {
+            Label("Kein Filtern, keine Heizung", systemImage: "exclamationmark.triangle.fill")
+                .foregroundStyle(.yellow)
         } else if let error = store.filterWriteError {
             Label(error, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.yellow)
@@ -145,7 +215,7 @@ enum FilterText {
         case .temporarilyOn: String(localized: "Vorübergehend an")
         case .temporarilyOff: String(localized: "Vorübergehend aus")
         case .continuous: state.filterRunning ? String(localized: "Läuft · Dauerbetrieb") : String(localized: "Dauerbetrieb")
-        case .offAtDisplay: String(localized: "Am Display ausgeschaltet")
+        case .offAtDisplay: String(localized: "Dauerhaft aus")
         }
     }
 
@@ -159,7 +229,7 @@ enum FilterText {
         case .off: String(localized: "Aus")
         case .temporarilyOn, .temporarilyOff: String(localized: "Vorübergehend")
         case .continuous: String(localized: "Dauerbetrieb")
-        case .offAtDisplay: String(localized: "Am Display aus")
+        case .offAtDisplay: String(localized: "Dauerhaft aus")
         }
     }
 
@@ -172,7 +242,7 @@ enum FilterText {
         case .temporarilyOn: String(localized: "Vorübergehend an")
         case .temporarilyOff: String(localized: "Vorübergehend aus")
         case .continuous: String(localized: "Dauerbetrieb")
-        case .offAtDisplay: String(localized: "Am Display ausgeschaltet")
+        case .offAtDisplay: String(localized: "Dauerhaft aus")
         }
     }
 
@@ -194,9 +264,9 @@ enum FilterText {
 extension View {
     #if os(macOS)
     /// On the Mac, `FilterPumpView` opens as a popover at the tile.
-    func filterPopover(isPresented: Binding<Bool>) -> some View {
+    func filterPopover(isPresented: Binding<Bool>, initialMode: FilterMode?) -> some View {
         popover(isPresented: isPresented, arrowEdge: .bottom) {
-            FilterPumpView { isPresented.wrappedValue = false }
+            FilterPumpView(initialMode: initialMode) { isPresented.wrappedValue = false }
                 .cardPopoverBackground()
         }
     }

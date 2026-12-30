@@ -31,6 +31,10 @@ public enum OspaCommand: Sendable, Equatable {
     /// (`FilterpumpeVoruebergehendSchalten`, like the web app's buttons). Only allowed in `FilterBetriebsart` 2.
     /// The controller resets a temporary override at the next program start.
     case setFilterOverride(FilterOverride)
+    /// Sets the filter mode like the controller's display: continuous, off or timer program (`FilterBetriebsart`
+    /// 0/1/2). The web app never sends it; verified on a real controller on 2026-12-30 (API reference 0.6.0).
+    /// The display follows, the pump starts or stops about 2.5–3 s later.
+    case setFilterMode(FilterMode)
     // The web app's stop frame `[1,1,0,0,0,0,0]` is left out on purpose: it changes the buttons but does not stop
     // the cover (observed 2026-11-28).
 
@@ -74,6 +78,8 @@ public enum OspaCommand: Sendable, Equatable {
             #"{"m_AppAbdeckung":[1,2,0,0,1,0,23547861]}"#
         case .setFilterOverride(let override):
             #"{"m_FilterpumpeVoruebergehendSchalten":"# + String(override.rawValue) + "}"
+        case .setFilterMode(let mode):
+            #"{"m_FilterBetriebsart":"# + String(mode.rawValue) + "}"
         }
     }
 
@@ -103,6 +109,8 @@ public enum OspaCommand: Sendable, Equatable {
             return state.cover.lastButton == .close
         case .setFilterOverride(let override):
             return state.filterOverride == override
+        case .setFilterMode(let mode):
+            return state.filterMode == mode
         }
     }
 
@@ -165,6 +173,20 @@ public enum OspaCommand: Sendable, Equatable {
                 "m_FilterpumpeVoruebergehendSchalten": .number(Double(override.rawValue)),
                 "m_SbEin": .bool(running), "m_FilteranlageBetrieb": .bool(running), "m_WasserwerteGueltig": .bool(running),
             ]
+        // API reference 0.6.0: the mode at once, the pump 2.5–3 s later; "Aus" resets the override (seen on the
+        // display). Back to the program, the pump follows the timer program.
+        case .setFilterMode(let mode):
+            let running = switch mode {
+            case .on: true
+            case .off: false
+            case .program: if case .runningUntil? = state.filterSchedule?.status(at: .now) { true } else { false }
+            }
+            var reply: [String: DatapointValue] = [
+                "m_FilterBetriebsart": .number(Double(mode.rawValue)),
+                "m_SbEin": .bool(running), "m_FilteranlageBetrieb": .bool(running), "m_WasserwerteGueltig": .bool(running),
+            ]
+            if mode != .program { reply["m_FilterpumpeVoruebergehendSchalten"] = .number(0) }
+            return reply
         }
     }
 

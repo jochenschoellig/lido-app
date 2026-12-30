@@ -331,19 +331,21 @@ final class PoolStore {
     /// Approved by the user for the real installation on 2026-11-29.
     static let filterControlLive = true
 
-    /// Why the filter pump cannot be switched right now, or nil.
-    var filterLockReason: String? {
+    /// Why the filter mode cannot be changed right now, or nil.
+    var filterModeLockReason: String? {
         if !canWrite || isStale { return String(localized: "Keine Verbindung zur Steuerung") }
-        // Like the web app: temporary on/off only in timer operation. Say why, if the display set another mode.
-        switch state.filterMode {
-        case .program: break
-        case .on: return String(localized: "Am Display auf Dauerbetrieb gestellt")
-        case .off: return String(localized: "Am Display ausgeschaltet")
-        case nil: return String(localized: "Betrieb über Uhr erforderlich")
-        }
         if case .live(let host) = mode, !Self.filterControlLive, host != "127.0.0.1" {
             return String(localized: "Bedienung noch gesperrt, nur Anzeige")
         }
+        if state.filterMode == nil { return String(localized: "Betrieb über Uhr erforderlich") }
+        return nil
+    }
+
+    /// Why the filter pump cannot be switched temporarily right now, or nil. Like the web app only in timer
+    /// operation; in the other modes the card offers the mode instead (API reference 0.6.0).
+    var filterLockReason: String? {
+        if let reason = filterModeLockReason { return reason }
+        if state.filterMode != .program { return String(localized: "Betrieb über Uhr erforderlich") }
         return nil
     }
 
@@ -357,6 +359,12 @@ final class PoolStore {
     func switchFilter(on: Bool) {
         guard filterLockReason == nil else { return }
         send(.setFilterOverride(on ? .temporarilyOn : .temporarilyOff), as: .filter)
+    }
+
+    /// Sets the filter mode like the controller's display (`FilterBetriebsart`).
+    func setFilterMode(_ filterMode: FilterMode) {
+        guard filterModeLockReason == nil, state.filterMode != filterMode else { return }
+        send(.setFilterMode(filterMode), as: .filter)
     }
 
     // MARK: - Editing light scenes

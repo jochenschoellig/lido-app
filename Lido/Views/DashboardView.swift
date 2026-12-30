@@ -167,7 +167,7 @@ struct DashboardView: View {
                          area: tileArea) {
             filterTileFace(at: .now)
         } card: {
-            FilterPumpView { showsFilter = false }
+            FilterPumpView(initialMode: state.filterMode) { showsFilter = false }
         }
         .tileZoomOverlay(isPresented: $showsCover, isVisible: $coverCardVisible, sourceFrame: coverSourceFrame,
                          area: tileArea) {
@@ -304,7 +304,7 @@ struct DashboardView: View {
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filterSourceFrame = $0 }
         #endif
         #if os(macOS)
-        .filterPopover(isPresented: $showsFilter)
+        .filterPopover(isPresented: $showsFilter, initialMode: state.filterMode)
         #endif
     }
 
