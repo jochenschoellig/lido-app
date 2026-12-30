@@ -209,3 +209,6 @@
 218|Tiek laiko baseino danga juda nuo visiškai atidarytos iki visiškai uždarytos padėties. „Lido“ pagal tai rodo, ar ji tikriausiai dar juda. Geriausia vieną kartą išmatuoti chronometru.
 219|Atgalinis plovimas
 220|Filtro atgalinio plovimo metu valdiklis nematuoja.
+221|Į laiko programą
+222|Nuolat išjungta
+223|Filtravimo siurblys nuolat išjungtas

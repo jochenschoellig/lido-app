@@ -209,3 +209,6 @@
 218|Nii kaua kulub basseinikattel täiesti avatud asendist täiesti suletud asendisse. Lido näitab selle põhjal, kas kate tõenäoliselt veel liigub. Kõige parem on see üks kord stopperiga mõõta.
 219|Tagasipesu
 220|Filtri tagasipesu ajal kontroller ei mõõda.
+221|Ajaprogrammile
+222|Püsivalt väljas
+223|Filtripump püsivalt väljas

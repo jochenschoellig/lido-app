@@ -209,3 +209,6 @@
 218|Cât durează acoperirea de la complet deschisă la complet închisă. Lido o folosește pentru a arăta dacă probabil încă se mișcă. Cel mai bine măsoar-o o dată cu un cronometru.
 219|Spălare inversă
 220|Controlerul nu măsoară în timpul spălării inverse a filtrului.
+221|La programul orar
+222|Oprită permanent
+223|Pompa de filtrare oprită permanent

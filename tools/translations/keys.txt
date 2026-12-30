@@ -209,3 +209,6 @@
 218|So lange fährt die Abdeckung von ganz offen bis ganz geschlossen. Lido zeigt damit, ob sie vermutlich noch fährt. Am besten einmal mit der Stoppuhr messen.
 219|Rückspülung
 220|Während der Rückspülung des Filters misst die Steuerung nicht.
+221|Zum Zeitprogramm
+222|Dauerhaft aus
+223|Filterpumpe dauerhaft aus

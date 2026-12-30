@@ -209,3 +209,6 @@
 218|Näin kauan allaskannella kestää täysin avoimesta täysin suljettuun. Lido näyttää sen avulla, liikkuuko kansi luultavasti vielä. Mittaa se mieluiten kerran sekuntikellolla.
 219|Vastahuuhtelu
 220|Ohjain ei mittaa suodattimen vastahuuhtelun aikana.
+221|Aikaohjelmaan
+222|Pysyvästi pois
+223|Suodatinpumppu pysyvästi pois

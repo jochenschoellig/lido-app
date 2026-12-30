@@ -209,3 +209,6 @@
 218|How long the cover takes from fully open to fully closed. Lido uses it to show whether the cover is probably still moving. Best measure it once with a stopwatch.
 219|Backwash
 220|The controller does not measure while the filter is backwashed.
+221|Back to Timer Program
+222|Permanently off
+223|Filter pump permanently off

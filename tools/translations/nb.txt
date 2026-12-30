@@ -209,3 +209,6 @@
 218|Så lang tid bruker bassengdekket fra helt åpent til helt lukket. Lido viser med den om dekket sannsynligvis fortsatt beveger seg. Mål den helst én gang med stoppeklokke.
 219|Tilbakespyling
 220|Styringen måler ikke mens filteret tilbakespyles.
+221|Til tidsplan
+222|Permanent av
+223|Filterpumpe permanent av

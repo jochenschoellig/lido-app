@@ -209,3 +209,6 @@
 218|Tak dlouho trvá zakrytí cesta z úplně otevřené do úplně zavřené polohy. Lido podle toho ukazuje, zda se pravděpodobně ještě pohybuje. Nejlépe ji jednou změřte stopkami.
 219|Zpětný proplach
 220|Během zpětného proplachu filtru řídicí jednotka neměří.
+221|Na časový program
+222|Trvale vyp.
+223|Filtrační čerpadlo trvale vyp.

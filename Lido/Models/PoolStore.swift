@@ -22,7 +22,7 @@ final class PoolStore {
     }
 
     enum DemoScenario: String, CaseIterable, Identifiable {
-        case winter, summer, messages, continuous, offAtDisplay
+        case winter, summer, messages, continuous, permanentlyOff
 
         var id: Self { self }
 
@@ -32,7 +32,7 @@ final class PoolStore {
             case .summer: String(localized: "Filterpumpe läuft")
             case .messages: String(localized: "Filterpumpe läuft mit Meldungen")
             case .continuous: String(localized: "Filterpumpe im Dauerbetrieb")
-            case .offAtDisplay: String(localized: "Filterpumpe am Display ausgeschaltet")
+            case .permanentlyOff: String(localized: "Filterpumpe dauerhaft aus")
             }
         }
 
@@ -42,7 +42,7 @@ final class PoolStore {
             case .summer: .sampleSummer
             case .messages: .sampleWithMessages
             case .continuous: .sampleContinuous
-            case .offAtDisplay: .sampleOffAtDisplay
+            case .permanentlyOff: .sampleOffAtDisplay
             }
             #if DEBUG
             // App Store screenshots: `-demoLightScene <n>` selects a light scene (1-based like the controller).

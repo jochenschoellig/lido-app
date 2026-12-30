@@ -209,3 +209,6 @@
 218|Toliko traje kretanje pokrova od potpuno otvorenog do potpuno zatvorenog. Lido prema tome prikazuje kreće li se vjerojatno još. Najbolje to jednom izmjeri štopericom.
 219|Povratno ispiranje
 220|Tijekom povratnog ispiranja filtra upravljačka jedinica ne mjeri.
+221|Na vremenski program
+222|Trajno isklj.
+223|Filtarska pumpa trajno isključena
