@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-30
+
 ### Added
 - When the filter pump is set to **Ein** (continuous) or **Aus** on the controller's display, the card offers
   **Back to Timer Program** instead of a locked button. Hold it like the other switches; afterwards the pump
@@ -138,7 +140,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on iPhone, iPad and Mac.
 - “No Measurement” while the pump is off, and “Values are settling …” after it starts.
 
-[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/jochenschoellig/lido-app/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/jochenschoellig/lido-app/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/jochenschoellig/lido-app/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/jochenschoellig/lido-app/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/jochenschoellig/lido-app/compare/v0.9.0...v0.10.0
